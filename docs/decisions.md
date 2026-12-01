@@ -28,3 +28,22 @@ Inget av de runda skärmkorten har pinnar över till en kamera. En kamera blir e
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet när det kommit.
 - Om högtalaren följer med. Annonsen säger "Onboard Speaker", så troligen ja.
+
+## Förslag
+
+### F1 Röst via pve2 och Ollama (2026-12-01)
+
+Roboten lyssnar med mikrofonen på 1.46-kortet och skickar ljudet över Wi-Fi till pve2. Där blir tal till text med KB-Whisper, Ollama skriver svaret och Piper gör om det till tal. Svaret spelas i robotens högtalare medan munnen rör sig på skärmen.
+
+Två vägar:
+
+- Home Assistant Assist med roboten som röstsatellit. Minst eget bygge och kan styra huset. Osäkert om ESPHome kan driva 1.46-kortets skärm.
+- Egen firmware och en liten tjänst på pve2. Full kontroll över ansikte och rörelser, men mer att bygga.
+
+Tas efter att ansiktet och servona fungerar.
+
+### F2 Nå pve2 från kontoret via Tailscale Funnel (2026-12-01)
+
+ESP32 kan inte köra Tailscale själv. Hemma behövs det inte. På kontoret kan röst-tjänsten på pve2 nås via Tailscale Funnel på en publik HTTPS-adress. Tjänsten måste då kräva en nyckel, som ligger i den gitignorerade filen på roboten och i Bitwarden.
+
+Blir aktuellt när roboten ska följa med till kontoret, kanske i en senare version med ankkropp och ben.
