@@ -10,7 +10,7 @@ En liten robot som står på skrivbordet. Den har en rund skärm som ansikte, ka
 
 ## Hårdvara
 
-- ESP32-S3 med inbyggd rund 1,28" skärm (240x240, GC9A01), pekyta och rörelsesensor.
+- Waveshare ESP32-S3-Touch-LCD-1.46: rund 1,46" skärm (412x412), pekyta, rörelsesensor, mikrofon och högtalarutgång.
 - Två MG90S: ett vrider huvudet åt sidorna (i foten), ett lutar det (i nacken).
 - Drivs med USB-C, 5 V 2–3 A från väggen. Inget batteri.
 

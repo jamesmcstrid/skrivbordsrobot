@@ -8,7 +8,23 @@ Roboten står still på skrivbordet. Det ger inget batteri, inga drivmotorer och
 
 Ett ESP32-S3-kort med den runda skärmen redan monterad sparar kablage och lödning. Nackdelen är färre lediga pinnar, så det kontrolleras före köp.
 
+## B3 Waveshare ESP32-S3-Touch-LCD-1.28 (2026-12-01, ersatt av B5)
+
+Kortet leder ut sex GPIO på en SH1.0-kontakt. Två behövs för servona, så det räcker. Servona matas från 5 V direkt, inte från kortets 3,3 V-regulator (800 mA).
+
+## B4 Fyra servon, två labbkort och en insatssats (2026-12-01)
+
+Fyrpacket med 9G metallservon kostar ungefär som två lösa och ger reserv. Två ESP32 WROOM-32 köps för att labba med annat och för att testa servona medan skärmkortet är på väg. En sats smältinsatser M2–M6 täcker skalet och framtida utskrifter.
+
+## B5 Byte till Waveshare ESP32-S3-Touch-LCD-1.46 (2026-12-01)
+
+Roboten ska kunna höra och låta. 1.46 har mikrofon, högtalarförstärkare, 8 MB PSRAM och skärm på 412x412. Det kostar ungefär 100 kr mer än 1.28 men ersätter en separat mikrofon. Schemat visar fyra helt lediga GPIO (1, 3, 12, 13) och 5 V på stiftlisten J9, så servona får plats. Nackdelen är att J9 har 1,27 mm delning och kräver särskilda kablar.
+
+## B6 Kamera i version 2 (2026-12-01)
+
+Inget av de runda skärmkorten har pinnar över till en kamera. En kamera blir ett eget kort i huvudet, till exempel XIAO ESP32S3 Sense, som pratar med huvudkortet via UART eller Wi-Fi.
+
 ## Öppna beslut
 
-- Exakt kortmodell, när pinout är kontrollerad.
-- Om mikrofon ska med i första versionen.
+- Bekräfta stift 1 på J9 mot märkningen på kortet när det kommit.
+- Om högtalaren följer med. Annonsen säger "Onboard Speaker", så troligen ja.
