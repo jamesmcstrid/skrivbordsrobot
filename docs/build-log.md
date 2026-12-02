@@ -17,3 +17,7 @@ Granskade hopbyggnaden och justerade mekanik, kabeldragning och strömväg infö
 Teknisk kontroll med Waveshares måttritning och schema (beslut B9). Glaset är Ø 44,77 mm och kortet 12,3 mm djupt, så huvudet blir cirka Ø 60 mm. J9 stift 1 sitter direkt på USB-C:s 5 V, så kortet matas där genom en Schottky-diod. Lutservot flyttades till mitten av huvudet med en tryckt axel ut till gaffeln, kroppen blev cirka 38 × 38 mm, sockeln fick stål och förlängdes bakåt mot tippning, och serviceluckan ersattes av uppdatering via Wi-Fi. Ritningen uppdaterad. Testbiten väntar.
 
 Skrev bildguiden `docs/testbank.html` för servotestbänken (WROOM-kort, kopplingsplatta, ett servo i taget från USB) och testprogrammet `firmware/servo-test`. Ej provat på hårdvara än.
+
+Testbänken provad: servo 1, märkt **L** (lut), går att styra från monitorn. Med hornet monterat står det rakt vid **99** (inte 90). Mittläget sparas per servo och läggs in i robotens firmware.
+
+Servo 2, märkt **V** (vrid), står rakt vid **101**.
