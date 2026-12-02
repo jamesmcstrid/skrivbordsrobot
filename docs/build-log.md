@@ -25,3 +25,5 @@ Servo 2, märkt **V** (vrid), står rakt vid **101**.
 Servo uppmätt, måtten står i `docs/matt.md`.
 
 Ritade testbiten `hardware/skal/testbit.py` (servofack, skruvhål, insatshål och glasring). Inte printad än.
+
+Testbit v2: kabelskåran borttagen eftersom den överlappade höger servoskruvhål. Glasringen har nu 4 mm gods och är flyttad. v1 finns kvar. Både DFM-kontrollerna är OK.
