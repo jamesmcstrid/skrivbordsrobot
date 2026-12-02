@@ -21,3 +21,5 @@ Skrev bildguiden `docs/testbank.html` för servotestbänken (WROOM-kort, kopplin
 Testbänken provad: servo 1, märkt **L** (lut), går att styra från monitorn. Med hornet monterat står det rakt vid **99** (inte 90). Mittläget sparas per servo och läggs in i robotens firmware.
 
 Servo 2, märkt **V** (vrid), står rakt vid **101**.
+
+Servo uppmätt, måtten står i `docs/matt.md`.
