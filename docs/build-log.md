@@ -23,3 +23,5 @@ Testbänken provad: servo 1, märkt **L** (lut), går att styra från monitorn. 
 Servo 2, märkt **V** (vrid), står rakt vid **101**.
 
 Servo uppmätt, måtten står i `docs/matt.md`.
+
+Ritade testbiten `hardware/skal/testbit.py` (servofack, skruvhål, insatshål och glasring). Inte printad än.

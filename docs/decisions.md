@@ -97,7 +97,8 @@ Källor: Waveshares måttritning för versionen med skyddsglas ([docs.waveshare.
 - Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen.
 - Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln.
 - Lås kroppens mått (cirka 38 × 38 mm) och poddarnas storlek (för den tryckta axeln, avtagbara lock och M3-skruven) när servon och kort är uppmätta.
-- Testbit för skrivarens tolerans: insatser, M2-hål, servofack och glasets fördjupning. Väntar tills Dennis säger till.
+- Prova testbiten (`hardware/skal/testbit_v1.stl`): servofack, M2-hål, insatshål och glasets fördjupning. Välj håldiametrar efter resultatet.
+- Servoskruvarna får gå direkt i plasten: hålen sitter 27,0 mm isär och en insats får inte plats mellan hålet och facket (mindre än 0,5 mm vägg). Bekräftas med testbiten.
 - Väg den hopsatta roboten och prova tippning med ett fingertryck.
 
 ## Förslag
