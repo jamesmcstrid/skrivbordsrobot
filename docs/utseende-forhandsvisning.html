@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo, utseende och hopbyggnad</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 4px; font-size: 14px; line-height: 1.45; color: var(--foreground, #1c1c1c); }
+  h2 { font-size: 16px; margin: 28px 0 6px; }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 14px; margin: 18px 0 6px; }
+  p.note { margin: 0 0 12px; color: var(--muted-foreground, #5b5b5b); }
+  ol.list, ul.list { padding-left: 22px; margin: 0 0 12px; }
+  ol.list li, ul.list li { margin-bottom: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 12px; }
+  .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .grp > span { font-size: 12px; color: var(--muted-foreground, #5b5b5b); min-width: 52px; }
+  .btn { font: inherit; min-height: 48px; padding: 0 14px; border: 1px solid var(--border, #bdbdbd); background: transparent; color: inherit; border-radius: 8px; cursor: pointer; }
+  .btn[aria-pressed="true"] { background: var(--foreground, #1c1c1c); color: var(--background, #fff); border-color: var(--foreground, #1c1c1c); }
+  .live { display: flex; align-items: center; gap: 16px; margin: 4px 0 18px; flex-wrap: wrap; }
+  .live .big { width: 200px; }
+  .live .lbl { font-size: 18px; font-weight: 600; min-width: 110px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; max-width: 520px; }
+  .cell { text-align: center; font-size: 12px; }
+  .bezel { border-radius: 50%; padding: 5%; background: #8d9094; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .bezel svg { display: block; width: 100%; height: auto; border-radius: 50%; }
+  .cell .bezel { margin-bottom: 4px; }
+  .talk { animation: talk .45s ease-in-out infinite alternate; }
+  @keyframes talk { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .talk { animation: none; } }
+  .sil { max-width: 560px; }
+  .sil svg { display: block; width: 100%; height: auto; }
+  .small { font-size: 12px; color: var(--muted-foreground, #5b5b5b); margin: 6px 0 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 4px 0 12px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
+</style>
+</head>
+<body>
+
+<h2>Ansikte</h2>
+<p class="note">Ovala ögon med ögonlock och en liten mun som alltid syns. Statusfärgen ligger som en ring i kanten av skärmen: grön lyssnar, gul tänker, röd tyst. Uttrycket bär ändå informationen, färgen är aldrig ensam.</p>
+
+<div class="live">
+  <div class="big"><div class="bezel" id="liveFace"></div></div>
+  <div class="lbl" id="liveLbl"></div>
+</div>
+<div class="grid" id="grid"></div>
+
+<h2>Silhuett C</h2>
+<p class="note">Runt huvud med tjock ring och sidopoddar, en halvring (gaffel) under huvudet, krage och knubbig sittande kropp. Proportionerna är relativa, inga riktiga mått ännu.</p>
+
+<div class="row">
+  <div class="grp"><span>Huvud</span>
+    <button class="btn" data-k="ratio" data-v="1.2">1,2 ×</button>
+    <button class="btn" data-k="ratio" data-v="1.4">1,4 ×</button>
+    <button class="btn" data-k="ratio" data-v="1.6">1,6 ×</button>
+  </div>
+  <div class="grp"><span>Bakhuvud</span>
+    <button class="btn" data-k="depth" data-v="platt">Platt</button>
+    <button class="btn" data-k="depth" data-v="mellan">Mellan</button>
+    <button class="btn" data-k="depth" data-v="rund">Rund</button>
+  </div>
+  <div class="grp"><span>Lager</span>
+    <button class="btn" data-k="layer" data-v="skelett">1 Skelett</button>
+    <button class="btn" data-k="layer" data-v="skal">2 Skal</button>
+    <button class="btn" data-k="layer" data-v="finish">3 Finish</button>
+  </div>
+  <div class="grp"><span>Pose</span>
+    <button class="btn" data-k="pose" data-v="rakt">Rakt</button>
+    <button class="btn" data-k="pose" data-v="upp">Tittar upp</button>
+    <button class="btn" data-k="pose" data-v="ner">Tittar ner</button>
+    <button class="btn" data-k="pose" data-v="vriden">Vriden</button>
+  </div>
+</div>
+<div class="sil" id="sil"></div>
+<p class="small" id="silNote"></p>
+<p class="small" id="poseNote"></p>
+
+<h2>Hopbyggnad</h2>
+<p class="note">Så sätts Lo ihop efter justeringarna i beslut B8. Ritningarna bygger fortfarande på antagandet att huvudet är cirka 60 mm. Exakta mått låses när 1.46-kortet är uppmätt.</p>
+
+<div class="legend">
+  <span><i style="background:#3B4B59"></i>Servo</span>
+  <span><i style="background:#292A2E"></i>Skärmkort</span>
+  <span><i style="background:#AE2F25"></i>Kabelbunt (servoförlängning)</span>
+  <span><i style="background:#d97706"></i>Wago 221</span>
+  <span><i style="background:#9a9da1"></i>Tryckta delar</span>
+</div>
+
+<div class="sil" id="expl"></div>
+<p class="small">Delarna isär, framifrån. Avtagbara lock på båda poddarna, M3-skruv som sätts in utifrån i höger podd och vridservo vridet 90 grader i kroppen. Siffrorna hör till listan nedan.</p>
+
+<div class="sil" id="snitt"></div>
+<p class="small">Genomskärning från sidan, ihopsatt. Lutservot ligger i bakhuvudet med luft mot skärmkortet. Kabelbunten går ut nära lutaxeln, längs gaffelarmen och genom en slits framför den massiva vridservoaxeln ner till Wago-klämmorna i sockeln.</p>
+
+<h3>Delar</h3>
+<ol class="list">
+  <li><b>Sockel (ca 14 till 16 mm hög, förlängd bakåt):</b> vikt i botten mot tipprisk vid tryck på pekskärmen, Wago 221-klämmor för 5 V och GND, elektrolytkondensator och USB-C-intag bak.</li>
+  <li><b>Kropp med armar och ben:</b> två halvor med smältinsatser M2. Rymmer vridservot vridet 90 grader så långsidan går framåt-bakåt.</li>
+  <li><b>Vridservo (MG90S):</b> upprätt i kroppen, vridet 90 grader (kortsidan 12,2 mm i sidled) med axeln centrerad mot kragen.</li>
+  <li><b>Lagerring med styrkant:</b> tryckt ring med fläns mellan kropp och krage. Tar både huvudets vikt och sidobrytning när man trycker på pekskärmen.</li>
+  <li><b>Krage med gaffel och avtagbara poddlock:</b> sitter på vridservots horn, har en bågformad kabelslits bredvid axeln och två lösa ytterlock på poddarna för montering.</li>
+  <li><b>Huvud:</b> ring, 1.46-skärmkort fram, rundat bakskal med servicelucka (USB-C och BOOT/RESET) samt öppningar för mikrofon och högtalare.</li>
+  <li><b>Lutservo (MG90S):</b> i bakhuvudet med axeln mot vänster podd och några millimeter luft till kortets Wi-Fi-antenn. Balanserar skärm och glas runt lutaxeln.</li>
+  <li><b>M3-axelskruv och lager i höger podd:</b> sätts in utifrån genom höger podd in i huvudet, så huvudet kan monteras utan att böja gaffeln.</li>
+</ol>
+
+<h3>Byggordning</h3>
+<ol class="list">
+  <li>Skriv ut allt i skelettlager först (gaffel, krage, lagerring, kropp och enkel huvudram) för att testa passform och rörelse före slutligt skal.</li>
+  <li>Pressa i smältinsatser M2 med lödkolv i kropp, sockel, poddar och huvud.</li>
+  <li>Testa båda servona på labbänken med kopplingsplatta och WROOM-kort, och kör dem till mittläge (90 grader) innan något skruvas fast.</li>
+  <li>Sockel: montera vikt i botten, USB-C-uttag bak, Wago 221-klämmor och elektrolytkondensator.</li>
+  <li>Kropp: sätt i vridservot vridet 90 grader, dra servoförlängningskabeln bredvid axeln och skruva ihop halvorna på sockeln.</li>
+  <li>Lägg lagerringen med styrkant på kroppen och fäst kragen med gaffeln på vridservots horn.</li>
+  <li>Huvud: montera skärmkortet i ringen, sätt lutservot i bakskalet med luft till Wi-Fi-antennen, koppla lutservot och kabelbunten till J9 med bygelkablarna 1,27 till 2,54 mm och stäng skalet.</li>
+  <li>Häng huvudet i gaffeln utan poddlock: fäst lutservots horn i vänster podd och dra åt centrumskruven utifrån. Skruva in M3-axelskruven genom höger podd. Känn på rörelsen för hand före ström och klicka eller skruva på poddlocken.</li>
+  <li>Koppla in 5 V, GND och signal (förslag: GPIO12 vridservo, GPIO13 lutservo) i Wago-klämmorna. Koppla aldrig in datorns USB-C i huvudet samtidigt som 5 V sitter i sockeln utan bekräftat skydd mot bakström.</li>
+</ol>
+
+<h3>Att kolla när kortet kommer (3 dec)</h3>
+<ul class="list">
+  <li><b>Strömväg och 5 V-skydd:</b> kontrollera i Waveshares schema om J9 stift 1 fungerar som 5 V-ingång och om den sitter direkt mot USB-VBUS (avgör om Schottky-diod eller strömbrytare behövs).</li>
+  <li><b>Placering på kortet:</b> mät exakt ytterdiameter, djup bakom kortet, samt var mikrofon, högtalare, USB-C, BOOT/RESET och Wi-Fi-antenn sitter.</li>
+  <li><b>Balans och vikt:</b> väg kortet med en provprintad skalhalva och kontrollera att tyngdpunkten hamnar nära lutaxeln så MG90S inte surrar.</li>
+  <li><b>Lödfritt:</b> Wago 221 är gjord för ledare från cirka 0,2 mm². Servokablar är tunnare, så den skalade änden viks dubbelt innan den kläms. Dra i varje ledare efteråt.</li>
+  <li><b>Kroppsbredd och djup:</b> verifiera att vridservot med flänsar och kabelböj ryms bekvämt i kroppen med 90 graders vridning, eller justera kroppsdjup och huvudkvot.</li>
+</ul>
+
+<script>
+(function () {
+  var WH = '#ECEAE5';
+  var RING = { listen: '#0D703F', think: '#F1B73A', mute: '#E6423A' };
+  var NAMES = { neutral: 'Neutral', blink: 'Blinkar', glad: 'Glad', sleepy: 'Sömnig', surprised: 'Förvånad', listen: 'Lyssnar', think: 'Tänker', talk: 'Pratar', mute: 'Tyst' };
+  var ORDER = ['neutral', 'blink', 'glad', 'sleepy', 'surprised', 'listen', 'think', 'talk', 'mute'];
+  var state = { ratio: '1.6', depth: 'rund', layer: 'finish', pose: 'rakt' };
+
+  /* ---------- Ansikte: ovala ögon, mun alltid ---------- */
+  function line(x1, y1, x2, y2, w) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + WH + '" stroke-width="' + (w || 8) + '" stroke-linecap="round"/>';
+  }
+  function path(d, w) { return '<path d="' + d + '" fill="none" stroke="' + WH + '" stroke-width="' + (w || 8) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function ringShape(x, y, r, w) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + WH + '" stroke-width="' + (w || 8) + '"/>'; }
+  function talkMouth(cx, cy, rx, ry) {
+    return '<g class="talk" style="transform-origin:' + cx + 'px ' + cy + 'px"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + WH + '"/></g>';
+  }
+  function eye(cx, cy, rx, ry, open) {
+    var h = 2 * ry * (1 - open) + 1;
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + WH + '"/>' +
+      '<rect x="' + (cx - rx - 2) + '" y="' + (cy - ry - 1) + '" width="' + (2 * rx + 4) + '" height="' + h + '" fill="#000"/>';
+  }
+  function mouth(expr) {
+    switch (expr) {
+      case 'glad': return path('M176 262 Q206 296 236 262', 7);
+      case 'sleepy': return line(192, 272, 220, 272, 7);
+      case 'surprised': return ringShape(206, 274, 10, 7);
+      case 'listen': return line(192, 270, 220, 270, 7);
+      case 'think': return line(206, 268, 238, 262, 7);
+      case 'talk': return talkMouth(206, 270, 26, 14);
+      case 'mute': return line(190, 270, 222, 270, 7);
+      default: return path('M186 268 Q206 281 226 268', 7);
+    }
+  }
+  var EYES = {
+    neutral:   function () { return [eye(138, 170, 36, 46, 1) + eye(274, 170, 36, 46, 1), null]; },
+    blink:     function () { return [eye(138, 170, 36, 46, 0.08) + eye(274, 170, 36, 46, 0.08), null]; },
+    glad:      function () { return [path('M104 186 Q138 126 172 186', 14) + path('M240 186 Q274 126 308 186', 14), null]; },
+    sleepy:    function () { return [eye(138, 190, 36, 46, 0.35) + eye(274, 190, 36, 46, 0.35), null]; },
+    surprised: function () { return [eye(138, 160, 42, 56, 1) + eye(274, 160, 42, 56, 1), null]; },
+    listen:    function () { return [eye(138, 170, 40, 50, 1) + eye(274, 170, 40, 50, 1), RING.listen]; },
+    think:     function () { return [eye(154, 152, 36, 46, 1) + eye(290, 152, 36, 46, 0.55), RING.think]; },
+    talk:      function () { return [eye(138, 170, 36, 46, 1) + eye(274, 170, 36, 46, 1), null]; },
+    mute:      function () { return [eye(138, 170, 36, 46, 0.08) + eye(274, 170, 36, 46, 0.08), RING.mute]; }
+  };
+  function faceSvg(expr) {
+    var r = EYES[expr]();
+    return '<svg viewBox="0 0 412 412" role="img" aria-label="' + NAMES[expr] + '">' +
+      '<circle cx="206" cy="206" r="206" fill="#000"/>' +
+      (r[1] ? '<circle cx="206" cy="206" r="198" fill="none" stroke="' + r[1] + '" stroke-width="10"/>' : '') +
+      r[0] + mouth(expr) + '</svg>';
+  }
+  var liveIdx = 0;
+  function renderLive() {
+    var e = ORDER[liveIdx];
+    document.getElementById('liveFace').innerHTML = faceSvg(e);
+    document.getElementById('liveLbl').textContent = NAMES[e];
+  }
+  function renderGrid() {
+    var h = '';
+    ORDER.forEach(function (e) { h += '<div class="cell"><div class="bezel">' + faceSvg(e) + '</div>' + NAMES[e] + '</div>'; });
+    document.getElementById('grid').innerHTML = h;
+  }
+
+  /* ---------- Gemensamt för ritningarna ---------- */
+  var SHELL = '#9a9da1', RINGC = '#bcbfc3', POD = '#6f7276', DARK = '#292A2E', SERVO = '#3B4B59', WIRE = '#AE2F25', SEAM = '#5d6064';
+  var DASH = 'fill="none" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 3"';
+
+  function badge(x, y, n, lx, ly) {
+    return '<line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 3"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="13" style="fill:var(--foreground,#1c1c1c)"/>' +
+      '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--background,#fff)">' + n + '</text>';
+  }
+  function headPath(cx, top, D, T) {
+    var xL = cx - T / 2, xR = cx + T / 2, rb = (T - 16) * 0.85, rf = 14;
+    return 'M' + (xL + rf) + ' ' + top + ' L' + (xR - rb) + ' ' + top +
+      ' A' + rb + ' ' + (D / 2) + ' 0 0 1 ' + (xR - rb) + ' ' + (top + D) +
+      ' L' + (xL + rf) + ' ' + (top + D) +
+      ' Q' + xL + ' ' + (top + D) + ' ' + xL + ' ' + (top + D - rf) +
+      ' L' + xL + ' ' + (top + rf) +
+      ' Q' + xL + ' ' + top + ' ' + (xL + rf) + ' ' + top + ' Z';
+  }
+
+  /* ---------- Silhuett C ---------- */
+  function sil(ratio, layer, pose, depth) {
+    var bw = 96, D = bw * ratio, headBottom = 212, hc = headBottom - D / 2, top = headBottom - D;
+    var cxF = 150, cxS = 415, R = D / 2 + 8;
+    var skel = layer === 'skelett', fin = layer === 'finish';
+    var f = fin ? 'url(#shellG)' : SHELL;
+    var podF = fin ? POD : SHELL;
+    var armF = fin ? '#7d8084' : SHELL;
+    var collarF = fin ? '#82858a' : SHELL;
+    var WAGO = '#d97706';
+    function sh(tag, attrs, fill) { return '<' + tag + ' ' + attrs + ' ' + (skel ? DASH : 'fill="' + fill + '"') + '/>'; }
+    function rect(x, y, w, h, r, fill) { return sh('rect', 'x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '"', fill); }
+    function plain(x, y, w, h, r, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + fill + '"/>'; }
+
+    var s = '<svg viewBox="0 0 560 416" role="img" aria-label="Silhuett C framifrån och från sidan">';
+    s += '<defs><linearGradient id="shellG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b3b6ba"/><stop offset="0.55" stop-color="#9a9da1"/><stop offset="1" stop-color="#85888c"/></linearGradient></defs>';
+    s += '<line x1="20" y1="382" x2="540" y2="382" stroke="currentColor" stroke-opacity=".25"/>';
+
+    /* Framifrån: sockel (högre, ca 14 mm) och kropp */
+    s += rect(cxF - 80, 346, 160, 36, 6, f);
+    s += rect(cxF - 48, 318, 42, 34, 14, f) + rect(cxF + 6, 318, 42, 34, 14, f);
+    s += rect(cxF - 48, 244, 96, 92, 30, f);
+    s += rect(cxF - 62, 256, 24, 62, 12, f) + rect(cxF + 38, 256, 24, 62, 12, f);
+    s += rect(cxF - 40, 220, 80, 28, 12, collarF);
+    if (skel) {
+      /* Vikt i botten + Wago + kondensator i sockeln */
+      s += plain(cxF - 70, 364, 140, 13, 2, 'rgba(120,120,120,.45)');
+      s += plain(cxF - 46, 350, 36, 11, 2, WAGO);
+      s += plain(cxF + 14, 350, 14, 11, 3, DARK);
+      /* Vridservo vridet 90 grader (kortsidan 31 px syns framifrån) */
+      s += plain(cxF - 15.5, 268, 31, 58, 3, SERVO);
+      s += plain(cxF - 4, 244, 8, 24, 1, SERVO);
+      /* Lagerring med styrkant */
+      s += '<path d="M' + (cxF - 38) + ' 251 L' + (cxF - 38) + ' 246 L' + (cxF - 31) + ' 246 L' + (cxF - 31) + ' 243 L' + (cxF + 31) + ' 243 L' + (cxF + 31) + ' 246 L' + (cxF + 38) + ' 246 L' + (cxF + 38) + ' 251 Z" fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".4"/>';
+      /* Kabelbunt genom slits bredvid axeln */
+      s += '<path d="M' + (cxF + 22) + ' 236 L' + (cxF + 22) + ' 310 Q' + (cxF + 22) + ' 338 ' + (cxF - 18) + ' 354" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
+    }
+    if (fin) {
+      s += '<line x1="' + (cxF - 44) + '" y1="326" x2="' + (cxF + 44) + '" y2="326" stroke="' + SEAM + '" stroke-width="1.5"/>';
+      s += '<line x1="' + (cxF - 38) + '" y1="262" x2="' + (cxF - 38) + '" y2="312" stroke="' + SEAM + '" stroke-width="1.5"/>';
+      s += '<line x1="' + (cxF + 38) + '" y1="262" x2="' + (cxF + 38) + '" y2="312" stroke="' + SEAM + '" stroke-width="1.5"/>';
+      s += '<line x1="' + (cxF - 38) + '" y1="250" x2="' + (cxF + 38) + '" y2="250" stroke="' + SEAM + '" stroke-width="1.5"/>';
+    }
+
+    /* Framifrån: huvud med gaffel (vrids med skala i x) */
+    var pan = pose === 'vriden', sx = pan ? 0.8 : 1;
+    s += '<g transform="translate(' + cxF + ' 0) scale(' + sx + ' 1) translate(' + (-cxF) + ' 0)">';
+    s += '<path d="M' + (cxF - R) + ' ' + hc + ' A' + R + ' ' + R + ' 0 0 0 ' + (cxF + R) + ' ' + hc + '" fill="none" stroke-width="10" stroke-linecap="round" ' +
+      (skel ? 'stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 3"' : 'stroke="' + armF + '"') + '/>';
+    s += rect(cxF - R - 12, hc - D * 0.21, 24, D * 0.42, 10, podF);
+    s += rect(cxF + R - 12, hc - D * 0.21, 24, D * 0.42, 10, podF);
+    s += sh('circle', 'cx="' + cxF + '" cy="' + hc + '" r="' + (D / 2) + '"', f);
+    if (fin) s += '<circle cx="' + cxF + '" cy="' + hc + '" r="' + (D / 2 - 4) + '" fill="' + RINGC + '"/>';
+    s += '<circle cx="' + cxF + '" cy="' + hc + '" r="' + (D / 2 * (skel ? 0.82 : 0.76)) + '" fill="' + (skel ? DARK : '#000') + '"/>';
+    if (skel) {
+      s += '<rect x="' + (cxF - D / 2 + 6) + '" y="' + (hc - 15.5) + '" width="58" height="31" rx="3" fill="rgba(59,75,89,.65)" stroke="' + SERVO + '" stroke-dasharray="4 3"/>';
+      s += '<circle cx="' + (cxF - D / 2 - 2) + '" cy="' + hc + '" r="6" fill="' + SERVO + '"/>';
+      s += '<circle cx="' + (cxF + R) + '" cy="' + hc + '" r="5" fill="none" stroke="currentColor" stroke-width="2"/>';
+      /* Kabel ut nära höger podd och längs gaffelarmen */
+      s += '<path d="M' + (cxF + D / 2 - 4) + ' ' + (hc + 10) + ' Q' + (cxF + R) + ' ' + (hc + 26) + ' ' + (cxF + R - 10) + ' ' + (hc + R * 0.65) + ' Q' + (cxF + 40) + ' ' + (hc + R + 4) + ' ' + (cxF + 22) + ' 236" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
+    }
+    s += '</g>';
+    var off = pan ? D * 0.1 : 0;
+    function fx(dx) { return cxF + (dx + off) * sx; }
+    s += '<ellipse cx="' + fx(-D * 0.2) + '" cy="' + (hc - D * 0.05) + '" rx="' + (D * 0.06 * sx) + '" ry="' + (D * 0.08) + '" fill="' + WH + '"/>';
+    s += '<ellipse cx="' + fx(D * 0.2) + '" cy="' + (hc - D * 0.05) + '" rx="' + (D * 0.06 * sx) + '" ry="' + (D * 0.08) + '" fill="' + WH + '"/>';
+    s += '<path d="M' + fx(-D * 0.08) + ' ' + (hc + D * 0.17) + ' Q' + fx(0) + ' ' + (hc + D * 0.22) + ' ' + fx(D * 0.08) + ' ' + (hc + D * 0.17) + '" fill="none" stroke="' + WH + '" stroke-width="' + (D * 0.025) + '" stroke-linecap="round"/>';
+
+    /* Från sidan: högre och baktung sockel, djupare kropp för 90-graders vridservo */
+    s += rect(cxS - 72, 346, 170, 36, 6, f);
+    s += rect(cxS - 62, 318, 76, 34, 14, f);
+    s += rect(cxS - 38, 244, 96, 92, 30, f);
+    s += rect(cxS - 8, 256, 28, 62, 14, f);
+    s += rect(cxS - 30, 220, 60, 28, 12, collarF);
+    if (skel) {
+      s += plain(cxS - 62, 364, 146, 13, 2, 'rgba(120,120,120,.45)');
+      s += plain(cxS - 46, 350, 34, 11, 2, WAGO);
+      s += plain(cxS - 4, 350, 14, 11, 3, DARK);
+      /* Vridservo från sidan: långsida (58 px) + flänsar (82 px) med axel offset */
+      s += plain(cxS - 27, 268, 82, 7, 1, SERVO);
+      s += plain(cxS - 15, 268, 58, 58, 3, SERVO);
+      s += plain(cxS - 4, 244, 8, 24, 1, SERVO);
+      /* Kabelbunt framför axeln */
+      s += '<path d="M' + (cxS - 19) + ' 236 L' + (cxS - 19) + ' 352" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
+    }
+    if (fin) {
+      s += '<line x1="' + (cxS - 34) + '" y1="326" x2="' + (cxS + 52) + '" y2="326" stroke="' + SEAM + '" stroke-width="1.5"/>';
+      s += '<line x1="' + (cxS - 28) + '" y1="250" x2="' + (cxS + 32) + '" y2="250" stroke="' + SEAM + '" stroke-width="1.5"/>';
+      s += '<rect x="' + (cxS + 86) + '" y="359" width="12" height="8" rx="2" fill="#2c2e30"/>';
+    }
+
+    /* Från sidan: huvud (lutas) */
+    var ang = pose === 'upp' ? 18 : (pose === 'ner' ? -18 : 0);
+    var T = D * ({ platt: 0.35, mellan: 0.55, rund: 0.75 }[depth] || 0.55);
+    var xL = cxS - T / 2, xR = cxS + T / 2;
+    s += '<g transform="rotate(' + ang + ' ' + cxS + ' ' + hc + ')">';
+    s += sh('path', 'd="' + headPath(cxS, top, D, T) + '"', f);
+    s += plain(xL, top + 10, 6, D - 20, 2, skel ? DARK : '#000');
+    if (skel) {
+      s += plain(xL + 8, top + 16, 12, D - 32, 2, 'rgba(120,120,120,.45)');
+      s += plain(cxS - 12, hc - 15.5, 58, 31, 3, SERVO);
+    }
+    if (fin) {
+      /* Servicelucka för USB-C + BOOT/RESET på bakhuvudet */
+      s += '<rect x="' + (xR - 16) + '" y="' + (hc + 10) + '" width="12" height="22" rx="3" fill="none" stroke="' + SEAM + '" stroke-width="1.3"/>';
+      s += '<rect x="' + (xR - 12) + '" y="' + (hc + 16) + '" width="5" height="9" rx="1.5" fill="#2c2e30"/>';
+      /* Ljudöppning (mikrofon/högtalare) i huvudets skal, inte i podden */
+      s += '<line x1="' + (xL + 18) + '" y1="' + (top + D - 8) + '" x2="' + (xL + 34) + '" y2="' + (top + D - 8) + '" stroke="' + SEAM + '" stroke-width="2.2" stroke-linecap="round"/>';
+      s += '<line x1="' + (xL + 18) + '" y1="' + (top + D - 13) + '" x2="' + (xL + 30) + '" y2="' + (top + D - 13) + '" stroke="' + SEAM + '" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    s += '</g>';
+    /* gaffelarm och podd: står stilla när huvudet lutas */
+    s += rect(cxS - 7, hc, 14, 224 - hc, 6, armF);
+    s += sh('circle', 'cx="' + cxS + '" cy="' + hc + '" r="' + (D * 0.2) + '"', podF);
+    if (skel) s += '<circle cx="' + cxS + '" cy="' + hc + '" r="5" fill="' + SERVO + '"/>';
+    if (fin) {
+      /* Avtagbart poddlock med ren lockskarv och centrumskruv (inga högtalarhål) */
+      s += '<circle cx="' + cxS + '" cy="' + hc + '" r="' + (D * 0.2 - 4) + '" fill="none" stroke="' + SEAM + '" stroke-width="1.4"/>';
+      s += '<circle cx="' + cxS + '" cy="' + hc + '" r="3.2" fill="none" stroke="' + SEAM + '" stroke-width="1.3"/>';
+    }
+
+    s += '<text x="' + cxF + '" y="404" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".7">Framifrån</text>';
+    s += '<text x="' + cxS + '" y="404" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".7">Från sidan (skärmen åt vänster)</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  var LAYER_NOTE = {
+    skelett: 'Lager 1: vridservo vridet 90 grader i kroppen, lagerring med styrkant, kabelslits bredvid axeln, kabelbunt längs gaffeln samt Wago 221 och vikt i en högre sockel.',
+    skal: 'Lager 2: rena ytor utan detaljer, med högre och något baktung sockel för stadga mot tryck på pekskärmen.',
+    finish: 'Lager 3: skarvlinjer, avtagbara poddlock, servicelucka (USB-C) och ljudöppning i huvudets skal, samt USB-C bak i sockeln.'
+  };
+  var POSE_NOTE = {
+    rakt: 'Lutaxeln går genom poddarna. De sitter på gaffeln och står stilla när huvudet lutar.',
+    upp: 'Tittar upp: huvudet lutar 18 grader inuti gaffeln. Gaffel, poddar och krage står stilla.',
+    ner: 'Tittar ner: huvudet lutar 18 grader framåt inuti gaffeln.',
+    vriden: 'Vriden: vridservot i kroppen vrider kragen, gaffeln och huvudet tillsammans. Kabeln löper i en bågformad slits bredvid axeln.'
+  };
+  function renderSil() {
+    document.getElementById('sil').innerHTML = sil(parseFloat(state.ratio), state.layer, state.pose, state.depth);
+    document.getElementById('silNote').textContent = LAYER_NOTE[state.layer];
+    document.getElementById('poseNote').textContent = POSE_NOTE[state.pose];
+  }
+
+  /* ---------- Hopbyggnad: delarna isär, framifrån ---------- */
+  function explode() {
+    var cx = 280, D = 154, r = D / 2, R = r + 8;
+    var WAGO = '#d97706';
+    var glass = 'fill="' + SHELL + '" fill-opacity=".55" stroke="currentColor" stroke-opacity=".5"';
+    function chev(y) { return '<path d="M' + (cx - 8) + ' ' + (y - 5) + ' L' + cx + ' ' + (y + 3) + ' L' + (cx + 8) + ' ' + (y - 5) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    function box(x, y, w, h, rx, fill, extra) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" ' + (extra || 'fill="' + fill + '"') + '/>'; }
+
+    var s = '<svg viewBox="0 0 560 684" role="img" aria-label="Delarna isär, framifrån">';
+    s += '<line x1="20" y1="646" x2="540" y2="646" stroke="currentColor" stroke-opacity=".25"/>';
+
+    /* 6 Huvud, med 7 lutservo inuti (ingen fast tapp på höger sida, utan glidhål) */
+    s += '<circle cx="' + cx + '" cy="100" r="' + r + '" ' + glass + '/>';
+    s += '<circle cx="' + cx + '" cy="100" r="' + (r - 4) + '" fill="none" stroke="' + RINGC + '" stroke-width="4"/>';
+    s += '<circle cx="' + cx + '" cy="100" r="' + (r * 0.78) + '" fill="' + DARK + '"/>';
+    s += box(cx - r + 6, 84.5, 58, 31, 3, 'rgba(59,75,89,.8)', 'fill="rgba(59,75,89,.8)" stroke="' + SERVO + '" stroke-dasharray="4 3"');
+    s += '<circle cx="' + (cx - r - 3) + '" cy="100" r="6" fill="' + SERVO + '"/>';
+    /* Glidhål i höger sida av huvudet */
+    s += '<circle cx="' + (cx + r - 5) + '" cy="100" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>';
+
+    /* 5 Krage med gaffel, avtagbara poddlock och kabelslits bredvid axeln */
+    s += '<path d="M' + (cx - R) + ' 250 A' + R + ' ' + R + ' 0 0 0 ' + (cx + R) + ' 250" fill="none" stroke="' + SHELL + '" stroke-width="12" stroke-linecap="round"/>';
+    s += box(cx - R - 12, 219, 24, 62, 10, POD) + box(cx + R - 12, 219, 24, 62, 10, POD);
+    /* Avtagbara ytterlock på poddarna */
+    s += box(cx - R - 30, 224, 8, 52, 4, RINGC, 'fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"');
+    s += box(cx + R + 22, 224, 8, 52, 4, RINGC, 'fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"');
+    /* 8 M3-axelskruv + lager som sätts in utifrån i höger podd */
+    s += box(cx + R + 36, 246, 22, 8, 2, DARK);
+    s += box(cx + R + 55, 243, 6, 14, 2, DARK);
+    s += '<line x1="' + (cx + R + 12) + '" y1="250" x2="' + (cx + R + 34) + '" y2="250" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 2"/>';
+    s += '<line x1="' + (cx - R - 20) + '" y1="250" x2="' + (cx - R - 12) + '" y2="250" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 2"/>';
+    /* Krage med hornfäste i mitten och kabelslits bredvid */
+    s += box(cx - 40, 330, 80, 28, 12, '#82858a');
+    s += box(cx - 9, 358, 18, 6, 2, DARK);
+    s += box(cx + 16, 336, 10, 18, 3, WH, 'fill="' + WH + '" stroke="currentColor" stroke-opacity=".45"');
+    s += '<circle cx="' + (cx - R) + '" cy="250" r="5" fill="' + SERVO + '"/>';
+    s += '<circle cx="' + (cx + R) + '" cy="250" r="5" fill="none" stroke="' + WH + '" stroke-width="2"/>';
+
+    /* 4 Lagerring med styrkant/fläns */
+    s += '<path d="M' + (cx - 45) + ' 401 L' + (cx - 45) + ' 395 L' + (cx - 35) + ' 395 L' + (cx - 35) + ' 390 L' + (cx + 35) + ' 390 L' + (cx + 35) + ' 395 L' + (cx + 45) + ' 395 L' + (cx + 45) + ' 401 Z" fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"/>';
+
+    /* 2 Kropp med 3 vridservo (vridet 90 grader: 31 px brett framifrån) */
+    s += box(cx - 48, 434, 96, 92, 30, SHELL, glass);
+    s += box(cx - 62, 446, 24, 62, 12, SHELL, glass) + box(cx + 38, 446, 24, 62, 12, SHELL, glass);
+    s += box(cx - 48, 508, 42, 34, 14, SHELL, glass) + box(cx + 6, 508, 42, 34, 14, SHELL, glass);
+    s += box(cx - 15.5, 456, 31, 58, 3, SERVO);
+    s += box(cx - 4, 440, 8, 16, 1, SERVO) + box(cx - 14, 436, 28, 6, 2, SERVO);
+
+    /* 1 Sockel (högre, 36 px = ca 14 mm, med vikt, Wago 221, kondensator och USB-C) */
+    s += box(cx - 80, 610, 160, 36, 6, SHELL, glass);
+    s += box(cx - 70, 628, 140, 13, 2, 'rgba(120,120,120,.55)');
+    s += box(cx - 50, 614, 38, 11, 2, WAGO);
+    s += box(cx + 12, 614, 14, 11, 3, DARK);
+    s += box(cx + 66, 620, 10, 8, 2, DARK);
+
+    /* Kabelbunt: ut nära höger podd, längs gaffeln, genom slits bredvid axeln ner till Wago */
+    s += '<path d="M' + (cx + r - 6) + ' 112 Q' + (cx + R + 2) + ' 180 ' + (cx + R - 2) + ' 262 Q' + (cx + 62) + ' 336 ' + (cx + 21) + ' 345 L' + (cx + 21) + ' 546 Q' + (cx + 21) + ' 594 ' + (cx - 28) + ' 618" fill="none" stroke="' + WIRE + '" stroke-width="2.5" stroke-dasharray="5 4" opacity=".9"/>';
+    s += chev(200) + chev(376) + chev(418) + chev(582);
+
+    s += badge(474, 38, 6, cx + 58, 52);
+    s += badge(78, 100, 7, cx - r + 6, 100);
+    s += badge(474, 248, 8, cx + R + 61, 248);
+    s += badge(78, 250, 5, cx - R - 30, 250);
+    s += badge(474, 396, 4, cx + 45, 396);
+    s += badge(78, 485, 3, cx - 16, 485);
+    s += badge(474, 485, 2, cx + 62, 485);
+    s += badge(474, 628, 1, cx + 80, 628);
+    s += '</svg>';
+    return s;
+  }
+
+  /* ---------- Hopbyggnad: genomskärning från sidan ---------- */
+  function snitt() {
+    var cx = 274, D = 154, T = D * 0.75, xL = cx - T / 2, xR = cx + T / 2;
+    var hb = 212, hc = hb - D / 2, top = hb - D;
+    var WAGO = '#d97706';
+    var glass = 'fill="' + SHELL + '" fill-opacity=".5" stroke="currentColor" stroke-opacity=".5"';
+    function box(x, y, w, h, rx, fill, extra) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" ' + (extra || 'fill="' + fill + '"') + '/>'; }
+
+    var s = '<svg viewBox="0 0 560 422" role="img" aria-label="Genomskärning från sidan">';
+    s += '<line x1="20" y1="382" x2="540" y2="382" stroke="currentColor" stroke-opacity=".25"/>';
+
+    /* 1 Sockel (högre och förlängd bakåt mot tipprisk) */
+    s += box(cx - 72, 346, 170, 36, 6, SHELL, glass);
+    s += box(cx - 62, 364, 146, 13, 2, 'rgba(120,120,120,.55)');
+    s += box(cx - 48, 350, 36, 11, 2, WAGO);
+    s += box(cx - 2, 350, 14, 11, 3, DARK);
+    s += box(cx + 86, 358, 12, 9, 2, DARK);
+
+    /* 2 Kropp (djupare för 90-graders vridservo) och ben */
+    s += box(cx - 62, 318, 76, 34, 14, SHELL, glass);
+    s += box(cx - 38, 244, 96, 92, 30, SHELL, glass);
+
+    /* 3 Vridservo vridet 90 grader (långsida 58 px, fläns 82 px, axel offset vid cx) */
+    s += box(cx - 27, 268, 82, 7, 1, SERVO);
+    s += box(cx - 15, 268, 58, 58, 3, SERVO);
+    s += box(cx - 4, 224, 8, 44, 1, SERVO);
+    s += box(cx - 12, 222, 24, 5, 1, SERVO);
+
+    /* 4 Lagerring med styrkant/fläns */
+    s += '<path d="M' + (cx - 35) + ' 253 L' + (cx - 35) + ' 247 L' + (cx - 27) + ' 247 L' + (cx - 27) + ' 243 L' + (cx + 27) + ' 243 L' + (cx + 27) + ' 247 L' + (cx + 35) + ' 247 L' + (cx + 35) + ' 253 Z" fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"/>';
+
+    /* 5 Krage */
+    s += box(cx - 30, 220, 60, 28, 12, '#82858a');
+
+    /* 6 Huvud + 7 Lutservo (med luft mot skärmkort/Wi-Fi-antenn) */
+    s += '<path d="' + headPath(cx, top, D, T) + '" ' + glass + '/>';
+    s += box(xL, top + 10, 6, D - 20, 2, '#000');
+    s += box(xL + 8, top + 16, 12, D - 32, 2, DARK);
+    s += box(cx - 12, hc - 15.5, 58, 31, 3, SERVO);
+    s += '<circle cx="' + cx + '" cy="' + hc + '" r="6" fill="' + WH + '" stroke="' + SERVO + '" stroke-width="2"/>';
+    /* Servicelucka (USB-C + BOOT/RESET) i bakhuvudet och ljudöppning nedtill */
+    s += box(xR - 14, hc + 10, 10, 20, 2, DARK);
+    s += '<line x1="' + (xL + 18) + '" y1="' + (top + D - 4) + '" x2="' + (xL + 34) + '" y2="' + (top + D - 4) + '" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>';
+
+    /* Gaffelarm och streckad podd */
+    s += box(cx - 7, hc, 14, 224 - hc, 6, POD, 'fill="' + POD + '" fill-opacity=".9"');
+    s += '<circle cx="' + cx + '" cy="' + hc + '" r="' + (D * 0.2) + '" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 3"/>';
+
+    /* Kabelbunt: nära lutaxeln, längs gaffeln, genom slits framför vridservoaxeln ner till Wago */
+    s += '<path d="M' + (xL + 18) + ' ' + (hc + 8) + ' C' + (cx - 18) + ' ' + (hc + 8) + ' ' + (cx - 8) + ' ' + (hc + 14) + ' ' + (cx - 6) + ' 208 C' + (cx - 6) + ' 222 ' + (cx - 21) + ' 226 ' + (cx - 21) + ' 244 L' + (cx - 21) + ' 336 Q' + (cx - 21) + ' 354 ' + (cx - 34) + ' 354" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
+
+    s += badge(500, 62, 6, cx + 44, hc - 38);
+    s += badge(500, 128, 7, cx + 46, hc);
+    s += badge(500, 192, 5, cx + 7, 192);
+    s += badge(500, 248, 4, cx + 35, 248);
+    s += badge(500, 296, 3, cx + 43, 296);
+    s += badge(500, 334, 2, cx + 58, 326);
+    s += badge(500, 372, 1, cx + 98, 364);
+    s += '<text x="' + cx + '" y="406" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".7">Genomskärning från sidan (skärmen åt vänster)</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  /* ---------- Knappar ---------- */
+  function syncButtons() {
+    var bs = document.querySelectorAll('.btn');
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      b.setAttribute('aria-pressed', String(state[b.getAttribute('data-k')] === b.getAttribute('data-v')));
+    }
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.btn');
+    if (!b) return;
+    state[b.getAttribute('data-k')] = b.getAttribute('data-v');
+    syncButtons(); renderSil();
+  });
+  renderGrid(); renderLive(); renderSil(); syncButtons();
+  document.getElementById('expl').innerHTML = explode();
+  document.getElementById('snitt').innerHTML = snitt();
+
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () { liveIdx = (liveIdx + 1) % ORDER.length; renderLive(); }, 1800);
+  }
+})();
+</script>
+</body>
+</html>
