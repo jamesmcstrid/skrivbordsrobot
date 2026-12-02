@@ -78,54 +78,56 @@
 <p class="small" id="poseNote"></p>
 
 <h2>Hopbyggnad</h2>
-<p class="note">Så sätts Lo ihop efter justeringarna i beslut B8. Ritningarna bygger fortfarande på antagandet att huvudet är cirka 60 mm. Exakta mått låses när 1.46-kortet är uppmätt.</p>
+<p class="note">Så sätts Lo ihop efter beslut B8 och B9. Glaset är Ø 44,77 mm enligt Waveshare, och med ringen runt blir huvudet cirka 60 mm. Kroppen blir cirka 38 × 38 mm. Måtten bekräftas med skjutmått när delarna kommit.</p>
 
 <div class="legend">
   <span><i style="background:#3B4B59"></i>Servo</span>
   <span><i style="background:#292A2E"></i>Skärmkort</span>
   <span><i style="background:#AE2F25"></i>Kabelbunt (servoförlängning)</span>
   <span><i style="background:#d97706"></i>Wago 221</span>
+  <span><i style="background:#bcbfc3"></i>Tryckt axel och lock</span>
   <span><i style="background:#9a9da1"></i>Tryckta delar</span>
 </div>
 
 <div class="sil" id="expl"></div>
-<p class="small">Delarna isär, framifrån. Avtagbara lock på båda poddarna, M3-skruv som sätts in utifrån i höger podd och vridservo vridet 90 grader i kroppen. Siffrorna hör till listan nedan.</p>
+<p class="small">Delarna isär, framifrån. Lutservot sitter i mitten av huvudet, och en tryckt axel skjuts in utifrån genom vänster podd. M3-skruven skjuts in utifrån i höger podd. Siffrorna hör till listan nedan.</p>
 
 <div class="sil" id="snitt"></div>
-<p class="small">Genomskärning från sidan, ihopsatt. Lutservot ligger i bakhuvudet med luft mot skärmkortet. Kabelbunten går ut nära lutaxeln, längs gaffelarmen och genom en slits framför den massiva vridservoaxeln ner till Wago-klämmorna i sockeln.</p>
+<p class="small">Genomskärning från sidan, ihopsatt. Lutservot ligger i mitten bakom kortet. Vridservots axel sitter bakom kroppens mitt, så kroppen får en liten mage. Sockeln sträcker sig långt bakåt mot tippning. Kabelbunten går bakom vridservot ner till Wago-klämmorna.</p>
 
 <h3>Delar</h3>
 <ol class="list">
-  <li><b>Sockel (ca 14 till 16 mm hög, förlängd bakåt):</b> vikt i botten mot tipprisk vid tryck på pekskärmen, Wago 221-klämmor för 5 V och GND, elektrolytkondensator och USB-C-intag bak.</li>
-  <li><b>Kropp med armar och ben:</b> två halvor med smältinsatser M2. Rymmer vridservot vridet 90 grader så långsidan går framåt-bakåt.</li>
-  <li><b>Vridservo (MG90S):</b> upprätt i kroppen, vridet 90 grader (kortsidan 12,2 mm i sidled) med axeln centrerad mot kragen.</li>
-  <li><b>Lagerring med styrkant:</b> tryckt ring med fläns mellan kropp och krage. Tar både huvudets vikt och sidobrytning när man trycker på pekskärmen.</li>
-  <li><b>Krage med gaffel och avtagbara poddlock:</b> sitter på vridservots horn, har en bågformad kabelslits bredvid axeln och två lösa ytterlock på poddarna för montering.</li>
-  <li><b>Huvud:</b> ring, 1.46-skärmkort fram, rundat bakskal med servicelucka (USB-C och BOOT/RESET) samt öppningar för mikrofon och högtalare.</li>
-  <li><b>Lutservo (MG90S):</b> i bakhuvudet med axeln mot vänster podd och några millimeter luft till kortets Wi-Fi-antenn. Balanserar skärm och glas runt lutaxeln.</li>
-  <li><b>M3-axelskruv och lager i höger podd:</b> sätts in utifrån genom höger podd in i huvudet, så huvudet kan monteras utan att böja gaffeln.</li>
+  <li><b>Sockel (cirka 14 mm hög, minst 5 cm bakom vridaxeln):</b> cirka 250 g stål i botten, gummifötter, Wago 221 för 5 V och GND, kondensator, Schottky-diod till kortet och USB-C-uttag med skruvplint bak. Printas upp och ned med lock under.</li>
+  <li><b>Kropp med armar och ben:</b> ett stycke, cirka 38 × 38 mm, printas stående. Rumpan står plant på sockeln och benen ligger framför på plattan, så vikten går rakt ner. Vridservot sänks ned ovanifrån och skruvas i sina flänsar.</li>
+  <li><b>Vridservo (MG90S):</b> långsidan framåt-bakåt. Axeln hamnar 5,5 mm bakom kroppens mitt, rakt under huvudet.</li>
+  <li><b>Lagerring med styrkant:</b> mellan kropp och krage. Tar huvudets vikt och sidobrytning när man trycker på skärmen.</li>
+  <li><b>Gaffel och krage:</b> två delar som skruvas ihop. Gaffeln printas platt, kragen stående. Kabelslits bredvid axeln, kabelränna i gaffeln och avtagbara poddlock.</li>
+  <li><b>Huvud:</b> frontring där kortet skruvas i sina egna tre M2-hål, och bakskal med tre M2-skruvar. Ljudhål vid högtalare och mikrofon. Ingen servicelucka, uppdateringar sker via Wi-Fi.</li>
+  <li><b>Lutservo (MG90S):</b> i mitten bakom kortet, långsidan framåt-bakåt, axeln cirka 20 mm bakom glaset. Enarmat horn som pekar bakåt. Wago och kondensator bredvid.</li>
+  <li><b>M3-skruv i höger podd:</b> skjuts in utifrån i en M3-insats i huvudet.</li>
+  <li><b>Tryckt axel:</b> går från lutservots horn ut genom huvudets vägg till vänster podd och skruvas fast där.</li>
 </ol>
 
 <h3>Byggordning</h3>
 <ol class="list">
-  <li>Skriv ut allt i skelettlager först (gaffel, krage, lagerring, kropp och enkel huvudram) för att testa passform och rörelse före slutligt skal.</li>
-  <li>Pressa i smältinsatser M2 med lödkolv i kropp, sockel, poddar och huvud.</li>
-  <li>Testa båda servona på labbänken med kopplingsplatta och WROOM-kort, och kör dem till mittläge (90 grader) innan något skruvas fast.</li>
-  <li>Sockel: montera vikt i botten, USB-C-uttag bak, Wago 221-klämmor och elektrolytkondensator.</li>
-  <li>Kropp: sätt i vridservot vridet 90 grader, dra servoförlängningskabeln bredvid axeln och skruva ihop halvorna på sockeln.</li>
-  <li>Lägg lagerringen med styrkant på kroppen och fäst kragen med gaffeln på vridservots horn.</li>
-  <li>Huvud: montera skärmkortet i ringen, sätt lutservot i bakskalet med luft till Wi-Fi-antennen, koppla lutservot och kabelbunten till J9 med bygelkablarna 1,27 till 2,54 mm och stäng skalet.</li>
-  <li>Häng huvudet i gaffeln utan poddlock: fäst lutservots horn i vänster podd och dra åt centrumskruven utifrån. Skruva in M3-axelskruven genom höger podd. Känn på rörelsen för hand före ström och klicka eller skruva på poddlocken.</li>
-  <li>Koppla in 5 V, GND och signal (förslag: GPIO12 vridservo, GPIO13 lutservo) i Wago-klämmorna. Koppla aldrig in datorns USB-C i huvudet samtidigt som 5 V sitter i sockeln utan bekräftat skydd mot bakström.</li>
+  <li>Testa servona på labbänken med WROOM-kort och kör dem till mittläge innan något horn sätts på.</li>
+  <li>Flasha skärmkortet med USB-C på bänken, med Wi-Fi-uppdatering (OTA) inbyggd, innan det monteras.</li>
+  <li>Smältinsatser M2 och en M3 med lödkolven.</li>
+  <li>Sockel: stål, gummifötter, Wago, kondensator, diod och USB-C-uttag.</li>
+  <li>Kropp: sänk ned vridservot, dra kabelbunten bakom det och skruva fast kroppen på sockeln.</li>
+  <li>Lagerringen på kroppen, sedan kragen med gaffeln på vridservots horn. Dra centrumskruven innan huvudet sätts på.</li>
+  <li>Huvud: kortet i frontringen, lutservot med hornet i mitten, Wago och kondensator, bygelkablar till J9. Stäng bakskalet.</li>
+  <li>Sätt huvudet mellan gaffelarmarna. Skjut in den tryckta axeln genom vänster podd på hornet och skruva fast den. Skruva in M3-skruven i höger podd. Känn på rörelsen för hand och sätt på poddlocken.</li>
+  <li>Koppla in strömmen. Tack vare dioden får datorn sitta i samtidigt. Nya versioner skickas sedan via Wi-Fi.</li>
 </ol>
 
-<h3>Att kolla när kortet kommer (3 dec)</h3>
+<h3>Att kolla innan vi låser</h3>
 <ul class="list">
-  <li><b>Strömväg och 5 V-skydd:</b> kontrollera i Waveshares schema om J9 stift 1 fungerar som 5 V-ingång och om den sitter direkt mot USB-VBUS (avgör om Schottky-diod eller strömbrytare behövs).</li>
-  <li><b>Placering på kortet:</b> mät exakt ytterdiameter, djup bakom kortet, samt var mikrofon, högtalare, USB-C, BOOT/RESET och Wi-Fi-antenn sitter.</li>
-  <li><b>Balans och vikt:</b> väg kortet med en provprintad skalhalva och kontrollera att tyngdpunkten hamnar nära lutaxeln så MG90S inte surrar.</li>
+  <li><b>Servona (2 dec):</b> mät kropp, flänsar, var axeln sitter och hornen med skjutmått. Ritningen bygger på vanliga MG90S-mått (22,8 × 12,2 × 22,7 mm, 32,2 mm med flänsar).</li>
+  <li><b>Kortet (3 dec):</b> bekräfta Waveshares mått (glas 44,77 mm, djup 12,3 mm, hålbilden) och var högtalare, mikrofon och antenn sitter. Väg kortet.</li>
+  <li><b>Testbit:</b> skrivarens tolerans för insatser, M2-hål, servofack och glasets fördjupning. Ritas när du säger till.</li>
   <li><b>Lödfritt:</b> Wago 221 är gjord för ledare från cirka 0,2 mm². Servokablar är tunnare, så den skalade änden viks dubbelt innan den kläms. Dra i varje ledare efteråt.</li>
-  <li><b>Kroppsbredd och djup:</b> verifiera att vridservot med flänsar och kabelböj ryms bekvämt i kroppen med 90 graders vridning, eller justera kroppsdjup och huvudkvot.</li>
+  <li><b>Tippning:</b> siffrorna bygger på uppskattade vikter. Prova med ett fingertryck när den står ihop.</li>
 </ul>
 
 <script>
@@ -231,8 +233,9 @@
 
     /* Framifrån: sockel (högre, ca 14 mm) och kropp */
     s += rect(cxF - 80, 346, 160, 36, 6, f);
-    s += rect(cxF - 48, 318, 42, 34, 14, f) + rect(cxF + 6, 318, 42, 34, 14, f);
-    s += rect(cxF - 48, 244, 96, 92, 30, f);
+    /* Rumpan står plant på sockeln, benen ligger framför på plattan */
+    s += rect(cxF - 48, 312, 42, 34, 14, f) + rect(cxF + 6, 312, 42, 34, 14, f);
+    s += rect(cxF - 48, 244, 96, 102, 30, f);
     s += rect(cxF - 62, 256, 24, 62, 12, f) + rect(cxF + 38, 256, 24, 62, 12, f);
     s += rect(cxF - 40, 220, 80, 28, 12, collarF);
     if (skel) {
@@ -266,8 +269,10 @@
     if (fin) s += '<circle cx="' + cxF + '" cy="' + hc + '" r="' + (D / 2 - 4) + '" fill="' + RINGC + '"/>';
     s += '<circle cx="' + cxF + '" cy="' + hc + '" r="' + (D / 2 * (skel ? 0.82 : 0.76)) + '" fill="' + (skel ? DARK : '#000') + '"/>';
     if (skel) {
-      s += '<rect x="' + (cxF - D / 2 + 6) + '" y="' + (hc - 15.5) + '" width="58" height="31" rx="3" fill="rgba(59,75,89,.65)" stroke="' + SERVO + '" stroke-dasharray="4 3"/>';
-      s += '<circle cx="' + (cxF - D / 2 - 2) + '" cy="' + hc + '" r="6" fill="' + SERVO + '"/>';
+      /* Lutservo i mitten bakom kortet, tryckt axel ut till vänster podd */
+      s += '<rect x="' + (cxF - R) + '" y="' + (hc - 5) + '" width="' + (R - 35) + '" height="10" rx="3" fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".5"/>';
+      s += '<rect x="' + (cxF - 29) + '" y="' + (hc - 15.5) + '" width="58" height="31" rx="3" fill="rgba(59,75,89,.65)" stroke="' + SERVO + '" stroke-dasharray="4 3"/>';
+      s += '<circle cx="' + (cxF - 35) + '" cy="' + hc + '" r="6" fill="' + SERVO + '"/>';
       s += '<circle cx="' + (cxF + R) + '" cy="' + hc + '" r="5" fill="none" stroke="currentColor" stroke-width="2"/>';
       /* Kabel ut nära höger podd och längs gaffelarmen */
       s += '<path d="M' + (cxF + D / 2 - 4) + ' ' + (hc + 10) + ' Q' + (cxF + R) + ' ' + (hc + 26) + ' ' + (cxF + R - 10) + ' ' + (hc + R * 0.65) + ' Q' + (cxF + 40) + ' ' + (hc + R + 4) + ' ' + (cxF + 22) + ' 236" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
@@ -279,44 +284,42 @@
     s += '<ellipse cx="' + fx(D * 0.2) + '" cy="' + (hc - D * 0.05) + '" rx="' + (D * 0.06 * sx) + '" ry="' + (D * 0.08) + '" fill="' + WH + '"/>';
     s += '<path d="M' + fx(-D * 0.08) + ' ' + (hc + D * 0.17) + ' Q' + fx(0) + ' ' + (hc + D * 0.22) + ' ' + fx(D * 0.08) + ' ' + (hc + D * 0.17) + '" fill="none" stroke="' + WH + '" stroke-width="' + (D * 0.025) + '" stroke-linecap="round"/>';
 
-    /* Från sidan: högre och baktung sockel, djupare kropp för 90-graders vridservo */
-    s += rect(cxS - 72, 346, 170, 36, 6, f);
-    s += rect(cxS - 62, 318, 76, 34, 14, f);
-    s += rect(cxS - 38, 244, 96, 92, 30, f);
-    s += rect(cxS - 8, 256, 28, 62, 14, f);
+    /* Från sidan: sockel minst 5 cm bakom axeln, kropp 38 x 38 mm med axeln 5,5 mm bakom mitten */
+    s += rect(cxS - 86, 346, 214, 36, 6, f);
+    s += rect(cxS - 80, 312, 76, 34, 14, f);
+    s += rect(cxS - 62, 244, 96, 102, 30, f);
+    s += rect(cxS - 28, 256, 28, 62, 14, f);
     s += rect(cxS - 30, 220, 60, 28, 12, collarF);
     if (skel) {
-      s += plain(cxS - 62, 364, 146, 13, 2, 'rgba(120,120,120,.45)');
+      s += plain(cxS - 76, 364, 196, 13, 2, 'rgba(120,120,120,.45)');
       s += plain(cxS - 46, 350, 34, 11, 2, WAGO);
       s += plain(cxS - 4, 350, 14, 11, 3, DARK);
-      /* Vridservo från sidan: långsida (58 px) + flänsar (82 px) med axel offset */
-      s += plain(cxS - 27, 268, 82, 7, 1, SERVO);
-      s += plain(cxS - 15, 268, 58, 58, 3, SERVO);
+      /* Vridservo från sidan: långsida (58 px) + flänsar (82 px), axeln nära bakre änden */
+      s += plain(cxS - 55, 268, 82, 7, 1, SERVO);
+      s += plain(cxS - 43, 268, 58, 58, 3, SERVO);
       s += plain(cxS - 4, 244, 8, 24, 1, SERVO);
-      /* Kabelbunt framför axeln */
-      s += '<path d="M' + (cxS - 19) + ' 236 L' + (cxS - 19) + ' 352" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
+      /* Kabelbunt bakom vridservot */
+      s += '<path d="M' + (cxS + 22) + ' 236 L' + (cxS + 22) + ' 352" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
     }
     if (fin) {
-      s += '<line x1="' + (cxS - 34) + '" y1="326" x2="' + (cxS + 52) + '" y2="326" stroke="' + SEAM + '" stroke-width="1.5"/>';
+      s += '<line x1="' + (cxS - 58) + '" y1="326" x2="' + (cxS + 28) + '" y2="326" stroke="' + SEAM + '" stroke-width="1.5"/>';
       s += '<line x1="' + (cxS - 28) + '" y1="250" x2="' + (cxS + 32) + '" y2="250" stroke="' + SEAM + '" stroke-width="1.5"/>';
-      s += '<rect x="' + (cxS + 86) + '" y="359" width="12" height="8" rx="2" fill="#2c2e30"/>';
+      s += '<rect x="' + (cxS + 116) + '" y="359" width="12" height="8" rx="2" fill="#2c2e30"/>';
     }
 
     /* Från sidan: huvud (lutas) */
     var ang = pose === 'upp' ? 18 : (pose === 'ner' ? -18 : 0);
     var T = D * ({ platt: 0.35, mellan: 0.55, rund: 0.75 }[depth] || 0.55);
-    var xL = cxS - T / 2, xR = cxS + T / 2;
+    var xL = cxS - T / 2;
     s += '<g transform="rotate(' + ang + ' ' + cxS + ' ' + hc + ')">';
     s += sh('path', 'd="' + headPath(cxS, top, D, T) + '"', f);
     s += plain(xL, top + 10, 6, D - 20, 2, skel ? DARK : '#000');
     if (skel) {
       s += plain(xL + 8, top + 16, 12, D - 32, 2, 'rgba(120,120,120,.45)');
-      s += plain(cxS - 12, hc - 15.5, 58, 31, 3, SERVO);
+      s += plain(cxS - 15, hc - 15.5, 58, 31, 3, SERVO);
+      s += plain(cxS + 8, hc + 30, 22, 9, 2, WAGO);
     }
     if (fin) {
-      /* Servicelucka för USB-C + BOOT/RESET på bakhuvudet */
-      s += '<rect x="' + (xR - 16) + '" y="' + (hc + 10) + '" width="12" height="22" rx="3" fill="none" stroke="' + SEAM + '" stroke-width="1.3"/>';
-      s += '<rect x="' + (xR - 12) + '" y="' + (hc + 16) + '" width="5" height="9" rx="1.5" fill="#2c2e30"/>';
       /* Ljudöppning (mikrofon/högtalare) i huvudets skal, inte i podden */
       s += '<line x1="' + (xL + 18) + '" y1="' + (top + D - 8) + '" x2="' + (xL + 34) + '" y2="' + (top + D - 8) + '" stroke="' + SEAM + '" stroke-width="2.2" stroke-linecap="round"/>';
       s += '<line x1="' + (xL + 18) + '" y1="' + (top + D - 13) + '" x2="' + (xL + 30) + '" y2="' + (top + D - 13) + '" stroke="' + SEAM + '" stroke-width="2.2" stroke-linecap="round"/>';
@@ -339,9 +342,9 @@
   }
 
   var LAYER_NOTE = {
-    skelett: 'Lager 1: vridservo vridet 90 grader i kroppen, lagerring med styrkant, kabelslits bredvid axeln, kabelbunt längs gaffeln samt Wago 221 och vikt i en högre sockel.',
+    skelett: 'Lager 1: lutservo i mitten av huvudet med tryckt axel till vänster podd, vridservo i kroppen med långsidan framåt-bakåt, lagerring med styrkant, kabelbunt längs gaffeln och bakom vridservot, Wago 221 och stål i sockeln.',
     skal: 'Lager 2: rena ytor utan detaljer, med högre och något baktung sockel för stadga mot tryck på pekskärmen.',
-    finish: 'Lager 3: skarvlinjer, avtagbara poddlock, servicelucka (USB-C) och ljudöppning i huvudets skal, samt USB-C bak i sockeln.'
+    finish: 'Lager 3: skarvlinjer, avtagbara poddlock och ljudöppning i huvudets skal, samt USB-C bak i sockeln. Ingen servicelucka, uppdateringar sker via Wi-Fi.'
   };
   var POSE_NOTE = {
     rakt: 'Lutaxeln går genom poddarna. De sitter på gaffeln och står stilla när huvudet lutar.',
@@ -370,8 +373,11 @@
     s += '<circle cx="' + cx + '" cy="100" r="' + r + '" ' + glass + '/>';
     s += '<circle cx="' + cx + '" cy="100" r="' + (r - 4) + '" fill="none" stroke="' + RINGC + '" stroke-width="4"/>';
     s += '<circle cx="' + cx + '" cy="100" r="' + (r * 0.78) + '" fill="' + DARK + '"/>';
-    s += box(cx - r + 6, 84.5, 58, 31, 3, 'rgba(59,75,89,.8)', 'fill="rgba(59,75,89,.8)" stroke="' + SERVO + '" stroke-dasharray="4 3"');
-    s += '<circle cx="' + (cx - r - 3) + '" cy="100" r="6" fill="' + SERVO + '"/>';
+    s += box(cx - 29, 84.5, 58, 31, 3, 'rgba(59,75,89,.8)', 'fill="rgba(59,75,89,.8)" stroke="' + SERVO + '" stroke-dasharray="4 3"');
+    s += '<circle cx="' + (cx - 35) + '" cy="100" r="6" fill="' + SERVO + '"/>';
+    /* Hål i vänster vägg för den tryckta axeln, Wago i huvudet */
+    s += '<circle cx="' + (cx - r + 5) + '" cy="100" r="5" fill="none" stroke="currentColor" stroke-width="2"/>';
+    s += box(cx + 4, 128, 22, 9, 2, WAGO);
     /* Glidhål i höger sida av huvudet */
     s += '<circle cx="' + (cx + r - 5) + '" cy="100" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>';
 
@@ -381,11 +387,13 @@
     /* Avtagbara ytterlock på poddarna */
     s += box(cx - R - 30, 224, 8, 52, 4, RINGC, 'fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"');
     s += box(cx + R + 22, 224, 8, 52, 4, RINGC, 'fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"');
+    /* 9 Tryckt axel, skjuts in utifrån genom vänster podd */
+    s += box(cx - R - 66, 245, 30, 10, 3, RINGC, 'fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".6"');
     /* 8 M3-axelskruv + lager som sätts in utifrån i höger podd */
     s += box(cx + R + 36, 246, 22, 8, 2, DARK);
     s += box(cx + R + 55, 243, 6, 14, 2, DARK);
     s += '<line x1="' + (cx + R + 12) + '" y1="250" x2="' + (cx + R + 34) + '" y2="250" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 2"/>';
-    s += '<line x1="' + (cx - R - 20) + '" y1="250" x2="' + (cx - R - 12) + '" y2="250" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 2"/>';
+    s += '<line x1="' + (cx - R - 36) + '" y1="250" x2="' + (cx - R - 12) + '" y2="250" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 2"/>';
     /* Krage med hornfäste i mitten och kabelslits bredvid */
     s += box(cx - 40, 330, 80, 28, 12, '#82858a');
     s += box(cx - 9, 358, 18, 6, 2, DARK);
@@ -396,10 +404,10 @@
     /* 4 Lagerring med styrkant/fläns */
     s += '<path d="M' + (cx - 45) + ' 401 L' + (cx - 45) + ' 395 L' + (cx - 35) + ' 395 L' + (cx - 35) + ' 390 L' + (cx + 35) + ' 390 L' + (cx + 35) + ' 395 L' + (cx + 45) + ' 395 L' + (cx + 45) + ' 401 Z" fill="' + RINGC + '" stroke="currentColor" stroke-opacity=".45"/>';
 
-    /* 2 Kropp med 3 vridservo (vridet 90 grader: 31 px brett framifrån) */
-    s += box(cx - 48, 434, 96, 92, 30, SHELL, glass);
+    /* 2 Kropp med 3 vridservo (långsidan framåt-bakåt: 31 px brett framifrån) */
+    s += box(cx - 48, 434, 96, 102, 30, SHELL, glass);
     s += box(cx - 62, 446, 24, 62, 12, SHELL, glass) + box(cx + 38, 446, 24, 62, 12, SHELL, glass);
-    s += box(cx - 48, 508, 42, 34, 14, SHELL, glass) + box(cx + 6, 508, 42, 34, 14, SHELL, glass);
+    s += box(cx - 48, 502, 42, 34, 14, SHELL, glass) + box(cx + 6, 502, 42, 34, 14, SHELL, glass);
     s += box(cx - 15.5, 456, 31, 58, 3, SERVO);
     s += box(cx - 4, 440, 8, 16, 1, SERVO) + box(cx - 14, 436, 28, 6, 2, SERVO);
 
@@ -417,7 +425,8 @@
     s += badge(474, 38, 6, cx + 58, 52);
     s += badge(78, 100, 7, cx - r + 6, 100);
     s += badge(474, 248, 8, cx + R + 61, 248);
-    s += badge(78, 250, 5, cx - R - 30, 250);
+    s += badge(78, 310, 5, cx - 60, 310);
+    s += badge(78, 250, 9, cx - R - 66, 250);
     s += badge(474, 396, 4, cx + 45, 396);
     s += badge(78, 485, 3, cx - 16, 485);
     s += badge(474, 485, 2, cx + 62, 485);
@@ -438,19 +447,19 @@
     s += '<line x1="20" y1="382" x2="540" y2="382" stroke="currentColor" stroke-opacity=".25"/>';
 
     /* 1 Sockel (högre och förlängd bakåt mot tipprisk) */
-    s += box(cx - 72, 346, 170, 36, 6, SHELL, glass);
-    s += box(cx - 62, 364, 146, 13, 2, 'rgba(120,120,120,.55)');
+    s += box(cx - 86, 346, 214, 36, 6, SHELL, glass);
+    s += box(cx - 76, 364, 196, 13, 2, 'rgba(120,120,120,.55)');
     s += box(cx - 48, 350, 36, 11, 2, WAGO);
     s += box(cx - 2, 350, 14, 11, 3, DARK);
-    s += box(cx + 86, 358, 12, 9, 2, DARK);
+    s += box(cx + 116, 358, 12, 9, 2, DARK);
 
-    /* 2 Kropp (djupare för 90-graders vridservo) och ben */
-    s += box(cx - 62, 318, 76, 34, 14, SHELL, glass);
-    s += box(cx - 38, 244, 96, 92, 30, SHELL, glass);
+    /* 2 Kropp 38 x 38 mm med mage framåt, och ben */
+    s += box(cx - 80, 312, 76, 34, 14, SHELL, glass);
+    s += box(cx - 62, 244, 96, 102, 30, SHELL, glass);
 
-    /* 3 Vridservo vridet 90 grader (långsida 58 px, fläns 82 px, axel offset vid cx) */
-    s += box(cx - 27, 268, 82, 7, 1, SERVO);
-    s += box(cx - 15, 268, 58, 58, 3, SERVO);
+    /* 3 Vridservo, långsidan framåt-bakåt, axeln nära bakre änden (vid cx) */
+    s += box(cx - 55, 268, 82, 7, 1, SERVO);
+    s += box(cx - 43, 268, 58, 58, 3, SERVO);
     s += box(cx - 4, 224, 8, 44, 1, SERVO);
     s += box(cx - 12, 222, 24, 5, 1, SERVO);
 
@@ -464,26 +473,26 @@
     s += '<path d="' + headPath(cx, top, D, T) + '" ' + glass + '/>';
     s += box(xL, top + 10, 6, D - 20, 2, '#000');
     s += box(xL + 8, top + 16, 12, D - 32, 2, DARK);
-    s += box(cx - 12, hc - 15.5, 58, 31, 3, SERVO);
+    s += box(cx - 15, hc - 15.5, 58, 31, 3, SERVO);
+    s += box(cx + 8, hc + 30, 22, 9, 2, WAGO);
     s += '<circle cx="' + cx + '" cy="' + hc + '" r="6" fill="' + WH + '" stroke="' + SERVO + '" stroke-width="2"/>';
-    /* Servicelucka (USB-C + BOOT/RESET) i bakhuvudet och ljudöppning nedtill */
-    s += box(xR - 14, hc + 10, 10, 20, 2, DARK);
+    /* Ljudöppning nedtill. Ingen servicelucka, uppdateringar sker via Wi-Fi */
     s += '<line x1="' + (xL + 18) + '" y1="' + (top + D - 4) + '" x2="' + (xL + 34) + '" y2="' + (top + D - 4) + '" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>';
 
     /* Gaffelarm och streckad podd */
     s += box(cx - 7, hc, 14, 224 - hc, 6, POD, 'fill="' + POD + '" fill-opacity=".9"');
     s += '<circle cx="' + cx + '" cy="' + hc + '" r="' + (D * 0.2) + '" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 3"/>';
 
-    /* Kabelbunt: nära lutaxeln, längs gaffeln, genom slits framför vridservoaxeln ner till Wago */
-    s += '<path d="M' + (xL + 18) + ' ' + (hc + 8) + ' C' + (cx - 18) + ' ' + (hc + 8) + ' ' + (cx - 8) + ' ' + (hc + 14) + ' ' + (cx - 6) + ' 208 C' + (cx - 6) + ' 222 ' + (cx - 21) + ' 226 ' + (cx - 21) + ' 244 L' + (cx - 21) + ' 336 Q' + (cx - 21) + ' 354 ' + (cx - 34) + ' 354" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
+    /* Kabelbunt: nära lutaxeln, längs gaffeln, genom slits bredvid axeln och bakom vridservot ner till Wago */
+    s += '<path d="M' + (xL + 18) + ' ' + (hc + 8) + ' C' + (cx - 18) + ' ' + (hc + 8) + ' ' + (cx - 8) + ' ' + (hc + 14) + ' ' + (cx - 6) + ' 208 C' + (cx - 6) + ' 222 ' + (cx + 22) + ' 226 ' + (cx + 22) + ' 244 L' + (cx + 22) + ' 336 Q' + (cx + 22) + ' 355 ' + (cx - 12) + ' 355" fill="none" stroke="' + WIRE + '" stroke-width="2.5"/>';
 
     s += badge(500, 62, 6, cx + 44, hc - 38);
-    s += badge(500, 128, 7, cx + 46, hc);
+    s += badge(500, 128, 7, cx + 43, hc);
     s += badge(500, 192, 5, cx + 7, 192);
     s += badge(500, 248, 4, cx + 35, 248);
-    s += badge(500, 296, 3, cx + 43, 296);
-    s += badge(500, 334, 2, cx + 58, 326);
-    s += badge(500, 372, 1, cx + 98, 364);
+    s += badge(500, 296, 3, cx + 15, 296);
+    s += badge(500, 334, 2, cx + 34, 326);
+    s += badge(500, 372, 1, cx + 128, 364);
     s += '<text x="' + cx + '" y="406" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".7">Genomskärning från sidan (skärmen åt vänster)</text>';
     s += '</svg>';
     return s;

@@ -13,3 +13,5 @@ Beställning lagd på Amazon: skärmkort 1.46, servon, WROOM-kort, insatser, M2-
 ## 2026-12-02
 
 Granskade hopbyggnaden och justerade mekanik, kabeldragning och strömväg inför CAD (beslut B8): avtagbara poddlock med M3-axelskruv utifrån, vridservo vridet 90 grader i kroppen, kabelslits bredvid servoaxeln med servoförlängningskabel, styrkant på lagerringen, högre sockel med Wago 221-klämmor, servicelucka i bakhuvudet för flashning och flyttade ljudöppningar till huvudet. Uppdaterade inköpslistan och förhandsvisningen. Bytte till lödfria delar: USB-C-uttag med skruvplint, servoförlängningskabel och Wago 221 i stället för lös kabel och lödpunkter.
+
+Teknisk kontroll med Waveshares måttritning och schema (beslut B9). Glaset är Ø 44,77 mm och kortet 12,3 mm djupt, så huvudet blir cirka Ø 60 mm. J9 stift 1 sitter direkt på USB-C:s 5 V, så kortet matas där genom en Schottky-diod. Lutservot flyttades till mitten av huvudet med en tryckt axel ut till gaffeln, kroppen blev cirka 38 × 38 mm, sockeln fick stål och förlängdes bakåt mot tippning, och serviceluckan ersattes av uppdatering via Wi-Fi. Ritningen uppdaterad. Testbiten väntar.

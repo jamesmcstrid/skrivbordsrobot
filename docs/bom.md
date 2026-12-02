@@ -19,15 +19,17 @@ Summa: 1 142,71 kr.
 
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
-| USB-C-nätdel 5 V 2–3 A | 1 | att köpa | Matar kort och servon. Kanske finns hemma |
-| USB-C-uttag med skruvplint (5,1 kΩ CC-motstånd på kortet) | 1 | att köpa | Strömintag bak i sockeln. Skruvplinten gör det lödfritt. Utan CC-motstånd ger en USB-C-laddare ingen ström. Vänta tills 5 V-vägen i schemat är bekräftad |
-| Wago 221-klämmor (3- eller 5-poliga) | 2–3 st | att köpa | För 5 V och GND i sockeln. Lödfritt, låg bygghöjd och mindre glapp än kopplingsplatta (B8) |
-| Elektrolytkondensator 470–1000 µF, minst 10 V | 1–2 | att köpa | Över servomatningen i sockeln. Gärna en blandad sats |
+| USB-C-nätdel 5 V 3 A | 1 | att köpa | Matar kort och servon. Två servon och kortet kan dra över 2 A i toppar. Kanske finns hemma |
+| USB-C-uttag med skruvplint (5,1 kΩ CC-motstånd på kortet) | 1 | att köpa | Strömintag bak i sockeln. Skruvplinten gör det lödfritt. Utan CC-motstånd ger en USB-C-laddare ingen ström. 5 V-vägen är bekräftad i schemat (B9) |
+| Wago 221-klämmor (3- eller 5-poliga) | 3–4 st | att köpa | För 5 V och GND i sockeln och i huvudet (B9). Lödfritt, låg bygghöjd och mindre glapp än kopplingsplatta (B8) |
+| Elektrolytkondensator 470–1000 µF, minst 10 V | 2 | att köpa | En över servomatningen i sockeln och en vid lutservot i huvudet (B9). Gärna en blandad sats |
 | Servoförlängningskabel 3-polig, 20–30 cm | 2–3 st | att köpa | Kabelbunten genom lederna: 5 V, GND och vridservots signal. Mjuk och med färdiga kontakter, lödfri. Ena änden kapas och kläms i Wago (B8) |
-| Bygelkablar 1,27 mm hona till 2,54 mm hane | 6–10 st | att köpa | Till kortets stiftlist J9. Servokontakterna trycks på hanänden, inget lödas. Kolla först att J9 har hanstift |
+| Bygelkablar 1,27 mm hona till 2,54 mm hane | 6–10 st | att köpa | Till kortets stiftlist J9. Servokontakterna trycks på hanänden, inget lödas. J9 har hanstift enligt Waveshares ritning |
 | Stiftlist hane 2,54 mm | några rader | att köpa | För labbtest mot kopplingsplattan |
-| M3-skruv (10–14 mm) och ev. litet lager (683 eller MR63) | 1–2 st | att köpa | Axelskruv utifrån i höger podd (B8). Kan börja med slät M3-skruv i glidhål |
-| Schottky-diod (t.ex. SS34/1N5822) eller liten strömbrytare | 1 | att köpa | Skydd mot krock mellan sockelns 5 V och datorns USB-C vid flashning. Benen kläms i Wago, inget lödas. Beror på schemat (B8) |
+| M3-skruv (10–14 mm) och ev. litet lager (683 eller MR63) | 1–2 st | att köpa | Axelskruv utifrån i höger podd, i en M3-insats i huvudet (B8, B9). Kan börja med slät M3-skruv i glidhål |
+| Schottky-diod (t.ex. SS34 eller 1N5822) | 1–2 st | att köpa | Behövs: J9 stift 1 sitter direkt på USB-C:s 5 V (B9). Sitter mellan sockelns 5 V och J9 så att datorn kan vara inkopplad samtidigt. Benen kläms i Wago, inget lödas |
+| Stålvikt cirka 250 g (muttrar M8–M10 eller brickor) | 1 sats | att köpa | I sockeln mot tippning när man trycker på skärmen (B9). Kanske finns hemma |
+| Gummifötter, självhäftande | 4 st | att köpa | Under sockeln, mot glidning och tippning (B9). Kanske finns hemma |
 | Dupontkablar 2,54 mm hane-hane och hane-hona | sats | finns | Finns hemma. Till labbänken och WROOM-korten |
 
 ## Stiftlist J9 på skärmkortet
