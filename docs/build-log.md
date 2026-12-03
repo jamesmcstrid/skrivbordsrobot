@@ -66,3 +66,5 @@ Kortet mätt (2026-12-03): glas, synlig skärm, djup 12,3 och nedre hålen 23,54
 Djup från glasets framsida (2026-12-03): J9-stiftens spetsar 12,1 mm, M2-distansernas ovansida 10,9 mm.
 
 Displaytestet flashat från datorn (2026-12-03). Första hämtningen tog 12 minuter, och paketet framework-arduinoespressif32-libs fick hämtas om eftersom det var trasigt. Skärmen, bakgrundsljuset och pekytan fungerar, och kryssen hamnar under fingret. Testprogrammet ritade streck och skräp: bufferten skrevs över under överföringen, och SPD2010 vill ha x i jämna fyrtal. Version 2 ritar i en hel bild i PSRAM och skickar hela rader med två växlande buffertar. Den kompilerar men är inte provad.
+
+Displaytest v2 provat på kortet (2026-12-03): godkänt. Rent ansikte utan streck, ringen längs kanten syns runt om, de fyra gula punkterna syns, och pekkryssen hamnar under fingret även nära kanten. Lärdom till robotens firmware: skicka hela rader, eller x i fyrtal, och skriv aldrig i en buffert som skickas.

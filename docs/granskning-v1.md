@@ -11,7 +11,7 @@ Skriven 2026-12-03 utifrån [prompt-v1-fardig.md](prompt-v1-fardig.md). Målet �
 
 **Bara ritat, kompilerat eller läst:**
 
-- Displaytestet kompilerar men är inte kört på kortet.
+- Displaytestet kompilerar men är inte kört på kortet. (Kört och godkänt 2026-12-03 med v2, se byggloggen.)
 - Testbiten är ritad men inte printad.
 - Kortets mått kommer från Waveshares ritning. Kortet är inte mätt eller vägt.
 - Alla vikter, tippkrafter och balansen i huvudet är uppskattade.
