@@ -240,7 +240,7 @@ Dennis valde det 2026-12-03. Ersätter USB-C-uttaget med skruvplint i B8 och B19
 - Kontrollera i CAD att lutningen kan gå till +25° (B10).
 - Väg stålet som finns hemma och se hur mycket som ryms i viktfacket, 70 × 55 mm och högst 11 mm högt. Under cirka 180 g köps plattjärn (B19).
 - Mät kortets baksida där lutservot hamnar, och var J9, högtalarkontakten och antennen sitter. Avgör om 1,65 mm luft räcker (B20).
-- Mät var kabeln lämnar servohuset. Avgör kabelskåran och hur servot fästs med långsidan nedåt (B20).
+- Mät var kabeln lämnar servohuset. Avgör kabelskåran och hur servot fästs med långsidan nedåt (B20). Mätt 2026-12-03: kortsidan närmast axeln, 2 mm över botten. Skåran och infästningen ritas härnäst.
 - Prova i etapp 3 att kopplingen i B21 håller, och i etapp 4 och 5 att två kablar genom lederna är mjuka nog. Annars gäller reserven i B21.
 - Bekräfta sockelns mått när Wago-klämmorna är mätta (B19).
 - Mät strömkabelns ytterdiameter och polaritet. Avgör hålet i bakväggen och klämman (B22).

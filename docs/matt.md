@@ -48,12 +48,12 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 | Mått | Värde | Kommentar |
 |---|---|---|
 | Vikt med kabel (g) | | |
-| Kabelns längd | | |
-| Centrumskruven: huvudets diameter | | Avgör hålet i den håliga axeln (B11) |
-| Centrumskruven: längd och spår | | Krysspår eller annat |
-| Hornet: mitten till första hålet | | |
-| Hornet: mitten till sista hålet | | 14,0 är mätt ungefärligt |
-| Var kabeln lämnar huset | | Kortsida eller långsida, och höjd över botten. Avgör kabelskåran (B20) |
+| Kabelns längd | 200 | Cirka, 2026-12-03 |
+| Centrumskruven: huvudets diameter | 4,0 | Avgör hålet i den håliga axeln (B11) |
+| Centrumskruven: längd och spår | 5,0, krysspår | |
+| Hornet: mitten till första hålet | 3,5 | Från centrumskruvens mitt, 2026-12-03 |
+| Hornet: mitten till sista hålet | 14,0 | Bekräftat 2026-12-03 |
+| Var kabeln lämnar huset | Kortsidan närmast axeln, 2,0 över botten | Kortsida eller långsida, och höjd över botten. Avgör kabelskåran (B20) |
 | Vad hornet håller utan puls (g i yttersta hålet) | | 90 g räcker mot obalansen (B20), 150 g tål ett lätt fingertryck (B14) |
 
 ### Stålvikten
