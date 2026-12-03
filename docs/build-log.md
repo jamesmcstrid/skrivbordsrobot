@@ -41,4 +41,16 @@ Granskade hela konceptet inför v1 utifrån `docs/prompt-v1-fardig.md`. Resultat
 - Inköpslistan rensad från elva rader att köpa till sex.
 - Bygget delat i sex etapper. Etapp 1 är displaytestet, testbiten, mätning av kortet och bänkprovet av servot utan puls.
 - Dennis sa ja till firmwareplanen (B18). Ingen kod är skriven än.
-- Hemma finns laddare, stål, gummifötter, multimeter och superlim. Kvar att beställa är sex rader, se `docs/bom.md`.
+- Hemma finns laddare, stål, gummifötter, multimeter och superlim. Kondensatorn finns också hemma. Kvar att beställa är fem rader, se `docs/bom.md`.
+
+Ritade `docs/sprangskiss.html`: alla delar skalenligt i 3D, med reglage mellan ihopsatt och isärtagen. Utkast efter B9 och `matt.md`, inga mått låsta. När delarna lades på plats syntes tre saker, som står i granskningens tillägg: 250 g stål ryms inte som muttrar i en 14 mm hög sockel, lutservots främre fläns hamnar inom kortets djup, och tre Wago i huvudet blir för trångt. Två mätningar till lades in i etapp 1. `docs/matt.md` har fått tomma rader för kvällens mätningar.
+
+Löste de tre sakerna samma dag, på papper (B19, B20, B21). Sprängskissen och inköpslistan är uppdaterade.
+
+- Sockeln blir 76 × 104 × 16 mm med ett viktfack fram som räcker även för lösa muttrar (B19).
+- Lutservot vänds ett kvarts varv, med långsidan nedåt. Flänsen går då fritt från kortet utan att något kapas eller huvudet växer (B20).
+- Två kablar går genom lederna i stället för en, och dioden flyttas till sockeln. Huvudet får en klämma i stället för tre (B21). Nytt kopplingsschema i granskningens tillägg.
+- Inköpet ändras på en rad: tre förlängningskablar i stället för två.
+- Tre mätningar till i etapp 1: var J9 sitter, var kabeln lämnar servot, och hur mycket stål som ryms på 70 × 55 mm.
+
+Dennis valde en fast strömkabel i stället för USB-C-uttaget (B22): en avklippt USB-A-kabel kläms direkt i S1 och S2. Beställningen är därmed fyra rader.

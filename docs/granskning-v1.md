@@ -110,6 +110,8 @@ Knyter till förslag 3: håller.
 
 ### 5. Kablar genom lederna
 
+**Ändrat av B21 (se tillägget sist): två kablar med fem ledare går genom lederna. Slingor, dragavlastning och längd gäller som de står här.**
+
 **Rekommendation: tre ledare, som redan valt. Det går inte att minska. Slingorna och dragavlastningen är det som avgör hållbarheten.**
 
 Genom både vridleden och lutleden går samma tre ledare i en servoförlängningskabel:
@@ -138,6 +140,8 @@ Knyter till förslag 3: håller.
 
 ### 6. Ström
 
+**Ändrat av B21 (se tillägget sist): dioden sitter i sockeln, och schemat nedan är ersatt av schemat i tillägget. Det schemat visar om kortet, regeln om dator och vägg, marginalen och diodtypen gäller som de står här.**
+
 **Rekommendation: dioden flyttas till huvudet, kondensatorn i huvudet utgår, och dator och vägg kopplas inte in samtidigt.**
 
 **Det schemat visar:**
@@ -161,7 +165,7 @@ Knyter till förslag 3: håller.
 
 B9 skrev att datorn kan sitta i samtidigt. Det stämmer alltså inte helt. **Regeln blir: dra ur väggen innan datorn kopplas in.** Efter första flashningen behövs datorn bara om OTA har gått sönder.
 
-**Kopplingsschema, ledare för ledare:**
+**Kopplingsschema, ledare för ledare (ersatt av schemat i tillägget, B21):**
 
 ```
 VÄGG              SOCKEL                              HUVUD
@@ -217,7 +221,7 @@ S1, S2, H1, H2 och H3 är Wago 221-klämmor. Färgerna är de vanliga på servok
 
 **Behövs Wago och kondensator i huvudet?**
 
-- **Wago: ja, tre stycken** (två 3-poliga och en 2-polig). Det är trångt och måste ritas in i CAD innan det låses. En 3-polig är ungefär 2 × 2 × 1 cm (ungefärligt, mäts när de kommit).
+- **Wago: ja, tre stycken** (två 3-poliga och en 2-polig). (Ersatt av B21: en 2-polig.) Det är trångt och måste ritas in i CAD innan det låses. En 3-polig är ungefär 2 × 2 × 1 cm (ungefärligt, mäts när de kommit).
 - **Kondensator i huvudet: nej.** Kabeln upp till huvudet har cirka 0,1 ohm fram och tillbaka (50 cm, 0,13 mm²). Vid 0,7 A tappar den under 0,1 V. Det gör ingen skillnad. Skulle kortet starta om vid snabba lutningar i etapp 5 kläms en kondensator i H1 och H2 då.
 - **Kondensator i sockeln: ja, en.** Laddkabeln från väggen kan tappa 0,3 till 0,6 V när båda servona startar samtidigt. Kondensatorn jämnar ut de korta topparna.
 
@@ -264,7 +268,7 @@ Knyter till förslag 6: håller.
 | Bakskal | 15 g | 12 mm bakom | 180 bakåt |
 | Wago, diod, kablar | 8 g | 10 mm bakom | 80 bakåt |
 
-Summan är cirka 175 gram-millimeter framåt på ett huvud på cirka 70 till 80 g. Tyngdpunkten hamnar då ungefär 2 mm framför axeln. Det ger en vridkraft på cirka 0,002 Nm, ungefär 1 % av vad servot orkar. Huvudet är alltså nästan balanserat redan, om gissningarna håller.
+Summan är cirka 175 gram-millimeter framåt på ett huvud på cirka 70 till 80 g. Tyngdpunkten hamnar då ungefär 2 mm framför axeln. Det ger en vridkraft på cirka 0,002 Nm, ungefär 1 % av vad servot orkar. Huvudet är alltså nästan balanserat redan, om gissningarna håller. (Uppdaterat i tillägget efter B20 och B21: cirka 240 gram-millimeter, och gränsen i bänkprovet blir 90 g.)
 
 - **Balansen justeras med Wago-klämmorna.** De är de enda delarna som går att flytta fritt. De läggs lågt och bakom axeln.
 - **Utan puls håller bara kugghjulens friktion.** Hur mycket den håller är inte känt och provas i etapp 1: dra ur signalkabeln, häng en vikt i hornets yttersta hål (14 mm från mitten) och öka tills hornet ger sig.
@@ -306,7 +310,7 @@ Verktyg: en insexnyckel 1,5 mm för alla M2-skruvar och en liten krysspårmejsel
 |---|---|---|
 | 1 | Dra ur strömmen | |
 | 2 | Bakskalet av | 3 × M2 |
-| 3 | Dra ur kabeln från sockeln inne i huvudet | |
+| 3 | Dra ur de två kablarna från sockeln inne i huvudet (B21) | |
 | 4 | Lossa centrumskruven genom den håliga axeln och dra ut axeln | 1 centrumskruv, 1 × M2 |
 | 5 | Skruva ut tappen i höger podd. Huvudet är loss | 1 × M2 |
 | 6 | **Byta lutservo:** dra ur kontakten, lossa servot | 2 × M2 |
@@ -323,9 +327,9 @@ Efter ett servobyte gäller inte det gamla mittläget. Det mäts om (se del 5).
 | Rad | Märkning | Motivering |
 |---|---|---|
 | USB-C-nätdel 5 V 3 A | **Finns hemma** | En vanlig USB-laddare på minst 2 A räcker (fråga 6), med en kort tjock kabel |
-| USB-C-uttag med skruvplint | **Behövs i v1** | Utan det hänger en fast kabel ut ur sockeln. Tills det kommit går det att klippa en USB-kabel och klämma ledarna i Wago på bordet |
+| USB-C-uttag med skruvplint | **Behövs i v1** | Utan det hänger en fast kabel ut ur sockeln. Tills det kommit går det att klippa en USB-kabel och klämma ledarna i Wago på bordet. (Ersatt av B22: den avklippta kabeln blir den färdiga lösningen.) |
 | Wago 221 | **Behövs i v1** | Fem används: två 5-poliga, två 3-poliga, en 2-polig. Utan dem måste det lödas |
-| Elektrolytkondensator | **Behövs i v1, en i stället för två** | Utan den kan kortet starta om när båda servona startar. Den i huvudet utgår (fråga 6) |
+| Elektrolytkondensator | **Behövs i v1, en i stället för två. Finns hemma** | Utan den kan kortet starta om när båda servona startar. Den i huvudet utgår (fråga 6) |
 | Servoförlängningskabel | **Behövs i v1** | En i roboten, en i reserv som också ger kopplingstråd. 45 till 50 cm i stället för 20 till 30 |
 | Bygelkablar 1,27 till 2,54 mm | **Behövs i v1** | Fyra används (J9 stift 1, 3, 18, 20). Utan dem nås inte J9 |
 | Stiftlist hane 2,54 mm | **Skjuts upp** | Labbänken klarar sig med dupontkablarna som finns |
@@ -335,7 +339,7 @@ Efter ett servobyte gäller inte det gamla mittläget. Det mäts om (se del 5).
 | Gummifötter | **Finns hemma** | Möbeltassar eller liknande |
 | Dupontkablar | **Finns** | Två hane-hane går åt till huvudet |
 
-**En beställning, sex rader:** USB-C-uttag med skruvplint, Wago 221 i blandad förpackning, kondensator, två servoförlängningskablar, bygelkablar till J9 och två dioder.
+**En beställning, fyra rader** (USB-C-uttaget utgår, B22): Wago 221 i blandad förpackning, tre servoförlängningskablar (ändrat av B21), bygelkablar till J9 och två dioder. Kondensatorn finns hemma.
 
 **Finns hemma enligt Dennis (2026-12-03):** USB-laddare på minst 2 A med kort kabel, cirka 250 g stål, gummifötter, multimeter och superlim. Multimetern är inte en del av roboten, men den gör det säkert att hitta stift 1 på J9 och att kontrollera 5 V innan kortet kopplas in. Superlimmet håller hornet i axeln om presspassningen glappar.
 
@@ -354,7 +358,9 @@ Sex etapper. Varje etapp är en kväll, med utskrifter som får gå för sig sj�
 
 ### Etapp 1: Kortet, testbiten och två bänkprov
 
-Det som redan väntar.
+Det som redan väntar. Tabellen att fylla i står i [matt.md](matt.md).
+
+**Ordning som sparar tid:** starta utskriften av testbiten först, eftersom den går av sig själv. Kör displaytestet och mät medan den printas. Prova testbiten sist.
 
 - **Görs:**
   - Displaytestet flashas enligt [display-test.html](display-test.html).
@@ -383,6 +389,9 @@ Mått som saknas och hur de tas:
 | Centrumskruven: huvudets diameter, längd, spår | Skjutmått. Avgör hålet i axeln |
 | Var på hornet hålen sitter | Skjutmått från mitten till första och sista hålet |
 | Vad hornet håller utan puls | Vikt i yttersta hålet, se fråga 8 |
+| Kortets djup där lutservot hamnar, och var J9 och högtalarkontakten sitter | Skjutmåttets djupsticka från glasets framsida, se tillägget |
+| Var kabeln lämnar servohuset | Titta och mät från botten |
+| Hur mycket stål som ryms på 70 × 55 mm, högst 11 mm högt | Våg och linjal, se tillägget |
 
 ### Etapp 2: Ansiktet lever
 
@@ -433,7 +442,7 @@ Skelettet är robotens bärande delar utan det snygga skalet.
   - Väg huvudet.
   - Tipprovet: ett snöre runt huvudet i skärmhöjd, bakåt över en bokkant, med en påse muttrar. Lo ska tåla minst 250 g.
 - **Om det misslyckas:**
-  - Ryckig vridning: mer spel i styrringen.
+  - Ryckig vridning: mer spel i styrringen. Hjälper inte det är två kablar för styvt, och reserven i B21 används.
   - Kabeln spänns: längre slinga.
   - Lo tippar: stålet längre fram, sedan längre platta.
 - **Låses:** kroppens mått, poddarnas storlek, stålets mängd och plats, kabelns längd.
@@ -449,7 +458,7 @@ Skelettet är robotens bärande delar utan det snygga skalet.
   - Lägg ett finger på skärmen: huvudet ska hålla emot.
   - Lägg Lo på sidan: servona ska stanna.
 - **Om det misslyckas:**
-  - Huvudet sjunker: flytta Wago-klämmorna, eller håll servot i stället för att släppa det.
+  - Huvudet sjunker: lägg kontakterna och kabelöverskottet längre bak i huvudet, eller håll servot i stället för att släppa det.
   - Glapp i lutningen: lim i axelns ficka.
   - Kortet startar om vid lutning: kondensator i huvudet.
 - **Låses:** rörelseomfång, viloläge, om servona släpps (B14).
@@ -536,13 +545,162 @@ Sover efter några minuter utan beröring eller knuff. Vaknar av beröring eller
 
 Etapp 2: `ansikte`, `sinnen`, `lagen`, `skydd`, `nat`. Etapp 3: `servo` och `rorelse` för vridning. Etapp 5: lutning och sensorns del av starten.
 
+## Tillägg 2026-12-03: det sprängskissen visade, och lösningarna
+
+[sprangskiss.html](sprangskiss.html) ritar alla delar skalenligt i 3D. Det är ett utkast och inte en ritning, men tre saker syntes när delarna lades på plats. Alla tre är lösta samma dag i besluten B19, B20 och B21, och sprängskissen visar nu lösningarna. Siffrorna bygger på mått som inte är låsta och bekräftas i etapp 1.
+
+### Stålet ryms inte som muttrar. Löst i B19: större sockel med viktfack
+
+**Problemet:**
+
+- 250 g stål är 32 cm³ om det är massivt (7,85 g per cm³).
+- Utkastets sockel på 72 × 100 × 14 mm rymde cirka 32 cm³ i den främre halvan. Bara massivt stål nådde 250 g. Muttrar och brickor är ungefär till hälften luft och gav cirka 125 g.
+
+**Lösningen:**
+
+- Sockeln blir 76 × 104 × 16 mm. Framkanten ligger 40 mm framför vridaxeln och bakkanten 64 mm bakom.
+- De främre 58 mm är ett viktfack på cirka 71 × 58 × 11,5 mm, cirka 45 cm³. Bakom en vägg ligger kopplingsfacket.
+- Facket räcker för det sämsta stålet, och sockeln når längre bakåt, vilket hjälper alla delar och inte bara stålet.
+
+| Stål | Ryms cirka | Tippar vid cirka |
+|---|---|---|
+| Massivt (plattjärn) | 250 g i 70 % av facket | 3,2 N |
+| Brickor i staplar | 230 g | 3,0 N |
+| Lösa muttrar | 180 g | 2,6 N |
+| Kravet i checklistan | 250 g i snöret | 2,45 N |
+
+- Fyllnadsgraderna är uppskattade (brickor 65 %, muttrar 50 %). Övriga antaganden är samma som i fråga 7.
+- **Mät i etapp 1:** lägg stålet i en rektangel på 70 × 55 mm, högst 11 mm högt, och väg det som ryms.
+- **Ryms under cirka 180 g:** köp en bit plattjärn. 50 × 10 mm, 65 mm långt, väger cirka 255 g och passar facket.
+- Löst stål läggs i en påse som locket trycker fast, så att det inte skramlar när huvudet rör sig.
+
+### Lutservots fläns krockade med kortet. Löst i B20: servot vänds ett kvarts varv
+
+**Problemet:**
+
+- Servots fästöron sticker ut 4,6 mm utanför huset på varje kortsida (32,1 mot 22,9 mm), och axeln sitter 6,4 mm från närmaste kortsida. Med långsidan bakåt ligger flänsens spets 11,0 mm framför axeln.
+- Med axeln 20 mm bakom glaset (B9) hamnade spetsen 9,0 mm bakom glaset. Kortet är upp till 12,3 mm djupt.
+
+**Lösningen:**
+
+- Servot vrids ett kvarts varv runt sin egen axel, så att långsidan pekar nedåt. Axeln sitter kvar på samma ställe.
+- Mot kortet vänds då den smala sidan. Den är 12,1 mm bred med axeln i mitten, så framsidan hamnar 6,05 mm framför axeln, alltså 13,95 mm bakom glaset. Det ger 1,65 mm luft mot kortets högsta komponent, över hela ytan.
+- Huvudet är ett klot runt lutaxeln. Servot går därför lika fritt mot skalet nedåt som bakåt: cirka 3 mm vid husets hörn och 7 mm vid flänsens spets.
+- Nedåt är bättre än uppåt: motorn hamnar längst från antennen i kortets överkant (B8), och servots tyngd hamnar under axeln.
+- Ingen fläns kapas, huvudet växer inte, och bakhuvudet blir fritt bakom servot.
+
+**Det kostar lite balans.** Tabellen i fråga 8 räknade med servot 5 mm bakom axeln. Nu ligger det rakt under, och klämmorna har flyttat till sockeln (B21):
+
+| Del | Vikt | Läge mot lutaxeln | Vrider |
+|---|---|---|---|
+| Kort med glas | 25 g | 14 mm framför | 350 framåt |
+| Frontring | 10 g | 15 mm framför | 150 framåt |
+| Lutservo | 13 g | Rakt under | 0 |
+| Bakskal | 15 g | 12 mm bakom | 180 bakåt |
+| Klämma, kontakter, kabelöverskott | 7 g | 12 mm bakom | 85 bakåt |
+
+Summan är cirka 240 gram-millimeter framåt i stället för 175. Tyngdpunkten hamnar cirka 3 mm framför axeln. Det är fortfarande drygt 1 % av vad servot orkar. Gränsen i bänkprovet flyttas: hornet ska hålla minst 90 g i yttersta hålet utan puls, i stället för 60 g, för fem gångers marginal.
+
+- **Mät i etapp 1:** kortets djup där servot hamnar (bakom mitten och nedre halvan), var J9 och högtalarkontakten sitter, och var kabeln lämnar servohuset.
+- **Räcker inte 1,65 mm,** till exempel om bygelkablarna i J9 hamnar just där, flyttas axeln bakåt. Varje millimeter gör huvudet cirka 1,3 mm större i diameter. Servot kan också spegelvändas, så att axeln går ut i höger podd.
+
+### Tre Wago i huvudet var för trångt. Löst i B21: två kablar, en klämma
+
+**Problemet:**
+
+- Två 3-poliga och en 2-polig klämma gick in i huvudet med 1 till 2 mm till godo, utan plats för ledarna. Varje ledare ska in 11 mm i klämman och sedan böjas.
+- Jag räknade också på att bara flytta klämmorna till det fria utrymmet bakom det vända servot. De går in, men med samma snåla marginal. En 3-polig klämma är nästan en tredjedel av huvudets innerdiameter.
+
+**Lösningen:**
+
+- Klämmorna behövdes för att 5 V och GND delades i huvudet, till lutservot och till kortet. Delningen flyttas till sockeln, där det finns plats.
+- Då går två servoförlängningskablar genom lederna i stället för en. Kabel A går till kortet och kabel B till lutservot.
+- Dioden flyttas tillbaka till sockeln, där B9 hade den. B13 flyttade den till huvudet för att slippa en fjärde ledare. Nu är det huvudets utrymme som är trångt, inte lederna.
+- I huvudet blir det en enda 2-polig klämma, och den bär bara lutservots signal.
+- Två kablar är styvare än en. De ligger platt mot varandra, så de böjs nästan lika lätt, men det provas i etapp 4 och 5.
+
+**Nytt kopplingsschema. Det här ersätter schemat i fråga 6:**
+
+```
+VÄGG              SOCKEL                                             HUVUD
+
+USB-laddare       fast USB-A-kabel, avklippt (B22)
+5 V, minst 2 A
+                  (+) ── S1 "5 V"  ─┬─ kondensator +
+                         5-polig    ├─ vridservo röd
+                                    ├─ kabel B röd ══ genom lederna ══════ lutservo röd
+                                    └─ diod, änden utan ring
+                                          │
+                                        diod
+                                          │ änden med ring
+                                     S3 "5 V kort"
+                                     2-polig
+                                          └─ kabel A röd ══ genom lederna ═ J9 stift 1
+
+                  (−) ── S2 "GND"  ─┬─ kondensator −
+                         5-polig    ├─ vridservo brun
+                                    ├─ kabel A brun ═ genom lederna ══════ J9 stift 3
+                                    └─ kabel B brun ═ genom lederna ══════ lutservo brun
+
+                  vridservo orange ── kabel A orange ═ genom lederna ═════ J9 stift 18 (GPIO12)
+
+                                                     lutservo orange ── H1 ── J9 stift 20 (GPIO13)
+                                                                      2-polig
+```
+
+| Nr | Ledare | Från | Till | Kommentar |
+|---|---|---|---|---|
+| 1 | 5 V in | Strömkabelns plusledare | S1 | **Mät polariteten med multimeter först** (B22) |
+| 2 | GND in | Strömkabelns minusledare | S2 | |
+| 3 | Kondensator + | S1 | | Långa benet |
+| 4 | Kondensator − | S2 | | Benet vid randen. **Felvänd kondensator kan spricka** |
+| 5 | Vridservo röd | S1 | | Via kabel A:s hankontakt, korta biten |
+| 6 | Vridservo brun | S2 | | Samma |
+| 7 | Diod | S1 | S3 | Ringen på dioden mot S3 |
+| 8 | Kabel A röd | S3 | J9 stift 1 | Kortets 5 V, efter dioden |
+| 9 | Kabel A brun | S2 | J9 stift 3 | |
+| 10 | Kabel A orange | Vridservots kontakt | J9 stift 18 | Oklippt hela vägen |
+| 11 | Kabel B röd | S1 | Lutservo röd | Rå 5 V |
+| 12 | Kabel B brun | S2 | Lutservo brun | |
+| 13 | Kabel B orange, korta biten | Lutservots kontakt | H1 | Cirka 5 cm |
+| 14 | Bygelkabel | H1 | J9 stift 20 | Hanstiftet klipps av och ledaren skalas |
+| 15 | Kabel B orange, långa biten | | | Används inte. Tejpas i båda ändar |
+
+**Så byggs det utan lödning:**
+
+- **Kabel A, kortets kabel.**
+  - Hanänden ligger i sockeln, och vridservots kontakt sätts i den.
+  - Röd och brun klipps cirka 6 cm från hanänden. De korta bitarna kläms i S1 (röd) och S2 (brun), och matar vridservot.
+  - Den långa röda kläms i S3 och den långa bruna i S2. Den orange klipps inte.
+  - Honänden ligger i huvudet. I den sätts hanstiften från tre bygelkablar: J9 stift 1 i röd, stift 3 i brun och stift 18 i orange. Stiften säkras med tejp.
+- **Kabel B, lutservots kabel.**
+  - Hanänden ligger i huvudet, och lutservots kontakt sätts i den. Servot sitter alltså i en riktig kontakt.
+  - Den orange ledaren klipps cirka 5 cm från hanänden. Den korta biten kläms i H1 tillsammans med bygelkabeln från J9 stift 20.
+  - I sockeln klipps honkontakten av när längden är bestämd. Röd kläms i S1 och brun i S2.
+- **Kontakterna går inte att förväxla i huvudet.** Lutservots kontakt passar bara i kabel B:s hanände, och bygelkablarnas stift passar bara i kabel A:s honände.
+- **Alla poler i S1 och S2 används.** Behövs en till, till exempel för en kondensator i huvudets matning, byts klämman mot två.
+- Tunna ledare i Wago hanteras som i fråga 6: skala 11 mm, vik dubbelt, tvinna och dra i ledaren efteråt.
+
+- **Strömkabeln (B22).** En USB-A-kabel klipps i telefonänden och skalas några centimeter. Sätt den i laddaren och mät: 5 V mellan två av ledarna, oftast röd och svart. Dra ur laddaren, kläm plus i S1 och minus i S2, och klipp och tejpa de andra ledarna. Kabeln hålls av en klämma innanför sockelns bakvägg.
+
+**Det som inte ändras:**
+
+- Dra ur väggen innan datorn kopplas in.
+- J9 stift 2 är batteriledningen. Stift 1 bekräftas med multimeter innan något kopplas.
+- Med bara datorn inkopplad går kortet, och båda servona är strömlösa. Provet i etapp 3 gäller som det står.
+- Kortet får cirka 4,6 V. Marginalen blir något bättre än förut, eftersom lutservots ström inte längre går i samma ledare.
+
+**Reserv:** blir två kablar för styvt i lederna används en kabel som i B13. Lutservots GND tas då från J9 stift 4, som också är GND enligt schemat, och huvudet får en 3-polig klämma (rå 5 V) och en 2-polig (dioden till stift 1). Det är två klämmor i stället för tre, men lutservots ström går då genom en bygelkabel.
+
+**Inköpet ändras på en rad:** tre förlängningskablar i stället för två. Två går åt, en är reserv. Blandförpackningen med Wago räcker som förut.
+
 ## Det som står kvar som det är
 
 - Formen i B7: runt huvud, krage, gaffel, kropp på sockel.
 - Två axlar, vrid och lut, med servona där de sitter.
-- Tre ledare genom lederna i en servoförlängningskabel.
+- Servoförlängningskabel genom lederna. (Antalet är ändrat av B21: två kablar.)
 - Lödfritt med Wago 221.
-- Cirka 250 g stål i sockeln.
+- Cirka 250 g stål i sockeln. (Sockelns mått och viktfack: B19.)
 - OTA i stället för servicelucka.
 - Skelettet före skalet.
 - Ritningen i [utseende-forhandsvisning.html](utseende-forhandsvisning.html) visar läget före granskningen. Den ritas om när skelettet finns i CAD.

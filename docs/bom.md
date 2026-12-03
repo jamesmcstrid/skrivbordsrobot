@@ -25,28 +25,28 @@ Status här: `att köpa`, `ersatt`, `uppskjuten`, `finns`.
 
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
-| USB-C-uttag med skruvplint (5,1 kΩ CC-motstånd på kortet) | 1 | att köpa | Strömintag bak i sockeln. Utan CC-motstånd ger en USB-C-laddare ingen ström. Utan uttaget hänger en fast kabel ut ur sockeln |
-| Wago 221-klämmor, blandad förpackning | minst 2 st 5-poliga, 2 st 3-poliga, 1 st 2-polig | att köpa | Två 5-poliga i sockeln, två 3-poliga och en 2-polig i huvudet (B13). Utan dem måste det lödas |
-| Elektrolytkondensator 470–1000 µF, minst 10 V | 1 | att köpa | Över servomatningen i sockeln. Den i huvudet utgår (B13). Utan den kan kortet starta om när båda servona startar. Gärna en blandad sats |
-| Servoförlängningskabel 3-polig, 45–50 cm | 2 | att köpa | En genom lederna, en i reserv som också ger kopplingstråd till USB-uttaget. 30 cm är för snålt (granskningen, fråga 5) |
+| Wago 221-klämmor, blandad förpackning | minst 2 st 5-poliga, 2 st 2-poliga, 1 st 3-polig | att köpa | Två 5-poliga och en 2-polig i sockeln, en 2-polig i huvudet (B21). Den 3-poliga är till reservlösningen. Utan dem måste det lödas |
+| Servoförlängningskabel 3-polig, 45–50 cm | 3 | att köpa | Två genom lederna (B21), en i reserv. 30 cm är för snålt (granskningen, fråga 5) |
 | Bygelkablar 1,27 mm hona till 2,54 mm hane | sats om cirka 10 | att köpa | Till J9 stift 1, 3, 18 och 20. Utan dem nås inte J9 |
-| Schottky-diod med ben, 1N5819 eller 1N5822 | 2 | att köpa | Mellan huvudets 5 V och J9 stift 1 (B13). En i reserv. Inte SS34, som är ytmonterad. Utan den driver datorn servona genom kortet |
+| Schottky-diod med ben, 1N5819 eller 1N5822 | 2 | att köpa | I sockeln, mellan 5 V och kabeln till kortet (B21). En i reserv. Inte SS34, som är ytmonterad. Utan den driver datorn servona genom kortet |
 
 ### Finns hemma (bekräftat av Dennis 2026-12-03)
 
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
-| USB-laddare 5 V, minst 2 A, och en kort tjock kabel | 1 | finns | 3 A behövs inte. Två servon och kortet drar högst cirka 2 A i toppar. Kabeln högst 1 m |
-| Stålvikt cirka 250 g (muttrar, brickor, skruv) | 1 sats | finns | I sockelns främre halva mot tippning (B16) |
+| USB-laddare 5 V med USB-A-port, minst 2 A, och en kort tjock USB-A-kabel som får klippas | 1 | finns | Kabeln klipps och kläms direkt i sockeln (B22). 3 A behövs inte. Två servon och kortet drar högst cirka 2 A i toppar. Kabeln högst 1 m |
+| Stålvikt cirka 250 g (muttrar, brickor, skruv) | 1 sats | finns | I sockelns viktfack mot tippning (B16, B19). Vägs i etapp 1. Ryms under cirka 180 g köps plattjärn 50 × 10 mm, 65 mm långt |
 | Gummifötter, självhäftande | 4 st | finns | Under sockeln. Möbeltassar går bra |
 | Multimeter | 1 | finns | Verktyg, inte en del av roboten. Gör det säkert att hitta stift 1 på J9 |
 | Superlim | 1 | finns | En droppe i axelns ficka om hornet glappar (B11) |
-| Dupontkablar 2,54 mm hane-hane och hane-hona | sats | finns | Finns hemma. Två hane-hane går åt i huvudet (B13) |
+| Elektrolytkondensator 470–1000 µF, minst 10 V | 1 | finns | Över servomatningen i sockeln. Den i huvudet utgår (B13). Utan den kan kortet starta om när båda servona startar. Finns hemma enligt Dennis 2026-12-03 |
+| Dupontkablar 2,54 mm hane-hane och hane-hona | sats | finns | Finns hemma. Behövs inte i roboten längre (B21), bara på labbänken |
 
 ### Köps inte till v1
 
 | Del | Status | Kommentar |
 |---|---|---|
+| USB-C-uttag med skruvplint (5,1 kΩ CC-motstånd på kortet) | ersatt | Dennis valde en fast, avklippt USB-A-kabel i stället (B22). Uttaget behövs bara om laddaren saknar USB-A-port |
 | M3-skruv (10–14 mm) och ev. litet lager (683 eller MR63) | ersatt | En M2-skruv ur satsen blir tapp i höger podd (B11) |
 | Stiftlist hane 2,54 mm | uppskjuten | Labbänken klarar sig med dupontkablarna |
 | Elektrolytkondensator nummer två (huvudet) | ersatt | Behövs inte (B13). Köps bara om kortet startar om vid lutning i etapp 5 |

@@ -22,3 +22,62 @@ Mätt med skjutmått (Somet, 1/20 mm). Alla mått i millimeter.
 | Hornets tjocklek | 1,5 | Armen |
 | Hornets navhöjd | 4,0 | Den tjocka delen på axeln |
 | Axelmitt till yttersta hålet | 14,0 | Ungefärligt |
+
+## Mäts i etapp 1
+
+Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs står i [granskning-v1.md](granskning-v1.md), etapp 1 och tillägget.
+
+### Skärmkortet
+
+| Mått | Värde | Waveshare eller antagande | Kommentar |
+|---|---|---|---|
+| Vikt med glas (g) | | | Köksvåg eller brevvåg |
+| Glasets diameter | | 44,77 | |
+| Synlig skärm, diameter | | 36,96 | |
+| Djup från glasets framsida till högsta komponenten | | 12,3 | |
+| Djup bakom kortets mitt och nedre halva, en yta på cirka 24 × 32 mm | | högst 13 | Där lutservot hamnar (B20). Skjutmåttets djupsticka. Anteckna också var de högsta delarna sitter |
+| J9: var på kortet, och hur långt bakom glaset stiften når | | | En bygelkabel sticker ut cirka 10 mm till. Får inte hamna där servot sitter (B20) |
+| Avstånd mellan de två nedre M2-hålen | | 23,54 | |
+| Läge för tredje M2-hålet | | | Från de två nedre |
+| Var högtalarkontakt, mikrofon och antenn sitter | | | Från de två nedre hålen |
+| Stift 1 på J9: läge och märkning | | | Multimeter: 5 V mellan stift 1 och 3 med kortet på USB |
+| Följde en högtalare med? | | | Ja eller nej |
+
+### Servot, det som saknas
+
+| Mått | Värde | Kommentar |
+|---|---|---|
+| Vikt med kabel (g) | | |
+| Kabelns längd | | |
+| Centrumskruven: huvudets diameter | | Avgör hålet i den håliga axeln (B11) |
+| Centrumskruven: längd och spår | | Krysspår eller annat |
+| Hornet: mitten till första hålet | | |
+| Hornet: mitten till sista hålet | | 14,0 är mätt ungefärligt |
+| Var kabeln lämnar huset | | Kortsida eller långsida, och höjd över botten. Avgör kabelskåran (B20) |
+| Vad hornet håller utan puls (g i yttersta hålet) | | 90 g räcker mot obalansen (B20), 150 g tål ett lätt fingertryck (B14) |
+
+### Stålvikten
+
+| Mått | Värde | Kommentar |
+|---|---|---|
+| Vad det är (muttrar, brickor, plattjärn) | | |
+| Vikt, allt som finns (g) | | Målet är cirka 250 |
+| Vikt som ryms på 70 × 55 mm, högst 11 mm högt (g) | | Viktfacket i B19. Rita rektangeln på ett papper och fyll den. Under cirka 180 g köps plattjärn |
+
+### Strömkabeln (B22)
+
+| Mått | Värde | Kommentar |
+|---|---|---|
+| Ytterdiameter | | Avgör hålet i sockelns bakvägg och klämman |
+| Färg på plusledaren och minusledaren | | Mätt med multimeter, 5 V mellan dem. Lita inte på färgerna |
+
+### Testbiten
+
+| Prov | Resultat | Kommentar |
+|---|---|---|
+| Servot i facket (spel 0,2 mm per sida) | | För trångt, lagom eller glappt |
+| M2 direkt i plast: 1,6, 1,7 eller 1,8 mm | | Vilket hål gängar bäst |
+| M2 fritt hål: 2,2 eller 2,4 mm | | |
+| Insatshål: 3,0, 3,2 eller 3,4 mm | | Vilket håller insatsen rakt |
+| Glaset i ringen (spel 0,15 mm per sida) | | |
+

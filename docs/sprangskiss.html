@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprängskiss: Lo v1</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; }
+.wrap {
+  --fg: var(--foreground, CanvasText);
+  --mu: var(--muted-foreground, GrayText);
+  --bd: var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  --pr: var(--primary, #2563eb);
+  --prf: var(--primary-foreground, #ffffff);
+  --sf: var(--secondary, color-mix(in srgb, CanvasText 8%, transparent));
+  --ok: var(--success, #16a34a);
+  --wa: var(--warning, #d97706);
+  --in: var(--info, #2563eb);
+  --rad: var(--radius, 8px);
+  color: var(--fg);
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 14px;
+  line-height: 1.45;
+}
+body.standalone .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+.only-standalone { display: none; }
+body.standalone .only-standalone { display: block; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+.lead { margin: 0 0 16px; color: var(--mu); max-width: 68ch; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 8px; }
+.slider { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; min-width: 200px; }
+.slider span { font-size: 13px; color: var(--mu); }
+.slider input { flex: 1; accent-color: var(--pr); min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--bd); border-radius: var(--rad); overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 0; border-left: 1px solid var(--bd); padding: 5px 10px; cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--sf); font-weight: 600; }
+.seg button:focus-visible, .row:focus-visible { outline: 2px solid var(--pr); outline-offset: -2px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.chk input { accent-color: var(--pr); }
+
+.stage { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage canvas { display: block; width: 100%; cursor: grab; }
+.stage.drag canvas { cursor: grabbing; }
+.stage svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.lead-line { stroke: var(--fg); stroke-opacity: .32; stroke-width: 1; fill: none; }
+.lead-dot { fill: var(--fg); fill-opacity: .6; }
+.badge { pointer-events: auto; cursor: pointer; }
+.badge circle { fill: var(--sf); stroke: var(--bd); stroke-width: 1; }
+.badge text { fill: var(--fg); font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: inherit; }
+.lab.on .badge circle { fill: var(--pr); stroke: var(--pr); }
+.lab.on .badge text { fill: var(--prf); }
+.lab.on .lead-line { stroke: var(--pr); stroke-opacity: 1; stroke-width: 1.5; }
+.lab.on .lead-dot { fill: var(--pr); fill-opacity: 1; }
+.lab.dim { opacity: .3; }
+
+.cap { min-height: 2.9em; margin: 8px 0 14px; font-size: 13px; color: var(--mu); }
+.cap b { color: var(--fg); }
+
+.sum { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 8px; font-size: 13px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.d-print { background: var(--in); }
+.d-finns { background: var(--ok); }
+.d-kop { background: var(--wa); }
+
+.legend { display: grid; grid-template-columns: 1fr; gap: 0 20px; border-top: 1px solid var(--bd); }
+@media (min-width: 620px) { .legend { grid-template-columns: 1fr 1fr; } }
+.row { display: grid; grid-template-columns: 26px 1fr auto; gap: 2px 8px; align-items: baseline; text-align: left; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--bd); padding: 7px 4px; cursor: pointer; width: 100%; }
+.row:hover, .row.on { background: var(--sf); }
+.row .nr { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--mu); }
+.row.on .nr { color: var(--pr); }
+.row .nm { font-weight: 600; }
+.row .st { font-size: 12px; color: var(--mu); white-space: nowrap; }
+.row .nt { grid-column: 2 / 4; font-size: 12.5px; color: var(--mu); }
+.note { margin: 14px 0 0; font-size: 12.5px; color: var(--mu); max-width: 78ch; }
+.note b { color: var(--fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="only-standalone">
+    <h1>Sprängskiss: Lo v1</h1>
+    <p class="lead">Alla delar i bygget, efter besluten B10 till B22. Dra reglaget för att sätta ihop eller ta isär roboten, och dra i bilden för att vrida den.</p>
+  </header>
+
+  <div class="controls">
+    <label class="slider"><span>Ihop</span><input id="t" type="range" min="0" max="100" value="100" aria-label="Sätt ihop eller ta isär"><span>Isär</span></label>
+    <div class="seg" role="group" aria-label="Vy">
+      <button type="button" data-v="42,18" aria-pressed="true">Snett</button>
+      <button type="button" data-v="0,6" aria-pressed="false">Framifrån</button>
+      <button type="button" data-v="90,8" aria-pressed="false">Sidan</button>
+      <button type="button" data-v="205,18" aria-pressed="false">Bakifrån</button>
+    </div>
+    <label class="chk"><input id="ghost" type="checkbox" checked>Visa insidan när den är ihopsatt</label>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Sprängskiss av skrivbordsroboten Lo med numrerade delar"></canvas>
+    <svg id="ov" aria-hidden="true"></svg>
+  </div>
+  <p class="cap" id="cap"></p>
+
+  <p class="sum" id="sum"></p>
+  <div class="legend" id="legend"></div>
+
+  <p class="note"><b>Utkast, inte ritning.</b> Måtten kommer från B9, Waveshares ritning och <code>matt.md</code>. Inget är låst förrän kortet är mätt. Skalets yttre form med armar och ben saknas, liksom bygelkablarna till J9, pluggen i podden och skruvarna till bakskalet. Viktfacket är ritat fullt. Hur mycket stål som behövs beror på vad det är, se B19. Lutservots kontakt och kortets kabelände i huvudet är inte ritade.</p>
+</div>
+
+<script>
+(function () {
+'use strict';
+var root = document.documentElement, body = document.body;
+if (!getComputedStyle(root).getPropertyValue('--background').trim()) body.classList.add('standalone');
+
+/* ---------- Delar ---------- */
+var ST = { print: 'Printas', finns: 'Finns', kop: 'Beställs' };
+var ITEMS = [null,
+  { n: 'Gummifötter', st: 'finns', note: '4 st under locket, mot glidning' },
+  { n: 'Sockellock', st: 'print', note: 'Skruvas underifrån med M2', shell: 1 },
+  { n: 'Stålvikt', st: 'finns', note: 'Viktfack fram, 71 × 58 × 11,5 mm. Plattjärn, brickor eller muttrar (B19)' },
+  { n: 'Wago S1, S2, S3 och diod', st: 'kop', note: '5 V, GND och 5 V till kortet genom dioden (B21)' },
+  { n: 'Kondensator', st: 'finns', note: '470 till 1000 µF över servomatningen' },
+  { n: 'Strömkabel', st: 'finns', note: 'Avklippt USB-A-kabel, fast i sockeln med en klämma (B22)' },
+  { n: 'Sockel', st: 'print', note: 'Printas upp och ned. 76 × 104 × 16 mm (B19)', shell: 1 },
+  { n: 'Kropp', st: 'print', note: 'Cirka 38 × 38 mm. Vridservot sänks ned ovanifrån', shell: 1 },
+  { n: 'Vridservo (V)', st: 'finns', note: 'MG90S med axeln uppåt. Bär huvudets vikt' },
+  { n: 'Styrring', st: 'print', note: 'Tar bara sidotryck. 0,2 till 0,3 mm spel' },
+  { n: 'Horn', st: 'finns', note: 'På vridservot. Kragen skruvas i hornet' },
+  { n: 'Krage', st: 'print', note: 'Hål ovanför servots centrumskruv', shell: 1 },
+  { n: 'Gaffel med poddar', st: 'print', note: 'Halvring som bär huvudet. Printas platt' },
+  { n: 'Transportlås', st: 'finns', note: 'M2 genom gaffeln. Låser lutningen tills etapp 5' },
+  { n: 'M2-tapp med insats', st: 'finns', note: 'Insatsen sitter i podden, skruvens spets är tapp' },
+  { n: 'Bakskal', st: 'print', note: 'Hålls av tre M2. Öppningar för ljud', shell: 1 },
+  { n: 'Wago H1', st: 'kop', note: 'En 2-polig för lutservots signal. Enda klämman i huvudet (B21)' },
+  { n: 'Lutservo (L)', st: 'finns', note: 'MG90S med axeln åt sidan och långsidan nedåt (B20)' },
+  { n: 'Kapat horn och centrumskruv', st: 'finns', note: 'Hornet pressas in i axeln. Skruven dras utifrån' },
+  { n: 'Hålig axel', st: 'print', note: 'Printas liggande. Skjuts in genom podden' },
+  { n: 'Skärmkort', st: 'finns', note: 'Waveshare 1.46 med glas, mikrofon och rörelsesensor' },
+  { n: 'Frontring', st: 'print', note: 'Kortet skruvas i sina tre M2-hål', shell: 1 },
+  { n: 'Kablar genom lederna', st: 'kop', note: 'Två servoförlängningar: en till kortet, en till lutservot (B21)' },
+  { n: 'M2-skruvar', st: 'finns', note: 'Ur satsen. Allt går med en insexnyckel på 1,5 mm' }
+];
+
+/* ---------- Färger ---------- */
+var PAL = [];
+function pal(r, g, b, em) { PAL.push([r, g, b, em ? 1 : 0]); return PAL.length - 1; }
+var C = {
+  print: pal(192, 196, 202), print2: pal(158, 164, 173), servo: pal(52, 110, 192), servoTop: pal(74, 132, 208),
+  shaft: pal(230, 228, 218), horn: pal(240, 240, 234), glass: pal(28, 30, 38), screen: pal(10, 14, 28),
+  eye: pal(150, 226, 255, 1), pcb: pal(34, 106, 74), comp: pal(48, 52, 60), gold: pal(206, 174, 86),
+  wago: pal(216, 220, 225), lever: pal(240, 130, 30), cap: pal(36, 48, 108), diode: pal(36, 36, 38),
+  steel: pal(138, 146, 156), rubber: pal(54, 54, 58), brass: pal(200, 164, 74), screw: pal(98, 104, 114),
+  usbPcb: pal(94, 60, 152), metal: pal(204, 208, 214), term: pal(38, 124, 94), cable: pal(208, 86, 46)
+};
+
+/* ---------- Geometri ---------- */
+var ZC = 99;   // lutaxelns höjd över bordet, mm
+var HZ = 162;  // hur långt huvudets delar lyfts i sprängt läge
+var insts = [], cur = null, xf = null, GI = [0];
+
+function inst(item, ex) { cur = { item: item, ex: ex, p: [], n: [], t: [], g: [], c: [] }; insts.push(cur); return cur; }
+function grp() { GI.push(cur.item); return GI.length - 1; }
+function V(x, y, z, nx, ny, nz) {
+  if (xf) {
+    var a = xf;
+    var X = a.o[0] + x * a.x[0] + y * a.y[0] + z * a.z[0];
+    var Y = a.o[1] + x * a.x[1] + y * a.y[1] + z * a.z[1];
+    var Z = a.o[2] + x * a.x[2] + y * a.y[2] + z * a.z[2];
+    var NX = nx * a.x[0] + ny * a.y[0] + nz * a.z[0];
+    var NY = nx * a.x[1] + ny * a.y[1] + nz * a.z[1];
+    var NZ = nx * a.x[2] + ny * a.y[2] + nz * a.z[2];
+    x = X; y = Y; z = Z; nx = NX; ny = NY; nz = NZ;
+  }
+  cur.p.push(x, y, z); cur.n.push(nx, ny, nz);
+  return cur.p.length / 3 - 1;
+}
+function T(a, b, c, g, col) { cur.t.push(a, b, c); cur.g.push(g); cur.c.push(col); }
+function Q(a, b, c, d, g, col) { T(a, b, c, g, col); T(a, c, d, g, col); }
+function lift(d) { for (var i = 2; i < cur.p.length; i += 3) cur.p[i] += d; } // delar ovanför sockeln, som blev 2 mm högre i B19
+function withXf(x, y, z, o, fn) { xf = { x: x, y: y, z: z, o: o }; fn(); xf = null; }
+
+function flat(pts, col, g) {
+  var a = pts[0], b = pts[1], c = pts[2];
+  var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+  var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz) || 1;
+  nx /= l; ny /= l; nz /= l;
+  g = g || grp();
+  var id = pts.map(function (p) { return V(p[0], p[1], p[2], nx, ny, nz); });
+  for (var i = 1; i < id.length - 1; i++) T(id[0], id[i], id[i + 1], g, col);
+}
+function box(cx, cy, cz, sx, sy, sz, col) {
+  var x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2;
+  flat([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], col);
+  flat([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], col);
+  flat([[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], col);
+  flat([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], col);
+  flat([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], col);
+  flat([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col);
+}
+// Rotationskropp. prof = [[radie, läge längs axeln], ...]
+function lathe(axis, c, prof, col, o) {
+  o = o || {};
+  var segs = o.segs || 28, m = prof.length, sn = [], k, s;
+  for (k = 0; k < m - 1; k++) {
+    var dr = prof[k + 1][0] - prof[k][0], da = prof[k + 1][1] - prof[k][1], l = Math.hypot(dr, da) || 1;
+    sn.push([da / l, -dr / l]);
+  }
+  function P(r, a, th, n) {
+    var ct = Math.cos(th), st = Math.sin(th);
+    if (axis === 'z') return V(c[0] + r * ct, c[1] + r * st, c[2] + a, n[0] * ct, n[0] * st, n[1]);
+    if (axis === 'y') return V(c[0] + r * ct, c[1] + a, c[2] + r * st, n[0] * ct, n[1], n[0] * st);
+    return V(c[0] + a, c[1] + r * ct, c[2] + r * st, n[1], n[0] * ct, n[0] * st);
+  }
+  function avg(a, b) { var x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
+  var gAll = o.smooth ? grp() : 0;
+  for (k = 0; k < m - 1; k++) {
+    var r0 = prof[k][0], a0 = prof[k][1], r1 = prof[k + 1][0], a1 = prof[k + 1][1];
+    if (r0 === r1 && a0 === a1) continue;
+    var g = gAll || grp(), n0 = sn[k], n1 = sn[k];
+    if (o.smooth) { if (k > 0) n0 = avg(sn[k - 1], sn[k]); if (k < m - 2) n1 = avg(sn[k], sn[k + 1]); }
+    for (s = 0; s < segs; s++) {
+      var th = 2 * Math.PI * s / segs, th2 = 2 * Math.PI * (s + 1) / segs;
+      Q(P(r0, a0, th, n0), P(r0, a0, th2, n0), P(r1, a1, th2, n1), P(r1, a1, th, n1), g, col);
+    }
+  }
+}
+// Del av klot runt lutaxelns mitt, mellan två plan längs Y
+function zone(R, y0, y1, col, steps) {
+  var f0 = Math.asin(Math.max(-1, y0 / R)), f1 = Math.asin(Math.min(1, y1 / R)), prof = [];
+  for (var i = 0; i <= steps; i++) { var f = f0 + (f1 - f0) * i / steps; prof.push([R * Math.cos(f), R * Math.sin(f)]); }
+  lathe('y', [0, 0, ZC], prof, col, { smooth: true, segs: 44 });
+}
+function rrect(cx, cy, w, h, r, n) {
+  n = n || 5;
+  var pts = [], cs = [[cx + w / 2 - r, cy + h / 2 - r, 0], [cx - w / 2 + r, cy + h / 2 - r, 90], [cx - w / 2 + r, cy - h / 2 + r, 180], [cx + w / 2 - r, cy - h / 2 + r, 270]];
+  cs.forEach(function (q) {
+    for (var i = 0; i <= n; i++) { var a = (q[2] + 90 * i / n) * Math.PI / 180; pts.push([q[0] + r * Math.cos(a), q[1] + r * Math.sin(a)]); }
+  });
+  return pts;
+}
+function sides(out, z0, z1, col) {
+  var g = grp(), m = out.length, en = [], nr = [], i;
+  for (i = 0; i < m; i++) { var a = out[i], b = out[(i + 1) % m], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; en.push([dy / l, -dx / l]); }
+  for (i = 0; i < m; i++) { var p = en[(i + m - 1) % m], q = en[i], x = p[0] + q[0], y = p[1] + q[1], l2 = Math.hypot(x, y) || 1; nr.push([x / l2, y / l2]); }
+  for (i = 0; i < m; i++) {
+    var j = (i + 1) % m;
+    Q(V(out[i][0], out[i][1], z0, nr[i][0], nr[i][1], 0), V(out[j][0], out[j][1], z0, nr[j][0], nr[j][1], 0),
+      V(out[j][0], out[j][1], z1, nr[j][0], nr[j][1], 0), V(out[i][0], out[i][1], z1, nr[i][0], nr[i][1], 0), g, col);
+  }
+}
+function capz(out, z, col) {
+  var cx = 0, cy = 0; out.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= out.length; cy /= out.length;
+  var pts = [[cx, cy, z]]; out.forEach(function (p) { pts.push([p[0], p[1], z]); }); pts.push([out[0][0], out[0][1], z]);
+  flat(pts, col);
+}
+function ringz(a, b, z, col) {
+  var g = grp(), m = a.length;
+  for (var i = 0; i < m; i++) {
+    var j = (i + 1) % m;
+    Q(V(a[i][0], a[i][1], z, 0, 0, 1), V(a[j][0], a[j][1], z, 0, 0, 1), V(b[j][0], b[j][1], z, 0, 0, 1), V(b[i][0], b[i][1], z, 0, 0, 1), g, col);
+  }
+}
+function arc(Ri, Ro, y0, y1, a0, a1, n, col) {
+  var gO = grp(), gI = grp(), gF = grp(), gB = grp();
+  for (var i = 0; i < n; i++) {
+    var A = a0 + (a1 - a0) * i / n, B = a0 + (a1 - a0) * (i + 1) / n, ca = Math.cos(A), sa = Math.sin(A), cb = Math.cos(B), sb = Math.sin(B);
+    Q(V(Ro * ca, y0, ZC + Ro * sa, ca, 0, sa), V(Ro * cb, y0, ZC + Ro * sb, cb, 0, sb), V(Ro * cb, y1, ZC + Ro * sb, cb, 0, sb), V(Ro * ca, y1, ZC + Ro * sa, ca, 0, sa), gO, col);
+    Q(V(Ri * ca, y0, ZC + Ri * sa, -ca, 0, -sa), V(Ri * cb, y0, ZC + Ri * sb, -cb, 0, -sb), V(Ri * cb, y1, ZC + Ri * sb, -cb, 0, -sb), V(Ri * ca, y1, ZC + Ri * sa, -ca, 0, -sa), gI, col);
+    Q(V(Ri * ca, y0, ZC + Ri * sa, 0, -1, 0), V(Ro * ca, y0, ZC + Ro * sa, 0, -1, 0), V(Ro * cb, y0, ZC + Ro * sb, 0, -1, 0), V(Ri * cb, y0, ZC + Ri * sb, 0, -1, 0), gF, col);
+    Q(V(Ri * ca, y1, ZC + Ri * sa, 0, 1, 0), V(Ro * ca, y1, ZC + Ro * sa, 0, 1, 0), V(Ro * cb, y1, ZC + Ro * sb, 0, 1, 0), V(Ri * cb, y1, ZC + Ri * sb, 0, 1, 0), gB, col);
+  }
+}
+function tube(pts, rad, col, g) {
+  var S = 6;
+  for (var i = 0; i < pts.length - 1; i++) {
+    var a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dx, dy, dz);
+    if (l < 1e-6) continue;
+    dx /= l; dy /= l; dz /= l;
+    var ux, uy, uz;
+    if (Math.abs(dz) < 0.9) { ux = dy; uy = -dx; uz = 0; } else { ux = 0; uy = dz; uz = -dy; }
+    var ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+    var vx = dy * uz - dz * uy, vy = dz * ux - dx * uz, vz = dx * uy - dy * ux, pa = -1, pb = -1;
+    for (var s = 0; s <= S; s++) {
+      var th = 2 * Math.PI * s / S, c = Math.cos(th), sn = Math.sin(th);
+      var nx = ux * c + vx * sn, ny = uy * c + vy * sn, nz = uz * c + vz * sn;
+      var va = V(a[0] + nx * rad, a[1] + ny * rad, a[2] + nz * rad, nx, ny, nz), vb = V(b[0] + nx * rad, b[1] + ny * rad, b[2] + nz * rad, nx, ny, nz);
+      if (pa >= 0) Q(pa, va, vb, pb, g, col);
+      pa = va; pb = vb;
+    }
+  }
+}
+// Servo i egna koordinater: axeln längs z genom origo, botten vid z = 0, långsidan längs y. Mått ur matt.md.
+function servo() {
+  box(0, 5.05, 11.9, 12.1, 22.9, 23.8, C.servo);
+  box(0, 5.05, 18.1, 12.1, 32.1, 2.2, C.servo);
+  lathe('z', [0, 0, 0], [[0, 23.8], [5.9, 23.8], [5.9, 27.3], [0, 27.3]], C.servoTop, { segs: 24 });
+  lathe('z', [0, 0, 0], [[0, 27.3], [2.5, 27.3], [2.5, 32], [0, 32]], C.shaft, { segs: 16 });
+}
+function servoScrews() {
+  [-8.45, 18.55].forEach(function (y) {
+    lathe('z', [0, y, 0], [[0, 21.2], [1.9, 21.2], [1.9, 19.6], [1, 19.6], [1, 11], [0, 11]], C.screw, { segs: 10 });
+  });
+}
+function wago(cx, cy, cz, poles) {
+  var w = poles === 5 ? 30 : poles === 3 ? 19 : 13;
+  box(cx, cy, cz, w, 19, 8.3, C.wago);
+  for (var i = 0; i < poles; i++) box(cx - w / 2 + (i + 0.5) * w / poles, cy + 3, cz + 4.75, w / poles - 1.8, 9, 1.2, C.lever);
+}
+
+/* Fram är -Y, upp är +Z. Vridaxeln går genom origo. */
+var socOut = rrect(0, 12, 76, 104, 8), socIn = rrect(0, 12, 71, 99, 5.5);
+
+inst(1, [0, 0, -52]);
+[[-22, -30], [22, -30], [-22, 54], [22, 54]].forEach(function (p) {
+  lathe('z', [p[0], p[1], 0], [[0, -2.5], [5, -2.5], [5, 0], [0, 0]], C.rubber, { segs: 20 });
+});
+
+inst(2, [0, 0, -40]);
+sides(socOut, 0, 2, C.print2); capz(socOut, 0, C.print2); capz(socOut, 2, C.print2);
+
+inst(3, [0, 0, -24]); // viktfacket: de främre 58 mm av hålrummet (B19)
+box(0, -8.5, 7, 68, 55, 9.5, C.steel);
+
+inst(4, [0, 0, -24]); // S1, S2, S3 och dioden (B21)
+wago(-17, 32, 6.4, 5); wago(17, 32, 6.4, 5); wago(23, 52, 6.4, 2);
+lathe('x', [11, 45.5, 6.5], [[0, -2.5], [1.3, -2.5], [1.3, 2.5], [0, 2.5]], C.diode, { segs: 10 });
+lathe('x', [11, 45.5, 6.5], [[0, -8], [0.4, -8], [0.4, 8.5], [0, 8.5]], C.metal, { segs: 6 });
+
+inst(5, [0, 0, -24]);
+lathe('y', [-24, 51.5, 6.5], [[0, -6.5], [4, -6.5], [4, 6.5], [0, 6.5]], C.cap, { segs: 20 });
+
+inst(6, [0, 24, -24]);
+tube([[-6, 43, 6.5], [-2, 49, 6.5], [0, 54, 6.5], [0, 64, 6.5], [0, 90, 6.5]], 1.8, C.comp, grp()); // fast strömkabel (B22)
+box(0, 57.5, 9.4, 11, 5, 2.2, C.print2); // klämman som avlastar kabeln
+
+inst(7, [0, 0, 0]);
+sides(socOut, 2, 16, C.print2); capz(socOut, 16, C.print2); ringz(socOut, socIn, 2, C.print2);
+sides(socIn, 2, 13.5, C.print2); capz(socIn, 13.5, C.print2);
+box(0, 21.25, 7.75, 71, 1.5, 11.5, C.print2); // vägg mellan viktfack och kopplingsfack
+
+inst(24, [0, 0, -64]);
+[[-31, -33], [31, -33], [-31, 57], [31, 57]].forEach(function (p) {
+  lathe('z', [p[0], p[1], 0], [[0, -0.2], [1.9, -0.2], [1.9, 1.4], [1, 1.4], [1, 9], [0, 9]], C.screw, { segs: 10 });
+});
+
+var bodOut = rrect(0, -5.5, 38, 38, 7), bodIn = rrect(0, -5.05, 13, 33.5, 1.5);
+inst(8, [0, 0, 26]);
+sides(bodOut, 14, 42, C.print); capz(bodOut, 14, C.print); ringz(bodOut, bodIn, 42, C.print);
+sides(bodIn, 18, 42, C.print); capz(bodIn, 18, C.print); lift(2);
+
+inst(9, [0, 0, 62]);
+withXf([1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, 16], servo); lift(2);
+inst(24, [0, 0, 76]);
+withXf([1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, 16], servoScrews); lift(2);
+
+inst(10, [0, 0, 76]);
+lathe('z', [0, 0, 0], [[12, 42], [16, 42], [16, 47.7], [12, 47.7], [12, 42]], C.print, { segs: 36 }); lift(2);
+
+inst(11, [0, 0, 90]);
+lathe('z', [0, 0, 0], [[0, 44], [3.5, 44], [3.5, 48], [0, 48]], C.horn, { segs: 16 });
+box(0, -8.5, 47.25, 5.5, 14, 1.5, C.horn); lift(2);
+
+inst(12, [0, 0, 102]);
+lathe('z', [0, 0, 0], [[2.2, 56], [15, 56], [15, 48], [13, 48], [13, 54.5], [2.2, 54.5], [2.2, 56]], C.print2, { segs: 36 }); lift(2);
+
+inst(13, [0, 0, 114]);
+arc(35, 41, -5, 5, Math.PI, 2 * Math.PI, 32, C.print);
+lathe('x', [0, 0, ZC], [[5.7, 34.5], [8.5, 34.5], [8.5, 43.5], [5.7, 43.5], [5.7, 34.5]], C.print, { segs: 28 });
+lathe('x', [0, 0, ZC], [[1.3, -34.5], [8.5, -34.5], [8.5, -43.5], [1.3, -43.5], [1.3, -34.5]], C.print, { segs: 28 });
+
+(function () { // transportlås, radiellt genom gaffeln
+  var a = 300 * Math.PI / 180, dx = Math.cos(a), dz = Math.sin(a);
+  inst(14, [dx * 16, 0, 114 + dz * 16]);
+  withXf([0, 1, 0], [-dz, 0, dx], [-dx, 0, -dz], [dx * 44.5, 0, ZC + dz * 44.5], function () {
+    lathe('z', [0, 0, 0], [[0, 0], [1.9, 0], [1.9, 1.6], [1, 1.6], [1, 12.5], [0, 12.5]], C.screw, { segs: 10 });
+  });
+})();
+
+inst(15, [-14, 0, 114]);
+lathe('x', [0, 0, ZC], [[1.1, -43], [1.9, -43], [1.9, -39], [1.1, -39], [1.1, -43]], C.brass, { segs: 12 });
+inst(15, [-34, 0, 114]);
+lathe('x', [0, 0, ZC], [[0, -45.5], [1.9, -45.5], [1.9, -43.5], [1, -43.5], [1, -27.5], [0, -27.5]], C.screw, { segs: 10 });
+
+inst(16, [0, 70, HZ]);
+zone(31, -8, 31, C.print, 14); zone(29, -8, 29, C.print, 12);
+lathe('y', [0, 0, ZC], [[Math.sqrt(29 * 29 - 64), -8], [Math.sqrt(31 * 31 - 64), -8]], C.print, { segs: 44 });
+
+inst(17, [0, 34, HZ]); // H1: lutservots signal. Enda klämman i huvudet (B21)
+wago(0, 17, ZC - 3, 2);
+
+// Lutservot är vänt ett kvarts varv runt sin axel: långsidan nedåt, smala sidan mot kortet (B20)
+inst(18, [0, 0, HZ]);
+withXf([0, -1, 0], [0, 0, -1], [1, 0, 0], [-19, 0, ZC], servo);
+inst(24, [14, 0, HZ]);
+withXf([0, -1, 0], [0, 0, -1], [1, 0, 0], [-19, 0, ZC], servoScrews);
+
+inst(19, [24, 0, HZ]);
+lathe('x', [0, 0, ZC], [[0, 9], [3.5, 9], [3.5, 13], [0, 13]], C.horn, { segs: 16 });
+box(12.25, 5, ZC, 1.5, 7, 5, C.horn);
+inst(19, [96, 0, HZ]);
+lathe('x', [0, 0, ZC], [[0, 10], [0.9, 10], [0.9, 13.5], [1.8, 13.5], [1.8, 15], [0, 15]], C.screw, { segs: 10 });
+
+inst(20, [50, 0, HZ]);
+lathe('x', [0, 0, ZC], [[2.3, 9.5], [5.5, 9.5], [5.5, 43.5], [2.3, 43.5], [2.3, 9.5]], C.print, { segs: 28 });
+
+inst(21, [0, -26, HZ]);
+lathe('y', [0, 0, ZC], [[0, -20], [22.39, -20], [22.39, -18], [0, -18]], C.glass, { segs: 44 });
+lathe('y', [0, 0, ZC], [[0, -20.08], [18.48, -20.08]], C.screen, { segs: 44 });
+[-7.5, 7.5].forEach(function (x) { // ögon
+  var pts = [], g = grp(), i;
+  for (i = 0; i < 18; i++) { var a = 2 * Math.PI * i / 18; pts.push(V(x + 3 * Math.cos(a), -20.16, ZC + 2.5 + 4.6 * Math.sin(a), 0, -1, 0)); }
+  for (i = 1; i < 17; i++) T(pts[0], pts[i], pts[i + 1], g, C.eye);
+});
+(function () { // mun
+  var g = grp();
+  for (var i = 0; i < 10; i++) {
+    var x0 = -5 + i, x1 = x0 + 1, z0 = ZC - 9.2 + x0 * x0 / 16, z1 = ZC - 9.2 + x1 * x1 / 16;
+    Q(V(x0, -20.16, z0 - 0.6, 0, -1, 0), V(x1, -20.16, z1 - 0.6, 0, -1, 0), V(x1, -20.16, z1 + 0.6, 0, -1, 0), V(x0, -20.16, z0 + 0.6, 0, -1, 0), g, C.eye);
+  }
+})();
+lathe('y', [0, 0, ZC], [[0, -18], [21, -18], [21, -16.4], [0, -16.4]], C.pcb, { segs: 40 });
+box(0, -12.05, ZC + 3, 26, 8.7, 20, C.comp);
+box(0, -14.4, ZC - 13.5, 14, 4, 3, C.gold);
+box(0, -14.7, ZC - 18.5, 9, 3.4, 5, C.metal);
+
+inst(22, [0, -64, HZ]);
+zone(31, -20, -8, C.print, 6); zone(29, -17, -8, C.print, 5);
+lathe('y', [0, 0, ZC], [[22.5, -20], [Math.sqrt(31 * 31 - 400), -20]], C.print, { segs: 44 });
+lathe('y', [0, 0, ZC], [[22.5, -20], [22.5, -17], [Math.sqrt(29 * 29 - 289), -17]], C.print, { segs: 44 });
+lathe('y', [0, 0, ZC], [[Math.sqrt(29 * 29 - 64), -8], [Math.sqrt(31 * 31 - 64), -8]], C.print, { segs: 44 });
+
+// Kabeln byggs om för varje läge, eftersom varje punkt följer sin del.
+var cable = inst(23, [0, 0, 0]), gCable = grp();
+var EX = { cont: [0, 0, -24], soc: [0, 0, 0], body: [0, 0, 26], collar: [0, 0, 102], fork: [0, 0, 114], head: [0, 0, HZ], wagoH: [0, 34, HZ] };
+var cablePts = [
+  [[-10, 34, 9], EX.cont], [[-9, 24, 12.4], EX.soc], [[-9, 12.5, 12.8], EX.soc], [[-9, 12.5, 16], EX.soc],
+  [[-9, 12.5, 19], EX.body], [[-9, 12.5, 43], EX.body],
+  [[-9, 14, 50], EX.collar], [[-10, 10.5, 59], EX.collar]
+];
+[255, 235, 215, 195].forEach(function (d) {
+  var a = d * Math.PI / 180; cablePts.push([[38 * Math.cos(a), 7, ZC + 38 * Math.sin(a)], EX.fork]);
+});
+cablePts.push([[-32, 6.5, ZC - 4], EX.fork], [[-24, 8, ZC - 5], EX.head], [[-9, 12, ZC - 10], EX.head]);
+function buildCable(t) {
+  cur = cable; cable.p.length = 0; cable.n.length = 0; cable.t.length = 0; cable.g.length = 0; cable.c.length = 0;
+  [0, 2.6].forEach(function (dx) { // två kablar: en till kortet, en till lutservot (B21)
+    tube(cablePts.map(function (q) { return [q[0][0] + dx + q[1][0] * t, q[0][1] + q[1][1] * t, q[0][2] + q[1][2] * t]; }), 1.15, C.cable, gCable);
+  });
+}
+
+// Ankarpunkt för varje nummer: mitten av delens första instans
+var maxV = 0, anchors = [];
+insts.forEach(function (I) {
+  if (I === cable) return;
+  var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  for (var i = 0; i < I.p.length; i += 3) for (var k = 0; k < 3; k++) { if (I.p[i + k] < mn[k]) mn[k] = I.p[i + k]; if (I.p[i + k] > mx[k]) mx[k] = I.p[i + k]; }
+  I.mn = mn; I.mx = mx;
+  if (!anchors[I.item]) anchors[I.item] = { c: [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2], ex: I.ex };
+  maxV = Math.max(maxV, I.p.length / 3);
+});
+maxV = Math.max(maxV, 900);
+
+/* ---------- Rendering: z-buffert i en canvas ---------- */
+var canvas = document.getElementById('c'), ctx = canvas.getContext('2d', { willReadFrequently: false });
+var stage = document.getElementById('stage'), ov = document.getElementById('ov');
+var az = 42, el = 18, t = 1, hover = 0, pinned = 0, ghostOn = true;
+var cssW = 0, cssH = 0, Wb = 0, Hb = 0, zb, gb, cb, sb, zg, gg, cg, sg, img;
+var SX = new Float32Array(maxV), SY = new Float32Array(maxV), SZ = new Float32Array(maxV), SH = new Float32Array(maxV);
+var AZ0 = 42, EL0 = 18;
+
+function basis(a, e) {
+  a *= Math.PI / 180; e *= Math.PI / 180;
+  var ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+  return { r: [ca, sa, 0], u: [-se * sa, se * ca, ce], d: [sa * ce, -ca * ce, se] };
+}
+function alloc(w, h) {
+  Wb = w; Hb = h; canvas.width = w; canvas.height = h;
+  var n = w * h;
+  zb = new Float32Array(n); gb = new Uint16Array(n); cb = new Uint8Array(n); sb = new Uint8Array(n);
+  zg = new Float32Array(n); gg = new Uint16Array(n); cg = new Uint8Array(n); sg = new Uint8Array(n);
+  img = ctx.createImageData(w, h);
+}
+var fitCache = {};
+function fitFor(tt) {
+  var key = Math.round(tt * 100) + ':' + cssW + ':' + cssH;
+  if (fitCache[key]) return fitCache[key];
+  var B = basis(AZ0, EL0), r = B.r, u = B.u;
+  var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  insts.forEach(function (I) {
+    var ox = I.ex[0] * tt, oy = I.ex[1] * tt, oz = I.ex[2] * tt, p = I.p;
+    for (var i = 0; i < p.length; i += 3) {
+      var x = p[i] + ox, y = p[i + 1] + oy, z = p[i + 2] + oz;
+      if (x < mn[0]) mn[0] = x; if (x > mx[0]) mx[0] = x; if (y < mn[1]) mn[1] = y; if (y > mx[1]) mx[1] = y; if (z < mn[2]) mn[2] = z; if (z > mx[2]) mx[2] = z;
+      var sx = x * r[0] + y * r[1], sy = x * u[0] + y * u[1] + z * u[2];
+      if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
+    }
+  });
+  var padX = cssW < 480 ? 30 : 44, padY = 16;
+  var s = Math.min((cssW - 2 * padX) / (x1 - x0), (cssH - 2 * padY) / (y1 - y0));
+  var c = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
+  // Flytta mitten så att bilden centreras i standardvyn
+  var cx = c[0] * r[0] + c[1] * r[1], cy = c[0] * u[0] + c[1] * u[1] + c[2] * u[2];
+  var f = { s: s, c: c, dx: (x0 + x1) / 2 - cx, dy: (y0 + y1) / 2 - cy };
+  fitCache[key] = f;
+  return f;
+}
+var probe = document.createElement('canvas'); probe.width = probe.height = 1;
+var pctx = probe.getContext('2d', { willReadFrequently: true });
+function fgColor() {
+  pctx.clearRect(0, 0, 1, 1); pctx.fillStyle = '#000'; pctx.fillStyle = getComputedStyle(stage).color; pctx.fillRect(0, 0, 1, 1);
+  var d = pctx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]];
+}
+function isGhost(item, hl) { return !!ITEMS[item].shell && item !== hl && t < 0.35 && (ghostOn || hl > 0); }
+
+function raster(I, off, B, L, sc, ox, oy, ghost) {
+  var p = I.p, nn = I.n, tr = I.t, gs = I.g, cs = I.c, r = B.r, u = B.u, d = B.d;
+  var nv = p.length / 3, i, j;
+  for (i = 0, j = 0; i < nv; i++, j += 3) {
+    var x = p[j] + off[0], y = p[j + 1] + off[1], z = p[j + 2] + off[2];
+    SX[i] = ox + (x * r[0] + y * r[1]) * sc;
+    SY[i] = oy - (x * u[0] + y * u[1] + z * u[2]) * sc;
+    SZ[i] = x * d[0] + y * d[1] + z * d[2];
+    var nx = nn[j], ny = nn[j + 1], nz = nn[j + 2];
+    var nd = nx * d[0] + ny * d[1] + nz * d[2], nl = nx * L[0] + ny * L[1] + nz * L[2];
+    if (nd < 0) nl = -nl;
+    SH[i] = 110 + 145 * (nl > 0 ? nl : 0);
+  }
+  var Z = ghost ? zg : zb, G = ghost ? gg : gb, Cb = ghost ? cg : cb, Sb = ghost ? sg : sb, W = Wb, H = Hb;
+  for (var k = 0, q = 0; k < tr.length; k += 3, q++) {
+    var a = tr[k], b = tr[k + 1], c = tr[k + 2];
+    var ax = SX[a], ay = SY[a], bx = SX[b], by = SY[b], cx = SX[c], cy = SY[c];
+    var area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+    if (area > -1e-4 && area < 1e-4) continue;
+    var minx = Math.floor(Math.min(ax, bx, cx)), maxx = Math.ceil(Math.max(ax, bx, cx));
+    var miny = Math.floor(Math.min(ay, by, cy)), maxy = Math.ceil(Math.max(ay, by, cy));
+    if (minx < 0) minx = 0; if (miny < 0) miny = 0; if (maxx > W - 1) maxx = W - 1; if (maxy > H - 1) maxy = H - 1;
+    if (minx > maxx || miny > maxy) continue;
+    var inv = 1 / area, az_ = SZ[a], bz_ = SZ[b], cz_ = SZ[c], as = SH[a], bs = SH[b], cs_ = SH[c], g = gs[q], col = cs[q];
+    var d0 = (by - cy) * inv, d1 = (cy - ay) * inv;
+    for (var py = miny; py <= maxy; py++) {
+      var fy = py + 0.5, fx = minx + 0.5;
+      var w0 = ((bx - fx) * (cy - fy) - (cx - fx) * (by - fy)) * inv;
+      var w1 = ((cx - fx) * (ay - fy) - (ax - fx) * (cy - fy)) * inv;
+      var idx = py * W + minx;
+      for (var px = minx; px <= maxx; px++, idx++, w0 += d0, w1 += d1) {
+        var w2 = 1 - w0 - w1;
+        if (w0 < -1e-5 || w1 < -1e-5 || w2 < -1e-5) continue;
+        var zz = w0 * az_ + w1 * bz_ + w2 * cz_;
+        if (zz <= Z[idx]) continue;
+        if (ghost && zz <= zb[idx]) continue;
+        Z[idx] = zz; G[idx] = g; Cb[idx] = col; Sb[idx] = w0 * as + w1 * bs + w2 * cs_;
+      }
+    }
+  }
+}
+
+var lastProj = null;
+function render() {
+  if (!Wb) return;
+  var hl = pinned || hover, B = basis(az, el), f = fitFor(t), k = Wb / cssW, sc = f.s * k;
+  buildCable(t);
+  var r = B.r, u = B.u, d = B.d, B0 = basis(AZ0, EL0);
+  // mitten: delarnas mitt plus den förskjutning som centrerar standardvyn
+  var c = f.c, ccx = c[0] * r[0] + c[1] * r[1] + f.dx, ccy = c[0] * u[0] + c[1] * u[1] + c[2] * u[2] + f.dy;
+  var ox = Wb / 2 - ccx * sc, oy = Hb / 2 + ccy * sc;
+  var lv = [-0.5, 0.62, 0.6], ll = Math.hypot(lv[0], lv[1], lv[2]);
+  var L = [(lv[0] * r[0] + lv[1] * u[0] + lv[2] * d[0]) / ll, (lv[0] * r[1] + lv[1] * u[1] + lv[2] * d[1]) / ll, (lv[0] * r[2] + lv[1] * u[2] + lv[2] * d[2]) / ll];
+  zb.fill(-1e9); gb.fill(0); zg.fill(-1e9); gg.fill(0);
+  var pass, n = insts.length, i;
+  for (pass = 0; pass < 2; pass++) for (i = 0; i < n; i++) {
+    var I = insts[i], gh = isGhost(I.item, hl);
+    if ((pass === 1) !== gh) continue;
+    raster(I, [I.ex[0] * t, I.ex[1] * t, I.ex[2] * t], B, L, sc, ox, oy, gh);
+  }
+  composite(hl);
+  lastProj = { r: r, u: u, sc: f.s, ox: ox / k, oy: oy / k };
+  layoutLabels(hl);
+}
+function composite(hl) {
+  var W = Wb, H = Hb, D = img.data, fg = fgColor(), F0 = fg[0], F1 = fg[1], F2 = fg[2];
+  for (var y = 0, i = 0, o = 0; y < H; y++) for (var x = 0; x < W; x++, i++, o += 4) {
+    var g = gb[i], it = GI[g], R = 0, G = 0, Bc = 0, A = 0, pc, s;
+    if (g) { pc = PAL[cb[i]]; s = pc[3] ? 1 : sb[i] / 255; R = pc[0] * s; G = pc[1] * s; Bc = pc[2] * s; A = 255; }
+    var inner = x > 0 && x < W - 1 && y > 0 && y < H - 1;
+    if (inner) {
+      var gr = gb[i + 1], gd = gb[i + W], il = GI[gb[i - 1]], ir = GI[gr], iu = GI[gb[i - W]], id = GI[gd];
+      if (il !== it || ir !== it || iu !== it || id !== it) {
+        if (it === 0) { R = F0; G = F1; Bc = F2; A = 215; }
+        else if (il === 0 || ir === 0 || iu === 0 || id === 0) { R = R * 0.12 + F0 * 0.88; G = G * 0.12 + F1 * 0.88; Bc = Bc * 0.12 + F2 * 0.88; }
+        else { R *= 0.38; G *= 0.38; Bc *= 0.38; }
+      } else if (g && (gr !== g || gd !== g)) { R *= 0.72; G *= 0.72; Bc *= 0.72; }
+    }
+    var dimA = hl && it !== hl;
+    if (dimA) A *= 0.3;
+    var h = gg[i];
+    if (h) {
+      var ih = GI[h]; pc = PAL[cg[i]]; s = pc[3] ? 1 : sg[i] / 255;
+      var al = hl ? 0.14 : 0.3, edge = false;
+      if (inner && (GI[gg[i - 1]] !== ih || GI[gg[i + 1]] !== ih || GI[gg[i - W]] !== ih || GI[gg[i + W]] !== ih)) edge = true;
+      var r2 = edge ? F0 : pc[0] * s, g2 = edge ? F1 : pc[1] * s, b2 = edge ? F2 : pc[2] * s;
+      if (edge) al = hl ? 0.3 : 0.6;
+      if (A > 0) { R = R * (1 - al) + r2 * al; G = G * (1 - al) + g2 * al; Bc = Bc * (1 - al) + b2 * al; if (A < 255) A = Math.min(255, A + 255 * al); }
+      else { R = r2; G = g2; Bc = b2; A = 255 * al * 1.25; }
+    } else if (inner && A === 0 && (gg[i - 1] || gg[i + 1] || gg[i - W] || gg[i + W])) {
+      R = F0; G = F1; Bc = F2; A = hl ? 70 : 150;
+    }
+    D[o] = R; D[o + 1] = G; D[o + 2] = Bc; D[o + 3] = A;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* ---------- Nummer och hänvisningslinjer ---------- */
+var SVGNS = 'http://www.w3.org/2000/svg', labs = [];
+function mk(tag, attrs, parent) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+for (var li = 1; li < ITEMS.length; li++) (function (i) {
+  var g = mk('g', { 'class': 'lab' }, ov);
+  var line = mk('path', { 'class': 'lead-line' }, g), dot = mk('circle', { 'class': 'lead-dot', r: 2.2 }, g);
+  var b = mk('g', { 'class': 'badge' }, g); mk('circle', { r: 10.5 }, b);
+  var tx = mk('text', {}, b); tx.textContent = i;
+  b.addEventListener('pointerenter', function () { setHover(i); });
+  b.addEventListener('pointerleave', function () { setHover(0); });
+  b.addEventListener('click', function () { setPinned(pinned === i ? 0 : i); });
+  labs[i] = { g: g, line: line, dot: dot, b: b };
+})(li);
+
+function layoutLabels(hl) {
+  var P = lastProj, L = [], Rr = [], i;
+  var midPt = cablePts[5], cab = [midPt[0][0] + midPt[1][0] * t + 0, midPt[0][1] + midPt[1][1] * t, (midPt[0][2] + midPt[1][2] * t + cablePts[4][0][2] + cablePts[4][1][2] * t) / 2];
+  for (i = 1; i < ITEMS.length; i++) {
+    var a = anchors[i], x, y, z;
+    if (i === 23) { x = cab[0]; y = cab[1]; z = cab[2]; }
+    else { x = a.c[0] + a.ex[0] * t; y = a.c[1] + a.ex[1] * t; z = a.c[2] + a.ex[2] * t; }
+    var sx = P.ox + (x * P.r[0] + y * P.r[1]) * P.sc, sy = P.oy - (x * P.u[0] + y * P.u[1] + z * P.u[2]) * P.sc;
+    var o = { i: i, ax: sx, ay: sy, y: sy };
+    var off = sx - cssW / 2, left = Math.abs(off) < cssW * 0.1 ? (i % 2 === 1) : off < 0;
+    (left ? L : Rr).push(o);
+  }
+  // jämna ut kolumnerna så att ingen blir för lång
+  L.sort(function (a, b) { return b.ax - a.ax; }); Rr.sort(function (a, b) { return a.ax - b.ax; });
+  var maxPer = Math.floor((cssH - 24) / 23);
+  while (L.length > maxPer && Rr.length < maxPer) Rr.push(L.shift());
+  while (Rr.length > maxPer && L.length < maxPer) L.push(Rr.shift());
+  spread(L); spread(Rr);
+  place(L, 13, hl); place(Rr, cssW - 13, hl);
+}
+function spread(list) {
+  var gap = 23, lo = 13, hi = cssH - 13, i;
+  list.sort(function (a, b) { return a.y - b.y; });
+  for (i = 0; i < list.length; i++) { if (list[i].y < lo) list[i].y = lo; if (i && list[i].y - list[i - 1].y < gap) list[i].y = list[i - 1].y + gap; }
+  if (list.length && list[list.length - 1].y > hi) {
+    list[list.length - 1].y = hi;
+    for (i = list.length - 2; i >= 0; i--) if (list[i + 1].y - list[i].y < gap) list[i].y = list[i + 1].y - gap;
+  }
+}
+function place(list, bx, hl) {
+  list.forEach(function (o) {
+    var l = labs[o.i], ex = bx < cssW / 2 ? bx + 10.5 : bx - 10.5;
+    l.line.setAttribute('d', 'M' + ex.toFixed(1) + ' ' + o.y.toFixed(1) + ' L' + o.ax.toFixed(1) + ' ' + o.ay.toFixed(1));
+    l.dot.setAttribute('cx', o.ax.toFixed(1)); l.dot.setAttribute('cy', o.ay.toFixed(1));
+    l.b.setAttribute('transform', 'translate(' + bx + ' ' + o.y.toFixed(1) + ')');
+    l.g.setAttribute('class', 'lab' + (hl === o.i ? ' on' : hl ? ' dim' : ''));
+  });
+}
+
+/* ---------- Lista ---------- */
+var legend = document.getElementById('legend'), rows = [], cap = document.getElementById('cap');
+var counts = { print: 0, finns: 0, kop: 0 };
+for (var ri = 1; ri < ITEMS.length; ri++) (function (i) {
+  var it = ITEMS[i]; counts[it.st]++;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'row';
+  b.innerHTML = '<span class="nr"></span><span class="nm"></span><span class="st"><span class="dot d-' + it.st + '"></span></span><span class="nt"></span>';
+  b.children[0].textContent = i; b.children[1].textContent = it.n; b.children[2].appendChild(document.createTextNode(ST[it.st])); b.children[3].textContent = it.note;
+  b.addEventListener('pointerenter', function () { setHover(i); });
+  b.addEventListener('pointerleave', function () { setHover(0); });
+  b.addEventListener('focus', function () { setHover(i); });
+  b.addEventListener('blur', function () { setHover(0); });
+  b.addEventListener('click', function () { setPinned(pinned === i ? 0 : i); });
+  legend.appendChild(b); rows[i] = b;
+})(ri);
+document.getElementById('sum').innerHTML =
+  '<span><span class="dot d-print"></span>' + counts.print + ' delar printas</span>' +
+  '<span><span class="dot d-finns"></span>' + counts.finns + ' finns redan</span>' +
+  '<span><span class="dot d-kop"></span>' + counts.kop + ' kommer med beställningen</span>';
+
+function syncUi() {
+  var hl = pinned || hover;
+  for (var i = 1; i < ITEMS.length; i++) { rows[i].classList.toggle('on', hl === i); rows[i].setAttribute('aria-pressed', pinned === i ? 'true' : 'false'); }
+  if (hl) { var it = ITEMS[hl]; cap.innerHTML = ''; var b = document.createElement('b'); b.textContent = hl + '. ' + it.n; cap.appendChild(b); cap.appendChild(document.createTextNode(' · ' + ST[it.st] + ' · ' + it.note)); }
+  else cap.textContent = 'Dra i bilden för att vrida den. Peka på en del, ett nummer eller en rad för att lyfta fram den. Klicka för att låsa.';
+}
+function setHover(i) { if (hover === i) return; hover = i; syncUi(); schedule(); }
+function setPinned(i) { pinned = i; syncUi(); schedule(); }
+
+/* ---------- Styrning ---------- */
+var raf = 0;
+function schedule() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); }); }
+function resize(q) {
+  var w = Math.max(240, Math.round(stage.clientWidth)), h = Math.round(Math.min(900, Math.max(430, w * 1.22)));
+  cssW = w; cssH = h; canvas.style.height = h + 'px';
+  ov.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  var k = q || 2; alloc(w * k, h * k);
+}
+var slider = document.getElementById('t');
+slider.addEventListener('input', function () { t = slider.value / 100; schedule(); });
+document.getElementById('ghost').addEventListener('change', function (e) { ghostOn = e.target.checked; schedule(); });
+var vbtns = [].slice.call(document.querySelectorAll('.seg button'));
+function pressView(btn) { vbtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+vbtns.forEach(function (b) {
+  b.addEventListener('click', function () { var v = b.getAttribute('data-v').split(','); az = +v[0]; el = +v[1]; pressView(b); schedule(); });
+});
+var drag = null;
+canvas.addEventListener('pointerdown', function (e) {
+  drag = { x: e.clientX, y: e.clientY, az: az, el: el, moved: false, touch: e.pointerType === 'touch' };
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+});
+canvas.addEventListener('pointermove', function (e) {
+  if (drag) {
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!drag.moved) { drag.moved = true; stage.classList.add('drag'); pressView(null); if (Wb > cssW) { resize(1); } }
+    az = drag.az - dx * 0.5;
+    if (!drag.touch) el = Math.max(-8, Math.min(78, drag.el + dy * 0.35));
+    schedule();
+    return;
+  }
+  var rect = canvas.getBoundingClientRect(), k = Wb / rect.width;
+  var px = Math.floor((e.clientX - rect.left) * k), py = Math.floor((e.clientY - rect.top) * k);
+  if (px < 0 || py < 0 || px >= Wb || py >= Hb) return;
+  var i = py * Wb + px; setHover(GI[gb[i]] || GI[gg[i]] || 0);
+});
+function endDrag(e) {
+  if (!drag) return;
+  var moved = drag.moved; drag = null; stage.classList.remove('drag');
+  if (moved) { resize(2); schedule(); }
+  else if (e && e.type === 'pointerup') { setPinned(hover && pinned !== hover ? hover : 0); }
+}
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+canvas.addEventListener('pointerleave', function () { if (!drag) setHover(0); });
+
+var lastW = 0;
+function onResize() { var w = Math.round(stage.clientWidth); if (w === lastW || w < 10) return; lastW = w; resize(drag && drag.moved ? 1 : 2); render(); }
+if (window.ResizeObserver) new ResizeObserver(onResize).observe(stage); else window.addEventListener('resize', onResize);
+if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', schedule); }
+syncUi(); onResize();
+})();
+</script>
+</body>
+</html>
