@@ -56,3 +56,11 @@ Löste de tre sakerna samma dag, på papper (B19, B20, B21). Sprängskissen och 
 Dennis valde en fast strömkabel i stället för USB-C-uttaget (B22): en avklippt USB-A-kabel kläms direkt i S1 och S2. Beställningen är därmed fyra rader.
 
 Testbit v2 printad och provad (2026-12-03): servofacket lagom, servots egna skruvar passar i 1,7 mm, M2 går fritt först i 2,4 mm. Insatser och glas inte provade.
+
+Glasringen i testbit v2 provad (2026-12-03): glaset passar perfekt med 0,15 mm spel per sida.
+
+Foto av kortets baksida (2026-12-03): J9:s märkning stämmer med stiftlistan i `bom.md`, och högtalaren följde med. Två saker att kontrollera före CAD: högtalaren verkar ligga delvis där lutservot ska sitta (B20), och de tre M2-fästena ser ut att vara distanser på baksidan, så kortet skruvas bakifrån och inte på piggar i frontringen.
+
+Kortet mätt (2026-12-03): glas, synlig skärm, djup 12,3 och nedre hålen 23,54 stämmer med Waveshares ritning. Tredje M2-hålet sitter 35 mm från vart och ett av de nedre, cirka 33,0 mm upp. Bakom mitten, där lutservot hamnar, är högsta punkten 11 mm. Servot får då cirka 2,9 mm luft och axeln behöver inte flyttas.
+
+Djup från glasets framsida (2026-12-03): J9-stiftens spetsar 12,1 mm, M2-distansernas ovansida 10,9 mm.

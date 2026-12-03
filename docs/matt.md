@@ -32,16 +32,17 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 | Mått | Värde | Waveshare eller antagande | Kommentar |
 |---|---|---|---|
 | Vikt med glas (g) | | | Köksvåg eller brevvåg |
-| Glasets diameter | | 44,77 | |
-| Synlig skärm, diameter | | 36,96 | |
-| Djup från glasets framsida till högsta komponenten | | 12,3 | |
-| Djup bakom kortets mitt och nedre halva, en yta på cirka 24 × 32 mm | | högst 13 | Där lutservot hamnar (B20). Skjutmåttets djupsticka. Anteckna också var de högsta delarna sitter |
-| J9: var på kortet, och hur långt bakom glaset stiften når | | | En bygelkabel sticker ut cirka 10 mm till. Får inte hamna där servot sitter (B20) |
-| Avstånd mellan de två nedre M2-hålen | | 23,54 | |
-| Läge för tredje M2-hålet | | | Från de två nedre |
-| Var högtalarkontakt, mikrofon och antenn sitter | | | Från de två nedre hålen |
-| Stift 1 på J9: läge och märkning | | | Multimeter: 5 V mellan stift 1 och 3 med kortet på USB |
-| Följde en högtalare med? | | | Ja eller nej |
+| Glasets diameter | 44,77 | 44,77 | Stämmer med ritningen, 2026-12-03 |
+| Synlig skärm, diameter | 36,96 | 36,96 | Stämmer med ritningen, 2026-12-03 |
+| Djup från glasets framsida till högsta komponenten | 12,3 | 12,3 | Stämmer med ritningen, 2026-12-03 |
+| Djup bakom kortets mitt och nedre halva, en yta på cirka 24 × 32 mm | 11 | högst 13 | Högsta punkten, 2026-12-03. Lutservot får cirka 2,9 mm luft (B20 räknade med 1,65) |
+| J9: var på kortet, och hur långt bakom glaset stiften når | 12,1 till stiftens spetsar | | Från glasets framsida, 2026-12-03. Läge ur foto: höger sida sett bakifrån med USB-C nedåt. Med bygelkabel cirka 22 mm |
+| Avstånd mellan de två nedre M2-hålen | 23,54 | 23,54 | Stämmer med ritningen, 2026-12-03 |
+| Läge för tredje M2-hålet | 35 från vart och ett av de nedre | | 2026-12-03. Ger cirka 33,0 mm vinkelrätt från linjen mellan de nedre hålen |
+| Djup till M2-distansernas ovansida | 10,9 | | Från glasets framsida, 2026-12-03. Kortet skruvas bakifrån i distanserna |
+| Var högtalarkontakt, mikrofon och antenn sitter | | | Ur foto 2026-12-03, USB-C nedåt, sett bakifrån: högtalaren till vänster om mitten, antennen överst, mikrofonen nere till höger. Inte mätt |
+| Stift 1 på J9: läge och märkning | | | Märkt 5V, bredvid BAT (stift 2). Alla 20 märkningar stämmer med stiftlistan (foto 2026-12-03). Multimeter inte gjord |
+| Följde en högtalare med? | | | Ja, redan lödd till SPK på kortet (foto 2026-12-03) |
 
 ### Servot, det som saknas
 
@@ -80,5 +81,5 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 | M2 direkt i plast: 1,6, 1,7 eller 1,8 mm | 1,7 | M2-bult gängade bra i andra hålet. Gäller M2-bultar, inte servots egna skruvar |
 | M2 fritt hål: 2,2 eller 2,4 mm | 2,4 | Bara 2,4 går fritt |
 | Insatshål: 3,0, 3,2 eller 3,4 mm | Inte provat | Vilket håller insatsen rakt |
-| Glaset i ringen (spel 0,15 mm per sida) | Inte provat |  |
+| Glaset i ringen (spel 0,15 mm per sida) | Passar perfekt | Provat 2026-12-03, testbit v2 |
 
