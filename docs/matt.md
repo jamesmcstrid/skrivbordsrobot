@@ -59,6 +59,8 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 
 ### Stålvikten
 
+Ersatt av B25: plattjärn 30 × 6 mm köps, se Formen nedan. Raderna står kvar.
+
 | Mått | Värde | Kommentar |
 |---|---|---|
 | Vad det är (muttrar, brickor, plattjärn) | | |
@@ -69,8 +71,24 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 
 | Mått | Värde | Kommentar |
 |---|---|---|
-| Ytterdiameter | | Avgör hålet i sockelns bakvägg och klämman |
+| Ytterdiameter | | Avgör skåran i plattans sida och dragavlastningen (B27). Förut hålet i sockelns bakvägg |
 | Färg på plusledaren och minusledaren | | Mätt med multimeter, 5 V mellan dem. Lita inte på färgerna |
+
+### Formen (B23 till B29)
+
+Varför varje mått behövs står i [formgivning.md](formgivning.md), avsnittet Mått som väntar.
+
+| Mått | Värde | Kommentar |
+|---|---|---|
+| Plattjärnets verkliga bredd och tjocklek | | Nominellt 30 × 6. Avgör fickorna i plattan (B25) |
+| Tre stålbitar på 68 mm, vikt (g) | | Målet är cirka 290 |
+| Gummifötternas diameter och höjd | | Skisserna antar Ø 10 × 2,5 |
+| Kondensatorns diameter och längd | | Avgör om den ryms i kroppen (B26) |
+| Servokabelns bredd och tjocklek | | Avgör skåran i bygeln |
+| J9:s avstånd från kortets mitt | | Avgör om bygelkablarna går fria från lutservot (B20, B29) |
+| Hålbildens läge mot glasets mitt | | Var kortets tre fästen hamnar bakom lutservot (B29) |
+| Högtalarens mått och sladdlängd | | Avgör nackgallret och om högtalaren når dit (B29) |
+| Mikrofonens läge från kortets mitt | | Avgör mikrofonhålet (B29) |
 
 ### Testbiten
 

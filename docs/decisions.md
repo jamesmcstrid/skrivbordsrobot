@@ -28,16 +28,16 @@ Inget av de runda skärmkorten har pinnar över till en kamera. En kamera blir e
 
 Roboten heter Lo. Den ska vara en slank och lugn robot, inte ett gosedjur. Först prövades ett lodjur med öron och tassar, men det valdes bort.
 
-- **Silhuett C (ersatte A samma dag):** runt huvud med tjock ring runt skärmen, två sidopoddar, en krage med en halvring (gaffel) som bär huvudet via poddarna, knubbig sittande kropp med stubbiga armar och ben på fyrkantig sockel. Inspirerad av en 3D-printad robot som inte kan röra på huvudet. Lo ska kunna vrida och luta.
+- **Silhuett C (ersatte A samma dag):** runt huvud med tjock ring runt skärmen, två sidopoddar, en krage med en halvring (gaffel) som bär huvudet via poddarna, knubbig sittande kropp med stubbiga armar och ben på fyrkantig sockel. Inspirerad av en 3D-printad robot som inte kan röra på huvudet. Lo ska kunna vrida och luta. (Armar, ben och den tjocka ringen ersatta av B23. Sockeln ersatt av B25.)
 - **Bakhuvudet är rundat och djupt, inte platt.** Skärmen är plan fram, men skalet bakom bågar ut. Valt: rund, nästan ett halvt klot bakom skärmen. Det ger plats åt kablar, högtalare och servon, men flyttar tyngdpunkten bakåt.
 - **Rörelse, två servon:** vridservot sitter upprätt i kroppen och vrider kragen. Kragen bär en gaffel (halvring) runt huvudets undersida som slutar i sidopoddarna. Huvudet hänger mellan poddarna, och lutaxeln går genom dem. Lutservot ligger i bakhuvudet, och via en tryckt axel fäster det i gaffelns vänstra pod (se B9). Höger pod har ett lager. Kroppen rymmer bara ett servo, därför sitter det andra i huvudet. (Lutaxelns utförande ersatt av B11.)
 - **Lagerring** mellan kropp och krage bär huvudets vikt, så att vridservots axel slipper. Kabelbunten går genom gaffeln med en slack slinga. (Ersatt av B12: servoaxeln bär vikten, ringen tar sidotryck.)
 - Ritningar: [utseende-forhandsvisning.html](utseende-forhandsvisning.html), avsnittet Hopbyggnad.
 - **Huvudet är större än kroppen:** skivan är 1,6 gånger kroppens bredd (valt 2026-12-01 i skissen).
-- **Skalet:** grå PLA, matt, släta ytor. Armar och ben är formade i kroppen och rör sig inte. Rörliga armar tidigast i version 2. Inga öron, tassar eller svans.
-- **Delas per del:** ring, poddar, krage, kropp och sockel blir egna delar. Då kan färg läggas till senare utan att något ritas om.
+- **Skalet:** grå PLA, matt, släta ytor. Armar och ben är formade i kroppen och rör sig inte. Rörliga armar tidigast i version 2. Inga öron, tassar eller svans. (Ersatt av B23 och B24: slutfärg ur DR10, lagerlinjerna får synas, armar och ben utgår och öron är tillåtna igen. Matt står kvar.)
+- **Delas per del:** ring, poddar, krage, kropp och sockel blir egna delar. Då kan färg läggas till senare utan att något ritas om. (Färgen per del är vald i B24. Poddarna: B28.)
 - **Ansikte:** ovala ögon med ögonlock och en liten mun som alltid syns, på skärmen. Statusfärg ligger som en ring i kanten av skärmen, aldrig som enda signal.
-- **Byggs i tre lager:** skelett, skal, finish. Skelettet printas först så att mekaniken fungerar före formen.
+- **Byggs i tre lager:** skelett, skal, finish. Skelettet printas först så att mekaniken fungerar före formen. (Ändrat av B24: delarna printas i slutform och slutfärg från början.)
 - **Mått låses efter att kortet mätts** (leverans 3 dec).
 
 Förhandsvisning av ansikten och silhuett: [utseende-forhandsvisning.html](utseende-forhandsvisning.html).
@@ -49,10 +49,10 @@ Genomgång av ritningen i [utseende-forhandsvisning.html](utseende-forhandsvisni
 - **Avtagbara poddlock och M3-axelskruv utifrån (ersatt av B11):** en hel 3D-printad gaffel i PLA går inte att böja isär för att klämma in huvudet. Poddarna får avtagbara ytterlock (eller delbar gaffel). Sedan B9 skjuts en tryckt axel in utifrån i stället för att hornets centrumskruv dras genom podden. Höger podd får en vanlig M3-skruv som sätts in utifrån genom lager eller glidhål i stället för en fast tapp på huvudet.
 - **Vridservot vrids 90 grader i kroppen:** på MG90S sitter axeln förskjuten (ca 6 mm från ena änden, 17 mm från andra) plus kabelutgång på sidan. Långsidan går framåt-bakåt. Rättat i B9: med flänsar räcker inte den smala kroppen, den blir cirka 38 × 38 mm.
 - **Kabelväg bredvid axeln:** vridservots axel är massiv, så kabelbunten dras bredvid axeln genom en bågformad slits i kragen. I huvudet leds kabeln ut nära lutaxeln (vid höger podd) och längs gaffelarmen för minsta möjliga böjning. Bunten är en färdig servoförlängningskabel (5 V, GND och vridservots signal), som är mjuk och inte har långa plastkontakter mitt i leden. Lutservot sitter bredvid kortet i huvudet och kopplas direkt till J9 utan att passera någon led. (Lutservots ström ersatt av B13.)
-- **Pekskärm och balans (lagerringen ersatt av B12, vikten av B16):** lagerringen mellan krage och kropp får en styrkant (fläns) som tar upp sidobrytning när man trycker på skärmen. Sockeln görs högre (ca 14 till 16 mm) och förlängs något bakåt med extra vikt så roboten inte tippar bakåt. Huvudets lutaxel läggs nära tyngdpunkten (lutservot i bakhuvudet balanserar skärm och glas fram) för att minska surr och glapp från MG90S.
+- **Pekskärm och balans (lagerringen ersatt av B12, vikten av B16):** lagerringen mellan krage och kropp får en styrkant (fläns) som tar upp sidobrytning när man trycker på skärmen. Sockeln görs högre (ca 14 till 16 mm) och förlängs något bakåt med extra vikt så roboten inte tippar bakåt. Huvudets lutaxel läggs nära tyngdpunkten (lutservot i bakhuvudet balanserar skärm och glas fram) för att minska surr och glapp från MG90S. (Sockelns höjd ersatt av B25: 9 mm.)
 - **Servicelucka för flashning och 5 V-skydd (luckan ersatt av OTA i B9):** bakhuvudet får en liten lucka eller öppning för kortets egen USB-C och åtkomst till BOOT/RESET så firmware kan flashas utan att skruva isär huvudet. Koppla aldrig in datorns USB-C i huvudet samtidigt som väggadaptern matar 5 V i sockeln förrän schemat bekräftat skydd mot bakström (eller fysisk brytare/Schottky-diod sitter på plats). (Ersatt av B13: dator och vägg kopplas aldrig in samtidigt.)
-- **Wago 221-klämmor i sockeln:** den beställda 170-håls kopplingsplattan används bara på labbänken. I sockeln byts den mot Wago 221-klämmor tillsammans med elektrolytkondensatorn: lägre bygghöjd, lödfritt och stadigare kontakt för servoströmmen så ESP32:n inte startar om.
-- **Lödfritt (2026-12-02):** inget elektroniskt lödas. USB-C-uttaget har skruvplint (uttaget ersatt av B22: fast kabel). 5 V och GND fördelas i Wago 221-klämmor, där även kondensatorn och en eventuell diod kläms. Servokablar kapas, skalas och kläms i Wago. J9 nås med bygelkablar 1,27 till 2,54 mm, och servokontakterna trycks på hanänden. Wago 221 är gjord för ledare från cirka 0,2 mm², och servokablar är tunnare (cirka 26 AWG), så den skalade änden viks dubbelt innan den kläms. Lödkolven används bara för smältinsatserna.
+- **Wago 221-klämmor i sockeln:** den beställda 170-håls kopplingsplattan används bara på labbänken. I sockeln byts den mot Wago 221-klämmor tillsammans med elektrolytkondensatorn: lägre bygghöjd, lödfritt och stadigare kontakt för servoströmmen så ESP32:n inte startar om. (Ersatt av B26: lödda skarvar i kroppen.)
+- **Lödfritt (2026-12-02):** inget elektroniskt lödas. USB-C-uttaget har skruvplint (uttaget ersatt av B22: fast kabel). 5 V och GND fördelas i Wago 221-klämmor, där även kondensatorn och en eventuell diod kläms. Servokablar kapas, skalas och kläms i Wago. J9 nås med bygelkablar 1,27 till 2,54 mm, och servokontakterna trycks på hanänden. Wago 221 är gjord för ledare från cirka 0,2 mm², och servokablar är tunnare (cirka 26 AWG), så den skalade änden viks dubbelt innan den kläms. Lödkolven används bara för smältinsatserna. (Ersatt av B26: skarvarna löds.)
 - **Ljud och Wi-Fi i huvudet:** öppningar för mikrofon och högtalare placeras i huvudets skal där komponenterna sitter på 1.46-kortet, inte i de stillastående poddarna. Lämna några millimeter luft mellan lutservots metalldelar och kortets Wi-Fi-antenn, och pausa servorörelser i firmware under läget "Lyssnar".
 
 ## B9 Teknisk kontroll med riktiga mått (2026-12-02)
@@ -71,18 +71,18 @@ Källor: Waveshares måttritning för versionen med skyddsglas ([docs.waveshare.
 **Ändringar:**
 
 - **Lutservot sitter i mitten bakom kortet.** Ute vid sidoväggen kolliderar det med den runda bakdelen. Servot ligger med långsidan framåt-bakåt (ersatt av B20: långsidan nedåt), och axeln hamnar cirka 20 mm bakom glaset. En tryckt axel på cirka 15 mm går från hornet ut genom huvudets vägg till vänster podd och skruvas fast där. Hornet är enarmat och pekar bakåt, så att det går fritt från kortet. Det ger cirka 5 mm marginal mot bakskalet och behåller den runda formen. (Axelns utförande ersatt av B11.)
-- **Kroppen blir cirka 38 × 38 mm.** MG90S är 32,2 mm med flänsar, och axeln sitter cirka 6 mm från ena änden. Servot ligger med långsidan framåt-bakåt, och axeln hamnar 5,5 mm bakom kroppens mitt, rakt under huvudet. Det syns inte framifrån, och kroppen får en liten mage. Det rättar B8.
-- **Rumpan står på sockeln.** Kroppens undersida är plan och står direkt på sockelplattan, och benen ligger framför på plattan. Vikten går rakt ner i stället för genom benen som hävarmar. Kroppen printas då också på sin plana undersida.
-- **Tippning (kompletterad av B16 och B19):** ett tryck på skärmen sker cirka 9 cm upp. Utan vikt välter roboten redan under 1 N. Cirka 250 g stål i sockeln, sockeln minst 5 cm bakom vridaxeln och gummifötter ger ungefär 2 N. Vikterna är uppskattade.
+- **Kroppen blir cirka 38 × 38 mm.** MG90S är 32,2 mm med flänsar, och axeln sitter cirka 6 mm från ena änden. Servot ligger med långsidan framåt-bakåt, och axeln hamnar 5,5 mm bakom kroppens mitt, rakt under huvudet. Det syns inte framifrån, och kroppen får en liten mage. Det rättar B8. (Formen ersatt av B23: 38 × 43,5 mm med rak mage och rund rygg.)
+- **Rumpan står på sockeln.** Kroppens undersida är plan och står direkt på sockelplattan, och benen ligger framför på plattan. Vikten går rakt ner i stället för genom benen som hävarmar. Kroppen printas då också på sin plana undersida. (Benen utgår, B23.)
+- **Tippning (kompletterad av B16 och B19, måtten ersatta av B25):** ett tryck på skärmen sker cirka 9 cm upp. Utan vikt välter roboten redan under 1 N. Cirka 250 g stål i sockeln, sockeln minst 5 cm bakom vridaxeln och gummifötter ger ungefär 2 N. Vikterna är uppskattade.
 - **Gaffelns glapp:** huvudets nederkant sjunker cirka 1,5 mm vid 18 graders lutning. Halvringens insida ligger 4 mm från huvudet.
 - **Hållkraft:** ett hårt tryck i skärmkanten ger ungefär en femtedel av vad MG90S klarar.
 
 **Förenklingar för utskrift och montering:**
 
 - **Ingen servicelucka.** Första flashningen görs på bänken, sedan uppdateras roboten via Wi-Fi (OTA). Huvudet tas bara isär om något går fel. Det ersätter serviceluckan i B8.
-- **Inga stöd:** frontringen printas med framsidan ned, bakskalet med öppningen ned, gaffeln platt, kragen stående, kroppen i ett stycke stående (servot sänks ned ovanifrån), och sockeln upp och ned med lock under. Gaffel och krage blir två delar som skruvas ihop.
+- **Inga stöd:** frontringen printas med framsidan ned, bakskalet med öppningen ned, gaffeln platt, kragen stående, kroppen i ett stycke stående (servot sänks ned ovanifrån), och sockeln upp och ned med lock under. Gaffel och krage blir två delar som skruvas ihop. (Poddarna blir också egna delar, B28.)
 - **Få skruvtyper:** M2 överallt och en M3 på bärsidan. (Ersatt av B11: bara M2.)
-- **Kortet** skruvas i sina tre M2-hål på piggar i frontringen. Bakskalet hålls med tre M2.
+- **Kortet** skruvas i sina tre M2-hål på piggar i frontringen. Bakskalet hålls med tre M2. (Kortets fäste ersatt av B29: kortet skruvas bakifrån.)
 - **Huvudet har inget som sticker ut på sidorna.** Det sätts mellan gaffelarmarna, och den tryckta axeln och M3-skruven skjuts in utifrån. (M3-skruven ersatt av B11.)
 - **Wago och kondensator även i huvudet,** eftersom lutservot sitter där. (Ersatt av B13: Wago ja, kondensator nej.)
 - **Kabelrännor** i gaffeln och kragen ritas in från början.
@@ -106,7 +106,7 @@ Ersätter lutaxelns utförande i B7, B8 och B9. Lutservots plats i mitten av huv
 - **Axeln printas liggande,** så att lagren går längs axeln.
 - **Hålet i huvudets vägg är lagret.** Servot ger bara vridkraft.
 - **M2-skruv som tapp i höger podd.** Insatsen sitter i podden och skruvens spets går in i ett hål i huvudet. En skruv som sitter i huvudet vrids varje gång huvudet lutar och gängar ur sig. M3-skruven och lagret utgår, och alla skruvar är M2.
-- **Poddlocken utgår.** Hålen kan täckas med en plugg.
+- **Poddlocken utgår.** Hålen kan täckas med en plugg. (Pluggen är ett infällt lock, B28.)
 - **Reserv:** går axeln inte att få glappfri delas huvudets skal i lutaxelns plan.
 - Bekräftas när skelettet ritas och i etapp 4.
 
@@ -125,8 +125,8 @@ Ersätter strömvägen i B8 och B9. Schemat står i [granskning-v1.md](gransknin
 - **Dioden sitter i huvudet,** mellan huvudets 5 V och J9 stift 1. Då räcker tre ledare genom lederna, och lutservot får 5 V före dioden. (Ersatt av B21: dioden i sockeln, två kablar.)
 - **Dator och vägg kopplas aldrig in samtidigt.** USB-C-kontakten och J9 stift 1 sitter på samma ledning. Dioden hindrar datorn från att driva servona, men den hindrar inte väggen från att mata datorns port.
 - **J9 stift 2 är batteriledningen.** 5 V där kan skada kortet. Stift 1 bekräftas mot kortet innan något kopplas.
-- **En kondensator, i sockeln.** Den i huvudet utgår. Kabeln upp tappar under 0,1 V.
-- **Fem Wago 221:** två 5-poliga i sockeln, två 3-poliga och en 2-polig i huvudet. (Ersatt av B21: fyra klämmor, en i huvudet.)
+- **En kondensator, i sockeln.** Den i huvudet utgår. Kabeln upp tappar under 0,1 V. (Platsen ersatt av B26: i kroppen.)
+- **Fem Wago 221:** två 5-poliga i sockeln, två 3-poliga och en 2-polig i huvudet. (Ersatt av B21: fyra klämmor, en i huvudet.) (Klämmorna ersatta av B26.)
 - **Förlängningskabelns orange ledare klipps inte.** Vridservot sätts i kabelns hanände i sockeln, och båda servona behåller sina kontakter. De går att byta utan att klippa. (Gäller kabel A i B21.)
 - **Pinnar:** vridservot på GPIO12 (J9 stift 18), lutservot på GPIO13 (J9 stift 20).
 - **Diod med ben:** 1N5819 eller 1N5822. SS34 är ytmonterad och går inte att klämma.
@@ -136,7 +136,7 @@ Ersätter strömvägen i B8 och B9. Schemat står i [granskning-v1.md](gransknin
 ## B14 Tyst i vila (2026-12-03)
 
 - **Servona släpps när Lo står still:** ingen puls, inget surr, ingen värme. Gäller om bänkprovet i etapp 1 visar att kugghjulens friktion håller huvudet.
-- **Huvudet balanseras med delarnas placering,** inte med motvikter. Wago-klämmorna läggs lågt och bakom lutaxeln. Mer vikt i huvudet gör tippningen värre. (Ändrat av B20 och B21: bara en liten klämma finns kvar i huvudet. Kontakter och kabelöverskott läggs bakom axeln.)
+- **Huvudet balanseras med delarnas placering,** inte med motvikter. Wago-klämmorna läggs lågt och bakom lutaxeln. Mer vikt i huvudet gör tippningen värre. (Ändrat av B20 och B21: bara en liten klämma finns kvar i huvudet. Kontakter och kabelöverskott läggs bakom axeln.) (B26: klämman är en lödd skarv. B29: högtalaren läggs också bakom axeln.)
 - **Innan pulsen kommer tillbaka** läses huvudets lutning från rörelsesensorn, så att första pulsen hamnar där huvudet står.
 - **Vid beröring** kopplas servona in och håller emot.
 - Misslyckas bänkprovet hålls servona i stället.
@@ -150,15 +150,15 @@ Sensorn (QMI8658C) sitter på kortet i huvudet. Den används för knuff, lyft, v
 Kompletterar tippningen i B9.
 
 - **Lo reagerar på lätt beröring,** när fingret landar. Inga knappar på skärmen som inbjuder till hårda tryck.
-- **Stålet läggs i sockelns främre halva,** under benen, och plattan går cirka 6 cm bakom vridaxeln. Roboten tippar runt bakkanten, så vikten gör mest nytta långt fram. Uppskattat tål den då cirka 3 N i stället för 2 N, med samma 250 g. (Sockelns mått och viktfacket: B19.)
+- **Stålet läggs i sockelns främre halva,** under benen, och plattan går cirka 6 cm bakom vridaxeln. Roboten tippar runt bakkanten, så vikten gör mest nytta långt fram. Uppskattat tål den då cirka 3 N i stället för 2 N, med samma 250 g. (Sockelns mått och viktfacket: B19.) (Ersatt av B25: tre stålbitar i en tunn platta som går 64 mm bakom vridaxeln.)
 - Provas med snöre och muttrar i etapp 4. Målet är minst 250 g.
 
 ## B17 Lo v1 och bygget i sex etapper (2026-12-03)
 
 - **v1 har ingen röst, kamera eller rörliga armar.** Skalet får öppningar för mikrofon och högtalare.
 - **Färdig** betyder checklistan i [fardig-v1.md](fardig-v1.md).
-- **Sex etapper:** kortet och testbiten, ansiktet, ström och servon på bordet, skelett som vrider, lutningen in, skal och en arbetsdag.
-- **Lutningen kopplas in i etapp 5.** Lutservot sitter på plats från etapp 4 men är låst med en M2-skruv genom gaffeln (transportlås) och inte inkopplat. Inget byggs om när det kopplas in.
+- **Sex etapper:** kortet och testbiten, ansiktet, ström och servon på bordet, skelett som vrider, lutningen in, skal och en arbetsdag. (B24: delarna printas i slutform och slutfärg redan i etapp 4.)
+- **Lutningen kopplas in i etapp 5.** Lutservot sitter på plats från etapp 4 men är låst med en M2-skruv genom gaffeln (transportlås) och inte inkopplat. Inget byggs om när det kopplas in. (Låsets knopp: B23.)
 
 ## B18 Firmwarens struktur (2026-12-03)
 
@@ -170,7 +170,9 @@ Planen står i [granskning-v1.md](granskning-v1.md), del 5. Dennis sa ja till de
 - Vakthund, räknare för omstarter, säkert läge utan servon, stopp vid vält.
 - OTA med väg tillbaka till den förra versionen.
 
-## B19 Sockeln: 76 × 104 × 16 mm med viktfack (2026-12-03)
+## B19 Sockeln: 76 × 104 × 16 mm med viktfack (2026-12-03, ersatt av B25 och B26)
+
+Ersatt samma dag: mått, vikt och tippgräns av B25, kopplingsfacket av B26. Texten står kvar som den skrevs.
 
 Kompletterar B16 och bestämmer sockelns yta, som inte stod någonstans. Underlag: tillägget i [granskning-v1.md](granskning-v1.md).
 
@@ -191,19 +193,19 @@ Ersätter servots riktning i B9. Platsen i mitten bakom kortet och axeln 20 mm b
 - **Servots framsida hamnar 13,95 mm bakom glaset.** Kortet är 12,3 mm djupt, så det blir 1,65 mm luft över hela ytan. Med långsidan bakåt stack den främre flänsen in till 9,0 mm.
 - **Ingen fläns kapas och huvudet växer inte.** Huvudet är ett klot runt lutaxeln, så servot går lika fritt mot skalet nedåt som bakåt: cirka 3 mm vid husets hörn.
 - **Nedåt och inte uppåt,** eftersom motorn då hamnar längst från antennen i kortets överkant, och servots tyngd hamnar under axeln.
-- **Bakhuvudet blir fritt** bakom servot. Där läggs kontakterna och kabelöverskottet.
+- **Bakhuvudet blir fritt** bakom servot. Där läggs kontakterna och kabelöverskottet. (B29: även högtalaren.)
 - **Balansen blir något sämre:** servot ligger inte längre bakom axeln. Uppskattat cirka 240 gram-millimeter framåt i stället för 175. Bänkprovet i etapp 1 ska därför visa minst 90 g i hornets yttersta hål i stället för 60 g (B14).
 - **Räcker inte 1,65 mm** flyttas axeln bakåt. Varje millimeter gör huvudet cirka 1,3 mm större i diameter.
-- Bekräftas i etapp 1: kortets djup där servot hamnar, var J9 och högtalarkontakten sitter, och var kabeln lämnar servot.
+- Bekräftas i etapp 1: kortets djup där servot hamnar, var J9 och högtalarkontakten sitter, och var kabeln lämnar servot. (Mätt 2026-12-03: högsta punkten bakom mitten är 11 mm, så luften blir cirka 2,9 mm. J9 och högtalaren: se B29.)
 
 ## B21 Två kablar genom lederna, en klämma i huvudet (2026-12-03)
 
 Ersätter delar av B13: diodens plats, antalet ledare genom lederna och klämmorna i huvudet. Regeln om dator och vägg, varningen för J9 stift 2, kondensatorn, pinnarna och diodtypen i B13 gäller som förut. Nytt schema står i tillägget i [granskning-v1.md](granskning-v1.md).
 
 - **Två servoförlängningskablar går genom lederna.** Kabel A matar kortet: 5 V efter dioden, GND och vridservots signal. Kabel B matar lutservot: rå 5 V och GND.
-- **Dioden flyttas till sockeln,** mellan S1 och en 2-polig klämma (S3) som matar kabel A. Den skyddar på samma sätt som förut: med bara datorn inkopplad är båda servona strömlösa.
-- **Huvudet har en enda klämma,** en 2-polig för lutservots signal. Tre klämmor (B13) gick inte in med plats för ledarna. Lutservot sitter i en riktig kontakt i kabel B.
-- **Sockeln har tre klämmor:** två 5-poliga (S1 och S2, alla poler används) och en 2-polig (S3). Totalt fyra i stället för fem.
+- **Dioden flyttas till sockeln,** mellan S1 och en 2-polig klämma (S3) som matar kabel A. Den skyddar på samma sätt som förut: med bara datorn inkopplad är båda servona strömlösa. (Platsen ersatt av B26: i kroppen, lödd.)
+- **Huvudet har en enda klämma,** en 2-polig för lutservots signal. Tre klämmor (B13) gick inte in med plats för ledarna. Lutservot sitter i en riktig kontakt i kabel B. (Klämman ersatt av B26: lödd skarv.)
+- **Sockeln har tre klämmor:** två 5-poliga (S1 och S2, alla poler används) och en 2-polig (S3). Totalt fyra i stället för fem. (Ersatt av B26: tre lödda skarvar i kroppen.)
 - **Lutservots ström delar inte längre kabel med kortet.** Kortets matning sjunker mindre när lutservot startar.
 - **Kostnaden:** fem ledare i stället för tre genom lederna. Kablarna ligger platt mot varandra i samma slits (8 × 3,5 mm räcker). Styvheten provas i etapp 4 och 5.
 - **Reserv om två kablar blir för styvt:** en kabel som i B13, lutservots GND till J9 stift 4, och en 3-polig och en 2-polig klämma i huvudet.
@@ -213,24 +215,122 @@ Ersätter delar av B13: diodens plats, antalet ledare genom lederna och klämmor
 
 Dennis valde det 2026-12-03. Ersätter USB-C-uttaget med skruvplint i B8 och B19.
 
-- **En avklippt USB-A-kabel går in bak i sockeln** och kläms direkt i S1 (5 V) och S2 (GND). Uttaget köps inte.
+- **En avklippt USB-A-kabel går in bak i sockeln** och kläms direkt i S1 (5 V) och S2 (GND). Uttaget köps inte. (Ersatt av B26 och B27: kabeln går in på Los högra sida och löds.)
 - **Laddaren måste ha USB-A-port.** En avklippt USB-C-kabel i en USB-C-laddare ger ingen ström, eftersom laddaren väntar på ett motstånd som satt på uttaget.
 - **Polariteten mäts med multimeter innan något kläms:** 5 V mellan ledarna, och den som är plus går till S1. Röd och svart är vanligt men inte garanterat. Felvänd matning kan förstöra servon, kort och kondensator.
 - **Dataledarna och skärmflätan används inte.** De klipps olika långa och tejpas, så att de inte kan nå varandra eller klämmorna.
-- **Dragavlastning:** en tryckt klämma med M2-skruv innanför bakväggen. Ett ryck i kabeln ska inte nå Wago-klämmorna.
+- **Dragavlastning:** en tryckt klämma med M2-skruv innanför bakväggen. Ett ryck i kabeln ska inte nå Wago-klämmorna. (Ersatt av B27.)
 - **Kabeln är högst 1 m och tjock,** som förut.
-- **Byte:** locket av, klämman loss, ny kabel i S1 och S2.
+- **Byte:** locket av, klämman loss, ny kabel i S1 och S2. (Ersatt av B26: bytet kräver lödkolv.)
 - Det ger färre delar och en kontakt mindre som kan glappa. Kabeln sitter i gengäld alltid fast i roboten.
-- Beställningen blir fyra rader.
+- Beställningen blir fyra rader. (Ändrat av B24 till B26, se [bom.md](bom.md).)
+
+## B23 Formen: riktning A, Bygel (2026-12-03)
+
+Dennis valde riktningen 2026-12-03, bland tre. Ersätter silhuettens detaljer och skalets utförande i B7. Skisser: [formskisser.html](formskisser.html). Varje del beskrivs i [formgivning.md](formgivning.md).
+
+- **Idén:** ett ljust klot i en mörk bygel. Det som rör sig är mörkt, det som bärs och det som står still är ljust. Kanterna är fasade, eftersom skrivaren gör en fas ren och en rundning till trappsteg.
+- **Armar och ben utgår.** Bygeln är det som håller huvudet. Kroppen blir 38 mm bred, 43,5 mm djup och 28 mm hög, med rak mage och rund rygg kring vridaxeln.
+- **Huvudet är ett klot,** Ø 62 mm, runt lutaxeln. Fram sitter en plan ring, Ø 50 och 3,5 mm bred, med en läpp på 0,8 mm över glasets kant. Öppningen är Ø 43, så 3 mm av glasets svarta kant syns som kanten på en urtavla.
+- **Bygeln är ett plant band,** 6 × 12 mm, och poddarna är runda nav (B28).
+- **Öron är tillåtna igen** (Dennis 2026-12-03). De förbjöds för att Lo inte skulle bli ett lodjur. Poddarna förblir ändå runda nav.
+- **Skruvarna visas:** tre M2 i en triangel på bakhuvudet. Framifrån syns ingen.
+- **Baksidan har ett nackgaller,** Ø 22 med 19 hål, där utskriften annars blir som grövst.
+- **Signalfärgen** sitter bara på transportlåsets knopp (B17), Ø 5 mm.
+- **Lagerlinjerna får synas** och ska följa formen. "Släta ytor" i B7 gäller inte längre. Inget efterarbete krävs.
+- **Inget namn syns** på Lo.
+- **Höjd 125,5 mm,** bredd cirka 90 mm över poddarna.
+- **Valt bort:** riktning B (Sten) och C (Visir), glas i liv, mörk palett, höga poddar och riktiga öron. Skälen står i [formgivning.md](formgivning.md), avsnittet Prövat och valt bort.
+- Inget är ritat i build123d eller printat.
+
+## B24 Färg: DR10 i slutfärg från början (2026-12-03)
+
+Ersätter "grå PLA" i B7. Matt PLA står kvar.
+
+- **Ingen grå prototyp.** Mellangrått valdes för att det fanns hemma och för att en prototyp skulle byggas först. Dennis går direkt på färdig produkt.
+- **Palett DR10,** samma som statusringen på skärmen och väggpanelen.
+- **Ljus grågrön `#D3D8D2`:** frontring, bakskal, kropp, platta och lock. Ljust visar damm och fingrar minst.
+- **Brun `#5B4A3B`:** krage, bygel, poddar, poddlock, hålig axel och nackgaller. Det bruna är det som rör sig.
+- **Röd `#E6423A`:** bara transportlåsets knopp.
+- **Filament:** två spolar matt PLA och en rest rött. Kandidaterna står i [formgivning.md](formgivning.md). Tonerna jämförs mot färgprov innan köp. Är brunt för varmt mot det svarta glaset är svart reserven.
+- **Följd för bygget:** delarna i etapp 4 och 5 printas i slutform och slutfärg. En del som ritas om printas om i samma färg. Etapp 4 till 6 i granskningen bygger på skelett först och skal sist, och skrivs om när delarna ritas.
+
+## B25 Plattan: 76 × 120 × 9 mm med plattjärn (2026-12-03)
+
+Ersätter sockelns mått, viktfacket och tippgränsen i B19 och stålets placering i B16. Kravet på 250 g i snöret står kvar.
+
+- **Yttermått 76 × 120 × 9 mm,** hörnradie 8 mm. Framkanten ligger 56 mm framför vridaxeln och bakkanten 64 mm bakom. Lo sitter 4 mm framför plattans mitt.
+- **Tunn i stället för hög.** Sockeln i B19 var den del som mest liknade en låda. Massivt stål gör att 9 mm räcker: 1,4 mm ovansida, 6 mm stål, 0,2 mm spel och 1,4 mm lock.
+- **Vikten är tre bitar plattjärn 30 × 6 mm, 68 mm långa,** tvärs över plattan. Det blir cirka 290 g. Måttet finns som stång på 1 m i byggvaruhus. Stålet som finns hemma används inte.
+- **Två springor mellan bitarna:** 5 mm fram för skruvarna som håller kroppen, och 18 mm under och bakom kroppens rygg för strömkabeln (B27).
+- **Fötterna sitter 3 mm innanför kanten.** Lo tippar runt fötterna, inte runt plattans kant.
+- **Uppskattad tippgräns,** med snöret i skärmhöjd (9,5 cm över bordet) som tipprovet görs: cirka 2,7 N bakåt, 2,5 N med huvudet vridet 40°, 2,5 N framåt och 1,6 N rakt åt sidan. Kravet är 2,45 N bakåt. Räknat med kortets vägda 14 g.
+- **Sockeln i B19 ger cirka 2,7 N** räknat på samma sätt. B16 och B19 räknade med trycket 9 cm upp och runt sockelns kant, och fick därför 3,2 N.
+- **Med vridet huvud finns ingen marginal.** Där är det plattans bredd som begränsar, inte längden.
+- **Lo i mitten på 76 × 112 mm** valdes först. Den ger cirka 2,4 N, under kravet, så Dennis valde 8 mm till bakåt. Valet gjordes innan kortet var vägt, på siffror som var 0,1 N högre.
+- **Reserv om tipprovet inte håller:** en längre platta med samma stålbitar. Varje millimeter bakåt ger cirka 0,05 N. Mot vridet huvud hjälper en bredare platta.
+- **Locket** är hela undersidan, indraget 1,5 mm och skruvat med M2. Plattan ser då ut att sväva 2 mm över bordet.
+- Stålets verkliga mått mäts innan fickorna ritas. Tippgränsen provas i etapp 4.
+
+## B26 Lödda skarvar i kroppen, inga Wago-klämmor (2026-12-03)
+
+Dennis valde det 2026-12-03. Ersätter det lödfria i B8, klämmorna i B13 och B21 och kopplingsfacket i B19. Kopplingsschemat i tillägget i [granskning-v1.md](granskning-v1.md) gäller som förut: S1, S2, S3 och H1 är samma knutpunkter, men lödda.
+
+- **Skarvarna löds och täcks med krympslang.** Wago-klämmorna köps inte. Det är klämmorna som krävde ett kopplingsfack, och utan dem kan plattan vara tunn (B25).
+- **Skarvar, diod och kondensator ligger i kroppen,** i facken bredvid och bakom vridservot. Det är inte ritat.
+- **Reserv om kroppen blir för trång:** skarvarna, dioden och vridservots kontakt läggs i plattans bakre springa, som är 18 mm bred och 6 mm hög. Kondensatorn måste stå i kroppen.
+- **Servonas egna kablar klipps inte.** Skarvarna görs på förlängningskablarna, strömkabeln och bygelkabeln. Båda servona sitter kvar i sina kontakter och går att byta som förut.
+- **H1 i huvudet** blir också en lödd skarv, mellan kabel B:s orange ledare och bygelkabeln från J9 stift 20.
+- **Polariteten mäts innan något löds** (B22).
+- **Förslag:** kopplingen provas på kopplingsplattan i etapp 3, och lödningen görs när kablarnas längder är kända.
+- **Det kostar:** en lödd skarv går inte att öppna. Strömkabeln byts med lödkolv.
+- **Inköp:** krympslang, och lödtenn om det saknas. Lödkolven finns.
+
+## B27 Strömkabeln går ut på Los högra sida (2026-12-03)
+
+Dennis ville ha kabeln på sidan och lät mig välja sida. Ersätter "bak i sockeln" och dragavlastningen i B22. Kabeltyp, laddare och polaritetsmätning i B22 gäller som förut.
+
+- **Kabeln lämnar plattans högra sida,** sett från Lo, 20 mm bakom vridaxeln. Mitt bak på en sittande figur ser kabeln ut som en svans.
+- **Höger sida** är samma sida som servokablarnas slinga vid bygeln. Alla kablar hamnar på en sida, och baksidan blir ren.
+- **Kabeln ligger i plattans bakre springa** och går upp i kroppen genom ett hål i plattans ovansida.
+- **Skåran i sidan är öppen nedåt** och stängs av locket, så att inget träs genom ett hål.
+- **Dragavlastning:** kabeln kläms i en S-kurva mellan tappar, eller mellan ribbor som locket trycker ihop. Vilket avgörs när kabelns diameter är mätt. Ett ryck ska inte nå skarvarna.
+- Vänds lutservot efter mätningen av J9 (B29) byter också strömkabeln sida.
+
+## B28 Poddarna är egna delar (2026-12-03)
+
+Dennis sa ja 2026-12-03. Kompletterar B9 och B11. Lutaxelns funktion i B11 står kvar.
+
+- **Två runda nav, Ø 20 × 10 mm,** som skruvas på bygelns ändar. Runda nav går inte att printa i ett stycke med en liggande bygel utan stöd.
+- **Poddarna printas stående,** med utsidan mot bädden.
+- **Ett infällt lock, Ø 13 mm,** på varje podd är pluggen i B11. Bakom det sitter centrumskruven på vänster sida och tappen på höger.
+- **Fogen mot bygeln** ska ta lutservots vridkraft med formen: bygelns ände går in i ett spår i podden, och en M2 håller ihop. Den ritas i skelettet.
+- **Det kostar** två delar och två M2 till.
+- Formen är lika på båda sidor, så poddarna kan byta roll om lutservot vänds (B29).
+
+## B29 Huvudets skal efter mätningen av kortet (2026-12-03)
+
+Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
+
+- **Kortet skruvas bakifrån i sina tre distanser,** 10,9 mm bakom glasets framsida. Det som kortet skruvas i ritas i skelettet. Mellan distanserna och lutservots framsida finns cirka 3 mm.
+- **Frontringen är en täckring** och bär inte kortet. Den är 8,8 mm djup. Skarven mot bakskalet ligger 8 mm bakom glasets framsida och 12 mm framför lutaxeln.
+- **Glasets ficka** har 0,15 mm spel per sida, som i testbiten.
+- **Bakskalet hålls med tre M2** på en cirkel Ø 47 mm (B9). Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm.
+- **Mikrofonhålet,** Ø 2 mm, sitter på klotets undersida på Los högra sida, där mikrofonen sitter på kortet. Ringen får ingen öppning. Hör Lo dåligt flyttas hålet fram mot skarven.
+- **Förslag: högtalaren flyttas till nackgallret,** bakom lutaxeln. Där den ligger nu är den i vägen för lutservot, och bakom axeln hjälper den balansen (B14). Det förutsätter att sladden räcker.
+- **Antennen sitter överst på kortet.** Skruvar och annat stål hålls borta från den.
+- **J9 sitter på samma sida som lutservots kropp.** Med bygelkablar når J9 cirka 22 mm bakom glaset, och servot ligger mellan 14 och 26 mm. Krockar de vänds servot, och då byter poddar och kablar sida. Avgörs i skelettet (B20).
+- **Kortet väger 14 g med glas,** mot antagna 25 g i B20. Huvudet blir mindre framtungt: cirka 80 gram-millimeter i stället för 240. Frontringen lägger cirka 20 till.
+- **Inte mätt:** J9:s avstånd från kortets mitt, hålbildens läge mot glasets mitt, högtalarens mått och sladdlängd, och mikrofonens exakta läge.
 
 ## Öppna beslut
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13).
 - Mät servona med skjutmått: kropp, flänsar, var axeln sitter och hornen (2 dec).
-- Kontrollera om högtalaren följer med i paketet och mät exakt placering av mikrofon, högtalare och Wi-Fi-antenn på kortet.
+- Kontrollera om högtalaren följer med i paketet och mät exakt placering av mikrofon, högtalare och Wi-Fi-antenn på kortet. (Högtalaren följde med. Lägena är lästa ur foto och inte mätta, se B29.)
 - Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen.
 - Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln.
-- Lås kroppens mått (cirka 38 × 38 mm) och poddarnas storlek (för den håliga axeln och M2-tappen, B11) när servon och kort är uppmätta.
+- Lås kroppens mått (cirka 38 × 38 mm) och poddarnas storlek (för den håliga axeln och M2-tappen, B11) när servon och kort är uppmätta. (Formen: B23 och B28.)
 - Prova testbiten (`hardware/skal/testbit_v2.stl`): servofack, M2-hål, insatshål och glasets fördjupning. Välj håldiametrar efter resultatet.
 - Servoskruvarna får gå direkt i plasten: hålen sitter 27,0 mm isär och en insats får inte plats mellan hålet och facket (mindre än 0,5 mm vägg). Bekräftat 2026-12-03: servots medföljande spetsiga skruvar passar perfekt i 1,7 mm.
 - Kabelskåran i testbit v1 överlappade höger servoskruvhål och är borttagen i v2. Ny skåra ritas när kabeluttaget är mätt.
@@ -238,12 +338,25 @@ Dennis valde det 2026-12-03. Ersätter USB-C-uttaget med skruvplint i B8 och B19
 - Bänkprov: vad håller hornet utan puls? Avgör om servona släpps i vila (B14).
 - Mät servots centrumskruv och hornets hål. Avgör hålet i den håliga axeln (B11).
 - Kontrollera i CAD att lutningen kan gå till +25° (B10).
-- Väg stålet som finns hemma och se hur mycket som ryms i viktfacket, 70 × 55 mm och högst 11 mm högt. Under cirka 180 g köps plattjärn (B19).
+- Väg stålet som finns hemma och se hur mycket som ryms i viktfacket, 70 × 55 mm och högst 11 mm högt. Under cirka 180 g köps plattjärn (B19). (Utgår, B25: plattjärn köps.)
 - Mät kortets baksida där lutservot hamnar, och var J9, högtalarkontakten och antennen sitter. Avgör om 1,65 mm luft räcker (B20).
 - Mät var kabeln lämnar servohuset. Avgör kabelskåran och hur servot fästs med långsidan nedåt (B20). Mätt 2026-12-03: kortsidan närmast axeln, 2 mm över botten. Skåran och infästningen ritas härnäst.
 - Prova i etapp 3 att kopplingen i B21 håller, och i etapp 4 och 5 att två kablar genom lederna är mjuka nog. Annars gäller reserven i B21.
-- Bekräfta sockelns mått när Wago-klämmorna är mätta (B19).
-- Mät strömkabelns ytterdiameter och polaritet. Avgör hålet i bakväggen och klämman (B22).
+- Bekräfta sockelns mått när Wago-klämmorna är mätta (B19). (Utgår, B25 och B26.)
+- Mät strömkabelns ytterdiameter och polaritet. Avgör hålet i bakväggen och klämman (B22). (Ändrat av B27: avgör skåran i plattans sida och dragavlastningen.)
+- Köp plattjärn 30 × 6 mm, 1 m. Mät stångens verkliga bredd och tjocklek innan fickorna i plattan ritas (B25).
+- Mät gummifötterna. Avgör försänkningarna och skuggfogen under plattan (B25).
+- Rita in skarvar, diod, kondensator och vridservots kabel i kroppen. Mät kondensatorn. Ryms de inte gäller reserven i B26.
+- Rita fogen mellan podd och bygel så att formen tar lutservots vridkraft (B28).
+- Mät J9:s avstånd från kortets mitt och hålbildens läge mot glasets mitt. Avgör om bygelkablarna går fria från lutservot och var kortets bärare får plats (B20, B29).
+- Mät högtalaren och dess sladd. Avgör nackgallrets diameter och om högtalaren når dit (B29).
+- Prova mikrofonhålet när kortet sitter i skalet, med ett testprogram som visar ljudnivån (B29). Mikrofonen används inte i v1, men hålet är lättast att flytta före sista utskriften.
+- Välj filament mot färgprov: ljus grågrön och brun (B24).
+- Prova presspassningen för poddlock och nackgaller i en testbit, tillsammans med insatshålen (B23, B28).
+- Kontrollera om M2-satsens skruvar är svarta eller blanka. Avgör hur mycket de tre skruvarna bak syns (B23).
+- Bestäm var transportlåsets hål i huvudet sitter (B17, B23).
+- Skriv om etapp 4 till 6 i granskningen: delarna printas i slutform och slutfärg från början (B24).
+- Uppdatera sprängskissen efter B23 till B29. Den visar fortfarande sockeln i B19 och Wago-klämmorna.
 
 ## Förslag
 

@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formskisser: Lo v1</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; }
+.wrap {
+  --fg: var(--foreground, CanvasText);
+  --mu: var(--muted-foreground, GrayText);
+  --bd: var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  --pr: var(--primary, #2563eb);
+  --sf: var(--secondary, color-mix(in srgb, CanvasText 8%, transparent));
+  --rad: var(--radius, 8px);
+  color: var(--fg);
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+}
+body.standalone .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+.only-standalone { display: none; }
+body.standalone .only-standalone { display: block; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 36px 0 6px; }
+h3 { font-size: 14px; margin: 18px 0 4px; }
+p { margin: 0 0 10px; max-width: 74ch; }
+ul { margin: 0 0 10px; padding-left: 20px; max-width: 74ch; }
+li { margin-bottom: 5px; }
+code { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 12.5px; }
+.lead, .mu { color: var(--mu); }
+.note { font-size: 13px; color: var(--mu); }
+.note b, .mu b { color: var(--fg); font-weight: 600; }
+.idea { font-size: 15px; max-width: 62ch; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; }
+.tools .lbl { font-size: 12px; color: var(--mu); margin-right: 6px; }
+.seg { display: inline-flex; border: 1px solid var(--bd); border-radius: var(--rad); overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 0; border-left: 1px solid var(--bd); padding: 0 11px; min-height: 40px; cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--sf); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--pr); outline-offset: -2px; }
+.grp { display: inline-flex; align-items: center; }
+
+figure { margin: 0; }
+figcaption { font-size: 12.5px; color: var(--mu); margin: 4px 2px 0; }
+figcaption b { color: var(--fg); font-weight: 600; }
+.stage { position: relative; border-radius: var(--rad); background: #E9E6DF; color: #1C1C1C; overflow: hidden; }
+.wrap.desk-dark .stage { background: #2B2927; color: #E8E6E1; }
+.stage canvas { display: block; width: 100%; }
+.stage.hero { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage.hero canvas { cursor: grab; }
+.stage.hero.drag canvas { cursor: grabbing; }
+.stage .tag { position: absolute; left: 10px; top: 7px; font-size: 12px; opacity: .6; pointer-events: none; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 640px) { .grid4 { grid-template-columns: repeat(4, 1fr); } }
+
+.pal { display: grid; gap: 8px; margin: 6px 0 12px; max-width: 74ch; }
+.sw { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start; }
+.sw i { display: block; width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--bd); }
+.sw b { font-weight: 600; }
+.sw span { display: block; font-size: 12.5px; color: var(--mu); }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--bd); }
+th { font-weight: 600; }
+td:first-child, th:first-child { color: var(--mu); font-weight: 400; white-space: nowrap; }
+table.fit { min-width: 0; }
+table.fit td:first-child { white-space: normal; }
+a { color: var(--pr); }
+ul.note { padding-left: 20px; }
+hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
+.plan { padding: 8px 0; }
+.plan svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+.rec { border-left: 3px solid var(--pr); padding: 2px 0 2px 14px; margin: 10px 0 14px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="only-standalone">
+    <h1>Formskisser: Lo v1</h1>
+    <p class="lead">Skisser för skalet och finishen. Överst den valda riktningen efter omgång 2, under den de tre riktningar som valet gjordes från. Skisserna är ritade med samma teknik som sprängskissen och har samma skala sinsemellan.</p>
+  </header>
+
+  <p class="note"><b>Utkast, inte ritning.</b> Måtten kommer från sprängskissen och <code>matt.md</code>. Provat på riktigt är servofacket, skruvhålen och glasets passning i testbiten. Kortet är mätt och vägt. Insatserna och resten av huvudets form är inte provade. Mått som formen hänger på står i slutet av varje omgång. Varje del beskrivs i <code>formgivning.md</code>, där också det som valdes bort står.</p>
+
+
+  <h2>Vald riktning: A. Bygel, omgång 2</h2>
+  <p class="idea">Ett ljust klot i en mörk bygel, på en kropp utan armar och ben, på en tunn platta.</p>
+  <p>Dennis valde A den 3 december 2026 och ändrade sju saker. Skisserna här visar A efter de svaren. Besluten står som B23 till B29 i <code>decisions.md</code>.</p>
+  <ul>
+    <li><b>Armar och ben är borta.</b> Bygeln är Los armar: det är den som håller huvudet. Kroppen blir en lugn form i stället för en figur med knoppar.</li>
+    <li><b>Sockeln är en tunn platta:</b> 76 × 120 × 9 mm, med Lo 4 mm framför mitten. Förut var den 76 × 104 × 16 mm med Lo längst fram.</li>
+    <li><b>Vikten är plattjärn,</b> tre bitar 30 × 6 × 68 mm, i stället för lösa muttrar. Massivt stål är det som gör plattan tunn.</li>
+    <li><b>Wago-klämmorna utgår.</b> Skarvarna löds och krymps och flyttar in i kroppen. Då behövs inget kopplingsfack i sockeln.</li>
+    <li><b>Strömkabeln går ut på sidan,</b> på Los högra sida, i stället för mitt bak.</li>
+    <li><b>Poddarna är egna runda delar</b> som skruvas på bygelns ändar.</li>
+    <li><b>Mellangrått utgår.</b> Lo printas i slutfärg från början, utan grå prototyp.</li>
+  </ul>
+  <div class="tools" data-tools></div>
+  <div class="stage hero"><canvas data-m="A2" data-v="hero" role="img" aria-label="Vald riktning snett framifrån bredvid en mugg"></canvas><span class="tag">Dra för att vrida</span></div>
+  <div class="grid2">
+    <figure><div class="stage"><canvas data-m="A2" data-v="front" role="img" aria-label="Vald riktning framifrån"></canvas></div><figcaption>Framifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="side" role="img" aria-label="Vald riktning från sidan"></canvas></div><figcaption>Från sidan, skärmen åt vänster</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="back" role="img" aria-label="Vald riktning bakifrån"></canvas></div><figcaption>Bakifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="rear" role="img" aria-label="Vald riktning snett bakifrån"></canvas></div><figcaption>Snett bakifrån</figcaption></figure>
+  </div>
+
+  <h3>I rörelse</h3>
+  <div class="grid4">
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="14" data-el="14" data-p="vriden" role="img" aria-label="Huvudet vridet 40 grader åt ena hållet"></canvas></div><figcaption>Vridet +40°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="14" data-el="14" data-p="hoger" role="img" aria-label="Huvudet vridet 40 grader åt andra hållet"></canvas></div><figcaption>Vridet -40°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="90" data-el="8" data-p="upp" role="img" aria-label="Huvudet lutat upp 18 grader, från sidan"></canvas></div><figcaption>Lutat upp +18°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="90" data-el="8" data-p="ner" role="img" aria-label="Huvudet lutat ner 5 grader, från sidan"></canvas></div><figcaption>Lutat ner -5°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="14" data-el="14" data-p="vridupp" role="img" aria-label="Huvudet vridet 40 grader och lutat upp 18 grader"></canvas></div><figcaption>Vridet +40°, lutat +18°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="14" data-el="14" data-p="vridner" role="img" aria-label="Huvudet vridet 40 grader åt andra hållet och lutat ner 5 grader"></canvas></div><figcaption>Vridet -40°, lutat -5°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="90" data-el="8" data-p="max" role="img" aria-label="Huvudet lutat upp 25 grader, från sidan"></canvas></div><figcaption>Lutat +25°, om gränsen höjs (B10)</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" data-az="200" data-el="16" data-p="vriden" role="img" aria-label="Huvudet vridet 40 grader, snett bakifrån"></canvas></div><figcaption>Vridet +40°, bakifrån</figcaption></figure>
+  </div>
+  <ul style="margin-top:10px">
+    <li><b>Glappet mellan klot och bygel är 4 mm i alla lägen,</b> eftersom huvudet är ett klot runt lutaxeln.</li>
+    <li><b>Ringen går fri från bygeln</b> i hela lutområdet, också vid +25°.</li>
+    <li><b>Kragen är rund och sitter mitt över kroppens runda rygg,</b> så fogen mot kroppen ser likadan ut i alla vridlägen.</li>
+    <li><b>Det enda som rör sig utöver huvudet</b> är servokablarnas slinga vid höger podd. Slingans längd provas i etapp 5.</li>
+  </ul>
+
+  <h3>Nytt från mätningen av kortet</h3>
+  <p>Kortet mättes den 3 december 2026, efter att skisserna i omgång 1 ritades. Värdena står i <code>matt.md</code>. Så här påverkar de formen.</p>
+  <ul>
+    <li><b>Glaset passar i testbitens ring</b> med 0,15 mm spel per sida. Ringens ficka är alltså provad. Öppningen i testbiten var Ø 40, i skissen är den Ø 43.</li>
+    <li><b>Lutaxeln behöver inte flyttas.</b> Högsta punkten bakom kortets mitt är 11 mm, så lutservot får cirka 2,9 mm luft och huvudet förblir Ø 62 mm. Det var formens största frågetecken.</li>
+    <li><b>Kortet väger 14 g med glas,</b> mot antagna 25 g. Huvudet blir mindre framtungt: cirka 80 gram-millimeter i stället för 240. Ringens 20 ryms gott.</li>
+    <li><b>Kortet skruvas bakifrån i sina tre distanser,</b> 10,9 mm bakom glasets framsida. Frontringen bär alltså inte kortet. Den blir en ren täckring, 8,8 mm djup, och skarven 8 mm bakom glaset hamnar framför fästena. Det som kortet skruvas i ritas i skelettet. Mellan distanserna och lutservots framsida (13,95 mm, B20) finns cirka 3 mm, och distansen nere på Los högra sida hamnar troligen bakom servot. Hålbildens läge mot glasets mitt är inte mätt.</li>
+    <li><b>Högtalaren följde med</b> och ligger delvis där lutservot ska sitta. Bakom nackgallret får den en plats, bakom lutaxeln där den också hjälper balansen. Dess mått och sladdlängd är inte mätta.</li>
+    <li><b>Mikrofonen sitter nere till höger</b> på kortets baksida, sett bakifrån. Hålet flyttas därför från ringen till klotets undersida på Los högra sida, cirka 20 mm bakom kortet. Ringen får ingen öppning alls. Om Lo hör bra genom det hålet provas när kortet sitter i skalet. Hör Lo dåligt flyttas hålet fram mot skarven, och då syns det framifrån.</li>
+    <li><b>Antennen sitter överst på kortet.</b> Bakskalets översta skruv hamnar cirka 3 cm bakom den. När skruvlägena bestäms i skelettet hålls stål borta från antennen.</li>
+    <li><b>J9 sitter på Los högra sida,</b> samma sida som lutservots kropp i sprängskissen. Med bygelkablar når J9 cirka 22 mm bakom glaset, och servot ligger mellan 14 och 26 mm. Om de krockar beror på hur långt ut J9 sitter, och det är inte mätt. Det avgörs i skelettet (B20). Vänds servot byter poddarna roll och kablarna sida. Formen är symmetrisk och tål det, men strömkabelns sida följer med.</li>
+  </ul>
+
+  <h3>Storlek på skrivbordet</h3>
+  <figure>
+    <div class="stage"><canvas data-m="A2" data-v="desk" role="img" aria-label="Lo bredvid en kaffekopp, en mus och en skärmfot"></canvas></div>
+    <figcaption>Lo bredvid en mugg, en mus och en skärmfot. Jämförelseföremålen har antagna mått: mugg Ø 82 × 95 mm, mus 63 × 115 × 38 mm, skärm med underkanten 12 cm över bordet. Egen skala.</figcaption>
+  </figure>
+  <ul style="margin-top:10px">
+    <li><b>Höjd 125,5 mm:</b> fötter 2,5, platta 9, kropp 28, hals 14, bygel och glapp 10, huvud 62. Det är en mugg och en tredjedel.</li>
+    <li><b>Bredd cirka 90 mm</b> över poddarna, ungefär som en mugg med öra.</li>
+    <li><b>Plattan är 76 × 120 mm.</b> Lo tar ungefär samma plats på bordet som en mus.</li>
+    <li><b>Mot skärmen:</b> står skärmens underkant 12 cm över bordet är Lo en halv centimeter högre och går inte in under den.</li>
+    <li>Huvudet är ett klot runt lutaxeln, så höjden ändras inte när Lo nickar.</li>
+  </ul>
+
+  <h3>Palett: DR10, samma som statusringen och väggpanelen</h3>
+  <div class="pal">
+    <div class="sw"><i style="background:#D3D8D2"></i><div><b>Ljus grågrön <code>#D3D8D2</code></b>: frontring, bakskal, kropp, platta och lock.<span>Filament: Polymaker Panchroma Matte, Muted White eller Askgrå (3DPrima i Malmö, 239 kr per kg). Tonen måste jämföras mot ett färgprov innan köp.</span></div></div>
+    <div class="sw"><i style="background:#5B4A3B"></i><div><b>Brun <code>#5B4A3B</code></b>: krage, bygel, poddar och nackgaller.<span>Filament: Panchroma Matte Earth Brown (3DPrima). Charcoal Black är reserven om brunt blir för varmt mot det svarta glaset.</span></div></div>
+    <div class="sw"><i style="background:#E6423A"></i><div><b>Röd <code>#E6423A</code>, signalfärg</b>: bara transportlåsets knopp.<span>Under 1 g. Panchroma Matte Lava Red, eller en rest av det som finns hemma.</span></div></div>
+  </div>
+
+  <h3>Delarna</h3>
+  <ul>
+    <li><b>Frontring:</b> plan ring, 3,5 mm bred och Ø 50, med skarp ytterkant och en 0,8 mm läpp över glaset. Den printas mot bädden och får skrivarens jämnaste yta runt skärmen. Fickan för glaset är provad i testbiten.</li>
+    <li><b>Skärmen:</b> öppning Ø 43. 3 mm av den svarta kanten syns och blir urtavlans kant. I firmware ritas en tunn linje längst ut i bilden, så att bildens slut ser ritat ut.</li>
+    <li><b>Bakskal:</b> klot med skarven 8 mm bakom glaset. Ett nackgaller Ø 22 i brunt med 19 hål sitter där trappstegen annars blir grövst, och bakom det får högtalaren plats. Tre svarta M2 i en triangel håller skalet.</li>
+    <li><b>Mikrofonhål:</b> Ø 2 på klotets undersida, på Los högra sida, ovanför bygeln. I viloläget syns det inte framifrån. Läget väntar på mätning och på ett ljudprov.</li>
+    <li><b>Bygel:</b> plant band, 6 × 12 mm, med 0,8 mm fas. Servokablarna ligger synliga i en skåra på baksidan.</li>
+    <li><b>Poddar:</b> runda nav, Ø 20 × 10 mm, egna delar. Ett infällt lock Ø 13 täcker centrumskruven på ena sidan och tappen på den andra.</li>
+    <li><b>Krage:</b> Ø 32, fasad upptill, i samma bruna som bygeln. Det bruna är det som rör sig.</li>
+    <li><b>Kropp:</b> 38 mm bred, 43,5 mm djup och 28 mm hög. Rak mage, rund rygg kring vridaxeln och 1,5 mm fas upptill. En 0,5 mm fas nertill ger en skuggfog mot plattan. Inuti sitter vridservot i mitten, med skarvar, diod och kondensator i facken bredvid och bakom.</li>
+    <li><b>Platta:</b> 76 × 120 × 9 mm, hörnradie 8 mm och 1,5 mm fas runt ovansidan. Framkanten ligger 56 mm framför vridaxeln och bakkanten 64 mm bakom. Locket är indraget 1,5 mm, så plattan ser ut att sväva 2 mm över bordet.</li>
+    <li><b>Fötter:</b> fyra gummitassar i försänkningar, 3 mm innanför kanten. De sitter långt ut eftersom Lo tippar runt dem.</li>
+    <li><b>Strömkabel:</b> ut genom en skåra i plattans högra sida, i höjd med kroppens rygg. Alla kablar hamnar då på samma sida av Lo, och baksidan blir ren.</li>
+    <li><b>Transportlås:</b> röd knopp, Ø 5. Den sitter i bygelns undersida när den låser och parkeras bak på bygeln annars.</li>
+  </ul>
+
+  <h3>Plattan inuti</h3>
+  <figure>
+    <div class="stage plan">
+      <svg viewBox="-68 -72 132 136" role="img" aria-label="Plattan uppifrån med tre stålbitar, kroppens läge och strömkabelns väg">
+        <rect x="-38" y="-64" width="76" height="120" rx="8" fill="#D3D8D2" stroke="#1C1C1C" stroke-width="0.6"/>
+        <g fill="#9AA0A8" stroke="#5C5F66" stroke-width="0.4">
+          <rect x="-34" y="-60.5" width="68" height="30"/><rect x="-34" y="-12.5" width="68" height="30"/><rect x="-34" y="22.5" width="68" height="30"/>
+        </g>
+        <g fill="none" stroke="#1C1C1C" stroke-width="0.5" stroke-dasharray="2 1.6">
+          <path d="M -19 0 A 19 19 0 0 1 19 0 L 19 18.5 Q 19 24.5 13 24.5 L -13 24.5 Q -19 24.5 -19 18.5 Z"/>
+          <circle cx="-30" cy="-56" r="5"/><circle cx="30" cy="-56" r="5"/><circle cx="-30" cy="48" r="5"/><circle cx="30" cy="48" r="5"/>
+        </g>
+        <path d="M -68 -20 H -36 C -32.5 -20 -32.5 -24 -29 -24 C -25.5 -24 -25.5 -19 -22 -19 C -18.5 -19 -18.5 -24 -15 -24 C -10 -24 -11 -14.5 -6 -14.5" fill="none" stroke="#252528" stroke-width="3.6" stroke-linecap="round"/>
+        <g fill="#D3D8D2" stroke="#1C1C1C" stroke-width="0.4"><circle cx="-29" cy="-19.4" r="1.5"/><circle cx="-22" cy="-23.6" r="1.5"/><circle cx="-15" cy="-19.4" r="1.5"/></g>
+        <circle cx="-6" cy="-14.5" r="2.4" fill="#D3D8D2" stroke="#252528" stroke-width="0.8"/>
+        <path d="M -3 0 H 3 M 0 -3 V 3" stroke="#1C1C1C" stroke-width="0.5"/>
+        <g font-size="4" font-family="system-ui, sans-serif" fill="#1C1C1C" text-anchor="middle">
+          <text x="0" y="-44">Stål 30 × 6 × 68</text><text x="0" y="13">Stål 30 × 6 × 68</text><text x="0" y="39">Stål 30 × 6 × 68</text>
+          <text x="0" y="-5.5">Kroppen</text>
+          <text x="-53" y="-25.5">Kabel</text><text x="51" y="-60" fill="currentColor">Bak</text><text x="51" y="55" fill="currentColor">Fram</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Plattan uppifrån, utan ovansida. Streckat: kroppen och de fyra fötterna. Krysset är vridaxeln, de små ringarna är tappar som håller kabeln. Fram är nedåt.</figcaption>
+  </figure>
+  <ul style="margin-top:10px">
+    <li><b>Tre bitar plattjärn 30 × 6 mm, 68 mm långa,</b> ligger tvärs över plattan. Det blir cirka 290 g. En meter stång räcker, och det blir tre snitt med bågfil.</li>
+    <li><b>Den främre springan, 5 mm bred,</b> ger plats för två skruvar som håller kroppens framkant.</li>
+    <li><b>Den bakre springan, 18 mm bred, är kabelfack.</b> Strömkabeln kommer in från sidan, kläms i en S-kurva mellan tappar och går upp i kroppen genom ett hål. En tredje skruv till kroppen får plats bredvid hålet. Blir kroppen för trång läggs skarvar och diod här.</li>
+    <li><b>Var skruvarna och hålet sitter</b> avgörs när skelettet ritas.</li>
+    <li><b>Tjockleken:</b> 1,4 mm ovansida, 6 mm stål, 0,2 mm spel och 1,4 mm lock. Ovansidan printas mot bädden och blir jämn.</li>
+    <li><b>30 × 6 mm</b> är det mått jag hittade i byggvaruhus: <a href="https://www.bauhaus.se/plattjarn-gah-alberts-varmvalsad-svart-6x30x1000mm">Bauhaus, 1 m</a>, <a href="https://www.hornbach.se/p/plattstav-alberts-stal-30x6mm-1m/5066501/">Hornbach, 1 m</a> och <a href="https://www.biltema.se/bil---mc/stal--och-aluminiumprofiler/plattjarn/plattjarn-30-x-6-mm-2000046846">Biltema</a>. 30 × 8 mm och 70 mm brett hittade jag inte. Sortimentet är läst 2026-12-03.</li>
+  </ul>
+
+  <h3>Tippning</h3>
+  <div class="scroll">
+  <table class="fit">
+    <tr><th></th><th>Förut (B19)</th><th>Nu (B25)</th></tr>
+    <tr><td>Platta, mm</td><td>76 × 104 × 16</td><td>76 × 120 × 9</td></tr>
+    <tr><td>Vridaxel till bakkant</td><td>64 mm</td><td>64 mm</td></tr>
+    <tr><td>Stål</td><td>250 g, långt fram</td><td>290 g, jämnt</td></tr>
+    <tr><td>Snörets höjd över bordet</td><td>10,2 cm</td><td>9,5 cm</td></tr>
+    <tr><td>Tippar bakåt vid</td><td>2,7 N</td><td>2,7 N</td></tr>
+    <tr><td>Tippar åt sidan vid</td><td>1,4 N</td><td>1,6 N</td></tr>
+    <tr><td>Krav, 250 g i snöret</td><td>2,45 N</td><td>2,45 N</td></tr>
+  </table>
+  </div>
+  <p class="note" style="margin-top:6px">Alla värden är ungefärliga.</p>
+  <ul style="margin-top:10px">
+    <li><b>Räknat som tipprovet görs:</b> med snöret i skärmhöjd och runt fötternas kant. B16 och B19 räknade med trycket 9 cm upp och runt sockelns kant, och fick därför 3,2 N. Övriga delar är satta till cirka 160 g, med kortets vägda 14 g. Allt är uppskattat och provas i etapp 4.</li>
+    <li><b>Plattan 76 × 112 mm med Lo i mitten</b> ger cirka 2,4 N, under kravet. Därför är plattan 8 mm längre bakåt. Varje millimeter ger cirka 0,05 N.</li>
+    <li><b>Med huvudet vridet 40°</b> blir gränsen cirka 2,5 N, alltså utan marginal. Där är det plattans bredd som begränsar. Framåt är den också cirka 2,5 N.</li>
+    <li><b>Åt sidan har ingen räknat förut.</b> Ett tryck på skärmen kommer framifrån, men en knuff rakt från sidan tål Lo sämre, både förut och nu.</li>
+    <li><b>Reserv om provet inte håller:</b> en längre platta med samma tre stålbitar. Mot vridet huvud hjälper en bredare platta.</li>
+  </ul>
+
+  <h3>Prövat och valt bort</h3>
+  <div class="grid4">
+    <figure><div class="stage"><canvas data-m="A2-ring-ljus" data-v="ov" role="img" aria-label="Ring, ljus"></canvas></div><figcaption><b>1. Ring, ljus.</b> Vald.</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2-liv-ljus" data-v="ov" role="img" aria-label="Glas i liv, ljus"></canvas></div><figcaption><b>2. Glas i liv, ljus.</b></figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2-ring-mork" data-v="ov" role="img" aria-label="Ring, mörk"></canvas></div><figcaption><b>3. Ring, mörk.</b></figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2-liv-mork" data-v="ov" role="img" aria-label="Glas i liv, mörk"></canvas></div><figcaption><b>4. Glas i liv, mörk.</b></figcaption></figure>
+  </div>
+  <ul style="margin-top:10px">
+    <li><b>Glas i liv</b> är renare, men glasets kant ligger oskyddad. Ringen täcker både kanten och springan runt glaset.</li>
+    <li><b>Mörkt</b> döljer lagerlinjer bäst, men också idén med ljust klot i mörk bygel, och det visar damm och fingrar mest.</li>
+    <li><b>Riktning B och C</b> står kvar i omgång 1 nedan, med skisser.</li>
+    <li><b>Sockelidéer som valdes bort utan skiss:</b> rund fot, kropp som breder ut sig mot bordet, och ett fat bakom Lo.</li>
+    <li><b>Plattor som valdes bort:</b> 76 × 112 mm med Lo i mitten, 4 mm längre i varje ände, Lo längre fram, och en tjockare platta med två lager stål.</li>
+    <li><b>Öron</b> är tillåtna igen, men poddarna förblir runda nav. Höga poddar och riktiga öron valdes bort.</li>
+    <li><b>Övrigt som valdes bort:</b> bred vagga som i C, poddar i ett stycke med bygeln, Wago-klämmor, köpta krympskarvar, stålet som finns hemma, kabel mitt bak och mikrofonhål i ringen.</li>
+    <li>Skälen till vart och ett står i <code>formgivning.md</code>, avsnittet Prövat och valt bort.</li>
+  </ul>
+
+  <h3>Besluten</h3>
+  <p>Skisserna godkändes 2026-12-03. Besluten står i <code>decisions.md</code>, och det som ersätts är markerat där.</p>
+  <ul>
+    <li><b>B23 Formen:</b> A, Bygel. Armar, ben, tjock ring och kravet på släta ytor i B7 utgår. Öron är inte längre förbjudna.</li>
+    <li><b>B24 Färg:</b> DR10 i slutfärg från början. Ersätter grå PLA i B7.</li>
+    <li><b>B25 Plattan:</b> 76 × 120 × 9 mm med plattjärn. Ersätter sockeln i B19 och stålets plats i B16.</li>
+    <li><b>B26 Skarvarna:</b> löds och ligger i kroppen. Ersätter det lödfria i B8 och klämmorna i B13, B19 och B21.</li>
+    <li><b>B27 Strömkabeln:</b> ut på Los högra sida. Ersätter "bak i sockeln" i B22.</li>
+    <li><b>B28 Poddarna:</b> egna runda delar. Kompletterar B9 och B11.</li>
+    <li><b>B29 Huvudets skal:</b> frontringen bär inte kortet, mikrofonhålet sitter på undersidan och högtalaren bakom nackgallret. Ersätter kortets fäste i B9.</li>
+    <li><b>Inköpslistan:</b> plattjärn 30 × 6 mm (1 m), krympslang och filament i två färger. Wago-klämmorna utgår.</li>
+  </ul>
+
+  <h3>Mått som formen hänger på</h3>
+  <ul>
+    <li><b>Plattjärnets verkliga mått.</b> Varmvalsat stål har rundade kanter och håller inte måtten exakt. Facket ritas efter den stång som köps.</li>
+    <li><b>Strömkabelns ytterdiameter</b> (B27): skåran i plattans sida och dragavlastningen. Springan är 6 mm hög och 18 mm bred.</li>
+    <li><b>Skarvarnas, diodens och kondensatorns mått:</b> om de ryms i kroppens fack bredvid vridservot. Det är inte ritat.</li>
+    <li><b>Gummifötternas diameter och höjd</b> (inte mätta): skuggfogen och totalhöjden.</li>
+    <li><b>Högtalarens mått och sladdlängd:</b> nackgallrets diameter, och om högtalaren når dit.</li>
+    <li><b>Mikrofonens exakta läge:</b> var hålet hamnar.</li>
+    <li><b>J9:s avstånd från kortets mitt</b> (B20): om bygelkablarna går fria från lutservot. Det avgör vilken podd som får axeln och vilken sida kablarna går på.</li>
+    <li><b>Hålbildens läge mot glasets mitt:</b> var kortets tre fästen hamnar bakom lutservot.</li>
+    <li><b>Den håliga axelns diameter</b> (B11) <b>och bakskalets skruvlägen:</b> som i omgång 1 nedan.</li>
+  </ul>
+
+  <hr>
+  <h2>Omgång 1: tre riktningar</h2>
+  <p class="note">Underlaget som valet gjordes från, 2026-12-03. Det står kvar oförändrat och skrevs innan kortet mättes. Där omgång 2 säger något annat gäller omgång 2.</p>
+
+  <h2>Översikt</h2>
+  <div class="grid4">
+    <figure><div class="stage"><canvas data-m="T" data-v="ov" role="img" aria-label="Skelettet i dag, snett framifrån"></canvas></div><figcaption><b>Skelettet i dag.</b> Sprängskissens delar utan form.</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A" data-v="ov" role="img" aria-label="Riktning A, Bygel, snett framifrån"></canvas></div><figcaption><b>A. Bygel.</b> Ljust klot i mörk bygel, fasade kanter.</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="B" data-v="ov" role="img" aria-label="Riktning B, Sten, snett framifrån"></canvas></div><figcaption><b>B. Sten.</b> Grå och mjuk, som B7 skrevs.</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="C" data-v="ov" role="img" aria-label="Riktning C, Visir, snett framifrån"></canvas></div><figcaption><b>C. Visir.</b> Mörk, slät, allt i liv.</figcaption></figure>
+  </div>
+  <p class="note" id="skala" style="margin-top:8px"></p>
+
+  <h2>Det som gäller alla tre</h2>
+  <p><b>Höjd 132,5 mm</b> i alla tre riktningarna i omgång 1: fötter 2,5, sockel 16, kropp 28, hals 14, bygel och glapp 10, huvud 62. Sockeln är 76 × 104 mm.</p>
+  <p>Skrivaren bestämmer mer av formen än paletten gör. B9 anger hur varje del ligger på bädden, och då är lagerlinjernas riktning redan given. Slå på <b>Lagerlinjer</b> ovan för att se dem, förstorade åtta gånger.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Del</th><th>Ligger (B9)</th><th>Lagerlinjerna</th><th>Följd för formen</th></tr>
+    <tr><td>Frontring</td><td>Framsidan ned</td><td>Ringar runt skärmen</td><td>Framsidan får bäddens jämna yta. Plan yta och fas går bra, en rundning mot bädden hänger fritt.</td></tr>
+    <tr><td>Bakskal</td><td>Öppningen ned</td><td>Ringar runt nacken</td><td>Mitt i nacken blir trappstegen grövst: över 0,5 mm breda inom 10 mm från mitten, med 0,2 mm lager. Där ska något sitta.</td></tr>
+    <tr><td>Gaffel</td><td>Platt</td><td>Följer bågen</td><td>Ett plant band blir bäst. Runda poddar går inte i samma utskrift.</td></tr>
+    <tr><td>Krage, kropp</td><td>Stående</td><td>Vågräta varv</td><td>Kurvor i planet blir exakta. Kurvor i höjdled blir trappsteg.</td></tr>
+    <tr><td>Sockel</td><td>Upp och ned</td><td>Vågräta varv</td><td>Ovansidan får bäddens yta. Fas i överkant går bra, radie går inte.</td></tr>
+  </table>
+  </div>
+  <ul style="margin-top:10px">
+    <li><b>Fas mot bädden, aldrig radie.</b> En 45° fas bär sig själv. En rundning börjar nästan vågrätt och blir ojämn utan stöd.</li>
+    <li><b>Hål ritas minst Ø 2,0 mm.</b> I testbiten gick M2 fritt först i 2,4 mm, så hålen blir cirka 0,3 mm mindre än ritat. Ett galler med Ø 2,0 ger cirka Ø 1,7. Mindre är inte provat. Jag antar ett munstycke på 0,4 mm, det står inte i <code>SKRIVARE.md</code>.</li>
+    <li><b>Skarven mellan frontring och bakskal</b> läggs 8 mm bakom glaset, 12 mm framför lutaxeln. I sprängskissen ligger den 8 mm framför axeln och tangerar då poddens framkant från sidan. Var den kan ligga avgörs av kortets fästen i skelettet.</li>
+    <li><b>I A och C görs kroppens rygg rund kring vridaxeln.</b> Vridaxeln sitter 5,5 mm bakom kroppens mitt (B9), så en rund krage på en fyrkantig kropp hamnar snett och sticker ut baktill. Med rund rygg ser glappet likadant ut i alla vridlägen. Det tar bort kroppens bakre hörn och gör den 5,5 mm djupare mitt bak. Servofacket ryms som förut, men kabelslitsen (B21) måste kontrolleras när skelettet ritas.</li>
+    <li><b>Strömkabeln</b> går ut genom en U-formad skåra i bakväggen som locket stänger. Då behöver inget träs genom ett hål, och skåran printas utan överhäng. Bredden väntar på kabelns mått (B22).</li>
+    <li><b>Gummifötterna</b> sitter i 0,5 mm djupa försänkningar i locket, med ytterkanten 3 mm innanför sockelns kant. Då hamnar de rätt, och 2 mm syns som en skuggfog under sockeln. De ska sitta så långt bak som det går: Lo tippar runt de bakre fötternas bakkant, inte runt sockelns. Varje millimeter inåt kostar cirka 0,05 N av tippgränsen (uppskattat med vikterna i B16).</li>
+    <li><b>Viktfackets lock</b> är sockelns lock: hela undersidan, skruvad underifrån med M2. Inget lock syns från sidan.</li>
+    <li><b>Mikrofonhålet</b> är ett enda hål Ø 2 i ringens nederkant. Platsen väntar på att kortet mäts.</li>
+    <li><b>Namnet syns inte</b> i någon riktning.</li>
+  </ul>
+
+  <h2>A. Bygel</h2>
+  <p class="idea">Ett ljust klot i en mörk bygel. Det som rör sig är mörkt, det som är kropp är ljust, och kanterna är fasade som på ett mätinstrument.</p>
+  <div class="tools" data-tools></div>
+  <div class="stage hero"><canvas data-m="A" data-v="hero" role="img" aria-label="Riktning A snett framifrån bredvid en mugg"></canvas><span class="tag">Dra för att vrida</span></div>
+  <div class="grid2">
+    <figure><div class="stage"><canvas data-m="A" data-v="front" role="img" aria-label="Riktning A framifrån"></canvas></div><figcaption>Framifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A" data-v="side" role="img" aria-label="Riktning A från sidan"></canvas></div><figcaption>Från sidan, skärmen åt vänster</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A" data-v="back" role="img" aria-label="Riktning A bakifrån"></canvas></div><figcaption>Bakifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A" data-v="rear" role="img" aria-label="Riktning A snett bakifrån"></canvas></div><figcaption>Snett bakifrån</figcaption></figure>
+  </div>
+
+  <h3>Palett: DR10, samma som statusringen och väggpanelen</h3>
+  <div class="pal">
+    <div class="sw"><i style="background:#D3D8D2"></i><div><b>Ljus grågrön <code>#D3D8D2</code></b>: frontring, bakskal, kropp, sockel och lock.<span>Filament: Polymaker Panchroma Matte, Muted White eller Askgrå (3DPrima i Malmö, 239 kr per kg). Tonen måste jämföras mot ett färgprov.</span></div></div>
+    <div class="sw"><i style="background:#5B4A3B"></i><div><b>Brun <code>#5B4A3B</code></b>: krage, bygel, poddar och nackgaller.<span>Filament: Panchroma Matte Earth Brown (3DPrima). Charcoal Black är reserven om brunt blir för varmt mot det svarta glaset.</span></div></div>
+    <div class="sw"><i style="background:#E6423A"></i><div><b>Röd <code>#E6423A</code>, signalfärg</b>: bara transportlåsets knopp.<span>Under 1 g. Panchroma Matte Lava Red, eller en rest av det som finns hemma.</span></div></div>
+  </div>
+
+  <h3>Detaljer</h3>
+  <ul>
+    <li><b>Ringen</b> är plan, cirka 3,5 mm bred och Ø 50, med skarp ytterkant. Den printas mot bädden och får därför skrivarens jämnaste yta precis runt skärmen.</li>
+    <li><b>Skärmen:</b> en 0,8 mm läpp täcker glasets kant (öppning Ø 43), och 3 mm av den svarta kanten syns. Den blir urtavlans kant. I firmware ritas en tunn linje längst ut i bilden, så att bildens slut ser ritat ut i stället för att bara ta slut. Statusringens färger kommer ur samma palett som skalet.</li>
+    <li><b>Bygeln</b> är ett plant band, 6 × 12 mm, med 0,8 mm fas. Lagerlinjerna följer bågen, och den mörka färgen visar vilka delar som rör sig när huvudet vrids.</li>
+    <li><b>Poddarna</b> är runda nav, Ø 20 × 10 mm, mitt på lutaxeln. Ett infällt lock Ø 13 är pluggen i B11: bakom det sitter centrumskruven på ena sidan och tappen på den andra. Runt nav säger axel, hög kapsel säger öra.</li>
+    <li><b>Kroppen</b> är 38 mm bred med rak mage och rund rygg. Armarna är två 2,5 mm höga skenor. Benen är två block, 14 × 11 mm, som når 11 mm framför magen och slutar i en 4 mm fas. Allt har lodräta väggar, så lagerlinjerna blir jämna varv.</li>
+    <li><b>Sockeln</b> är en platta med 2 mm fas runt ovansidan och locket indraget 1,5 mm. Fasen och skuggfogen gör att 16 mm ser ut som cirka 12.</li>
+    <li><b>Skruvar</b> visas ärligt men i ordning: tre svarta M2 i försänkningar på bakhuvudet, i en triangel. Framifrån syns ingen, rakt från sidan skymtar en. Resten sitter under locket.</li>
+    <li><b>Baksidan:</b> ett runt nackgaller Ø 22 i brunt, med 19 hål i prickmönster. Det sitter där bakskalet annars får sina grövsta trappsteg, och det ger högtalaren en öppning. Gallret printas för sig med framsidan mot bädden.</li>
+    <li><b>Signalfärgen</b> sitter på transportlåset (B17), som får en liten röd knopp. När den låser sitter den i bygelns undersida och syns framifrån. Annars parkeras den bak på bygeln, så att skruven inte kommer bort. Rött framtill betyder alltså låst, något som kräver uppmärksamhet. Bakifrån är knoppen Los enda färg, framifrån skymtar den i glappet under huvudet.</li>
+    <li><b>Servokablarna</b> ligger synliga i en skåra på bygelns baksida, två ovanpå varandra (B21). Deras brunt, rött och orange ligger nära paletten, så de får synas i stället för att gömmas bakom ett lock som måste passas in.</li>
+    <li><b>Avstängd</b> är Lo en svart skiva i ett ljust klot. Det liknar en lins eller ett öga.</li>
+  </ul>
+  <h3>Svårt att printa</h3>
+  <ul>
+    <li>Runda poddar går inte i ett stycke med en liggande bygel. De blir egna delar som printas stående, med navets utsida mot bädden.</li>
+    <li>Läppen runt glaset är 0,8 mm. Första lagret flyter ut lite (elefantfot) och måste fasas 0,2 mm för att kanten ska bli skarp.</li>
+    <li>Samma färg på frontring och bakskal gör skarven synlig. Den ritas som en avsiktlig skuggfog på 0,6 mm.</li>
+    <li>Nackgallret är en lös skiva som trycks i från insidan mot en kant. Passningen är inte provad.</li>
+  </ul>
+  <h3>Kostar i mekanik</h3>
+  <ul>
+    <li><b>Poddar som egna delar:</b> två delar och två M2 till, och fogen mot bygeln ska tåla lutservots vridkraft. Förslag som rör B9 och B11, inte beslutat.</li>
+    <li><b>Balans:</b> ringen lägger under 1 g framför lutaxeln, cirka 20 gram-millimeter av 240 (uppskattat). Sitter högtalaren bakom nackgallret väger den upp det.</li>
+  </ul>
+
+  <h2>B. Sten</h2>
+  <p class="idea">En enda mjuk, grå form. Det här är silhuett C så som den skissades i B7: tjock ring, höga poddar, runda armar och ben, dolda skruvar.</p>
+  <div class="tools" data-tools></div>
+  <div class="stage hero"><canvas data-m="B" data-v="hero" role="img" aria-label="Riktning B snett framifrån bredvid en mugg"></canvas><span class="tag">Dra för att vrida</span></div>
+  <div class="grid2">
+    <figure><div class="stage"><canvas data-m="B" data-v="front" role="img" aria-label="Riktning B framifrån"></canvas></div><figcaption>Framifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="B" data-v="side" role="img" aria-label="Riktning B från sidan"></canvas></div><figcaption>Från sidan, skärmen åt vänster</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="B" data-v="back" role="img" aria-label="Riktning B bakifrån"></canvas></div><figcaption>Bakifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="B" data-v="rear" role="img" aria-label="Riktning B snett bakifrån"></canvas></div><figcaption>Snett bakifrån</figcaption></figure>
+  </div>
+
+  <h3>Palett: DR03, det grå som B7 beskriver</h3>
+  <div class="pal">
+    <div class="sw"><i style="background:#9C9C9C"></i><div><b>Grå <code>#9C9C9C</code></b>: allt utom frontringen.<span>Filament: Panchroma Matte Fossil Grey (3DPrima), eller add:north Textura Flare grå som säljs hos Kjell.</span></div></div>
+    <div class="sw"><i style="background:#E1E4E1"></i><div><b>Ljusgrå <code>#E1E4E1</code></b>: frontringen.<span>Filament: Panchroma Matte Cotton White eller Muted White.</span></div></div>
+    <div class="sw"><i style="background:#BF7C2A"></i><div><b>Ockra <code>#BF7C2A</code></b>: används inte på skalet.<span>Finns i paletten om en signalfärg önskas senare.</span></div></div>
+  </div>
+
+  <h3>Detaljer</h3>
+  <ul>
+    <li><b>Ringen</b> är en tjock vulst, 6 mm bred, som går 2 mm framför glaset. Öppningen är Ø 40, så bara 1,5 mm av den svarta kanten syns. Glaset ligger skyddat i en grop.</li>
+    <li><b>Poddarna</b> är stående kapslar, 10 × 12 × 27 mm, som i skissen.</li>
+    <li><b>Kroppen</b> har 13 mm hörnradie och rundad överkant. Armar och ben är runda kapslar.</li>
+    <li><b>Sockeln</b> har 10 mm hörnradie och 3 mm radie runt ovansidan.</li>
+    <li><b>Skruvarna</b> göms bakom fem pluggar: tre i bakskalet och två i poddarna. Pluggarna syns ändå som ringar.</li>
+    <li><b>Baksidan</b> är en slät kupol. Ljudhålen sitter under hakan, där de inte syns.</li>
+    <li><b>Ingen signalfärg.</b> All färg bor på skärmen.</li>
+    <li><b>Avstängd</b> liknar Lo ett öga mer än i A: svart pupill, ljus ring, grått klot.</li>
+  </ul>
+  <h3>Svårt att printa</h3>
+  <ul>
+    <li>Vulsten börjar som en rundning mot bädden och hänger fritt de första lagren. Den behöver en plan kant på minst 1,5 mm, och då är den inte längre rund.</li>
+    <li>Radier uppåt blir trappsteg: kroppens och sockelns överkant, armar, ben och poddar. På mellangrått syns de tydligast.</li>
+    <li>Kapselpoddar måste vara egna delar, annars krävs stöd.</li>
+    <li>Fem pluggar med presspassning. Passningen är inte provad (insatshålen i testbiten är inte provade än).</li>
+    <li>I en enda färg är skarvar och lagerlinjer det enda ögat har att titta på. Det här är riktningen som frestar till slipning och spackel.</li>
+  </ul>
+  <h3>Kostar i mekanik</h3>
+  <ul>
+    <li><b>Balans:</b> vulsten väger cirka 2 g och sitter 19 mm framför lutaxeln. Det ger cirka 40 gram-millimeter till framåt, 240 blir 280 (uppskattat). Det går emot B14 och B20, och gränsen i bänkprovet stiger från 90 till cirka 105 g.</li>
+    <li><b>Statusfärgerna:</b> DR03 saknar grönt och rött. Antingen får statusringen bara ockra, eller så blandas två paletter.</li>
+  </ul>
+
+  <h2>C. Visir</h2>
+  <p class="idea">Ett mörkt huvud där glas, ring och skal smälter ihop till ett visir, så att ansiktet lyser ensamt. Allt ligger i liv och inget sticker ut.</p>
+  <div class="tools" data-tools></div>
+  <div class="stage hero"><canvas data-m="C" data-v="hero" role="img" aria-label="Riktning C snett framifrån bredvid en mugg"></canvas><span class="tag">Dra för att vrida</span></div>
+  <div class="grid2">
+    <figure><div class="stage"><canvas data-m="C" data-v="front" role="img" aria-label="Riktning C framifrån"></canvas></div><figcaption>Framifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="C" data-v="side" role="img" aria-label="Riktning C från sidan"></canvas></div><figcaption>Från sidan, skärmen åt vänster</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="C" data-v="back" role="img" aria-label="Riktning C bakifrån"></canvas></div><figcaption>Bakifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="C" data-v="rear" role="img" aria-label="Riktning C snett bakifrån"></canvas></div><figcaption>Snett bakifrån</figcaption></figure>
+  </div>
+
+  <h3>Palett: DR07</h3>
+  <div class="pal">
+    <div class="sw"><i style="background:#292A2E"></i><div><b>Antracit <code>#292A2E</code></b>: frontring, bakskal, kropp och poddlock.<span>Filament: Panchroma Matte Charcoal Black (3DPrima), eller add:north Textura mattsvart (Kjell).</span></div></div>
+    <div class="sw"><i style="background:#50474C"></i><div><b>Gråviolett <code>#50474C</code></b>: krage, bygel och sockel.<span>Närmast är eSun PLA-Matte Dark Grey (3DJake). Jag har inte hittat någon säker träff på tonen.</span></div></div>
+    <div class="sw"><i style="background:#E15E3E"></i><div><b>Korall <code>#E15E3E</code>, signalfärg</b>: de två axelpluggarna.<span>Under 1 g. Panchroma Matte Muted Terracotta eller liknande.</span></div></div>
+  </div>
+
+  <h3>Detaljer</h3>
+  <ul>
+    <li><b>Ringen</b> finns bara som form. Klotet går obrutet fram till glaset, som ligger i liv. Den svarta kanten försvinner, eftersom allt runt den är lika mörkt.</li>
+    <li><b>Bygeln</b> är en bred vagga, 16 mm djup, med klotformad insida. Glappet mot huvudet blir en jämn mörk fog på 4 mm.</li>
+    <li><b>Poddarna</b> är raka klackar i ett stycke med vaggan, 8,5 × 16,5 × 19 mm. Det är den enda poddform som går att printa platt utan stöd. Locket är runt, Ø 13, med en korallfärgad plugg i mitten som visar var lutaxeln sitter och var huvudet skruvas loss.</li>
+    <li><b>Kroppen</b> är oval i planet med mage och lodräta väggar. Armarna är bara ritsade linjer. Benen är två låga block med runda tår.</li>
+    <li><b>Sockeln</b> är en mörk plint med 2,5 mm fas i underkant, så att den ser ut att sväva.</li>
+    <li><b>Skruvarna</b> är svarta i mörk plast och syns knappt. Inga pluggar behövs.</li>
+    <li><b>Baksidan</b> har en krans av prickar runt nackens mitt, direkt i skalet. Servokablarna ligger under ett lock i vaggan.</li>
+    <li><b>Avstängd</b> är Lo helt mörk, som en släckt lampa.</li>
+  </ul>
+  <h3>Svårt att printa</h3>
+  <ul>
+    <li>Axelhålet ligger vågrätt i klacken när vaggan printas platt. Det behöver droppform upptill för att inte hänga.</li>
+    <li>Glas i liv kräver en exakt fördjupning. Den passningen är inte provad, och glasets kant ligger oskyddad om Lo välter framåt.</li>
+    <li>Prickarna i nacken hamnar i bakskalets trappstegade topp.</li>
+    <li>Mörk matt plast döljer lagerlinjer bäst men visar damm och fingeravtryck mest. Sockelns ovansida blir en mörk hylla för damm.</li>
+  </ul>
+  <h3>Kostar i mekanik</h3>
+  <ul>
+    <li><b>Glaset i liv:</b> testbitens ring har en kant framför glaset. Utan den hålls kortet bara av sina tre skruvar, och hur det monteras måste kontrolleras i skelettet.</li>
+    <li><b>Vaggan</b> väger cirka 4 g mer än ett smalt band. Den vikten bär vridservot, och det märks inte.</li>
+    <li><b>Balans:</b> ingen ändring framför lutaxeln.</li>
+    <li><b>Statusfärgerna:</b> DR07:s blå och röda är valda mot ljus botten och blir svaga mot svart skärm. Ljusas de upp är de inte längre palettens färger.</li>
+  </ul>
+
+  <h2>Jämförelse</h2>
+  <div class="scroll">
+  <table>
+    <tr><th></th><th>A. Bygel</th><th>B. Sten</th><th>C. Visir</th></tr>
+    <tr><td>Kanter</td><td>Fasade</td><td>Runda</td><td>Släta, små faser</td></tr>
+    <tr><td>Svarta kanten</td><td>Syns 3 mm, som urtavla</td><td>Täcks till 1,5 mm</td><td>Försvinner i mörkt</td></tr>
+    <tr><td>Skruvar som syns</td><td>3 bak</td><td>Inga, 5 pluggar</td><td>3 bak, svart i svart</td></tr>
+    <tr><td>Signalfärg</td><td>Röd låsknopp</td><td>Ingen</td><td>Korall i axlarna</td></tr>
+    <tr><td>Spolar</td><td>2 och lite rött</td><td>2</td><td>2 och lite korall</td></tr>
+    <tr><td>Delar utöver skelettet</td><td>2 poddar, 2 lock, galler, knopp</td><td>2 poddar, 5 pluggar</td><td>2 lock, 2 pluggar, kabellock</td></tr>
+    <tr><td>Tyngd framför lutaxeln</td><td>Cirka 20 g·mm</td><td>Cirka 40 g·mm</td><td>Ingen</td></tr>
+    <tr><td>Lagerlinjer</td><td>Syns, följer formen</td><td>Syns mest</td><td>Syns minst</td></tr>
+    <tr><td>Damm och fingrar</td><td>Syns minst</td><td>Mitt emellan</td><td>Syns mest</td></tr>
+    <tr><td>Statusringen</td><td>Samma palett</td><td>Bara ockra</td><td>Svag mot svart</td></tr>
+  </table>
+  </div>
+
+  <h2>Det jag säger emot</h2>
+  <ul>
+    <li><b>Mellangrått (B7).</b> Mellangrå matt plast är färgen på en prototyp. Den visar form och fel tydligare än både ljust och mörkt, och det är därför grundfärg är grå. Matt ska stå kvar, mellangrått ska inte. Ljus grågrön är fortfarande grå, men ser färdig ut.</li>
+    <li><b>Släta ytor (B7).</b> Skrivaren ger inte släta dubbelkrökta ytor utan slipning. Bakhuvudets mitt blir alltid trappstegat. Formen ska göra lagerlinjerna avsiktliga och sätta en detalj där de är som grövst.</li>
+    <li><b>Armarna.</b> Kroppen är 38 mm bred och 28 mm hög. Armar i den skalan blir knoppar på 5 mm, och det är de som drar Lo mot leksak. Benen behövs för att kroppen ska läsas som sittande. Armarna tillför minst: A gör dem till skenor och C till linjer. Fick silhuetten ändras skulle jag ta bort dem.</li>
+    <li><b>Poddarna i sprängskissen.</b> Där är de runda trummor på en platt gaffel. Trumman är 17 mm och bandet 10 mm, så gaffeln kan inte ligga platt på bädden. Det måste lösas i skelettet oavsett form: egna poddar (A och B) eller raka klackar (C).</li>
+    <li><b>Höga poddar är öron.</b> B7 säger inga öron. En hög kapsel på var sida om ett runt huvud läses som just det.</li>
+    <li><b>Sockeln.</b> 76 × 104 mm är dubbelt så brett som kroppen och den del som mest liknar en låda. Måtten kommer från tippningen (B16, B19) och ska inte röras. Formen kan bara göra plattan tunnare för ögat. Bakom kroppen blir det 5 cm tom yta som samlar damm i alla tre.</li>
+    <li><b>Fötterna i sprängskissen.</b> Där sitter de bakre fötternas bakkant 5 mm innanför sockelns. Lo tippar runt fötterna, så den uppskattade tippgränsen sjunker från 3,2 till cirka 3,0 N. Med lösa muttrar blir 2,6 till cirka 2,4 N, strax under kravet på 2,45 N (B19). I skisserna sitter fötterna därför 2 mm längre ut.</li>
+    <li><b>Strömkabeln mitt bak</b> på en sittande figur ser ut som en svans, och svans var det B7 inte ville ha. Den kan flyttas åt sidan om kopplingsfacket ritas om (B19, B22). Förslag, inte gjort.</li>
+  </ul>
+
+  <h2>Mått som formen hänger på</h2>
+  <ul>
+    <li><b>Glasets diameter och kant</b> (Waveshare: 44,77, inte mätt, passningen inte provad): läppens öppning och djup.</li>
+    <li><b>Kortets baksida och J9</b> (B20): flyttas lutaxeln bakåt växer huvudet 1,3 mm per millimeter, och ring, bygel och poddar följer med.</li>
+    <li><b>Var mikrofonen och högtalaren sitter,</b> och om en högtalare följde med: mikrofonhålets plats och om nackgallret får en högtalare bakom sig.</li>
+    <li><b>Den håliga axelns ytterdiameter</b> (10 till 12 mm, B11): poddens minsta diameter. Centrumskruvens huvud är mätt till 4,0 mm, och det styr hålet bakom locket.</li>
+    <li><b>Var bakskalets tre skruvar kan sitta</b> avgörs när skelettet ritas. Skisserna visar dem på en cirkel Ø 47.</li>
+    <li><b>Strömkabelns ytterdiameter</b> (B22): U-skårans bredd.</li>
+    <li><b>Gummifötternas diameter och höjd</b> (inte mätta, sprängskissen antar Ø 10 × 2,5): skuggfogen under sockeln och totalhöjden.</li>
+    <li><b>Wago-klämmornas mått</b> (B19): hur stor fas sockelns underkant tål. Upp till 2,5 mm ryms i väggen och locket.</li>
+    <li><b>Insatshål och glasets spel</b> i testbiten: alla presspassningar.</li>
+    <li><b>Lut till +25°</b> (B10): klotet går fritt i alla tre, men kabelns slinga vid podden måste provas.</li>
+  </ul>
+
+  <h2>Rekommendation</h2>
+  <div class="rec">
+    <p><b>Jag rekommenderar A, Bygel.</b></p>
+  </div>
+  <ul>
+    <li><b>Den visar hur Lo fungerar.</b> Den mörka bygeln är det som rör sig, och det ljusa klotet är det som bärs. Den kontrasten är det man känner igen på håll, även med svart skärm.</li>
+    <li><b>Den är ritad för skrivaren.</b> Plana ytor mot bädden, faser i stället för radier och lodräta väggar. Inget i A kräver efterarbete.</li>
+    <li><b>Den håller ihop med resten.</b> DR10 är redan statusringens palett och väggpanelens. Den ljusa färgen tål fingrar och damm bäst.</li>
+    <li><b>Baksidan får en egen idé.</b> Nackgallret sitter där utskriften är som sämst, tre skruvar bildar en triangel, och den röda knoppen är baksidans enda färg.</li>
+  </ul>
+  <p><b>Det A kostar:</b> poddarna blir egna delar, vilket är ett förslag som rör skelettet. Avstängd liknar Lo ett öga. Och det går åt två spolar och lite rött.</p>
+  <p><b>B</b> är närmast skissen men arbetar mot skrivaren och lägger tyngd framför lutaxeln. <b>C</b> löser den svarta kanten bäst och är den jag skulle välja om Lo ska vara mörk, men den tål vardagens damm och fingrar sämst, och glaset i liv är den osäkraste passningen av alla.</p>
+  <h3>Filament, källor</h3>
+  <p class="note">Sortiment och priser lästa 2026-12-03. Tonerna är inte jämförda mot färgprov, så filamenten är kandidater och inte träffar.</p>
+  <ul class="note">
+    <li><a href="https://3dprima.com/se/filament-resin/tillverkare/panchroma">3DPrima: Polymaker Panchroma</a> och <a href="https://3dprima.com/filament-resin/filaments/pla/others/panchroma-pla-matte-muted_31791_15700">Panchroma Matte Muted</a></li>
+    <li>Kjell: <a href="https://www.kjell.com/se/varumarken/addnorth/el-verktyg/3d-skrivare-filament/filament/pla/addnorth-textura-filament-for-3d-skrivare-175-mm-mattsvart-p88263">add:north Textura mattsvart</a> och <a href="https://www.kjell.com/se/varumarken/addnorth/el-verktyg/3d-skrivare-filament/filament/pla/addnorth-textura-flare-filament-for-3d-skrivare-175-mm-gra-p88266">Textura Flare grå</a></li>
+    <li><a href="https://www.3djake.com/esun/esun-pla-matte-filament">3DJake: eSun PLA-Matte</a></li>
+  </ul>
+  <p class="note">Efter valet skrivs formbeskrivningen i <code>docs/formgivning.md</code> och besluten som B23 och framåt. Skalet ritas inte i build123d förrän skelettet fungerar (etapp 4 och 5).</p>
+</div>
+
+<script>
+(function () {
+'use strict';
+var root = document.documentElement, body = document.body, wrap = document.getElementById('wrap');
+if (!getComputedStyle(root).getPropertyValue('--background').trim()) body.classList.add('standalone');
+
+/* ---------- Färger ---------- */
+var PAL = [];
+function pal(h, em, alpha) {
+  PAL.push([parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16), em ? 1 : 0, alpha === undefined ? 255 : alpha]);
+  return PAL.length - 1;
+}
+var K = {
+  glass: pal('#121316', 1), img: pal('#1C1E24', 1), ink: pal('#ECEAE5', 1),
+  hole: pal('#0D0D0F'), steel: pal('#5C5F66'), rubber: pal('#36363A'), usb: pal('#252528'),
+  wBrown: pal('#6B4630'), wRed: pal('#C4302A'), wOrange: pal('#E58A1F'),
+  shadow: pal('#000000', 1, 30),
+  cup: pal('#F4F2EC'), coffee: pal('#3A2418'), mouse: pal('#3F4046'), mon: pal('#9A9DA3'), monDark: pal('#4A4C52'),
+  skel: pal('#C0C4CA'), skel2: pal('#9EA4AD')
+};
+var DIR = {
+  A: { light: pal('#D3D8D2'), dark: pal('#5B4A3B'), sig: pal('#E6423A'), st: pal('#0D703F', 1) },
+  B: { grey: pal('#9C9C9C'), ring: pal('#E1E4E1'), st: pal('#BF7C2A', 1) },
+  C: { dark: pal('#292A2E'), mid: pal('#50474C'), sig: pal('#E15E3E'), st: pal('#315B7B', 1) },
+  T: { st: pal('#0D703F', 1) },
+  A2: {
+    ljus: { light: pal('#D3D8D2'), dark: pal('#5B4A3B'), sig: pal('#E6423A'), st: pal('#0D703F', 1) },
+    mork: { light: pal('#292A2E'), dark: pal('#50474C'), sig: pal('#E15E3E'), st: pal('#315B7B', 1) }
+  }
+};
+
+/* ---------- Nät ---------- */
+/* Fram är -Y, upp är +Z. Vridaxeln går genom origo, lutaxeln ligger ZC över sockelns undersida. Samma som i sprängskissen. */
+var ZC = 99, TABLE = -2.5, M = null, XF = null, POSE = null;   // ZC sätts av varje modell: 99 med 16 mm sockel, 92 med 9 mm platta
+function rad(d) { return d * Math.PI / 180; }
+function newMesh() { M = { p: [], n: [], l: [], t: [], g: [], c: [], GI: [0], cur: 0, np: 0, ax: [0, 0, 1], fit: -1 }; return M; }
+function part(ax) { M.np++; M.cur = M.np; M.ax = ax || [0, 0, 1]; }   // ax: åt vilket håll delen byggs upp på bädden
+function prop() { M.np++; M.cur = M.np; M.ax = null; }                // inte utskriven del: inga lagerlinjer
+function bg() { M.cur = 0; M.ax = [0, 0, 1]; }                        // hör till bakgrunden: ingen kontur
+function grp() { M.GI.push(M.cur); return M.GI.length - 1; }
+function rot(a, v) { return [v[0] * a.x[0] + v[1] * a.y[0] + v[2] * a.z[0], v[0] * a.x[1] + v[1] * a.y[1] + v[2] * a.z[1], v[0] * a.x[2] + v[1] * a.y[2] + v[2] * a.z[2]]; }
+function ap(a, v) { var r = rot(a, v); return [r[0] + a.o[0], r[1] + a.o[1], r[2] + a.o[2]]; }
+function V(x, y, z, nx, ny, nz) {
+  var a = XF, q;
+  if (a) { q = ap(a, [x, y, z]); x = q[0]; y = q[1]; z = q[2]; q = rot(a, [nx, ny, nz]); nx = q[0]; ny = q[1]; nz = q[2]; }
+  var L = M.ax ? x * M.ax[0] + y * M.ax[1] + z * M.ax[2] : NaN;
+  a = POSE;
+  if (a) { q = ap(a, [x, y, z]); x = q[0]; y = q[1]; z = q[2]; q = rot(a, [nx, ny, nz]); nx = q[0]; ny = q[1]; nz = q[2]; }
+  M.p.push(x, y, z); M.n.push(nx, ny, nz); M.l.push(L);
+  return M.p.length / 3 - 1;
+}
+function T(a, b, c, g, col) { M.t.push(a, b, c); M.g.push(g); M.c.push(col); }
+function Q(a, b, c, d, g, col) { T(a, b, c, g, col); T(a, c, d, g, col); }
+function frame(ex, ey, ez, o, fn) {
+  var prev = XF, f = { x: ex, y: ey, z: ez, o: o };
+  if (prev) f = { x: rot(prev, ex), y: rot(prev, ey), z: rot(prev, ez), o: ap(prev, o) };
+  XF = f; fn(); XF = prev;
+}
+function panPose(pan) { var c = Math.cos(pan), s = Math.sin(pan); return { x: [c, s, 0], y: [-s, c, 0], z: [0, 0, 1], o: [0, 0, 0] }; }
+function headPose(pan, tilt) {   // huvudets koordinater har origo i klotets mitt. Positiv lutning tittar uppåt
+  var P = panPose(pan), ct = Math.cos(tilt), st = Math.sin(tilt);
+  return { x: rot(P, [1, 0, 0]), y: rot(P, [0, ct, -st]), z: rot(P, [0, st, ct]), o: [0, 0, ZC] };
+}
+
+function flat(pts, col, g) {
+  var a = pts[0], b = pts[1], c = pts[2];
+  var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+  var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz) || 1;
+  nx /= l; ny /= l; nz /= l; g = g || grp();
+  var id = pts.map(function (p) { return V(p[0], p[1], p[2], nx, ny, nz); });
+  for (var i = 1; i < id.length - 1; i++) T(id[0], id[i], id[i + 1], g, col);
+}
+function box(cx, cy, cz, sx, sy, sz, col) {
+  var x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2;
+  flat([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], col);
+  flat([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], col);
+  flat([[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], col);
+  flat([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], col);
+  flat([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], col);
+  flat([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col);
+}
+// Rotationskropp. prof = [[radie, läge längs axeln], ...]. a0 och a1 ger en del av varvet.
+function lathe(axis, c, prof, col, o) {
+  o = o || {};
+  var a0 = o.a0 || 0, a1 = o.a1 === undefined ? 2 * Math.PI : o.a1, segs = o.segs || 28, m = prof.length, sn = [], k, s;
+  for (k = 0; k < m - 1; k++) {
+    var dr = prof[k + 1][0] - prof[k][0], da = prof[k + 1][1] - prof[k][1], l = Math.hypot(dr, da) || 1;
+    sn.push([da / l, -dr / l]);
+  }
+  function P(r, a, th, n) {
+    var ct = Math.cos(th), st = Math.sin(th);
+    if (axis === 'z') return V(c[0] + r * ct, c[1] + r * st, c[2] + a, n[0] * ct, n[0] * st, n[1]);
+    if (axis === 'y') return V(c[0] + r * ct, c[1] + a, c[2] + r * st, n[0] * ct, n[1], n[0] * st);
+    return V(c[0] + a, c[1] + r * ct, c[2] + r * st, n[1], n[0] * ct, n[0] * st);
+  }
+  function avg(a, b) { var x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
+  var gAll = o.smooth ? (o.g || grp()) : 0;
+  for (k = 0; k < m - 1; k++) {
+    var r0 = prof[k][0], q0 = prof[k][1], r1 = prof[k + 1][0], q1 = prof[k + 1][1];
+    if (r0 === r1 && q0 === q1) continue;
+    var g = gAll || grp(), n0 = sn[k], n1 = sn[k];
+    if (o.smooth) { if (k > 0) n0 = avg(sn[k - 1], sn[k]); if (k < m - 2) n1 = avg(sn[k], sn[k + 1]); }
+    for (s = 0; s < segs; s++) {
+      var th = a0 + (a1 - a0) * s / segs, th2 = a0 + (a1 - a0) * (s + 1) / segs;
+      Q(P(r0, q0, th, n0), P(r0, q0, th2, n0), P(r1, q1, th2, n1), P(r1, q1, th, n1), g, col);
+    }
+  }
+}
+// Plan ändyta på en båge som svarvats kring y. loop = [[radie, y], ...] runt tvärsnittet
+function capY(c, loop, th, col) {
+  var ct = Math.cos(th), st = Math.sin(th), g = grp(), mr = 0, my = 0, i, id;
+  loop.forEach(function (q) { mr += q[0]; my += q[1]; }); mr /= loop.length; my /= loop.length;
+  function P(q) { return V(c[0] + q[0] * ct, c[1] + q[1], c[2] + q[0] * st, -st, 0, ct); }
+  var ce = P([mr, my]); id = loop.map(P);
+  for (i = 0; i < id.length; i++) T(ce, id[i], id[(i + 1) % id.length], g, col);
+}
+// Del av klotet runt lutaxelns mitt, mellan två plan längs Y. Huvudets koordinater.
+function zone(R, y0, y1, col, o) {
+  o = o || {};
+  var f0 = Math.asin(Math.max(-1, y0 / R)), f1 = Math.asin(Math.min(1, y1 / R)), steps = Math.max(3, Math.round(Math.abs(f1 - f0) / 0.09)), prof = [];
+  for (var i = 0; i <= steps; i++) { var f = f0 + (f1 - f0) * i / steps; prof.push([R * Math.cos(f), R * Math.sin(f)]); }
+  lathe('y', [0, 0, 0], prof, col, { smooth: true, segs: 64, g: o.g });
+}
+function rrect(cx, cy, w, h, r, n) {
+  n = n || 5;
+  var pts = [], cs = [[cx + w / 2 - r, cy + h / 2 - r, 0], [cx - w / 2 + r, cy + h / 2 - r, 90], [cx - w / 2 + r, cy - h / 2 + r, 180], [cx + w / 2 - r, cy - h / 2 + r, 270]];
+  cs.forEach(function (q) {
+    for (var i = 0; i <= n; i++) { var a = (q[2] + 90 * i / n) * Math.PI / 180; pts.push([q[0] + r * Math.cos(a), q[1] + r * Math.sin(a)]); }
+  });
+  return pts;
+}
+// Kroppens plan i A: rak mage, rund rygg kring vridaxeln
+function dPlan(h, yFront, rf) {
+  var pts = [], i, a, n = 22;
+  for (i = 0; i <= n; i++) { a = Math.PI * i / n; pts.push([h * Math.cos(a), h * Math.sin(a)]); }
+  for (i = 0; i <= 4; i++) { a = Math.PI + Math.PI / 2 * i / 4; pts.push([-h + rf + rf * Math.cos(a), yFront + rf + rf * Math.sin(a)]); }
+  for (i = 0; i <= 4; i++) { a = 1.5 * Math.PI + Math.PI / 2 * i / 4; pts.push([h - rf + rf * Math.cos(a), yFront + rf + rf * Math.sin(a)]); }
+  return pts;
+}
+// Kroppens plan i C: rund rygg, mage som en superellips
+function ovalPlan(a, b, e, n) {
+  var pts = [], i, th, c, s;
+  for (i = 0; i < n; i++) { th = Math.PI * i / n; pts.push([a * Math.cos(th), a * Math.sin(th)]); }
+  for (i = 0; i < n; i++) {
+    th = Math.PI + Math.PI * i / n; c = Math.cos(th); s = Math.sin(th);
+    pts.push([a * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), 2 / e), b * (s < 0 ? -1 : 1) * Math.pow(Math.abs(s), 2 / e)]);
+  }
+  return pts;
+}
+function clean(out) {
+  var r = [], i, a, b;
+  for (i = 0; i < out.length; i++) { a = out[i]; b = r[r.length - 1]; if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-6) r.push(a); }
+  if (r.length > 1 && Math.hypot(r[0][0] - r[r.length - 1][0], r[0][1] - r[r.length - 1][1]) < 1e-6) r.pop();
+  return r;
+}
+function area(out) { var s = 0, i, a, b; for (i = 0; i < out.length; i++) { a = out[i]; b = out[(i + 1) % out.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; }
+// Parallellförskjutning av en moturs kontur. Positivt d är utåt.
+function offs(out, d) {
+  var m = out.length, res = [], i;
+  for (i = 0; i < m; i++) {
+    var a = out[(i + m - 1) % m], b = out[i], c = out[(i + 1) % m];
+    var l1 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, l2 = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1;
+    var n1 = [(b[1] - a[1]) / l1, -(b[0] - a[0]) / l1], n2 = [(c[1] - b[1]) / l2, -(c[0] - b[0]) / l2];
+    var nx = n1[0] + n2[0], ny = n1[1] + n2[1], l = Math.hypot(nx, ny);
+    if (l < 1e-9) { nx = n1[0]; ny = n1[1]; l = 1; }
+    nx /= l; ny /= l;
+    var k = d / Math.max(nx * n1[0] + ny * n1[1], 0.5);
+    res.push([b[0] + nx * k, b[1] + ny * k]);
+  }
+  return res;
+}
+function fan(out, z, col, g) {
+  var cx = 0, cy = 0, m = out.length, i;
+  out.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= m; cy /= m; g = g || grp();
+  var c = V(cx, cy, z, 0, 0, 1), id = out.map(function (p) { return V(p[0], p[1], z, 0, 0, 1); });
+  for (i = 0; i < m; i++) T(c, id[i], id[(i + 1) % m], g, col);
+}
+function mixN(a, b) { var h = a.h + b.h, v = a.v + b.v, l = Math.hypot(h, v) || 1; return { h: h / l, v: v / l }; }
+// Rak kropp längs z med valfri kant. o: cb, ct (fas nere och uppe), rb, rt (radie nere och uppe)
+function prism(out, z0, z1, col, o) {
+  o = o || {};
+  out = clean(out); if (area(out) < 0) out = out.slice().reverse();
+  var m = out.length, en = [], nr = [], sharp = [], i, j, a, b, l, n = 4, R = [], S = [];
+  for (i = 0; i < m; i++) { a = out[i]; b = out[(i + 1) % m]; l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; en.push([(b[1] - a[1]) / l, -(b[0] - a[0]) / l]); }
+  for (i = 0; i < m; i++) { a = en[(i + m - 1) % m]; b = en[i]; sharp.push(a[0] * b[0] + a[1] * b[1] < 0.82); l = Math.hypot(a[0] + b[0], a[1] + b[1]) || 1; nr.push([(a[0] + b[0]) / l, (a[1] + b[1]) / l]); }
+  function add(d, z, ty) { R.push({ o: d ? offs(out, d) : out, z: z, d: d, ty: ty }); }
+  if (o.cb) { add(-o.cb, z0, ''); add(0, z0 + o.cb, 'c'); }
+  else if (o.rb) { for (i = 0; i <= n; i++) { a = i / n * Math.PI / 2; add(-o.rb * (1 - Math.sin(a)), z0 + o.rb * (1 - Math.cos(a)), i ? 'r' : ''); } }
+  else add(0, z0, '');
+  var zTop = z1 - (o.ct || o.rt || 0);
+  if (zTop > R[R.length - 1].z + 1e-6) add(0, zTop, 'w');
+  if (o.ct) add(-o.ct, z1, 'c');
+  else if (o.rt) { for (i = 1; i <= n; i++) { a = i / n * Math.PI / 2; add(-o.rt * (1 - Math.cos(a)), z1 - o.rt * (1 - Math.sin(a)), 'r'); } }
+  var nS = R.length - 1;
+  for (j = 1; j <= nS; j++) { var dz = R[j].z - R[j - 1].z, dd = R[j].d - R[j - 1].d; l = Math.hypot(dz, dd) || 1; S.push({ h: dz / l, v: -dd / l, ty: R[j].ty }); }
+  var s0 = 0; for (i = 0; i < m; i++) if (sharp[i]) { s0 = i; break; }
+  var gKey = {}, sg = 0;
+  for (j = 0; j < nS; j++) {
+    var s = S[j], pv = S[j - 1], nx = S[j + 1];
+    if (j === 0 || s.ty === 'c' || pv.ty === 'c') sg++;
+    var lo = (pv && s.ty !== 'c' && pv.ty !== 'c') ? mixN(pv, s) : s, hi = (nx && s.ty !== 'c' && nx.ty !== 'c') ? mixN(s, nx) : s;
+    var A = R[j], Bq = R[j + 1], seg = 0;
+    for (var e = 0; e < m; e++) {
+      i = (s0 + e) % m; var i2 = (i + 1) % m;
+      if (sharp[i]) seg++;
+      var key = sg + ':' + seg, g = gKey[key] || (gKey[key] = grp());
+      var n1 = sharp[i] ? en[i] : nr[i], n2 = sharp[i2] ? en[i] : nr[i2];
+      Q(V(A.o[i][0], A.o[i][1], A.z, n1[0] * lo.h, n1[1] * lo.h, lo.v), V(A.o[i2][0], A.o[i2][1], A.z, n2[0] * lo.h, n2[1] * lo.h, lo.v),
+        V(Bq.o[i2][0], Bq.o[i2][1], Bq.z, n2[0] * hi.h, n2[1] * hi.h, hi.v), V(Bq.o[i][0], Bq.o[i][1], Bq.z, n1[0] * hi.h, n1[1] * hi.h, hi.v), g, col);
+    }
+  }
+  fan(R[0].o, R[0].z, col); fan(R[nS].o, R[nS].z, col);
+}
+// Profil i (y, z) dragen längs x. Kanterna i o gäller x0 (cb) och x1 (ct).
+function extrudeX(prof, x0, x1, col, o) { frame([0, 1, 0], [0, 0, 1], [1, 0, 0], [0, 0, 0], function () { prism(prof, x0, x1, col, o); }); }
+// Profil i (x, z) dragen längs y. Kanterna i o gäller y1 (cb, bak) och y0 (ct, fram).
+function extrudeY(prof, y0, y1, col, o) { frame([1, 0, 0], [0, 0, 1], [0, -1, 0], [0, 0, 0], function () { prism(prof, -y1, -y0, col, o); }); }
+// Låda med rundade kanter. Blir en kapsel när r är halva tvärmåttet.
+function rbox(cx, cy, cz, sx, sy, sz, r, col) {
+  var h = [sx / 2, sy / 2, sz / 2], c0 = [cx, cy, cz], g = grp(), m = 4, ax, sgn;
+  r = Math.min(r, h[0], h[1], h[2]);
+  function samples(hh) {
+    var a = [], i;
+    for (i = m; i >= 0; i--) a.push(-(hh - r) - r * Math.tan(i / m * Math.PI / 4));
+    for (i = 0; i <= m; i++) a.push((hh - r) + r * Math.tan(i / m * Math.PI / 4));
+    return a;
+  }
+  for (ax = 0; ax < 3; ax++) for (sgn = -1; sgn <= 1; sgn += 2) {
+    var b = (ax + 1) % 3, c = (ax + 2) % 3, Sb = samples(h[b]), Sc = samples(h[c]), idx = [], i, j, t;
+    for (i = 0; i < Sb.length; i++) {
+      idx.push([]);
+      for (j = 0; j < Sc.length; j++) {
+        var q = [0, 0, 0], ci = [0, 0, 0], d, l;
+        q[ax] = sgn * h[ax]; q[b] = Sb[i]; q[c] = Sc[j];
+        for (t = 0; t < 3; t++) ci[t] = Math.max(-(h[t] - r), Math.min(h[t] - r, q[t]));
+        d = [q[0] - ci[0], q[1] - ci[1], q[2] - ci[2]]; l = Math.hypot(d[0], d[1], d[2]) || 1; d = [d[0] / l, d[1] / l, d[2] / l];
+        idx[i].push(V(c0[0] + ci[0] + r * d[0], c0[1] + ci[1] + r * d[1], c0[2] + ci[2] + r * d[2], d[0], d[1], d[2]));
+      }
+    }
+    for (i = 0; i < Sb.length - 1; i++) for (j = 0; j < Sc.length - 1; j++) Q(idx[i][j], idx[i + 1][j], idx[i + 1][j + 1], idx[i][j + 1], g, col);
+  }
+}
+// Plan skiva eller ring med valfri riktning
+function disc(c, n, r, col, o) {
+  o = o || {};
+  var l = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / l, n[1] / l, n[2] / l];
+  var u = Math.abs(n[2]) < 0.9 ? [n[1], -n[0], 0] : [0, n[2], -n[1]]; l = Math.hypot(u[0], u[1], u[2]); u = [u[0] / l, u[1] / l, u[2] / l];
+  var v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  var segs = o.segs || 16, g = o.g || grp(), r0 = o.r0 || 0, kx = o.kx || 1, i, ring = [], inner = [];
+  function pt(rr, th) { var cu = rr * kx * Math.cos(th), sv = rr * Math.sin(th); return V(c[0] + u[0] * cu + v[0] * sv, c[1] + u[1] * cu + v[1] * sv, c[2] + u[2] * cu + v[2] * sv, n[0], n[1], n[2]); }
+  for (i = 0; i < segs; i++) { var th = 2 * Math.PI * i / segs; ring.push(pt(r, th)); if (r0) inner.push(pt(r0, th)); }
+  if (r0) { for (i = 0; i < segs; i++) Q(ring[i], ring[(i + 1) % segs], inner[(i + 1) % segs], inner[i], g, col); }
+  else { var ce = V(c[0], c[1], c[2], n[0], n[1], n[2]); for (i = 0; i < segs; i++) T(ce, ring[i], ring[(i + 1) % segs], g, col); }
+}
+function tube(pts, radius, col, g) {
+  var Sg = 6;
+  g = g || grp();
+  for (var i = 0; i < pts.length - 1; i++) {
+    var a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dx, dy, dz);
+    if (l < 1e-6) continue;
+    dx /= l; dy /= l; dz /= l;
+    var ux, uy, uz;
+    if (Math.abs(dz) < 0.9) { ux = dy; uy = -dx; uz = 0; } else { ux = 0; uy = dz; uz = -dy; }
+    var ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+    var vx = dy * uz - dz * uy, vy = dz * ux - dx * uz, vz = dx * uy - dy * ux, pa = -1, pb = -1;
+    for (var s = 0; s <= Sg; s++) {
+      var th = 2 * Math.PI * s / Sg, c = Math.cos(th), sn = Math.sin(th);
+      var nx = ux * c + vx * sn, ny = uy * c + vy * sn, nz = uz * c + vz * sn;
+      var va = V(a[0] + nx * radius, a[1] + ny * radius, a[2] + nz * radius, nx, ny, nz), vb = V(b[0] + nx * radius, b[1] + ny * radius, b[2] + nz * radius, nx, ny, nz);
+      if (pa >= 0) Q(pa, va, vb, pb, g, col);
+      pa = va; pb = vb;
+    }
+  }
+}
+function dome(cx, cy, z0, a, b, c, col) {
+  var g = grp(), N = 10, Ms = 30, rows = [], i, j;
+  for (i = 0; i <= N; i++) {
+    var th = i / N * Math.PI / 2, row = [];
+    for (j = 0; j < Ms; j++) {
+      var ph = 2 * Math.PI * j / Ms, x = a * Math.cos(th) * Math.cos(ph), y = b * Math.cos(th) * Math.sin(ph), z = c * Math.sin(th);
+      var nx = x / (a * a), ny = y / (b * b), nz = z / (c * c), l = Math.hypot(nx, ny, nz) || 1;
+      row.push(V(cx + x, cy + y, z0 + z, nx / l, ny / l, nz / l));
+    }
+    rows.push(row);
+  }
+  for (i = 0; i < N; i++) for (j = 0; j < Ms; j++) Q(rows[i][j], rows[i][(j + 1) % Ms], rows[i + 1][(j + 1) % Ms], rows[i + 1][j], g, col);
+}
+
+/* ---------- Delar som alla riktningar delar ---------- */
+function shadow(out, dx) { bg(); fan(offs(out, 3).map(function (p) { return [p[0] + (dx || 3), p[1] + 3]; }), TABLE + 0.02, K.shadow); }
+function circle(cx, cy, r, n) { var p = [], i; for (i = 0; i < n; i++) p.push([cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)]); return p; }
+function feet(x, y0, y1) {   // Ø 10 × 2,5 är sprängskissens antagande, fötterna är inte mätta
+  prop();
+  x = x || 30; y0 = y0 || -32; y1 = y1 || 56;
+  [[-x, y0], [x, y0], [-x, y1], [x, y1]].forEach(function (q) { lathe('z', [q[0], q[1], 0], [[0, -2.5], [5, -2.5], [5, 0]], K.rubber, { segs: 16 }); });
+}
+function usbCable(x, z) {   // strömkabeln (B22). Ø 3,8 är antaget, kabeln är inte mätt
+  prop();
+  tube([[x, 62, z], [x, 69, z], [x + 0.5, 75, z - 2.2], [x + 2, 81, TABLE + 2.2], [x + 5, 88, TABLE + 1.9], [x + 10, 95, TABLE + 1.9]], 1.9, K.usb);
+}
+// Skärmen i huvudets koordinater. st: 'face', 'listen' eller 'off'. Ansiktet är B7:s, i rätt skala.
+function screen(yg, st, sc) {
+  var i, g;
+  prop();
+  disc([0, yg, 0], [0, -1, 0], 22.385, K.glass, { segs: 56 });
+  if (st === 'off') return;
+  disc([0, yg - 0.04, 0], [0, -1, 0], 18.48, K.img, { segs: 56 });
+  var y = yg - 0.09, big = st === 'listen' ? 1.1 : 1;
+  [-6.1, 6.1].forEach(function (x) { disc([x, y, 3.2], [0, -1, 0], 4.1 * big, K.ink, { segs: 22, kx: 3.2 / 4.1 }); });
+  g = grp();
+  for (i = 0; i < 8; i++) {
+    var x0 = -1.8 + i * 0.45, x1 = x0 + 0.45, z0 = -5.6 - 0.58 * (1 - x0 * x0 / 3.24), z1 = -5.6 - 0.58 * (1 - x1 * x1 / 3.24);
+    if (st === 'listen') { z0 = z1 = -5.75; }
+    Q(V(x0, y, z0 - 0.32, 0, -1, 0), V(x1, y, z1 - 0.32, 0, -1, 0), V(x1, y, z1 + 0.32, 0, -1, 0), V(x0, y, z0 + 0.32, 0, -1, 0), g, K.ink);
+  }
+  if (st === 'listen') disc([0, y, 0], [0, -1, 0], 18.2, sc, { segs: 56, r0: 17.3 });
+}
+// Servokabelns tre ledare på bygelns baksida
+function ribbonArc(r0, y, a0, a1) {
+  [K.wBrown, K.wRed, K.wOrange].forEach(function (col, i) {
+    lathe('y', [0, 0, ZC], [[r0 + i * 1.27, y], [r0 + (i + 1) * 1.27, y]], col, { a0: a0, a1: a1, segs: 16 });
+  });
+}
+// Kabelns språng mellan två punkter i världen, med en mjuk slinga
+function hop(P0, P2, bulge, cols) {
+  cols.forEach(function (col, i) {
+    var pts = [], t, k, mid = [(P0[0] + P2[0]) / 2 + bulge[0], (P0[1] + P2[1]) / 2 + bulge[1], (P0[2] + P2[2]) / 2 + bulge[2]], off = (i - (cols.length - 1) / 2) * 1.27;
+    for (k = 0; k <= 8; k++) { t = k / 8; pts.push([(1 - t) * (1 - t) * P0[0] + 2 * t * (1 - t) * mid[0] + t * t * P2[0], (1 - t) * (1 - t) * P0[1] + 2 * t * (1 - t) * mid[1] + t * t * P2[1], (1 - t) * (1 - t) * P0[2] + 2 * t * (1 - t) * mid[2] + t * t * P2[2] + off]); }
+    tube(pts, 0.62, col);
+  });
+}
+var WIRES = [K.wBrown, K.wRed, K.wOrange];
+function onSphere(rr, aDeg, R) { var a = rad(aDeg), yy = Math.sqrt(R * R - rr * rr); return { p: [rr * Math.cos(a), yy, rr * Math.sin(a)], n: [rr * Math.cos(a) / R, yy / R, rr * Math.sin(a) / R] }; }
+function lift(s, d) { return [s.p[0] + s.n[0] * d, s.p[1] + s.n[1] * d, s.p[2] + s.n[2] * d]; }
+
+/* ---------- Skelettet i dag, efter sprängskissen ---------- */
+function buildT(q) {
+  ZC = 99;
+  var PP = panPose(q.pan), HP = headPose(q.pan, q.tilt);
+  POSE = null;
+  shadow(rrect(0, 12, 76, 104, 8)); feet(22, -30, 54);
+  part(); prism(rrect(0, 12, 76, 104, 8), 0, 2, K.skel2);
+  part(); prism(rrect(0, 12, 76, 104, 8), 2, 16, K.skel2);
+  part(); prism(rrect(0, -5.5, 38, 38, 7), 16, 44, K.skel);
+  part(); lathe('z', [0, 0, 0], [[12, 44], [16, 44], [16, 49.7], [12, 49.7]], K.skel, { segs: 36 });
+  POSE = PP;
+  part(); lathe('z', [0, 0, 0], [[13, 50], [15, 50], [15, 58], [2.2, 58]], K.skel2, { segs: 36 });
+  part([0, 1, 0]);
+  lathe('y', [0, 0, ZC], [[35, -5], [41, -5], [41, 5], [35, 5], [35, -5]], K.skel, { a0: Math.PI, a1: 2 * Math.PI, segs: 40 });
+  lathe('x', [0, 0, ZC], [[5.7, 34.5], [8.5, 34.5], [8.5, 43.5], [5.7, 43.5]], K.skel, { segs: 28 });
+  lathe('x', [0, 0, ZC], [[1.3, -34.5], [8.5, -34.5], [8.5, -43.5], [1.3, -43.5]], K.skel, { segs: 28 });
+  POSE = HP;
+  part([0, 1, 0]); lathe('y', [0, 0, 0], [[22.5, -20], [23.69, -20]], K.skel, { segs: 60 }); zone(31, -20, -8, K.skel);
+  part([0, 1, 0]); zone(31, -8, 31, K.skel);
+  screen(-20.02, q.st, DIR.T.st);
+  return function () { POSE = null; usbCable(0, 6.5); };
+}
+
+/* ---------- A. Bygel ---------- */
+function buildA(q) {
+  ZC = 99;
+  var c = DIR.A, PP = panPose(q.pan), HP = headPose(q.pan, q.tilt);
+  POSE = null;
+  shadow(rrect(0, 12, 76, 104, 8)); feet();
+  part(); prism(rrect(0, 12, 73, 101, 6.5), 0, 2, c.light, { cb: 1.2 });            // lock, indraget 1,5 mm
+  part([0, 0, -1]); prism(rrect(0, 12, 76, 104, 8), 2, 16, c.light, { ct: 2 });     // sockel med fas
+  box(0, 64.08, 3.8, 5, 0.3, 7.4, K.hole);                                         // U-skåra för strömkabeln
+  part();                                                                          // kropp: rak mage, rund rygg, ben och armar i samma stycke
+  prism(dPlan(19, -24.5, 6), 16, 44, c.light, { ct: 1.5 });
+  [-1, 1].forEach(function (s) {
+    extrudeX([[-22, 16], [-35.5, 16], [-35.5, 23], [-31.5, 27], [-22, 27]], s > 0 ? 3 : -17, s > 0 ? 17 : -3, c.light, { cb: 1, ct: 1 });
+    extrudeY([[s * 18, 23.5], [s * 21.5, 27], [s * 21.5, 39.5], [s * 20, 41], [s * 18, 41]], -9, 5, c.light, { cb: 0.8, ct: 0.8 });
+  });
+  POSE = PP;
+  part(); lathe('z', [0, 0, 0], [[14.6, 44.6], [16, 46], [16, 52.5], [10.5, 58], [0, 58]], c.dark, { segs: 48 });   // krage
+  part([0, 1, 0]);                                                                 // bygel: plant band 6 × 12 mm
+  lathe('y', [0, 0, ZC], [[35, -5.2], [35.8, -6], [40.2, -6], [41, -5.2], [41, 5.2], [40.2, 6], [35.8, 6], [35, 5.2], [35, -5.2]], c.dark, { a0: Math.PI, a1: 2 * Math.PI, segs: 56 });
+  ribbonArc(36.1, 6.12, rad(197), rad(259));                                       // servokablarna i skåran, på Los högra sida
+  part([0, 1, 0]);                                                                 // transportlåsets knopp, parkerad bak på bygeln
+  var ka = rad(300), kx = 38 * Math.cos(ka), kz = ZC + 38 * Math.sin(ka);
+  lathe('y', [kx, 0, kz], [[3, 6], [3, 9.2], [2.4, 9.8], [0, 9.8]], c.sig, { segs: 20 });
+  disc([kx, 9.86, kz], [0, 1, 0], 0.9, K.hole, { segs: 6 });
+  [-1, 1].forEach(function (s) {
+    part([1, 0, 0]);                                                               // podd: runt nav Ø 20 × 10
+    lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [7, s * 44.5], [7, s * 44.1], [6.6, s * 44.1]], c.dark, { segs: 40 });
+    part([1, 0, 0]);                                                               // lock Ø 13
+    lathe('x', [0, 0, ZC], [[6.6, s * 44.1], [6.6, s * 44.6], [6.2, s * 45], [0, s * 45]], c.dark, { segs: 32 });
+  });
+  POSE = HP;
+  part([0, 1, 0]);                                                                 // frontring: läpp, plan ring, skarp kant
+  lathe('y', [0, 0, 0], [[21.5, -20.05], [22.1, -20.8], [24.6, -20.8], [25.2, -20.2], [25.2, -18.05]], c.light, { segs: 64 });
+  zone(31, -18.05, -12, c.light);
+  disc([0, -20.86, -23.35], [0, -1, 0], 0.85, K.hole, { segs: 10 });               // mikrofonhål, platsen är inte mätt
+  part([0, 1, 0]);                                                                 // bakskal
+  zone(31, -12, 28.98, c.light);
+  lathe('y', [0, 0, 0], [[11, 28.98], [11, 28.4]], c.light, { segs: 40 });
+  [90, 210, 330].forEach(function (aDeg) {
+    var s = onSphere(23.5, aDeg, 31);
+    disc(lift(s, 0.12), s.n, 2.3, K.hole, { segs: 14 }); disc(lift(s, 0.2), s.n, 1.75, K.steel, { segs: 12 }); disc(lift(s, 0.28), s.n, 0.75, K.hole, { segs: 6 });
+  });
+  part([0, -1, 0]);                                                                // nackgaller Ø 22, 19 hål
+  lathe('y', [0, 0, 0], [[10.7, 28.3], [10.7, 28.75], [0, 28.75]], c.dark, { segs: 40 });
+  var dots = [[0, 0]], i;
+  for (i = 0; i < 6; i++) { dots.push([3.6 * Math.cos(rad(60 * i)), 3.6 * Math.sin(rad(60 * i))]); dots.push([7.2 * Math.cos(rad(60 * i)), 7.2 * Math.sin(rad(60 * i))]); dots.push([6.235 * Math.cos(rad(60 * i + 30)), 6.235 * Math.sin(rad(60 * i + 30))]); }
+  dots.forEach(function (d) { disc([d[0], 28.8, d[1]], [0, 1, 0], 1, K.hole, { segs: 10 }); });
+  screen(-20, q.st, c.st);
+  return function () {
+    POSE = null; prop();
+    hop(ap(PP, [38 * Math.cos(rad(197)), 6.7, ZC + 38 * Math.sin(rad(197))]), ap(HP, [-27.6, 9, -10.6]), rot(PP, [-1.5, 6, -1]), WIRES);
+    usbCable(0, 5.2);
+  };
+}
+
+/* ---------- B. Sten ---------- */
+function buildB(q) {
+  ZC = 99;
+  var c = DIR.B, PP = panPose(q.pan), HP = headPose(q.pan, q.tilt);
+  POSE = null;
+  shadow(rrect(0, 12, 76, 104, 10)); feet();
+  part([0, 0, -1]); prism(rrect(0, 12, 76, 104, 10), 0, 16, c.grey, { rt: 3, rb: 1.5 });
+  box(0, 64.08, 3.8, 5, 0.3, 7.4, K.hole);
+  part(); prism(rrect(0, -4.5, 38, 40, 13), 16, 44, c.grey, { rt: 5 });
+  [-1, 1].forEach(function (s) {
+    rbox(s * 20.5, -5, 31, 9, 11, 20, 4.5, c.grey);       // arm
+    rbox(s * 9.5, -26, 22, 15, 19, 12, 6, c.grey);        // ben
+  });
+  POSE = PP;
+  part(); lathe('z', [0, 0, 0], [[13.2, 44.5], [15, 46], [15, 54], [13.4, 56.6], [9.5, 58], [0, 58]], c.grey, { smooth: true, segs: 44 });
+  part([0, 1, 0]);
+  var pr = rrect(37.5, 0, 5, 10, 2, 3); pr.push(pr[0]);
+  lathe('y', [0, 0, ZC], pr, c.grey, { smooth: true, a0: Math.PI, a1: 2 * Math.PI, segs: 56 });
+  [-1, 1].forEach(function (s) {
+    part([1, 0, 0]);
+    rbox(s * 39.5, 0, ZC, 10, 12, 27, 5, c.grey);         // podd som stående kapsel
+    disc([s * 44.56, 0, ZC], [s, 0, 0], 2.5, c.grey, { segs: 14 });
+  });
+  POSE = HP;
+  part([0, 1, 0]);
+  var g = grp();
+  lathe('y', [0, 0, 0], [[20, -20.02], [20.15, -21], [21.1, -21.8], [22.8, -22.05], [24.6, -21.55], [25.9, -20.3], [26.5, -18.4], [26.43, -16.2]], c.ring, { smooth: true, segs: 64, g: g });
+  zone(31, -16.2, -8, c.ring, { g: g });
+  disc([0, -19.2, -25.9], [0, -0.78, -0.62], 0.85, K.hole, { segs: 10 });
+  part([0, 1, 0]);
+  zone(31, -8, 31, c.grey);
+  [90, 210, 330].forEach(function (aDeg) { var s = onSphere(23.5, aDeg, 31); disc(lift(s, 0.1), s.n, 2.6, c.grey, { segs: 14 }); });
+  screen(-20, q.st, c.st);
+  return function () {
+    POSE = null; prop();
+    hop(ap(PP, [37.5 * Math.cos(rad(195)), 5.4, ZC + 37.5 * Math.sin(rad(195))]), ap(HP, [-27.6, 9, -10.6]), rot(PP, [-1.5, 6, -1]), WIRES);
+    usbCable(0, 5.2);
+  };
+}
+
+/* ---------- C. Visir ---------- */
+function buildC(q) {
+  ZC = 99;
+  var c = DIR.C, PP = panPose(q.pan), HP = headPose(q.pan, q.tilt), i, k;
+  var A = 19, Bf = 24.5, E = 2.6;
+  function wallX(y) { return y >= 0 ? Math.sqrt(A * A - y * y) : A * Math.pow(1 - Math.pow(-y / Bf, E), 1 / E); }
+  POSE = null;
+  shadow(rrect(0, 12, 76, 104, 8)); feet();
+  part([0, 0, -1]); prism(rrect(0, 12, 76, 104, 8), 0, 16, c.mid, { cb: 2.5, ct: 1 });
+  box(0, 64.08, 4.9, 5, 0.3, 5, K.hole);
+  part(); prism(ovalPlan(A, Bf, E, 26), 16, 44, c.dark, { ct: 1 });
+  [-1, 1].forEach(function (s) {
+    prism(rrect(s * 9, -21.5, 16, 27, 6), 16, 26, c.dark, { ct: 1 });               // ben med rund tå
+    var loop = rrect(-2, 32, 14, 16, 4, 4).map(function (p) { return [s * (wallX(p[0]) + 0.15), p[0], p[1]]; });
+    loop.push(loop[0]);
+    tube(loop, 0.45, c.dark);                                                       // armen som ritsad linje
+  });
+  POSE = PP;
+  part(); lathe('z', [0, 0, 0], [[16, 44.6], [17, 45.6], [17, 49], [12, 58], [0, 58]], c.mid, { segs: 48 });
+  part([0, 1, 0]);                                                                 // vagga: 16 mm djup, klotformad insida
+  var inner = [];
+  for (i = -7; i <= 7; i++) inner.push([Math.sqrt(1225 - i * i), i]);
+  lathe('y', [0, 0, ZC], inner, c.mid, { smooth: true, a0: Math.PI, a1: 2 * Math.PI, segs: 56 });
+  var outer = [[34.29, 7], [35.2, 8], [39, 8], [40, 7], [40, -7], [39, -8], [35.2, -8], [34.29, -7]];
+  lathe('y', [0, 0, ZC], outer, c.mid, { a0: Math.PI, a1: 2 * Math.PI, segs: 56 });
+  capY([0, 0, ZC], inner.concat(outer), Math.PI, c.mid); capY([0, 0, ZC], inner.concat(outer), 2 * Math.PI, c.mid);
+  lathe('y', [0, 0, ZC], [[36.2, 8.04], [38.6, 8.04]], c.mid, { a0: rad(197), a1: rad(262), segs: 16 });   // lock över kabelrännan
+  [-1, 1].forEach(function (s) {
+    extrudeY(rrect(s * 39.25, ZC, 8.5, 19, 3.2), -8.25, 8.25, c.mid, { cb: 1, ct: 1 });   // klack i ett stycke med vaggan
+  });
+  [-1, 1].forEach(function (s) {
+    part([1, 0, 0]);
+    lathe('x', [0, 0, ZC], [[6.6, s * 43.5], [6.6, s * 44], [6.2, s * 44.4], [0, s * 44.4]], c.dark, { segs: 32 });
+    disc([s * 44.46, 0, ZC], [s, 0, 0], 2.25, c.sig, { segs: 14 });
+  });
+  POSE = HP;
+  part([0, 1, 0]);
+  lathe('y', [0, 0, 0], [[22.45, -20], [23.69, -20]], c.dark, { segs: 64 });
+  zone(31, -20, -12, c.dark);
+  disc([0, -18.6, -24.9], [0, -0.6, -0.8], 0.85, K.hole, { segs: 10 });
+  part([0, 1, 0]);
+  zone(31, -12, 31, c.dark);
+  disc([0, 31.03, 0], [0, 1, 0], 1, K.hole, { segs: 10 });
+  for (k = 0; k < 18; k++) { var rr = k < 6 ? 4.4 : 8.6, s2 = onSphere(rr, k < 6 ? 60 * k : 30 * (k - 6) + 15, 31); disc(lift(s2, 0.06), s2.n, 1, K.hole, { segs: 10 }); }
+  [90, 210, 330].forEach(function (aDeg) { var s = onSphere(23.5, aDeg, 31); disc(lift(s, 0.1), s.n, 2.2, K.hole, { segs: 14 }); disc(lift(s, 0.18), s.n, 1.7, K.steel, { segs: 12 }); disc(lift(s, 0.26), s.n, 0.75, K.hole, { segs: 6 }); });
+  screen(-20.03, q.st, c.st);
+  return function () {
+    POSE = null; prop();
+    hop(ap(PP, [37.4 * Math.cos(rad(196)), 8.3, ZC + 37.4 * Math.sin(rad(196))]), ap(HP, [-27.6, 9, -10.6]), rot(PP, [-1.5, 5, -1]), [K.usb, K.usb, K.usb]);
+    usbCable(0, 5.2);
+  };
+}
+
+/* ---------- Bygel, omgång 2: tunn platta, inga armar eller ben. Plattans mitt ligger 4 mm bakom vridaxeln (B25) ---------- */
+var PLATE = { w: 76, l: 120, t: 9, r: 8, cy: 4 };
+function sideCable(y, z) {   // strömkabeln går ut på Los högra sida. Ø 3,8 är antaget
+  prop();
+  var x = -PLATE.w / 2;
+  tube([[x + 3, y, z], [x - 5, y, z], [x - 10, y + 1.5, z - 2.6], [x - 15, y + 5, TABLE + 1.9], [x - 19, y + 13, TABLE + 1.9], [x - 21, y + 26, TABLE + 1.9], [x - 20, y + 46, TABLE + 1.9], [x - 16, y + 62, TABLE + 1.9]], 1.9, K.usb);
+}
+function buildA2(q, o) {
+  ZC = PLATE.t + 28 + 14 + 41;
+  var c = DIR.A2[o.col] || DIR.A2.ljus, PP = panPose(q.pan), HP = headPose(q.pan, q.tilt), zb = PLATE.t, zk = zb + 28, i;
+  var out = rrect(0, PLATE.cy, PLATE.w, PLATE.l, PLATE.r);
+  POSE = null;
+  shadow(out); feet(PLATE.w / 2 - 8, PLATE.cy - PLATE.l / 2 + 8, PLATE.cy + PLATE.l / 2 - 8);
+  part(); prism(rrect(0, PLATE.cy, PLATE.w - 3, PLATE.l - 3, PLATE.r - 1.5), 0, 1.4, c.light, { cb: 0.6 });   // lock, indraget 1,5 mm
+  part([0, 0, -1]); prism(out, 1.4, zb, c.light, { ct: 1.5 });                                         // platta med fas
+  box(-PLATE.w / 2 - 0.08, 20, 3.9, 0.3, 5, 5, K.hole);                                              // skåra för strömkabeln
+  part(); prism(dPlan(19, -24.5, 6), zb, zk, c.light, { ct: 1.5 });                                     // kropp: rak mage, rund rygg
+  POSE = PP;
+  part(); lathe('z', [0, 0, 0], [[14.6, zk + 0.6], [16, zk + 2], [16, zk + 8.5], [10.5, zk + 14], [0, zk + 14]], c.dark, { segs: 48 });
+  part([0, 1, 0]);
+  lathe('y', [0, 0, ZC], [[35, -5.2], [35.8, -6], [40.2, -6], [41, -5.2], [41, 5.2], [40.2, 6], [35.8, 6], [35, 5.2], [35, -5.2]], c.dark, { a0: Math.PI, a1: 2 * Math.PI, segs: 56 });
+  ribbonArc(36.1, 6.12, rad(197), rad(259));
+  part([0, 1, 0]);
+  var ka = rad(300), kx = 38 * Math.cos(ka), kz = ZC + 38 * Math.sin(ka);
+  lathe('y', [kx, 0, kz], [[2.6, 6], [2.6, 9.2], [2, 9.8], [0, 9.8]], c.sig, { segs: 20 });
+  disc([kx, 9.86, kz], [0, 1, 0], 0.9, K.hole, { segs: 6 });
+  [-1, 1].forEach(function (s) {
+    part([1, 0, 0]);
+    lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [7, s * 44.5], [7, s * 44.1], [6.6, s * 44.1]], c.dark, { segs: 40 });
+    part([1, 0, 0]);
+    lathe('x', [0, 0, ZC], [[6.6, s * 44.1], [6.6, s * 44.6], [6.2, s * 45], [0, s * 45]], c.dark, { segs: 32 });
+  });
+  POSE = HP;
+  part([0, 1, 0]);
+  if (o.glass === 'liv') {                                                                             // glaset i liv, ingen ring
+    lathe('y', [0, 0, 0], [[22.45, -20], [23.69, -20]], c.light, { segs: 64 });
+    zone(31, -20, -12, c.light);
+    disc([0, -18.6, -24.9], [0, -0.6, -0.8], 0.85, K.hole, { segs: 10 });
+  } else {                                                                                             // plan ring med läpp
+    lathe('y', [0, 0, 0], [[21.5, -20.05], [22.1, -20.8], [24.6, -20.8], [25.2, -20.2], [25.2, -18.05]], c.light, { segs: 64 });
+    zone(31, -18.05, -12, c.light);
+  }
+  part([0, 1, 0]);
+  zone(31, -12, 28.98, c.light);
+  lathe('y', [0, 0, 0], [[11, 28.98], [11, 28.4]], c.light, { segs: 40 });
+  if (o.glass !== 'liv') disc([-13.05, 1.56, -28.2], [-0.42, 0.05, -0.906], 0.9, K.hole, { segs: 10 });   // mikrofonhål på undersidan, Los högra sida. Läget är inte mätt
+  [90, 210, 330].forEach(function (aDeg) {
+    var s = onSphere(23.5, aDeg, 31);
+    disc(lift(s, 0.12), s.n, 2.3, K.hole, { segs: 14 }); disc(lift(s, 0.2), s.n, 1.75, K.steel, { segs: 12 }); disc(lift(s, 0.28), s.n, 0.75, K.hole, { segs: 6 });
+  });
+  part([0, -1, 0]);
+  lathe('y', [0, 0, 0], [[10.7, 28.3], [10.7, 28.75], [0, 28.75]], c.dark, { segs: 40 });
+  var dots = [[0, 0]];
+  for (i = 0; i < 6; i++) { dots.push([3.6 * Math.cos(rad(60 * i)), 3.6 * Math.sin(rad(60 * i))]); dots.push([7.2 * Math.cos(rad(60 * i)), 7.2 * Math.sin(rad(60 * i))]); dots.push([6.235 * Math.cos(rad(60 * i + 30)), 6.235 * Math.sin(rad(60 * i + 30))]); }
+  dots.forEach(function (d) { disc([d[0], 28.8, d[1]], [0, 1, 0], 1, K.hole, { segs: 10 }); });
+  screen(o.glass === 'liv' ? -20.03 : -20, q.st, c.st);
+  return function () {
+    POSE = null; prop();
+    hop(ap(PP, [38 * Math.cos(rad(197)), 6.7, ZC + 38 * Math.sin(rad(197))]), ap(HP, [-27.6, 9, -10.6]), rot(PP, [-1.5, 6, -1]), WIRES);
+    sideCable(20, 4.4);
+  };
+}
+
+/* ---------- Jämförelseföremål. Måtten är antagna, se bildtexten ---------- */
+function cup(cx, cy, hx, hy) {
+  shadow(circle(cx, cy, 41, 28), 4);
+  prop();
+  lathe('z', [cx, cy, TABLE], [[0, 0], [36, 0], [39.5, 3.5], [41, 95], [38, 95], [37.3, 78]], K.cup, { smooth: true, segs: 48 });
+  lathe('z', [cx, cy, TABLE], [[0, 78], [37.3, 78]], K.coffee, { segs: 48 });
+  var pts = [[39.5, 76], [51, 77], [60, 68], [62.5, 52], [59, 36], [50, 27], [39, 26]].map(function (p) { return [cx + hx * p[0], cy + hy * p[0], TABLE + p[1]]; });
+  tube(pts, 4.3, K.cup);
+}
+function mouse(cx, cy) {
+  shadow(circle(0, 0, 1, 28).map(function (p) { return [cx + p[0] * 31.5, cy + p[1] * 57.5]; }), 4);
+  prop(); dome(cx, cy, TABLE, 31.5, 57.5, 38, K.mouse);
+  box(cx, cy - 34, TABLE + 31.5, 5, 14, 5, K.steel);
+}
+function monitor(cx, cy) {   // fotplatta 220 × 180, pelare och en skärm med underkanten 120 mm över bordet
+  prop(); prism(rrect(cx, cy, 220, 180, 24), TABLE, TABLE + 9, K.mon, { ct: 2 });
+  prop(); box(cx, cy + 45, TABLE + 9 + 80, 56, 16, 160, K.mon);
+  prop(); box(cx, cy + 26, TABLE + 120 + 90, 560, 12, 180, K.monDark);
+}
+
+/* ---------- Scener ---------- */
+var BUILD = { T: buildT, A: buildA, B: buildB, C: buildC, A2: buildA2 }, cache = {};
+function scene(dir, kind, q) {
+  var key = [dir, kind, q.pan, q.tilt, q.st].join('|');
+  if (cache[key]) return cache[key];
+  newMesh(); XF = null;
+  var ps = dir.split('-'), late = BUILD[ps[0]](q, { glass: ps[1] || 'ring', col: ps[2] || 'ljus' });
+  POSE = null; XF = null;
+  if (kind === 'cup') cup(-115, -34, -0.94, -0.34);
+  if (kind === 'desk') { cup(-105, -45, -0.9, -0.44); mouse(100, -60); }
+  M.fit = M.p.length / 3;
+  late();
+  if (kind === 'desk') monitor(-150, 130);
+  cache[key] = M;
+  return M;
+}
+
+/* ---------- Rendering: z-buffert, som i sprängskissen ---------- */
+var SX, SY, SZ, SH, cap = 0, BUF = { n: 0 };
+function need(nv, npx) {
+  if (nv > cap) { cap = Math.ceil(nv * 1.25); SX = new Float32Array(cap); SY = new Float32Array(cap); SZ = new Float32Array(cap); SH = new Float32Array(cap); }
+  if (npx > BUF.n) { BUF.n = npx; BUF.z = new Float32Array(npx); BUF.g = new Uint16Array(npx); BUF.c = new Uint8Array(npx); BUF.s = new Uint8Array(npx); BUF.l = new Float32Array(npx); }
+}
+function basis(a, e) {
+  a = rad(a); e = rad(e);
+  var ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+  return { r: [ca, sa, 0], u: [-se * sa, se * ca, ce], d: [sa * ce, -ca * ce, se] };
+}
+var PITCH = 1.6;   // lagerlinjerna ritas var 1,6 mm i stället för var 0,2 mm
+function draw(cv, mesh, o) {
+  var W = cv.width, H = cv.height, sc = o.s * o.k, Bv = basis(o.az, o.el), r = Bv.r, u = Bv.u, d = Bv.d;
+  var p = mesh.p, nn = mesh.n, ll = mesh.l, tr = mesh.t, gs = mesh.g, cs = mesh.c, nv = p.length / 3, i, j, npx = W * H;
+  need(nv, npx);
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, nf = mesh.fit < 0 ? nv : mesh.fit, sx, sy;
+  for (i = 0, j = 0; i < nf; i++, j += 3) {
+    sx = p[j] * r[0] + p[j + 1] * r[1]; sy = p[j] * u[0] + p[j + 1] * u[1] + p[j + 2] * u[2];
+    if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
+  }
+  y1 += o.padTop || 0;
+  if (o.fit) sc = Math.min(sc, (W - 20 * o.k) / (x1 - x0), (H - 20 * o.k) / (y1 - y0));
+  var ox = W / 2 - (x0 + x1) / 2 * sc, oy = H / 2 + (y0 + y1) / 2 * sc;
+  var lv = [-0.5, 0.62, 0.6], ln = Math.hypot(lv[0], lv[1], lv[2]);
+  var L = [(lv[0] * r[0] + lv[1] * u[0] + lv[2] * d[0]) / ln, (lv[0] * r[1] + lv[1] * u[1] + lv[2] * d[1]) / ln, (lv[0] * r[2] + lv[1] * u[2] + lv[2] * d[2]) / ln];
+  for (i = 0, j = 0; i < nv; i++, j += 3) {
+    var x = p[j], y = p[j + 1], z = p[j + 2];
+    SX[i] = ox + (x * r[0] + y * r[1]) * sc;
+    SY[i] = oy - (x * u[0] + y * u[1] + z * u[2]) * sc;
+    SZ[i] = x * d[0] + y * d[1] + z * d[2];
+    var nx = nn[j], ny = nn[j + 1], nz = nn[j + 2], nd = nx * d[0] + ny * d[1] + nz * d[2], nl = nx * L[0] + ny * L[1] + nz * L[2];
+    if (nd < 0) nl = -nl;
+    SH[i] = 110 + 145 * (nl > 0 ? nl : 0);
+  }
+  var Z = BUF.z, G = BUF.g, Cb = BUF.c, Sb = BUF.s, Lb = BUF.l;
+  Z.fill(-1e9, 0, npx); G.fill(0, 0, npx);
+  for (var k = 0, q = 0; k < tr.length; k += 3, q++) {
+    var a = tr[k], b = tr[k + 1], c = tr[k + 2];
+    var ax = SX[a], ay = SY[a], bx = SX[b], by = SY[b], cx = SX[c], cy = SY[c];
+    var ar = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+    if (ar > -1e-4 && ar < 1e-4) continue;
+    var minx = Math.floor(Math.min(ax, bx, cx)), maxx = Math.ceil(Math.max(ax, bx, cx));
+    var miny = Math.floor(Math.min(ay, by, cy)), maxy = Math.ceil(Math.max(ay, by, cy));
+    if (minx < 0) minx = 0; if (miny < 0) miny = 0; if (maxx > W - 1) maxx = W - 1; if (maxy > H - 1) maxy = H - 1;
+    if (minx > maxx || miny > maxy) continue;
+    var inv = 1 / ar, az_ = SZ[a], bz_ = SZ[b], cz_ = SZ[c], as = SH[a], bs = SH[b], cs_ = SH[c], al = ll[a], bl = ll[b], cl = ll[c], g = gs[q], col = cs[q];
+    var d0 = (by - cy) * inv, d1 = (cy - ay) * inv;
+    for (var py = miny; py <= maxy; py++) {
+      var fy = py + 0.5, fx = minx + 0.5;
+      var w0 = ((bx - fx) * (cy - fy) - (cx - fx) * (by - fy)) * inv;
+      var w1 = ((cx - fx) * (ay - fy) - (ax - fx) * (cy - fy)) * inv;
+      var idx = py * W + minx;
+      for (var px = minx; px <= maxx; px++, idx++, w0 += d0, w1 += d1) {
+        var w2 = 1 - w0 - w1;
+        if (w0 < -1e-5 || w1 < -1e-5 || w2 < -1e-5) continue;
+        var zz = w0 * az_ + w1 * bz_ + w2 * cz_;
+        if (zz <= Z[idx]) continue;
+        Z[idx] = zz; G[idx] = g; Cb[idx] = col; Sb[idx] = w0 * as + w1 * bs + w2 * cs_; Lb[idx] = w0 * al + w1 * bl + w2 * cl;
+      }
+    }
+  }
+  composite(cv, W, H, mesh.GI, o);
+}
+function composite(cv, W, H, GI, o) {
+  var ctx = cv.getContext('2d'), img = cv._img && cv._img.width === W && cv._img.height === H ? cv._img : (cv._img = ctx.createImageData(W, H));
+  var D = img.data, F0 = o.ink[0], F1 = o.ink[1], F2 = o.ink[2], gb = BUF.g, cb = BUF.c, sb = BUF.s, lb = BUF.l, lay = o.layers;
+  for (var y = 0, i = 0, q = 0; y < H; y++) for (var x = 0; x < W; x++, i++, q += 4) {
+    var g = gb[i], it = GI[g], R = 0, Gc = 0, Bc = 0, A = 0, pc = null, s, dark = false, em = false;
+    var inner = x > 0 && x < W - 1 && y > 0 && y < H - 1;
+    if (g) {
+      pc = PAL[cb[i]]; em = !!pc[3]; s = em ? 1 : sb[i] / 255;
+      if (lay && !em && it && inner) {
+        var f = lb[i] / PITCH; f -= Math.floor(f);
+        if (f < 0.5 && Math.abs(lb[i + 1] - lb[i]) < PITCH * 0.4 && Math.abs(lb[i + W] - lb[i]) < PITCH * 0.4) s *= 0.83;
+      }
+      R = pc[0] * s; Gc = pc[1] * s; Bc = pc[2] * s; A = pc[4];
+      dark = !em && pc[0] * 0.3 + pc[1] * 0.59 + pc[2] * 0.11 < 72;
+    }
+    if (inner) {
+      var gr = gb[i + 1], gd = gb[i + W], il = GI[gb[i - 1]], ir = GI[gr], iu = GI[gb[i - W]], id = GI[gd];
+      if (il !== it || ir !== it || iu !== it || id !== it) {
+        if (it === 0) { R = F0; Gc = F1; Bc = F2; A = 215; }
+        else if (il === 0 || ir === 0 || iu === 0 || id === 0) { R = R * 0.12 + F0 * 0.88; Gc = Gc * 0.12 + F1 * 0.88; Bc = Bc * 0.12 + F2 * 0.88; }
+        else if (dark) { R = R * 0.55 + 68; Gc = Gc * 0.55 + 68; Bc = Bc * 0.55 + 68; }
+        else if (!em) { R *= 0.38; Gc *= 0.38; Bc *= 0.38; }
+      } else if (it && !em && (gr !== g || gd !== g)) {
+        if (dark) { R = R * 0.75 + 34; Gc = Gc * 0.75 + 34; Bc = Bc * 0.75 + 34; } else { R *= 0.72; Gc *= 0.72; Bc *= 0.72; }
+      }
+    }
+    D[q] = R; D[q + 1] = Gc; D[q + 2] = Bc; D[q + 3] = A;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* ---------- Vyer och styrning ---------- */
+var state = { st: 'face', pose: 'vila', desk: 'ljus', layers: false };
+var POSES = { rakt: [0, 0], vila: [0, 10], upp: [0, 18], ner: [0, -5], vriden: [40, 10], hoger: [-40, 10], vridupp: [40, 18], vridner: [-40, -5], max: [0, 25] };
+var VIEW = { ov: [38, 18], hero: [40, 20], front: [0, 6], side: [90, 8], back: [180, 6], rear: [215, 20], desk: [24, 20] };
+var views = [], S = 2, So = 2, Sd = 1;
+function inkOf(cv) {
+  var m = /(\d+)[^\d]+(\d+)[^\d]+(\d+)/.exec(getComputedStyle(cv.parentNode).color) || [0, 28, 28, 28];
+  return [+m[1], +m[2], +m[3]];
+}
+function renderView(v, k) {
+  var ps = POSES[v.pose || state.pose], q = { pan: rad(ps[0]), tilt: rad(ps[1]), st: v.st || state.st };
+  var kind = v.v === 'hero' ? 'cup' : v.v === 'desk' ? 'desk' : 'solo';
+  var mesh = scene(v.m, kind, q), s = v.v === 'ov' ? So : v.v === 'desk' ? Sd : S;
+  k = k || 2;
+  var w = Math.round(v.cssW * k), h = Math.round(v.cssH * k);
+  if (w < 8 || h < 8) { v.dirty = false; return; }
+  if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; }
+  draw(v.cv, mesh, { az: v.az, el: v.el, s: s, k: k, ink: inkOf(v.cv), layers: state.layers && v.v !== 'desk', padTop: v.v === 'desk' ? 62 : 0, fit: v.v === 'desk' });
+  v.dirty = false;
+}
+var raf = 0;
+// Synliga skisser ritas direkt. Övriga ritas en i taget i bakgrunden, så att sidan är färdig även om den fångas som stillbild.
+function schedule() {
+  if (raf) return;
+  raf = requestAnimationFrame(function () {
+    raf = 0;
+    var rest = null;
+    views.forEach(function (v) { if (!v.dirty) return; if (v.vis) renderView(v); else if (!rest) rest = v; });
+    if (rest) { renderView(rest); schedule(); }
+  });
+}
+function dirtyAll() { views.forEach(function (v) { v.dirty = true; }); schedule(); }
+function layout() {
+  var W = Math.round(wrap.clientWidth);
+  if (W < 120) return;
+  var cell = (W - 8) / 2, cols = W >= 640 ? 4 : 2, cellO = (W - 8 * (cols - 1)) / cols;
+  S = Math.min(W / 270, cell / 138, 2.7); So = Math.min(cellO / 132, S); Sd = W / 335;
+  views.forEach(function (v) {
+    v.cssW = Math.round(v.cv.parentNode.clientWidth);
+    v.cssH = Math.round(v.v === 'hero' ? S * 184 + 16 : v.v === 'ov' ? So * 176 + 14 : v.v === 'desk' ? Sd * 246 + 20 : S * 172 + 14);
+    v.cv.style.height = v.cssH + 'px'; v.dirty = true;
+  });
+  var el = document.getElementById('skala');
+  if (el) el.textContent = 'Alla skisser av riktningarna har samma skala: 1 mm är ' + S.toFixed(1).replace('.', ',') + ' bildpunkter på den här skärmen (' + So.toFixed(1).replace('.', ',') + ' i översikten).';
+  schedule();
+}
+[].forEach.call(document.querySelectorAll('canvas[data-m]'), function (cv) {
+  var vn = cv.getAttribute('data-v'), v = { cv: cv, m: cv.getAttribute('data-m'), v: vn, az: cv.hasAttribute('data-az') ? +cv.getAttribute('data-az') : VIEW[vn][0], el: cv.hasAttribute('data-el') ? +cv.getAttribute('data-el') : VIEW[vn][1], pose: cv.getAttribute('data-p'), st: cv.getAttribute('data-s'), dirty: true, vis: !window.IntersectionObserver, cssW: 10, cssH: 10 };
+  views.push(v); cv._v = v;
+  if (vn === 'hero') heroDrag(v);
+});
+if (window.IntersectionObserver) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._v.vis = e.isIntersecting; }); schedule(); }, { rootMargin: '300px' });
+  views.forEach(function (v) { io.observe(v.cv); });
+}
+function heroDrag(v) {
+  var cv = v.cv, stage = cv.parentNode, drag = null;
+  cv.addEventListener('pointerdown', function (e) {
+    drag = { x: e.clientX, y: e.clientY, az: v.az, el: v.el, moved: false, touch: e.pointerType === 'touch' };
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    drag.moved = true; stage.classList.add('drag');
+    v.az = drag.az - dx * 0.5;
+    if (!drag.touch) v.el = Math.max(-5, Math.min(75, drag.el + dy * 0.35));
+    renderView(v, 1);
+  });
+  function end() { if (!drag) return; var mv = drag.moved; drag = null; stage.classList.remove('drag'); if (mv) renderView(v); }
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('dblclick', function () { v.az = VIEW.hero[0]; v.el = VIEW.hero[1]; renderView(v); });
+}
+
+var TOOLS = [
+  { k: 'st', lbl: 'Skärm', o: [['face', 'Ansikte'], ['listen', 'Lyssnar'], ['off', 'Av']] },
+  { k: 'pose', lbl: 'Huvud', o: [['rakt', 'Rakt'], ['vila', 'Vila +10°'], ['upp', 'Upp +18°'], ['ner', 'Ner -5°'], ['vriden', 'Vridet 40°']] },
+  { k: 'desk', lbl: 'Bord', o: [['ljus', 'Ljust'], ['mork', 'Mörkt']] },
+  { k: 'layers', lbl: 'Lagerlinjer', o: [[false, 'Av'], [true, 'På']] }
+];
+function syncTools() {
+  [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.setAttribute('aria-pressed', String(state[b._k]) === String(b._val) ? 'true' : 'false'); });
+  wrap.classList.toggle('desk-dark', state.desk === 'mork');
+}
+[].forEach.call(document.querySelectorAll('[data-tools]'), function (host) {
+  TOOLS.forEach(function (t) {
+    var grpEl = document.createElement('span'), lbl = document.createElement('span'), seg = document.createElement('span');
+    grpEl.className = 'grp'; lbl.className = 'lbl'; lbl.textContent = t.lbl; seg.className = 'seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', t.lbl);
+    t.o.forEach(function (op) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = op[1]; b._k = t.k; b._val = op[0];
+      b.addEventListener('click', function () { state[t.k] = op[0]; syncTools(); dirtyAll(); });
+      seg.appendChild(b);
+    });
+    grpEl.appendChild(lbl); grpEl.appendChild(seg); host.appendChild(grpEl);
+  });
+});
+syncTools();
+
+/* Felsökning: #dbg=A,42,18,5,face,vila,solo ritar en enda stor bild */
+if (location.hash.indexOf('#dbg=') === 0) {
+  var a = location.hash.substr(5).split(','), big = document.createElement('canvas'), ps = POSES[a[5] || 'vila'];
+  big.width = 1400; big.height = 1500; big.style.width = '700px';
+  wrap.innerHTML = '<div class="stage"></div>'; wrap.firstChild.appendChild(big);
+  if (a[7] === 'mork') wrap.classList.add('desk-dark');
+  draw(big, scene(a[0], a[6] || 'solo', { pan: rad(ps[0]), tilt: rad(ps[1]), st: a[4] || 'face' }), { az: +a[1], el: +a[2], s: +a[3], k: 2, ink: inkOf(big), layers: a[8] === 'lager', padTop: +a[9] || 0 });
+  return;
+}
+
+var lastW = 0;
+function onResize() { var w = Math.round(wrap.clientWidth); if (w === lastW || w < 10) return; lastW = w; layout(); }
+if (window.ResizeObserver) new ResizeObserver(onResize).observe(wrap); else window.addEventListener('resize', onResize);
+if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', dirtyAll); }
+onResize();
+})();
+</script>
+</body>
+</html>

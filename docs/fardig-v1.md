@@ -22,6 +22,8 @@ Bocka av när punkten är kontrollerad på den hopbyggda roboten, inte tidigare.
 - [ ] **Lo reagerar på ett lätt finger på skärmen,** utan att man behöver trycka.
 - [ ] **Lo reagerar på en knuff.** Kontroll: knacka på bordet bredvid.
 - [ ] **Lo står stadigt när jag trycker på skärmen.** Kontroll: tipprovet med snöre och muttrar, minst 250 g.
+- [ ] **Lo står stadigt också med huvudet vridet.** Kontroll: samma tipprov med huvudet vridet 40° åt vardera hållet (B25).
+- [ ] **Strömkabeln tål ett ryck.** Kontroll: lyft Lo i kabeln. Kabeln rör sig inte i plattan (B27).
 - [ ] **Lo stannar om den välter.** Kontroll: lägg den på sidan. Servona slutar röra sig.
 - [ ] **Lo går i säkert läge** efter tre onormala omstarter i rad, utan servon men med Wi-Fi.
 
@@ -30,6 +32,12 @@ Bocka av när punkten är kontrollerad på den hopbyggda roboten, inte tidigare.
 - [ ] **Lo går att uppdatera via Wi-Fi.** Kontroll: tre uppdateringar i rad utan att öppna något.
 - [ ] **En trasig uppdatering backar.** Kontroll: skicka en version som är trasig med flit. Den gamla kommer tillbaka.
 - [ ] **Wi-Fi-uppgifterna ligger i en gitignorerad fil.** Kontroll: `git status` visar inte filen, och `git grep` hittar inte lösenordet.
+
+## Form
+
+- [ ] **Glappet mellan klot och bygel är jämnt.** Kontroll: titta framifrån i viloläget och vid ±40°. Glappet är lika brett på båda sidor (B23).
+- [ ] **Skarven mellan frontring och bakskal är en jämn fog** runt hela huvudet (B29).
+- [ ] **Inget namn och ingen text syns på Lo.** Den röda knoppen är enda färgen utanför skärmen och sitter parkerad bak på bygeln (B23).
 
 ## Laga
 

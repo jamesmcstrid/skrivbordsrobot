@@ -68,3 +68,14 @@ Djup från glasets framsida (2026-12-03): J9-stiftens spetsar 12,1 mm, M2-distan
 Displaytestet flashat från datorn (2026-12-03). Första hämtningen tog 12 minuter, och paketet framework-arduinoespressif32-libs fick hämtas om eftersom det var trasigt. Skärmen, bakgrundsljuset och pekytan fungerar, och kryssen hamnar under fingret. Testprogrammet ritade streck och skräp: bufferten skrevs över under överföringen, och SPD2010 vill ha x i jämna fyrtal. Version 2 ritar i en hel bild i PSRAM och skickar hela rader med två växlande buffertar. Den kompilerar men är inte provad.
 
 Displaytest v2 provat på kortet (2026-12-03): godkänt. Rent ansikte utan streck, ringen längs kanten syns runt om, de fyra gula punkterna syns, och pekkryssen hamnar under fingret även nära kanten. Lärdom till robotens firmware: skicka hela rader, eller x i fyrtal, och skriv aldrig i en buffert som skickas.
+
+Formgav Los yttre utifrån `docs/prompt-formgivning.md` (2026-12-03). Pappersarbete: inget är ritat i build123d och inget är printat.
+
+- Tre riktningar skissades i `docs/formskisser.html` med sprängskissens ritteknik: A Bygel, B Sten och C Visir. Dennis valde A.
+- Dennis ändrade sju saker: armar och ben bort, tunn platta, plattjärn som vikt, lödda skarvar i stället för Wago, strömkabeln på sidan, poddarna som egna delar och slutfärg från början.
+- Fyra varianter av A prövades: ring eller glas i liv, ljust eller mörkt. Vald: ring och ljust, palett DR10.
+- Mätningen av kortet fördes in: frontringen bär inte kortet, mikrofonhålet flyttades till klotets undersida och högtalaren får plats bakom nackgallret.
+- Tippningen räknades om med snöret i skärmhöjd, runt fötterna och med kortets vägda 14 g. Plattan 76 × 112 mm ger då cirka 2,4 N mot kravet 2,45 N. Dennis valde 76 × 120 mm, som ger cirka 2,7 N bakåt och cirka 2,5 N med huvudet vridet 40°.
+- Besluten står som B23 till B29. Delarna beskrivs i `docs/formgivning.md`, där också det som valdes bort står. Checklistan fick fem rader, inköpslistan sex och `docs/matt.md` nio tomma rader.
+- Paletten och skrivarfilen lästes från GitHub (`ai-config` och `3dprint`), eftersom de inte finns på den här datorn.
+- Inte gjort: sprängskissen visar fortfarande sockeln i B19, och etapp 4 till 6 i granskningen är inte omskrivna efter B24.
