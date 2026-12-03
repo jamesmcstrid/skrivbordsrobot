@@ -36,7 +36,7 @@ Roboten heter Lo. Den ska vara en slank och lugn robot, inte ett gosedjur. Förs
 - **Huvudet är större än kroppen:** skivan är 1,6 gånger kroppens bredd (valt 2026-12-01 i skissen).
 - **Skalet:** grå PLA, matt, släta ytor. Armar och ben är formade i kroppen och rör sig inte. Rörliga armar tidigast i version 2. Inga öron, tassar eller svans. (Ersatt av B23 och B24: slutfärg ur DR10, lagerlinjerna får synas, armar och ben utgår och öron är tillåtna igen. Matt står kvar.)
 - **Delas per del:** ring, poddar, krage, kropp och sockel blir egna delar. Då kan färg läggas till senare utan att något ritas om. (Färgen per del är vald i B24. Poddarna: B28.)
-- **Ansikte:** ovala ögon med ögonlock och en liten mun som alltid syns, på skärmen. Statusfärg ligger som en ring i kanten av skärmen, aldrig som enda signal.
+- **Ansikte:** ovala ögon med ögonlock och en liten mun som alltid syns, på skärmen. Statusfärg ligger som en ring i kanten av skärmen, aldrig som enda signal. (Munnen ändrad av B30: den syns bara när Lo pratar.)
 - **Byggs i tre lager:** skelett, skal, finish. Skelettet printas först så att mekaniken fungerar före formen. (Ändrat av B24: delarna printas i slutform och slutfärg från början.)
 - **Mått låses efter att kortet mätts** (leverans 3 dec).
 
@@ -323,6 +323,16 @@ Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 - **Kortet väger 14 g med glas,** mot antagna 25 g i B20. Huvudet blir mindre framtungt: cirka 80 gram-millimeter i stället för 240. Frontringen lägger cirka 20 till.
 - **Inte mätt:** J9:s avstånd från kortets mitt, hålbildens läge mot glasets mitt, högtalarens mått och sladdlängd, och mikrofonens exakta läge.
 
+## B30 Ansiktet: ögonen bär uttrycket, munnen bara när Lo pratar (2026-12-04)
+
+Ändrar ansiktet i B7. Dennis såg displaytestets ansikte på skärmen och tyckte att det kändes som en leksak.
+
+- **Munnen syns bara när Lo pratar.** En mun som alltid ler låser ansiktet i ett enda uttryck, och det ger mycket av leksakskänslan.
+- **Ögonen bär uttrycket** och ska vara inlevelsefulla: ögonlock uppifrån och nerifrån, ögats form, blickens hopp och ojämna blinkningar. Statusringen i kanten står kvar (B7), och blicken går fortfarande före huvudet (B10).
+- **Förslag i skissen, inte beslutat:** inga pupiller, en enda färg (skalets ljusa grågröna), tårar, svettdroppar och elva uttryck. Se [ansikte-skiss.html](ansikte-skiss.html).
+- **Kortet bör orka, men det är inte mätt.** En hel bild är 339 kB och tar som bäst cirka 17 ms att skicka (40 MHz på fyra ledare, ur displaytestets inställningar). Ögonen rör en fjärdedel till knappt hälften av raderna, alltså cirka 4 till 8 ms. En tår eller svettdroppe lägger till ett tjugotal rader.
+- **Inte ändrat:** [utseende-forhandsvisning.html](utseende-forhandsvisning.html) visar fortfarande ansiktet i B7.
+
 ## Öppna beslut
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13).
@@ -357,6 +367,9 @@ Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 - Bestäm var transportlåsets hål i huvudet sitter (B17, B23).
 - Skriv om etapp 4 till 6 i granskningen: delarna printas i slutform och slutfärg från början (B24).
 - Uppdatera sprängskissen efter B23 till B29. Den visar fortfarande sockeln i B19 och Wago-klämmorna.
+- Mät bildtakten på kortet med animeringstestet `firmware/ansikte-test`, före etapp 2 (B30). Testet är skrivet men inte kompilerat eller provat på kortet. Resultatet fylls i tabellen i mappens `README.md`.
+- Välj vilka uttryck v1 får, och när tårar och svett används (B30).
+- Uppdatera ansiktena i `utseende-forhandsvisning.html` efter B30.
 
 ## Förslag
 

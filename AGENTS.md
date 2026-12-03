@@ -25,7 +25,10 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `docs/sprangskiss.html` | Sprängskiss i 3D över alla delar. Utkast, inte ritning. Visar läget före B23 till B29 |
 | `docs/formgivning.md` | Formbeskrivning: varje del med form, mått, färg, skarvar, skruvar och lagerriktning. Även det som valdes bort |
 | `docs/formskisser.html` | Skisser över formen: vald riktning (B23) överst, de tre riktningar som valet gjordes från under den |
+| `docs/ansikte-skiss.html` | Rörlig skiss av ansiktet: elva uttryck, tårar, svett och munnen när Lo pratar (B30). Utkast, inte firmware |
 | `docs/testbank.html` | Bildguide för servotestbänken (WROOM, kopplingsplatta, mittläge) |
 | `firmware/servo-test/` | PlatformIO-testprogram för servon på WROOM-32 |
+| `firmware/display-test/` | PlatformIO-testprogram för skärmkortet: färger, ansikte och pektest. Provat på kortet |
+| `firmware/ansikte-test/` | PlatformIO-testprogram som visar ansiktet i rörelse och mäter bilder per sekund (B30). Läs `README.md` i mappen |
 | `hardware/skal/` | Skalet |
 | `firmware/` | PlatformIO-projektet |

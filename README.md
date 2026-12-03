@@ -42,5 +42,7 @@ PlatformIO med Arduino-ramverket och LVGL för ansiktet. Servona styrs direkt fr
 
 - [Testbänk för servon](docs/testbank.html)
 - [Testbänk för displayen](docs/display-test.html)
+- [Animeringstest för ansiktet](firmware/ansikte-test/README.md)
 - [Sprängskiss över hela bygget](docs/sprangskiss.html). Visar läget före B23 till B29
 - [Formskisser](docs/formskisser.html)
+- [Ansiktet i rörelse, skiss](docs/ansikte-skiss.html)

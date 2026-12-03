@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansiktet i rörelse: Lo v1</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; }
+  .wrap { font-size: 14px; line-height: 1.5; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .note { font-size: 13px; color: var(--muted-foreground, GrayText); }
+  code { font-size: 12.5px; }
+  .wrap { font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); color: var(--foreground, CanvasText); max-width: 560px; margin: 0 auto; }
+  .stage { background: #E9E6DF; border-radius: var(--radius, 8px); padding: 16px; display: flex; justify-content: center; }
+  canvas { width: 100%; max-width: 330px; aspect-ratio: 1; border-radius: 50%; touch-action: none; cursor: pointer; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .lbl { font-size: 12px; color: var(--muted-foreground, GrayText); width: 100%; }
+  button { font: inherit; font-size: 13px; padding: 6px 11px; border: 1px solid var(--border, color-mix(in srgb, CanvasText 20%, transparent)); background: var(--card, transparent); color: var(--foreground, CanvasText); border-radius: 999px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--primary, #5B4A3B); color: var(--primary-foreground, #fff); border-color: var(--primary, #5B4A3B); }
+  .info { font-size: 12px; color: var(--muted-foreground, GrayText); margin-top: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; min-height: 54px; }
+  .info b { color: var(--foreground, CanvasText); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ansiktet i rörelse, skiss</h1>
+  <p>Riktningen i B30: ögonen bär uttrycket och munnen syns bara när Lo pratar. Bilden är 412 × 412 punkter, som skärmens, och ritad i frontringen.</p>
+  <p class="note">Utkast från 2026-12-04, inte firmware. Pupiller saknas och allt har en färg, skalets ljusa grågröna. Det är förslag och inte beslutat, liksom tårarna, svetten och vilka uttryck som blir kvar. Raderna och tiderna under knapparna är räknade ur displaytestets inställningar (40 MHz på fyra ledare) och inte mätta på kortet.</p>
+  <div class="stage"><canvas id="c" width="560" height="560" role="img" aria-label="Los ansikte i frontringen, rörlig skiss"></canvas></div>
+  <div class="row" id="moods"><span class="lbl">Uttryck. Rör vid ansiktet för att se blicken följa fingret.</span></div>
+  <div class="row" id="rates"><span class="lbl">Bildtakt, bilder per sekund</span></div>
+  <div class="info" id="info"></div>
+</div>
+<script>
+(function () {
+  var cv = document.getElementById('c'), g = cv.getContext('2d'), info = document.getElementById('info');
+  var C = 280, RIMG = 206, OFF = 74, TAU = Math.PI * 2;
+  var EYE = '#D3D8D2', BG = '#060607';
+  var EW = 68, EH = 100, EX = 78, EY = 262, MY = 354;
+  // lid: övre ögonlock, slope: lockets lutning (minus = yttre hörnet ner), glad: undre lock i båge,
+  // squint: undre lock rakt, lidA och sqA: bara det ena ögat, w och h: ögats form, y: höjd på skärmen
+  var BASE = { lid: 0, slope: 0, glad: 0, squint: 0, roll: 0, asym: 0, lidA: 0, sqA: 0, open: 1, w: 1, h: 1, y: 0 };
+  var MOODS = {
+    vaken:    { namn: 'Vaken', sac: [1.0, 3.2], blk: [2.2, 5.5], amp: 1, breath: 4.2 },
+    nyfiken:  { namn: 'Nyfiken', roll: 9, asym: 0.09, lidA: 0.12, open: 1.05, sac: [0.7, 2.0], blk: [2.5, 6], amp: 1.2, breath: 3.6 },
+    glad:     { namn: 'Glad', glad: 1, open: 0.92, w: 1.08, y: -4, sac: [1.2, 3.5], blk: [2.5, 6], amp: 0.7, breath: 2.4, bob: 3 },
+    forvanad: { namn: 'Förvånad', w: 1.14, h: 1.2, y: -6, sac: [2.5, 5], blk: [4, 8], amp: 0.3, breath: 3.0 },
+    skeptisk: { namn: 'Skeptisk', lid: 0.08, lidA: 0.36, sqA: 0.24, asym: 0.06, roll: -5, sac: [2.2, 4.5], blk: [3, 7], amp: 0.35, breath: 4.6, hold: [13, -2] },
+    trott:    { namn: 'Trött', lid: 0.46, slope: -0.1, roll: -3, sac: [2.5, 5.5], blk: [1.6, 3.6], amp: 0.6, breath: 5.5, slow: true, low: 6, doze: true },
+    grater:   { namn: 'Gråter', lid: 0.2, slope: -0.17, h: 0.94, y: 10, sac: [2.5, 5], blk: [1.6, 3.2], amp: 0.4, breath: 3.2, slow: true, low: 8, quiver: 1, tears: true },
+    svettas:  { namn: 'Svettas', lid: 0.05, slope: -0.07, squint: 0.1, w: 0.94, h: 0.92, sac: [0.3, 0.9], blk: [0.9, 2.4], amp: 1, breath: 1.6, tremble: 1, dart: true, sweat: true },
+    pratar:   { namn: 'Pratar', glad: 0.12, sac: [1.5, 3.5], blk: [2.2, 5], amp: 0.6, breath: 4.2, talk: true },
+    lyssnar:  { namn: 'Lyssnar', lid: 0.06, slope: 0.07, open: 1.04, sac: [3.5, 7], blk: [3, 7], amp: 0.35, breath: 4.6, ring: true },
+    sover:    { namn: 'Sover', roll: -4, open: 0, breath: 6.5, sleep: true }
+  };
+  var KEYS = Object.keys(BASE), W = 17, Z = 0.5;
+  var mood = 'vaken', fps = 30, cur = {}, vel = { w: 0, h: 0, open: 0 };
+  KEYS.forEach(function (k) { cur[k] = k in MOODS[mood] ? MOODS[mood][k] : BASE[k]; });
+  var ring = 0, trem = 0, quiv = 0, mouth = 0, env = 0, ph = 0;
+  var gz = { x: 0, y: 0, fx: 0, fy: 0, tx: 0, ty: 0, ts: 0, td: 0.09 }, nextSac = 1.2, nextBlk = 2.4, dartSide = 1;
+  var blink = { t0: -9, dbl: false, slow: false }, touch = { down: false, up: -9, x: 0, y: 0 };
+  var drops = [], geo = [{}, {}], nextTear = 0.8, tearSide = 1, nextSweat = 0.5, doze0 = -99, nextDoze = 2.2;
+  var simT = 0, lastIdx = -1, t0 = performance.now(), winMax = 0, winT = 0, shown = 0;
+  var rowsNow = new Uint8Array(412), rowsPrev = new Uint8Array(412);
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function sm(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  function back(u) { var c = 1.4, v = u - 1; return 1 + (c + 1) * v * v * v + c * v * v; }
+  function rr(x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function mark(x, y, hw, hh) {   // vilka av skärmens rader som den här formen rör
+    var a = cur.roll * Math.PI / 180, sy = Math.abs(Math.sin(a)) * hw + Math.abs(Math.cos(a)) * hh;
+    var ry = C + (x - C) * Math.sin(a) + (y - C) * Math.cos(a) - OFF;
+    var r0 = Math.max(0, Math.floor(ry - sy - 2)), r1 = Math.min(411, Math.ceil(ry + sy + 2));
+    for (var r = r0; r <= r1; r++) rowsNow[r] = 1;
+  }
+  function blinkAt(t) {
+    var c = blink.slow ? 0.14 : 0.07, h = blink.slow ? 0.08 : 0.03, o = blink.slow ? 0.26 : 0.14;
+    function one(d) { if (d < 0) return 1; if (d < c) return 1 - sm(d / c); if (d < c + h) return 0; if (d < c + h + o) return sm((d - c - h) / o); return 1; }
+    var v = one(t - blink.t0);
+    if (blink.dbl) v = Math.min(v, one(t - blink.t0 - (c + h + o) - 0.05));
+    return v;
+  }
+  function dozeAt(d) {   // nickar till: locket sjunker, ögonen rycker upp, sjunker tillbaka
+    if (d < 0 || d > 3.4) return 0;
+    if (d < 1.9) return 0.5 * sm(d / 1.9);
+    if (d < 2.0) return 0.5 - (d - 1.9) / 0.1;
+    if (d < 2.5) return -0.5;
+    return -0.5 * (1 - sm((d - 2.5) / 0.9));
+  }
+  function look(t, x, y, td) {
+    gz.fx = gz.x; gz.fy = gz.y; gz.tx = Math.max(-24, Math.min(24, x)); gz.ty = Math.max(-15, Math.min(15, y));
+    gz.ts = t; gz.td = td || rnd(0.07, 0.11);
+  }
+
+  function eye(e, o, side) {
+    var hh = e.hh * o.open, ww = e.ww * (1 + 0.14 * (1 - Math.min(1, o.open))), cx = e.cx, cy = e.cy;
+    mark(cx, cy, ww / 2, Math.max(hh, 8) / 2);
+    if (o.open < 0.12) {   // slutet öga: en mjuk linje
+      e.bot = cy + 4;
+      g.strokeStyle = EYE; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(cx - ww / 2, cy + 2); g.quadraticCurveTo(cx, cy + 2 + 9 * o.curve, cx + ww / 2, cy + 2); g.stroke();
+      return;
+    }
+    var x = cx - ww / 2, y = cy - hh / 2, r = Math.min(ww, hh) / 2;
+    e.bot = y + hh * (1 - Math.max(0, o.squint));
+    g.save();   // locken klipper bort delar av ögat, så att bara det som syns ritas
+    if (o.lid > 0.002 || Math.abs(o.slope) > 0.002) {   // övre ögonlock
+      var yl = y + hh * o.lid, k = -side * o.slope * ww;
+      g.beginPath(); g.moveTo(x - 4, yl - k); g.lineTo(x + ww + 4, yl + k); g.lineTo(x + ww + 4, y + hh + 8); g.lineTo(x - 4, y + hh + 8); g.closePath(); g.clip();
+    }
+    if (o.squint > 0.002) { g.beginPath(); g.rect(x - 4, y - 60, ww + 8, 60 + hh * (1 - o.squint)); g.clip(); }   // undre lock, rakt
+    if (o.glad > 0.002) {   // undre lock i båge, när Lo ler med ögonen
+      var R = ww * 0.95; g.beginPath(); g.rect(x - 6, y - 60, ww + 12, hh + 120); g.arc(cx, y + hh + R - o.glad * hh * 0.5, R, 0, TAU); g.clip('evenodd');
+    }
+    g.fillStyle = EYE; rr(x, y, ww, hh, r); g.fill();
+    g.restore();
+  }
+  function dropShape(x, y, r, k) {   // k = 0 rund, 1 droppe med spetsen uppåt
+    var d = 1 + 1.2 * k, th = Math.acos(1 / d);
+    g.beginPath(); g.moveTo(x, y - r * d); g.arc(x, y, r, -Math.PI / 2 + th, Math.PI * 1.5 - th); g.closePath(); g.fill();
+  }
+  function drawDrops(t) {
+    g.fillStyle = EYE;
+    for (var i = drops.length - 1; i >= 0; i--) {
+      var d = drops[i], e = geo[d.s < 0 ? 0 : 1], a = t - d.t0, f, y, k = 0, al = 1;
+      if (d.kind === 'tear') {
+        if (a < 0.55) {   // tåren samlas i ögats underkant
+          d.r = 7.5 * sm(a / 0.55); d.x = e.cx + d.dx * e.ww; d.y = e.bot - 2 + d.r * 0.6; y = d.y;
+        } else {          // den släpper och faller
+          f = a - 0.55; y = d.y + 30 * f + 260 * f * f; k = sm(f / 0.12);
+          if (y - 2 * d.r > C + RIMG) { drops.splice(i, 1); continue; }
+        }
+      } else {
+        if (a < 0.4) {    // svettdroppen växer fram vid tinningen
+          d.r = 6 * sm(a / 0.4); d.x = e.cx + d.s * (e.ww / 2 + 15); d.y = e.cy - e.hh / 2 + 8; y = d.y; k = sm(a / 0.4);
+        } else {          // och glider långsamt ner
+          f = a - 0.4; y = d.y + 36 * f + 28 * f * f; k = 1; al = 1 - sm((f - 1.0) / 0.5);
+          if (f > 1.5) { drops.splice(i, 1); continue; }
+        }
+      }
+      if (d.r < 0.3) continue;
+      g.globalAlpha = al; dropShape(d.x, y, d.r, k); g.globalAlpha = 1;
+      mark(d.x, y - d.r * 0.6, d.r, d.r * 1.7);
+    }
+  }
+
+  function step(t, dt) {
+    var m = MOODS[mood], k = 1 - Math.exp(-dt / 0.13), i, key, tgt, n, h, j;
+    for (i = 0; i < KEYS.length; i++) {
+      key = KEYS[i]; tgt = key in m ? m[key] : BASE[key];
+      if (key in vel) {   // fjäder, så att formen skjuter lite över och sätter sig
+        n = Math.ceil(dt / 0.004); h = dt / n;
+        for (j = 0; j < n; j++) { vel[key] += (W * W * (tgt - cur[key]) - 2 * Z * W * vel[key]) * h; cur[key] += vel[key] * h; }
+      } else cur[key] += (tgt - cur[key]) * k;
+    }
+    ring += ((m.ring ? 1 : 0) - ring) * (1 - Math.exp(-dt / 0.2));
+    trem += ((m.tremble || 0) - trem) * k; quiv += ((m.quiver || 0) - quiv) * k;
+    mouth += ((m.talk ? 1 : 0) - mouth) * (1 - Math.exp(-dt / 0.09));
+    var raw = m.talk ? Math.abs(Math.sin(t * 7.3)) * (0.55 + 0.45 * Math.sin(t * 2.1 + 1)) * (Math.sin(t * 0.9) > -0.55 ? 1 : 0) : 0;
+    env += (raw - env) * (1 - Math.exp(-dt / 0.045));
+    ph += dt * TAU / (m.breath || 4);
+    if (m.tears && t >= nextTear) {
+      if (Math.random() < 0.75) tearSide = -tearSide;
+      drops.push({ kind: 'tear', s: tearSide, t0: t, dx: rnd(-0.14, 0.14), r: 0, x: 0, y: 0 }); nextTear = t + rnd(1.2, 2.6);
+    }
+    if (m.sweat && t >= nextSweat) { drops.push({ kind: 'sweat', s: Math.random() < 0.75 ? 1 : -1, t0: t, r: 0, x: 0, y: 0 }); nextSweat = t + rnd(1.5, 2.8); }
+    if (m.doze && t >= nextDoze) { doze0 = t; nextDoze = t + rnd(7, 11); }
+    if (!m.sleep) {
+      if (t >= nextBlk) { blink = { t0: t, dbl: Math.random() < 0.15, slow: !!m.slow }; nextBlk = t + rnd(m.blk[0], m.blk[1]); }
+      if (touch.down) { if (Math.abs(touch.x - gz.tx) + Math.abs(touch.y - gz.ty) > 1.5) look(t, touch.x, touch.y, 0.08); nextSac = t + 1.4; }
+      else if (t >= nextSac) {
+        if (m.dart) { dartSide = -dartSide; look(t, dartSide * rnd(10, 21), rnd(-3, 3), 0.06); }
+        else {
+          var hx = m.hold ? m.hold[0] : 0, hy = (m.hold ? m.hold[1] : 0) + (m.low || 0);
+          var big = Math.random() < 0.3, home = (Math.abs(gz.x - hx) + Math.abs(gz.y - hy) > 9) && Math.random() < 0.45;
+          if (home) look(t, hx, hy);
+          else look(t, hx + rnd(-1, 1) * (big ? 20 : 8) * m.amp, hy + rnd(-1, 1) * (big ? 11 : 5) * m.amp);
+          if (big && Math.random() < 0.5 && t - blink.t0 > 0.6) blink = { t0: t, dbl: false, slow: !!m.slow };
+        }
+        nextSac = t + rnd(m.sac[0], m.sac[1]);
+      }
+    } else if (Math.abs(gz.tx) + Math.abs(gz.ty) > 0.5) look(t, 0, 0, 0.3);
+    var u = Math.min(1, (t - gz.ts) / gz.td), e = back(u);
+    gz.x = gz.fx + (gz.tx - gz.fx) * e; gz.y = gz.fy + (gz.ty - gz.fy) * e;
+  }
+
+  function draw(t) {
+    var m = MOODS[mood];
+    g.clearRect(0, 0, 560, 560);
+    var gr = g.createLinearGradient(0, 0, 0, 560); gr.addColorStop(0, '#DDE1DC'); gr.addColorStop(1, '#C2C8C1');
+    g.fillStyle = gr; g.beginPath(); g.arc(C, C, 279, 0, TAU); g.fill();                    // frontringen
+    g.strokeStyle = '#989E98'; g.lineWidth = 1; g.beginPath(); g.arc(C, C, 278.5, 0, TAU); g.stroke();
+    g.fillStyle = '#020203'; g.beginPath(); g.arc(C, C, 240, 0, TAU); g.fill();              // glaset med sin svarta kant
+    g.save(); g.beginPath(); g.arc(C, C, RIMG, 0, TAU); g.clip();
+    g.fillStyle = BG; g.fillRect(OFF, OFF, 412, 412);
+    g.strokeStyle = '#2B2E2C'; g.lineWidth = 1.5; g.beginPath(); g.arc(C, C, 204.5, 0, TAU); g.stroke();   // bildens kant, ritad
+    if (ring > 0.01) { g.globalAlpha = ring; g.strokeStyle = '#0D703F'; g.lineWidth = 7; g.beginPath(); g.arc(C, C, 200, 0, TAU); g.stroke(); g.globalAlpha = 1; }
+    g.translate(C, C); g.rotate(cur.roll * Math.PI / 180); g.translate(-C, -C);
+    var br = Math.sin(ph), bl = m.sleep ? 1 : blinkAt(t);
+    var tch = t - touch.up, gladX = touch.down ? 0 : sm(tch / 0.2) * (1 - sm((tch - 1.0) / 0.5));
+    var wide = touch.down ? 0.07 : 0, par = gz.x / 22 * 0.06, xl = dozeAt(t - doze0);
+    var jx = trem * (Math.sin(TAU * 11 * t) * 1.3 + Math.sin(TAU * 17.3 * t) * 0.7), jy = trem * Math.sin(TAU * 13.1 * t) * 0.8;
+    var qv = 1 + quiv * 0.014 * Math.sin(TAU * 6.3 * t), cy = EY + cur.y - (m.bob || 1.6) * br + gz.y + jy;
+    [-1, 1].forEach(function (s) {
+      var sc = 1 + s * par + (s > 0 ? cur.asym : -cur.asym * 0.4), e = geo[s < 0 ? 0 : 1];
+      e.cx = C + s * EX + gz.x + jx; e.cy = cy;
+      e.ww = EW * cur.w * sc; e.hh = EH * cur.h * sc * (1 + 0.02 * br) * qv * (1 + 0.03 * env);
+      eye(e, {
+        open: Math.max(0, cur.open + wide) * bl, lid: cur.lid + xl + (s < 0 ? cur.lidA : 0), slope: cur.slope,
+        squint: cur.squint + (s < 0 ? cur.sqA : 0), glad: Math.max(cur.glad, gladX), curve: m.sleep ? 1 : 0.35
+      }, s);
+    });
+    drawDrops(t);
+    if (mouth > 0.03) {   // munnen finns bara när Lo pratar
+      var mw = (40 + 12 * env) * mouth, mh = Math.min(mw, 6 + 24 * env), mx = C + gz.x * 0.6, my = MY + cur.y * 0.5 + gz.y * 0.5;
+      g.fillStyle = EYE; rr(mx - mw / 2, my - mh / 2, mw, mh, mh / 2); g.fill();
+      mark(mx, my, mw / 2, mh / 2);
+    }
+    g.restore();
+  }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    var real = (now - t0) / 1000, idx = Math.floor(real * fps);
+    if (idx === lastIdx) return;
+    var t = idx / fps, dt = Math.min(0.2, lastIdx < 0 ? 1 / fps : (idx - lastIdx) / fps), n = 0, r;
+    lastIdx = idx; simT = t;
+    step(t, dt); draw(t);
+    for (r = 0; r < 412; r++) { if (rowsNow[r] || rowsPrev[r]) n++; rowsPrev[r] = rowsNow[r]; rowsNow[r] = 0; }
+    if (ring > 0.02 && ring < 0.98) n = 412;   // ringen tänds eller släcks: hela bilden
+    winMax = Math.max(winMax, n);
+    if (real - winT > 0.6) { shown = winMax; winMax = 0; winT = real; report(); }
+  }
+  function report() {
+    var ms = shown * 412 * 2 / 20e6 * 1000;
+    info.innerHTML = 'Rader som ritas om per bild: <b>' + shown + ' av 412</b> (' + Math.round(shown / 4.12) + ' %). På ledningen blir det cirka <b>' +
+      (ms < 10 ? ms.toFixed(1).replace('.', ',') : Math.round(ms)) + ' ms</b> per bild vid 40 MHz, räknat och inte mätt. Vid ' + fps +
+      ' bilder per sekund finns ' + Math.round(1000 / fps) + ' ms per bild.';
+  }
+
+  function setMood(v) {
+    mood = v; nextSac = simT + 0.4; nextBlk = simT + 1.2; winMax = 0;
+    if (!MOODS[v].sleep) blink = { t0: simT, dbl: false, slow: false };   // uttrycket byts under en blinkning
+    doze0 = -99; nextDoze = simT + 2.2; nextTear = simT + 0.8; nextSweat = simT + 0.5;
+  }
+  function seg(host, items, get, set) {
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = it[1];
+      b.addEventListener('click', function () { set(it[0]); sync(); });
+      b._v = it[0]; b._get = get; host.appendChild(b);
+    });
+  }
+  function sync() { [].forEach.call(document.querySelectorAll('.row button'), function (b) { b.setAttribute('aria-pressed', String(b._get() === b._v)); }); }
+  seg(document.getElementById('moods'), Object.keys(MOODS).map(function (k) { return [k, MOODS[k].namn]; }), function () { return mood; }, setMood);
+  seg(document.getElementById('rates'), [[60, '60'], [30, '30'], [15, '15']], function () { return fps; }, function (v) { fps = v; lastIdx = -1; });
+  sync();
+
+  function pt(e) {
+    var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 560 - C, y = (e.clientY - r.top) / r.height * 560 - C;
+    touch.x = Math.max(-22, Math.min(22, x / RIMG * 26)); touch.y = Math.max(-14, Math.min(14, (y + 18) / RIMG * 18));
+  }
+  cv.addEventListener('pointerdown', function (e) { touch.down = true; pt(e); try { cv.setPointerCapture(e.pointerId); } catch (err) {} });
+  cv.addEventListener('pointermove', function (e) { if (touch.down) pt(e); });
+  function up() { if (!touch.down) return; touch.down = false; touch.up = simT; look(simT, 0, 0, 0.12); }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

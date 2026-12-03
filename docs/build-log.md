@@ -79,3 +79,9 @@ Formgav Los yttre utifrån `docs/prompt-formgivning.md` (2026-12-03). Pappersarb
 - Besluten står som B23 till B29. Delarna beskrivs i `docs/formgivning.md`, där också det som valdes bort står. Checklistan fick fem rader, inköpslistan sex och `docs/matt.md` nio tomma rader.
 - Paletten och skrivarfilen lästes från GitHub (`ai-config` och `3dprint`), eftersom de inte finns på den här datorn.
 - Inte gjort: sprängskissen visar fortfarande sockeln i B19, och etapp 4 till 6 i granskningen är inte omskrivna efter B24.
+
+## 2026-12-04
+
+Ansiktet (B30): Dennis tyckte att displaytestets ansikte kändes som en leksak. Munnen syns nu bara när Lo pratar, och ögonen bär uttrycket. Rörlig skiss i `docs/ansikte-skiss.html` med elva uttryck, bland dem tårar och svett. Bildtakten är räknad och inte mätt.
+
+Skrev animeringstestet `firmware/ansikte-test` (2026-12-04). Det visar ansiktet ur skissen på skärmkortet och skriver bilder per sekund, ritad tid och skickad tid i seriell monitor. Ingen hel bild sparas: bara ändrade rader ritas om och skickas, i band om 20 rader med två växlande buffertar. Kanterna jämnas ut med fyra delrader per rad. Inte kompilerat med PlatformIO och inte provat på kortet. Ritkoden är provkörd på datorn: 60 000 bilder där de ändrade raderna gav samma bild som en hel omritning, i snitt cirka 105 rader per bild.
