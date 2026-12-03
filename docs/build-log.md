@@ -64,3 +64,5 @@ Foto av kortets baksida (2026-12-03): J9:s märkning stämmer med stiftlistan i 
 Kortet mätt (2026-12-03): glas, synlig skärm, djup 12,3 och nedre hålen 23,54 stämmer med Waveshares ritning. Tredje M2-hålet sitter 35 mm från vart och ett av de nedre, cirka 33,0 mm upp. Bakom mitten, där lutservot hamnar, är högsta punkten 11 mm. Servot får då cirka 2,9 mm luft och axeln behöver inte flyttas.
 
 Djup från glasets framsida (2026-12-03): J9-stiftens spetsar 12,1 mm, M2-distansernas ovansida 10,9 mm.
+
+Displaytestet flashat från datorn (2026-12-03). Första hämtningen tog 12 minuter, och paketet framework-arduinoespressif32-libs fick hämtas om eftersom det var trasigt. Skärmen, bakgrundsljuset och pekytan fungerar, och kryssen hamnar under fingret. Testprogrammet ritade streck och skräp: bufferten skrevs över under överföringen, och SPD2010 vill ha x i jämna fyrtal. Version 2 ritar i en hel bild i PSRAM och skickar hela rader med två växlande buffertar. Den kompilerar men är inte provad.
