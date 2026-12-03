@@ -48,7 +48,7 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 
 | Mått | Värde | Kommentar |
 |---|---|---|
-| Vikt med kabel (g) | | |
+| Vikt med kabel (g) | 14 | 2026-12-03. Balansen i B20 räknade med 13 g, men servot sitter rakt under lutaxeln så det ändrar inget |
 | Kabelns längd | 200 | Cirka, 2026-12-03 |
 | Centrumskruven: huvudets diameter | 4,0 | Avgör hålet i den håliga axeln (B11) |
 | Centrumskruven: längd och spår | 5,0, krysspår | |
