@@ -232,7 +232,7 @@ Dennis valde det 2026-12-03. Ersätter USB-C-uttaget med skruvplint i B8 och B19
 - Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln.
 - Lås kroppens mått (cirka 38 × 38 mm) och poddarnas storlek (för den håliga axeln och M2-tappen, B11) när servon och kort är uppmätta.
 - Prova testbiten (`hardware/skal/testbit_v2.stl`): servofack, M2-hål, insatshål och glasets fördjupning. Välj håldiametrar efter resultatet.
-- Servoskruvarna får gå direkt i plasten: hålen sitter 27,0 mm isär och en insats får inte plats mellan hålet och facket (mindre än 0,5 mm vägg). Bekräftas med testbiten.
+- Servoskruvarna får gå direkt i plasten: hålen sitter 27,0 mm isär och en insats får inte plats mellan hålet och facket (mindre än 0,5 mm vägg). Bekräftat 2026-12-03: servots medföljande spetsiga skruvar passar perfekt i 1,7 mm.
 - Kabelskåran i testbit v1 överlappade höger servoskruvhål och är borttagen i v2. Ny skåra ritas när kabeluttaget är mätt.
 - Väg den hopsatta roboten och prova tippning med snöre och muttrar (B16).
 - Bänkprov: vad håller hornet utan puls? Avgör om servona släpps i vila (B14).

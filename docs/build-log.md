@@ -54,3 +54,5 @@ Löste de tre sakerna samma dag, på papper (B19, B20, B21). Sprängskissen och 
 - Tre mätningar till i etapp 1: var J9 sitter, var kabeln lämnar servot, och hur mycket stål som ryms på 70 × 55 mm.
 
 Dennis valde en fast strömkabel i stället för USB-C-uttaget (B22): en avklippt USB-A-kabel kläms direkt i S1 och S2. Beställningen är därmed fyra rader.
+
+Testbit v2 printad och provad (2026-12-03): servofacket lagom, servots egna skruvar passar i 1,7 mm, M2 går fritt först i 2,4 mm. Insatser och glas inte provade.

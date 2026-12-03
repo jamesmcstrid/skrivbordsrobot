@@ -75,9 +75,10 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 
 | Prov | Resultat | Kommentar |
 |---|---|---|
-| Servot i facket (spel 0,2 mm per sida) | | För trångt, lagom eller glappt |
-| M2 direkt i plast: 1,6, 1,7 eller 1,8 mm | | Vilket hål gängar bäst |
-| M2 fritt hål: 2,2 eller 2,4 mm | | |
-| Insatshål: 3,0, 3,2 eller 3,4 mm | | Vilket håller insatsen rakt |
-| Glaset i ringen (spel 0,15 mm per sida) | | |
+| Servot i facket (spel 0,2 mm per sida) | Lagom | Provat 2026-12-03, testbit v2 |
+| Servots medföljande spetsiga skruvar i fackets hål (1,7) | Passar perfekt | Används för att fästa servona, inte M2-bultar |
+| M2 direkt i plast: 1,6, 1,7 eller 1,8 mm | 1,7 | M2-bult gängade bra i andra hålet. Gäller M2-bultar, inte servots egna skruvar |
+| M2 fritt hål: 2,2 eller 2,4 mm | 2,4 | Bara 2,4 går fritt |
+| Insatshål: 3,0, 3,2 eller 3,4 mm | Inte provat | Vilket håller insatsen rakt |
+| Glaset i ringen (spel 0,15 mm per sida) | Inte provat |  |
 
