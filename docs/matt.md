@@ -31,7 +31,7 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 
 | Mått | Värde | Waveshare eller antagande | Kommentar |
 |---|---|---|---|
-| Vikt med glas (g) | | | Köksvåg eller brevvåg |
+| Vikt med glas (g) | 14 | 25 (antaget i B20) | 2026-12-03. Huvudet blir mindre framtungt: cirka 80 gram-millimeter framåt i stället för 240 |
 | Glasets diameter | 44,77 | 44,77 | Stämmer med ritningen, 2026-12-03 |
 | Synlig skärm, diameter | 36,96 | 36,96 | Stämmer med ritningen, 2026-12-03 |
 | Djup från glasets framsida till högsta komponenten | 12,3 | 12,3 | Stämmer med ritningen, 2026-12-03 |
