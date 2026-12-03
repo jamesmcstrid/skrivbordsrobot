@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testbänk för displayen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 4px; font-size: 14px; line-height: 1.5; color: var(--foreground, #1c1c1c); max-width: 680px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 30px 0 6px; }
+  h3 { font-size: 14px; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; }
+  p.note, .small { color: var(--muted-foreground, #5b5b5b); }
+  .small { font-size: 12px; margin: 4px 0 12px; }
+  ol.steps { padding-left: 24px; margin: 0 0 12px; }
+  ol.steps > li { margin-bottom: 18px; padding-left: 4px; }
+  ol.steps > li > b:first-child { display: block; font-size: 15px; margin-bottom: 2px; }
+  ul.list { padding-left: 22px; margin: 0 0 12px; }
+  ul.list li { margin-bottom: 5px; }
+  figure { margin: 8px 0 4px; }
+  figcaption { font-size: 12px; color: var(--muted-foreground, #5b5b5b); margin-top: 2px; }
+  svg { display: block; width: 100%; height: auto; max-width: 580px; }
+  svg text { font-family: inherit; }
+  svg .t { fill: var(--foreground, #1c1c1c); }
+  svg .m { fill: var(--muted-foreground, #5b5b5b); }
+  code, kbd { font-family: ui-monospace, Consolas, monospace; font-size: 13px; border: 1px solid var(--border, #bdbdbd); border-radius: 4px; padding: 0 4px; }
+  .box { border: 1px solid var(--border, #bdbdbd); border-left: 5px solid #c62828; border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
+  .box.ok { border-left-color: #2e7d32; }
+  .box.info { border-left-color: #1565c0; }
+  .box b.h { display: block; margin-bottom: 4px; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 4px; }
+  .tablewrap { overflow-x: auto; margin: 6px 0 12px; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  th, td { border: 1px solid var(--border, #bdbdbd); padding: 5px 8px; text-align: left; vertical-align: top; }
+  details { border: 1px solid var(--border, #bdbdbd); border-radius: 8px; padding: 6px 12px; margin: 8px 0; }
+  details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  details ul { padding-left: 20px; margin: 6px 0; }
+  details li { margin-bottom: 4px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
+  .swatch { width: 82px; font-size: 12px; text-align: center; }
+  .swatch i { display: block; height: 46px; border-radius: 8px; border: 1px solid var(--border, #999); margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<h1>Testbänk för displayen</h1>
+<p class="note">Servona är testade. Nu provar vi skärmkortet för sig, innan det monteras i roboten. Testet kontrollerar bakgrundsljus, färger, hela bildytan och pekskärmen. Du behöver ingen kopplingsplatta, inga servo-kablar och ingen lödkolv.</p>
+
+<div class="box info">
+<b class="h">Målet</b>
+Efter testet vet du om skärmkortet fungerar och om det går att lita på innan du bygger in det. Testprogrammet ligger i <code>firmware/display-test</code>.
+</div>
+
+<div class="box">
+<b class="h">Läs det här först</b>
+<ul>
+<li><b>Bara USB-C till datorn.</b> Ingen extern 5 V-matning, inget batteri och inga servon under det här testet.</li>
+<li><b>Koppla inget till J9.</b> Stiftlisten behövs senare, men ska vara tom nu.</li>
+<li>Lägg kortet på ett rent, torrt och <b>icke ledande underlag</b>, till exempel ett papper på bordet. Skärmen uppåt.</li>
+<li>Tryck lätt med ett finger. Använd inte naglar, verktyg eller något spetsigt.</li>
+<li>Blir kortet varmt, luktar det bränt eller börjar det ryka: dra ur USB direkt.</li>
+</ul>
+</div>
+
+<h2>Delarna</h2>
+<p>Du behöver bara tre saker. Har du en USB-C-kabel som fungerade med WROOM-kortet kan du använda samma kabel.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" role="img" aria-label="Skärmkort, USB-kabel och dator"><title>Delarna som behövs</title>
+  <g transform="translate(20 20)">
+    <rect x="35" y="10" width="150" height="150" rx="24" fill="#24364a"/>
+    <circle cx="110" cy="85" r="62" fill="#10151c" stroke="#8a96a3" stroke-width="3"/>
+    <circle cx="110" cy="85" r="49" fill="#18354a"/>
+    <circle cx="91" cy="75" r="7" fill="#e8f4ff"/>
+    <circle cx="129" cy="75" r="7" fill="#e8f4ff"/>
+    <path d="M84 105 Q110 124 136 105" fill="none" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+    <rect x="91" y="160" width="38" height="12" rx="3" fill="#aab0b6" stroke="#666"/>
+    <text x="110" y="198" font-size="12" font-weight="600" text-anchor="middle" class="t">1. Skärmkortet</text>
+    <text x="110" y="214" font-size="10" text-anchor="middle" class="m">ESP32-S3-Touch-LCD-1.46</text>
+  </g>
+  <g transform="translate(215 35)">
+    <path d="M20 75 C60 15 120 15 160 75" fill="none" stroke="#444" stroke-width="5"/>
+    <rect x="8" y="68" width="24" height="18" rx="3" fill="#aab0b6" stroke="#666"/>
+    <rect x="152" y="68" width="24" height="18" rx="3" fill="#aab0b6" stroke="#666"/>
+    <text x="90" y="130" font-size="12" font-weight="600" text-anchor="middle" class="t">2. USB-C-kabel</text>
+    <text x="90" y="146" font-size="10" text-anchor="middle" class="m">måste klara data</text>
+  </g>
+  <g transform="translate(400 20)">
+    <rect x="10" y="10" width="135" height="92" rx="6" fill="#24364a"/>
+    <rect x="18" y="18" width="119" height="72" rx="2" fill="#dceaf3"/>
+    <path d="M0 105 H155 L140 120 H15 Z" fill="#aab0b6" stroke="#666"/>
+    <text x="82" y="150" font-size="12" font-weight="600" text-anchor="middle" class="t">3. Datorn</text>
+    <text x="82" y="166" font-size="10" text-anchor="middle" class="m">VS Code och PlatformIO</text>
+  </g>
+</svg><figcaption>Inget mer behövs. Kopplingsplattan och servona får ligga kvar i sin låda.</figcaption></figure>
+
+<h2>Känn igen kortet</h2>
+<p>Bilden är förenklad. Leta efter texten på det riktiga kortet, eftersom placeringen kan skilja något mellan versionerna.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Skärmkortets delar"><title>Skärmkortets delar</title>
+  <rect x="145" y="20" width="270" height="300" rx="38" fill="#24364a"/>
+  <circle cx="280" cy="155" r="105" fill="#10151c" stroke="#8a96a3" stroke-width="3"/>
+  <circle cx="280" cy="155" r="88" fill="#18354a"/>
+  <text x="280" y="150" font-size="14" text-anchor="middle" fill="#dceaf3">rund pekskärm</text>
+  <text x="280" y="169" font-size="11" text-anchor="middle" fill="#9fb5c4">412 × 412 pixlar</text>
+  <rect x="253" y="320" width="54" height="16" rx="4" fill="#aab0b6" stroke="#666"/>
+  <rect x="137" y="90" width="8" height="32" rx="3" fill="#111"/>
+  <rect x="137" y="140" width="8" height="32" rx="3" fill="#111"/>
+  <rect x="397" y="90" width="18" height="110" rx="3" fill="#d4af37"/>
+  <g fill="#5b4610">
+    <circle cx="406" cy="102" r="3"/><circle cx="406" cy="114" r="3"/><circle cx="406" cy="126" r="3"/><circle cx="406" cy="138" r="3"/><circle cx="406" cy="150" r="3"/><circle cx="406" cy="162" r="3"/><circle cx="406" cy="174" r="3"/><circle cx="406" cy="186" r="3"/>
+  </g>
+  <path d="M250 345 H280" stroke="#555" stroke-width="2"/>
+  <text x="280" y="355" font-size="11" text-anchor="middle" class="t">USB-C: ström och program</text>
+  <path d="M140 106 H70 V60" fill="none" stroke="#555" stroke-width="1.5"/>
+  <text x="12" y="45" font-size="11" class="t">BOOT</text>
+  <text x="12" y="60" font-size="10" class="m">används vid uppladdning</text>
+  <path d="M140 156 H70 V120" fill="none" stroke="#555" stroke-width="1.5"/>
+  <text x="12" y="108" font-size="11" class="t">PWR</text>
+  <text x="12" y="123" font-size="10" class="m">powerknapp</text>
+  <path d="M415 145 H480 V90" fill="none" stroke="#555" stroke-width="1.5"/>
+  <text x="455" y="72" font-size="11" class="t">J9</text>
+  <text x="440" y="88" font-size="10" class="m">lämna tom i detta test</text>
+</svg><figcaption>De viktiga ställena: USB-C och BOOT. J9 ska vara tom. PWR behöver du inte trycka på när kortet matas via USB.</figcaption></figure>
+
+<h2>Gör testet</h2>
+<ol class="steps">
+<li><b>Förbered bordet</b>
+Lägg ett papper på bordet och lägg skärmkortet ovanpå, med skärmen uppåt. Kontrollera att glaset inte är sprucket och att inga lösa metallföremål ligger under kortet.
+</li>
+
+<li><b>Koppla in USB-C</b>
+Sätt kabeln i kortets USB-C-uttag och sedan i datorn. En lampa kan tändas. Kortet kan också starta ett demo som följde med från fabriken. Det är normalt. Vi ersätter det med vårt lilla testprogram.
+</li>
+
+<li><b>Öppna testprojektet i VS Code</b>
+Välj <b>File → Open Folder</b> och öppna mappen <code>firmware/display-test</code> i repot. Öppna just den mappen, inte hela repot. PlatformIO känner igen projektet och kan behöva hämta verktyg första gången. Vänta tills det är klart.
+</li>
+
+<li><b>Ladda upp testprogrammet</b>
+Klicka på pilen <b>PlatformIO: Upload</b> i listen längst ner. Det är klart när det står <code>SUCCESS</code>. Skärmen kan bli svart en kort stund medan kortet startar om.
+<p class="small">Står det <code>Connecting...</code> länge: håll inne <b>BOOT</b>, dra ur och sätt tillbaka USB-kabeln, släpp BOOT och försök ladda upp igen. Du kan också hålla BOOT inne medan uppladdningen startar och släppa när procentsiffrorna börjar.</p>
+</li>
+
+<li><b>Öppna serie-monitorn</b>
+Klicka på kontaktikonen <b>PlatformIO: Serial Monitor</b>. Hastigheten ska vara <b>115200</b>. Kommer ingen text: dra ur och sätt i USB igen, eller starta om kortet. Monitorn används för att läsa av pekytans koordinater.
+</li>
+</ol>
+
+<h2>Det här ska hända</h2>
+
+<h3>1. Fem färger</h3>
+<p>Först fylls skärmen av rött, grönt, blått, vitt och svart. Varje färg visas i ungefär 0,7 sekunder. Samtidigt skriver monitorn färgens namn.</p>
+<div class="swatches" aria-label="Färgerna i testet">
+  <div class="swatch"><i style="background:#f00"></i>röd</div>
+  <div class="swatch"><i style="background:#0c0"></i>grön</div>
+  <div class="swatch"><i style="background:#06f"></i>blå</div>
+  <div class="swatch"><i style="background:#fff"></i>vit</div>
+  <div class="swatch"><i style="background:#000"></i>svart</div>
+</div>
+<p>Titta efter om färgerna ser rimliga ut och om bilden flimrar. Den svarta bilden ska vara jämnt mörk, men bakgrundsbelysningen kan göra den mörkgrå. Det är normalt.</p>
+
+<h3>2. Ett enkelt ansikte</h3>
+<p>Efter färgerna kommer ett ansikte med ljus ram och fyra gula punkter. Ramen och punkterna hjälper dig att se om hela den runda bildytan används.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" role="img" aria-label="Ansiktet som visas i testet"><title>Testansiktet</title>
+  <circle cx="130" cy="130" r="119" fill="#10151c" stroke="#35c5d8" stroke-width="4"/>
+  <circle cx="32" cy="32" r="5" fill="#e5c82f"/>
+  <circle cx="228" cy="32" r="5" fill="#e5c82f"/>
+  <circle cx="32" cy="228" r="5" fill="#e5c82f"/>
+  <circle cx="228" cy="228" r="5" fill="#e5c82f"/>
+  <circle cx="87" cy="97" r="22" fill="#fff"/>
+  <circle cx="173" cy="97" r="22" fill="#fff"/>
+  <circle cx="87" cy="97" r="9" fill="#111"/>
+  <circle cx="173" cy="97" r="9" fill="#111"/>
+  <path d="M78 159 Q130 205 182 159" fill="none" stroke="#f5a623" stroke-width="7" stroke-linecap="round"/>
+</svg><figcaption>Ungefär så här ska testbilden se ut. Den exakta färgen kan se olika ut beroende på betraktningsvinkel.</figcaption></figure>
+
+<h3>3. Pektest</h3>
+<p>Tryck lätt någonstans på glaset. Ett rött kryss ritas där programmet registrerar trycket. Samtidigt visas koordinaterna i serie-monitorn, till exempel <code>Tryck: x=206, y=180</code>.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" role="img" aria-label="Finger på skärmen och koordinater i monitorn"><title>Pektestet</title>
+  <g transform="translate(20 15)">
+    <circle cx="120" cy="120" r="108" fill="#10151c" stroke="#35c5d8" stroke-width="3"/>
+    <circle cx="82" cy="91" r="16" fill="#fff"/>
+    <circle cx="158" cy="91" r="16" fill="#fff"/>
+    <path d="M75 145 Q120 176 165 145" fill="none" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 18 L177 11 Q193 47 181 94 L158 95 Q145 55 150 18 Z" fill="#e7b58c" stroke="#9b6d4e"/>
+    <ellipse cx="169" cy="96" rx="15" ry="10" fill="#e7b58c" stroke="#9b6d4e"/>
+    <circle cx="169" cy="112" r="14" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="3 2"/>
+    <path d="M153 112 H185 M169 96 V128" stroke="#e53935" stroke-width="3"/>
+    <text x="120" y="250" font-size="11" text-anchor="middle" class="m">Tryck lätt. Ett rött kryss visas.</text>
+  </g>
+  <g transform="translate(300 40)">
+    <rect x="0" y="0" width="240" height="150" rx="8" fill="#20252b"/>
+    <rect x="0" y="0" width="240" height="25" rx="8" fill="#38414b"/>
+    <text x="12" y="17" font-size="11" fill="#fff">PlatformIO: Serial Monitor</text>
+    <text x="14" y="50" font-size="12" fill="#b8e986">Displaytest ...</text>
+    <text x="14" y="72" font-size="12" fill="#b8e986">Klart. Ett ansikte ...</text>
+    <text x="14" y="98" font-size="12" fill="#fff">Tryck: x=169, y=112</text>
+    <text x="14" y="122" font-size="12" fill="#fff">Tryck: x=205, y=180</text>
+    <text x="0" y="180" font-size="11" class="m">x och y är bildpunkter, 0 till 411.</text>
+  </g>
+</svg><figcaption>Prova mitten och därefter nära kanterna. Kryssen får sitta kvar på skärmen, det är ofarligt.</figcaption></figure>
+
+<h2>Godkänt?</h2>
+<div class="tablewrap"><table>
+<tr><th>Prov</th><th>Godkänt om</th></tr>
+<tr><td>Bakgrundsljus och färger</td><td>Alla fem färgerna syns och bilden flimrar inte.</td></tr>
+<tr><td>Hela bildytan</td><td>Ramen och de fyra gula punkterna syns. Inga stora områden är döda.</td></tr>
+<tr><td>Pekytan</td><td>Krysset hamnar nära fingret och koordinaterna ändras när du flyttar fingret.</td></tr>
+<tr><td>Serie-monitorn</td><td>Texten går att läsa och visar ungefär x=0 till 411 och y=0 till 411.</td></tr>
+</table></div>
+<div class="box ok">
+<b class="h">Om allt fungerar</b>
+Skärmkortet är klart för nästa steg: mät det och prova passformen i frontringen. Servona kopplas inte till J9 förrän vi har en gemensam guide för det.
+</div>
+
+<h2>Felsökning</h2>
+
+<details>
+<summary>Ingenting händer när USB kopplas in</summary>
+<ul>
+<li>Prova en annan USB-kabel. Vissa kablar klarar bara laddning, inte data.</li>
+<li>Prova en annan USB-port direkt på datorn, inte via en hubb.</li>
+<li>Titta efter en liten lysdiod på kortet. Ingen lysdiod och ingen bild betyder oftast kabel eller port.</li>
+</ul>
+</details>
+
+<details>
+<summary>Uppladdningen fastnar på Connecting...</summary>
+<ul>
+<li>Håll inne <b>BOOT</b>.</li>
+<li>Dra ur USB-kabeln och sätt tillbaka den medan BOOT hålls inne.</li>
+<li>Släpp BOOT och klicka på Upload igen.</li>
+<li>Hjälper inte det: håll BOOT inne när uppladdningen börjar och släpp först när procentsiffrorna räknas upp.</li>
+</ul>
+</details>
+
+<details>
+<summary>Skärmen visar fortfarande fabriksdemon</summary>
+<ul>
+<li>Då har testprogrammet inte laddats upp. Kontrollera att du öppnat mappen <code>firmware/display-test</code>.</li>
+<li>Ladda upp igen och vänta på <code>SUCCESS</code>.</li>
+<li>Starta om kortet efter uppladdningen.</li>
+</ul>
+</details>
+
+<details>
+<summary>Texten syns i monitorn men skärmen är svart</summary>
+<ul>
+<li>Vänta några sekunder. Först kommer färgerna, sedan ansiktet.</li>
+<li>Starta om kortet och titta igen.</li>
+<li>Kontrollera att inget sitter i J9 och att ingen extern matning är inkopplad.</li>
+<li>Fungerar det fortfarande inte: skriv av texten i monitorn. Den visar var starten stannar.</li>
+</ul>
+</details>
+
+<details>
+<summary>Bilden syns men pektrycket fungerar inte</summary>
+<ul>
+<li>Tryck med ett bart finger, lätt och stilla. Naglar och handskar kan ge dålig kontakt.</li>
+<li>Titta i serie-monitorn samtidigt. Står det inga koordinater där är det pekytan som inte svarar.</li>
+<li>Starta om kortet och prova igen.</li>
+<li>Fungerar bilden men inte pekytan är testet delvis godkänt. Anteckna det, men fortsätt inte med inmontering förrän vi har kontrollerat felet.</li>
+</ul>
+</details>
+
+<details>
+<summary>Krysset hamnar långt från fingret</summary>
+<ul>
+<li>Prova igen lite långsammare och med fingertoppen mitt på glaset.</li>
+<li>Skriv upp var du tryckte och vilka koordinater som visades.</li>
+<li>Är felet lika stort överallt kan det vara en förskjutning eller spegling. Det går att rätta i programmet, men först behöver vi mäta felet.</li>
+</ul>
+</details>
+
+<p class="small">Teknisk grund: Waveshares dokumentation för ESP32-S3-Touch-LCD-1.46 och tillverkarens egna Arduino-drivrutiner för SPD2010. Testet använder bara USB, skärm, bakgrundsljus och pekyta. Övriga funktioner på kortet provas senare.</p>
+
+</body>
+</html>

@@ -27,3 +27,7 @@ Servo uppmätt, måtten står i `docs/matt.md`.
 Ritade testbiten `hardware/skal/testbit.py` (servofack, skruvhål, insatshål och glasring). Inte printad än.
 
 Testbit v2: kabelskåran borttagen eftersom den överlappade höger servoskruvhål. Glasringen har nu 4 mm gods och är flyttad. v1 finns kvar. Både DFM-kontrollerna är OK.
+
+## 2026-12-03
+
+Skapade `docs/display-test.html` och `firmware/display-test` för skärmkortet. Testet visar fem färger, ett ansikte med markeringar i hörnen och ett pektest med koordinater i seriell monitor. Det använder Waveshares egna drivrutiner. Programmet kompilerar (6 % flash, 7 % RAM) med pioarduino 53.03.11. Det är ännu inte provat på kortet.

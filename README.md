@@ -33,6 +33,12 @@ PlatformIO med Arduino-ramverket och LVGL för ansiktet. Servona styrs direkt fr
 
 | Sökväg | Innehåll |
 |---|---|
-| `docs/` | Inköpslista, beslut, bygglogg |
+| `docs/` | Inköpslista, beslut, bygglogg och testguider |
 | `hardware/skal/` | build123d-skript och STL för skalet |
-| `firmware/` | PlatformIO-projektet |
+| `firmware/servo-test/` | Testprogram för servona |
+| `firmware/display-test/` | Testprogram för skärm och pekyta |
+
+## Testguider
+
+- [Testbänk för servon](docs/testbank.html)
+- [Testbänk för displayen](docs/display-test.html)
