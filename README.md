@@ -11,19 +11,19 @@ En liten robot som står på skrivbordet. Den har en rund skärm som ansikte, ka
 ## Hårdvara
 
 - Waveshare ESP32-S3-Touch-LCD-1.46: rund 1,46" skärm (412x412), pekyta, rörelsesensor, mikrofon och högtalarutgång.
-- Två MG90S: vridning (i kroppen, långsidan framåt-bakåt), lutning (i mitten av huvudet, med en tryckt axel ut till gaffeln).
-- Drivs med USB-C, 5 V 3 A från väggen, via sockeln. Inget batteri. Kortet uppdateras via Wi-Fi (OTA).
+- Två MG90S: vridning (i kroppen, långsidan framåt-bakåt), lutning (i mitten av huvudet, med en hålig tryckt axel ut till gaffeln).
+- Drivs med USB-C, 5 V och minst 2 A från väggen, via sockeln. Inget batteri. Kortet uppdateras via Wi-Fi (OTA). Dator och väggadapter kopplas inte in samtidigt.
 
-Inköpslista med status: [docs/bom.md](docs/bom.md).
+Inköpslista med status: [docs/bom.md](docs/bom.md). Granskning och byggplan för v1: [docs/granskning-v1.md](docs/granskning-v1.md). Checklista för färdig: [docs/fardig-v1.md](docs/fardig-v1.md).
 
 ## Uppbyggnad
 
 | Del | Innehåll |
 |---|---|
-| Huvud | Cirka Ø 60 mm. Skärmkort i frontringen, lutservo i mitten bakom kortet, Wago och kondensator, öppningar för mikrofon och högtalare |
-| Krage och gaffel | Halvring med avtagbara poddlock, tryckt axel i vänster podd och M3-skruv i höger, kabelslits bredvid axeln |
-| Kropp | Cirka 38 × 38 mm i ett stycke, rumpan står plant på sockeln. Vridservo med långsidan framåt-bakåt, lagerring med styrkant mot kragen |
-| Sockel | Cirka 250 g stål, gummifötter, Wago 221-klämmor, kondensator, Schottky-diod till kortet, USB-C-uttag med skruvplint bak |
+| Huvud | Cirka Ø 60 mm. Skärmkort i frontringen, lutservo i mitten bakom kortet, tre Wago och Schottky-diod till kortet, öppningar för mikrofon och högtalare |
+| Krage och gaffel | Halvring, hålig tryckt axel i vänster podd och M2-tapp i höger, kabelslits bredvid axeln |
+| Kropp | Cirka 38 × 38 mm i ett stycke, rumpan står plant på sockeln. Vridservo med långsidan framåt-bakåt som bär huvudets vikt, styrring med spel mot kragen |
+| Sockel | Cirka 250 g stål i främre halvan, gummifötter, två Wago 221-klämmor, kondensator, USB-C-uttag med skruvplint bak |
 
 ## Mjukvara
 

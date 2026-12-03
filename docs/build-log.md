@@ -31,3 +31,14 @@ Testbit v2: kabelskåran borttagen eftersom den överlappade höger servoskruvh�
 ## 2026-12-03
 
 Skapade `docs/display-test.html` och `firmware/display-test` för skärmkortet. Testet visar fem färger, ett ansikte med markeringar i hörnen och ett pektest med koordinater i seriell monitor. Det använder Waveshares egna drivrutiner. Programmet kompilerar (6 % flash, 7 % RAM) med pioarduino 53.03.11. Det är ännu inte provat på kortet.
+
+Granskade hela konceptet inför v1 utifrån `docs/prompt-v1-fardig.md`. Resultatet står i `docs/granskning-v1.md`, besluten B10 till B18 i `docs/decisions.md` och checklistan i `docs/fardig-v1.md`. Inget är provat på hårdvara, det här är pappersarbete.
+
+- Waveshares schema läst på nytt: USB-C och J9 stift 1 sitter på samma ledning utan diod, och J9 stift 2 är batteriledningen. Rörelsesensorn är en QMI8658C.
+- Dioden flyttad till huvudet, kondensatorn i huvudet struken, och dator och vägg kopplas inte in samtidigt (B13).
+- Lutaxeln får en hålig axel och en M2-tapp. Poddlock, M3-skruv och lager utgår (B11).
+- Vridservots axel bär vikten och ringen blir styrring (B12).
+- Inköpslistan rensad från elva rader att köpa till sex.
+- Bygget delat i sex etapper. Etapp 1 är displaytestet, testbiten, mätning av kortet och bänkprovet av servot utan puls.
+- Dennis sa ja till firmwareplanen (B18). Ingen kod är skriven än.
+- Hemma finns laddare, stål, gummifötter, multimeter och superlim. Kvar att beställa är sex rader, se `docs/bom.md`.

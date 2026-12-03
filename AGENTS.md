@@ -20,6 +20,8 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `docs/decisions.md` | Beslut med motivering, och öppna beslut |
 | `docs/build-log.md` | Datum och vad som gjordes |
 | `docs/matt.md` | Uppmätta mått på delarna |
+| `docs/granskning-v1.md` | Granskning inför v1: mekanik, kopplingsschema, byggplan i etapper, firmwareplan |
+| `docs/fardig-v1.md` | Checklista för när v1 är färdig |
 | `docs/testbank.html` | Bildguide för servotestbänken (WROOM, kopplingsplatta, mittläge) |
 | `firmware/servo-test/` | PlatformIO-testprogram för servon på WROOM-32 |
 | `hardware/skal/` | Skalet |

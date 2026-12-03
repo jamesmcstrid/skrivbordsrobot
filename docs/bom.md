@@ -17,20 +17,39 @@ Summa: 1 142,71 kr.
 
 ## Saknas fortfarande
 
+Rensad 2026-12-03 efter [granskning-v1.md](granskning-v1.md), del 2. Rader som inte längre ska köpas står kvar med ny status.
+
+Status här: `att köpa`, `ersatt`, `uppskjuten`, `finns`.
+
+### Att köpa, en beställning
+
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
-| USB-C-nätdel 5 V 3 A | 1 | att köpa | Matar kort och servon. Två servon och kortet kan dra över 2 A i toppar. Kanske finns hemma |
-| USB-C-uttag med skruvplint (5,1 kΩ CC-motstånd på kortet) | 1 | att köpa | Strömintag bak i sockeln. Skruvplinten gör det lödfritt. Utan CC-motstånd ger en USB-C-laddare ingen ström. 5 V-vägen är bekräftad i schemat (B9) |
-| Wago 221-klämmor (3- eller 5-poliga) | 3–4 st | att köpa | För 5 V och GND i sockeln och i huvudet (B9). Lödfritt, låg bygghöjd och mindre glapp än kopplingsplatta (B8) |
-| Elektrolytkondensator 470–1000 µF, minst 10 V | 2 | att köpa | En över servomatningen i sockeln och en vid lutservot i huvudet (B9). Gärna en blandad sats |
-| Servoförlängningskabel 3-polig, 20–30 cm | 2–3 st | att köpa | Kabelbunten genom lederna: 5 V, GND och vridservots signal. Mjuk och med färdiga kontakter, lödfri. Ena änden kapas och kläms i Wago (B8) |
-| Bygelkablar 1,27 mm hona till 2,54 mm hane | 6–10 st | att köpa | Till kortets stiftlist J9. Servokontakterna trycks på hanänden, inget lödas. J9 har hanstift enligt Waveshares ritning |
-| Stiftlist hane 2,54 mm | några rader | att köpa | För labbtest mot kopplingsplattan |
-| M3-skruv (10–14 mm) och ev. litet lager (683 eller MR63) | 1–2 st | att köpa | Axelskruv utifrån i höger podd, i en M3-insats i huvudet (B8, B9). Kan börja med slät M3-skruv i glidhål |
-| Schottky-diod (t.ex. SS34 eller 1N5822) | 1–2 st | att köpa | Behövs: J9 stift 1 sitter direkt på USB-C:s 5 V (B9). Sitter mellan sockelns 5 V och J9 så att datorn kan vara inkopplad samtidigt. Benen kläms i Wago, inget lödas |
-| Stålvikt cirka 250 g (muttrar M8–M10 eller brickor) | 1 sats | att köpa | I sockeln mot tippning när man trycker på skärmen (B9). Kanske finns hemma |
-| Gummifötter, självhäftande | 4 st | att köpa | Under sockeln, mot glidning och tippning (B9). Kanske finns hemma |
-| Dupontkablar 2,54 mm hane-hane och hane-hona | sats | finns | Finns hemma. Till labbänken och WROOM-korten |
+| USB-C-uttag med skruvplint (5,1 kΩ CC-motstånd på kortet) | 1 | att köpa | Strömintag bak i sockeln. Utan CC-motstånd ger en USB-C-laddare ingen ström. Utan uttaget hänger en fast kabel ut ur sockeln |
+| Wago 221-klämmor, blandad förpackning | minst 2 st 5-poliga, 2 st 3-poliga, 1 st 2-polig | att köpa | Två 5-poliga i sockeln, två 3-poliga och en 2-polig i huvudet (B13). Utan dem måste det lödas |
+| Elektrolytkondensator 470–1000 µF, minst 10 V | 1 | att köpa | Över servomatningen i sockeln. Den i huvudet utgår (B13). Utan den kan kortet starta om när båda servona startar. Gärna en blandad sats |
+| Servoförlängningskabel 3-polig, 45–50 cm | 2 | att köpa | En genom lederna, en i reserv som också ger kopplingstråd till USB-uttaget. 30 cm är för snålt (granskningen, fråga 5) |
+| Bygelkablar 1,27 mm hona till 2,54 mm hane | sats om cirka 10 | att köpa | Till J9 stift 1, 3, 18 och 20. Utan dem nås inte J9 |
+| Schottky-diod med ben, 1N5819 eller 1N5822 | 2 | att köpa | Mellan huvudets 5 V och J9 stift 1 (B13). En i reserv. Inte SS34, som är ytmonterad. Utan den driver datorn servona genom kortet |
+
+### Finns hemma (bekräftat av Dennis 2026-12-03)
+
+| Del | Antal | Status | Kommentar |
+|---|---|---|---|
+| USB-laddare 5 V, minst 2 A, och en kort tjock kabel | 1 | finns | 3 A behövs inte. Två servon och kortet drar högst cirka 2 A i toppar. Kabeln högst 1 m |
+| Stålvikt cirka 250 g (muttrar, brickor, skruv) | 1 sats | finns | I sockelns främre halva mot tippning (B16) |
+| Gummifötter, självhäftande | 4 st | finns | Under sockeln. Möbeltassar går bra |
+| Multimeter | 1 | finns | Verktyg, inte en del av roboten. Gör det säkert att hitta stift 1 på J9 |
+| Superlim | 1 | finns | En droppe i axelns ficka om hornet glappar (B11) |
+| Dupontkablar 2,54 mm hane-hane och hane-hona | sats | finns | Finns hemma. Två hane-hane går åt i huvudet (B13) |
+
+### Köps inte till v1
+
+| Del | Status | Kommentar |
+|---|---|---|
+| M3-skruv (10–14 mm) och ev. litet lager (683 eller MR63) | ersatt | En M2-skruv ur satsen blir tapp i höger podd (B11) |
+| Stiftlist hane 2,54 mm | uppskjuten | Labbänken klarar sig med dupontkablarna |
+| Elektrolytkondensator nummer två (huvudet) | ersatt | Behövs inte (B13). Köps bara om kortet startar om vid lutning i etapp 5 |
 
 ## Stiftlist J9 på skärmkortet
 
@@ -49,6 +68,8 @@ Summa: 1 142,71 kr.
 | 17 | SD MISO (GPIO16) | 18 | GPIO12 |
 | 19 | SD MOSI (GPIO17) | 20 | GPIO13 |
 
-Helt lediga: GPIO1, GPIO3, GPIO12 och GPIO13. Förslag: servona på GPIO12 och GPIO13. GPIO3 är en strappningspinne vid start och sparas till sist.
+Helt lediga: GPIO1, GPIO3, GPIO12 och GPIO13. Valt i B13: vridservot på GPIO12 (stift 18) och lutservot på GPIO13 (stift 20). GPIO3 är en strappningspinne vid start och sparas till sist.
+
+**Stift 2 (BAT) sitter bredvid stift 1.** 5 V på stift 2 kan skada kortet. Tabellen är kontrollerad mot schemat igen 2026-12-03.
 
 Upptagna internt: skärm QSPI (GPIO21, 40, 41, 42, 45, 46, TE 18, bakgrundsljus 5), pekyta och I2C (GPIO4, 10, 11), SD-kort (GPIO14, 16, 17), mikrofon (GPIO2, 15, 39), högtalare (GPIO38, 47, 48), RTC-avbrott (GPIO9), batteri (GPIO6, 7, 8). Återställningar och IMU-avbrott går via I/O-expandern TCA9554.
