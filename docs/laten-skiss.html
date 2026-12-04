@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Läten: Lo v1</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; }
+  .wrap { font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); color: var(--foreground, CanvasText); font-size: 14px; line-height: 1.5; padding: 20px 16px 48px; max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 24px 0 6px; }
+  p { margin: 0 0 10px; }
+  .note { font-size: 13px; color: var(--muted-foreground, GrayText); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .lbl { font-size: 12px; color: var(--muted-foreground, GrayText); width: 100%; }
+  button { font: inherit; font-size: 13px; padding: 6px 11px; border: 1px solid var(--border, color-mix(in srgb, CanvasText 20%, transparent)); background: var(--card, transparent); color: var(--foreground, CanvasText); border-radius: 999px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--primary, #5B4A3B); color: var(--primary-foreground, #fff); border-color: var(--primary, #5B4A3B); }
+  input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--primary, #5B4A3B); }
+  .val { font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+  label.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .late { border-top: 1px solid var(--border, color-mix(in srgb, CanvasText 20%, transparent)); padding: 10px 0 6px; }
+  .lh { display: flex; gap: 10px; align-items: center; }
+  .lh button { min-width: 112px; }
+  .lh .sm { font-size: 13px; color: var(--muted-foreground, GrayText); }
+  canvas { width: 100%; height: 64px; display: block; margin-top: 6px; }
+  .axel { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted-foreground, GrayText); font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-top: 1px solid var(--border, color-mix(in srgb, CanvasText 20%, transparent)); }
+  th { font-weight: 600; width: 34%; }
+  th small { display: block; font-weight: 400; font-size: 12px; color: var(--muted-foreground, GrayText); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tw { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Läten, skiss</h1>
+  <p>Korta, mjuka ljud när Lo reagerar tydligt: hoppar till, kisar nöjt, blir nyfiken och så vidare. Inget tal och inga melodier. Varje läte är en eller två toner som glider lite i tonhöjd och klingar av. Lo är tyst i vila (B14), så lätena ska vara sällsynta.</p>
+  <p class="note">Utkast från 2026-12-04 och ett förslag. Inget är beslutat: varken att Lo ska ha läten, vilka, eller hur de låter. Ingen har lyssnat på dem än. Ljudet räknas fram prov för prov med samma heltalsräkning som testprogrammet för kortet (<code>firmware/ljud-test</code>), så det du hör här är det kortet spelar. Men datorns högtalare låter annorlunda än Los lilla högtalare, som saknar bas och låter tunnare.</p>
+
+  <div class="row"><span class="lbl">Klangfärg</span><span id="klanger" class="row" style="margin-top:0"></span></div>
+  <div class="row"><span class="lbl">Styrka. Kortet börjar på 15 %</span>
+    <input type="range" id="styrka" min="0" max="100" step="5" value="40" aria-label="Styrka i procent">
+    <span class="val" id="styrka-v">40 %</span>
+  </div>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="liten"> Ungefär som en liten högtalare (dämpar under 450 Hz och över 6 kHz)</label>
+  </div>
+  <div class="row"><button type="button" id="alla">Spela alla, med en sekund emellan</button></div>
+
+  <h2>Lätena</h2>
+  <p class="note">Kurvan är tonhöjden från 350 till 1100 Hz, över 600 ms. Den är tjock där lätet hörs och tunn där det klingar av.</p>
+  <div id="laten"></div>
+
+  <h2>Klangfärgerna</h2>
+  <table>
+    <tr><th>Ren<small>Nästan ren ton</small></th><td>Grundton med lite av första och andra övertonen. Mjuk och rund, som en visslad ton. Lättast att känna igen tonhöjden i.</td></tr>
+    <tr><th>Trä<small>Mjukt anslag</small></th><td>En kort ljusare början som snabbt blir en ren ton och dör ut, som en mjuk klubba mot trä. Kortast av de tre: långa läten blir bara ett knack.</td></tr>
+    <tr><th>Nynna<small>Mer röst</small></th><td>Fler övertoner, ett svagt vibrato och lite andning. Låter mest som ett litet hummande. Övertonerna gör att den hörs bättre i en liten högtalare.</td></tr>
+  </table>
+
+  <h2>Tonområdet</h2>
+  <p>Högtalaren är inte mätt (B29). Antaget: den är cirka 20 mm och återger ungefär 500 Hz till 8 kHz. Grundtonerna ligger därför mellan 420 och 980 Hz, och övertonerna når upp till cirka 4 kHz. Det lägsta (420 till 500 Hz) blir svagt i Lo. Grundtonerna ligger under 1 kHz. Pip från leksaker och hushållsapparater ligger ofta högre och står still i tonhöjd.</p>
+
+  <h2>Så är lätena byggda</h2>
+  <p class="note">Tabellen nedan är samma data som kortet använder. Varje del har längd, tonhöjd i början och slutet, styrka, ansats och avklingning. En del utan ansats fortsätter direkt från förra delen.</p>
+  <div class="tw"><table id="tabell"></table></div>
+
+  <h2>Förslag: när och hur sällan</h2>
+  <table>
+    <tr><th>Hoppar till<small>Knuff, lyft, skakning, vält</small></th><td>Bara den första händelsen i en följd. Flera knuffar tätt ger inte flera läten.</td></tr>
+    <tr><th>Kisar nöjt<small>Klapp</small></th><td>Bara första klappen, och högst en gång per minut.</td></tr>
+    <tr><th>Blir nyfiken<small>Första petningen</small></th><td>När tålamodet är fullt. Inte vid varje petning.</td></tr>
+    <tr><th>Blir skeptisk<small>Tålamodet tar slut</small></th><td>En gång, när Lo byter till skeptisk.</td></tr>
+    <tr><th>Blir ledsen<small>Tårarna börjar (B32)</small></th><td>En gång när tårarna börjar.</td></tr>
+    <tr><th>Somnar<small>Pigghet under gränsen</small></th><td>En gång när Lo somnar.</td></tr>
+    <tr><th>Vaknar<small>Väcks av klapp eller petning</small></th><td>En gång. Väcks Lo av en knuff hörs Hoppar till i stället.</td></tr>
+  </table>
+  <p class="note" style="margin-top:8px">Minst 8 sekunder mellan två läten, och samma läte högst en gång per minut. Inga läten i vila, under rörelse som Lo gör själv eller när ett tyst läge är på. Lätet börjar samtidigt som ansiktets reaktion.</p>
+</div>
+<script>
+// MOTOR-START. Samma räknesätt och samma tabell som firmware/ljud-test/src/laten.cpp,
+// rad för rad. Bara heltal, så att JavaScript och C++ ger exakt samma prov.
+// Ingen ritning eller sidkod här: provet i firmware/ljud-test/test plockar ut den här delen.
+var FS = 44100, MAX_MS = 600;
+// Delar: ms = längd, f0 och f1 = tonhöjd i Hz, styrka i procent, in = ansats i ms
+// (0 = fortsätter från förra delen), ut = avklingning i ms, kurva = hur tonhöjden glider,
+// brus = andning i procent.
+var LATEN = [
+  { id: 'hoppar', namn: 'Hoppar till', delar: [
+    { ms: 60, f0: 560, f1: 940, styrka: 80, in: 6, ut: 0, kurva: 'snabb', brus: 0 },
+    { ms: 120, f0: 940, f1: 860, styrka: 80, in: 0, ut: 110, kurva: 'mjuk', brus: 0 }] },
+  { id: 'kisar', namn: 'Kisar nöjt', delar: [
+    { ms: 160, f0: 600, f1: 720, styrka: 55, in: 40, ut: 0, kurva: 'mjuk', brus: 0 },
+    { ms: 300, f0: 720, f1: 560, styrka: 55, in: 0, ut: 260, kurva: 'mjuk', brus: 0 }] },
+  { id: 'nyfiken', namn: 'Blir nyfiken', delar: [
+    { ms: 90, f0: 640, f1: 620, styrka: 60, in: 20, ut: 0, kurva: 'rak', brus: 0 },
+    { ms: 170, f0: 620, f1: 980, styrka: 60, in: 0, ut: 120, kurva: 'mjuk', brus: 0 }] },
+  { id: 'skeptisk', namn: 'Blir skeptisk', delar: [
+    { ms: 140, f0: 560, f1: 540, styrka: 50, in: 30, ut: 0, kurva: 'rak', brus: 0 },
+    { ms: 180, f0: 540, f1: 440, styrka: 50, in: 0, ut: 150, kurva: 'mjuk', brus: 0 }] },
+  { id: 'ledsen', namn: 'Blir ledsen', delar: [
+    { ms: 520, f0: 660, f1: 430, styrka: 45, in: 80, ut: 300, kurva: 'mjuk', brus: 0 }] },
+  { id: 'somnar', namn: 'Somnar', delar: [
+    { ms: 560, f0: 560, f1: 420, styrka: 35, in: 140, ut: 360, kurva: 'mjuk', brus: 45 }] },
+  { id: 'vaknar', namn: 'Vaknar', delar: [
+    { ms: 420, f0: 440, f1: 700, styrka: 40, in: 150, ut: 180, kurva: 'mjuk', brus: 25 }] }
+];
+// Klangfärger: ton = grundton och tre övertoner i procent, fm = FM-djup i hundradels
+// radianer, fmKvot = FM-tonens förhållande till grundtonen, fmTid och slag = ms tills
+// FM-djupet och tonen har sjunkit till 37 %, vib = vibrato i promille, vibHz i tiondels Hz.
+var KLANGER = [
+  { id: 'ren', namn: 'Ren', ton: [85, 12, 3, 0], fm: 0, fmKvot: 1, fmTid: 0, slag: 0, vib: 0, vibHz: 0, brus: 0 },
+  { id: 'tra', namn: 'Trä', ton: [100, 0, 0, 0], fm: 120, fmKvot: 4, fmTid: 18, slag: 70, vib: 0, vibHz: 0, brus: 0 },
+  { id: 'nynna', namn: 'Nynna', ton: [60, 25, 10, 5], fm: 0, fmKvot: 1, fmTid: 0, slag: 0, vib: 8, vibHz: 55, brus: 5 }
+];
+
+var TVA32 = 4294967296, INC_K = 97392, FM_K = 6835653, BRUS_LP = 12583;
+function shr(x, n) { return Math.floor(x / Math.pow(2, n)); }   // som >> i C++, rundar nedåt
+function fdiv(a, b) { return Math.floor(a / b); }
+function prov441(ms) { return fdiv(ms * 441, 10); }
+function sinq(p) {
+  var x = p >>> 16, neg = x >= 32768;
+  if (neg) x -= 32768;
+  var t = x <= 16384 ? x : 32768 - x;
+  var t2 = (t * t) >> 14;
+  var r = 25736 - ((t2 * (10512 - ((1160 * t2) >> 14))) >> 14);
+  var y = (t * r) >> 13;
+  if (y > 32767) y = 32767;
+  return neg ? -y : y;
+}
+function mjuk(u) { return shr(shr(u * u, 16) * (196608 - 2 * u), 16); }
+function kurva(k, u) {
+  if (k === 'mjuk') return mjuk(u);
+  if (k === 'snabb') { var w = 65536 - u; return 65536 - shr(w * w, 16); }
+  return u;
+}
+function langd(late) {
+  var n = 0;
+  LATEN[late].delar.forEach(function (d) { n += prov441(d.ms); });
+  return n;
+}
+function startaDel(s) {
+  var d = LATEN[s.late].delar[s.del], kl = KLANGER[s.klang];
+  s.k = 0;
+  s.n = prov441(d.ms);
+  s.stegN = fdiv(TVA32, s.n);
+  s.a = prov441(d.in);
+  s.stegA = s.a > 0 ? fdiv(TVA32, s.a) : 0;
+  s.r = prov441(d.ut);
+  s.stegR = s.r > 0 ? fdiv(TVA32, s.r) : 0;
+  s.r0 = s.n - s.r;
+  s.styrkaQ = fdiv(d.styrka * 32768, 100);
+  var b = Math.min(100, d.brus + kl.brus);
+  s.brusQ = fdiv(b * 32768, 100);
+  if (d.in > 0) { s.fmEnv = 1073741824; s.slagEnv = 1073741824; }
+}
+function starta(late, klang, styrka) {
+  styrka = Math.max(0, Math.min(100, styrka));
+  var kl = KLANGER[klang];
+  var s = { late: late, klang: klang, klar: false, del: 0, k: 0, n: 0, stegN: 0, a: 0, stegA: 0, r: 0, stegR: 0, r0: 0,
+    styrkaQ: 0, brusQ: 0, volymQ: fdiv(styrka * 32768, 100), tonQ: [0, 0, 0, 0], fmI: kl.fm * FM_K, fmEnv: 0, slagEnv: 0,
+    fmD: kl.fmTid > 0 ? 65536 - fdiv(65536, prov441(kl.fmTid)) : 65536,
+    slagD: kl.slag > 0 ? 65536 - fdiv(65536, prov441(kl.slag)) : 65536,
+    vibQ: fdiv(kl.vib * 65536, 1000), vibSteg: fdiv(kl.vibHz * INC_K, 10), vibFas: 0,
+    fas: 0, brusFro: 22222, lp1: 0, lp2: 0, klippta: 0, fq: 0, holje: 0 };
+  for (var h = 0; h < 4; h++) s.tonQ[h] = fdiv(kl.ton[h] * 32768, 100);
+  startaDel(s);
+  return s;
+}
+function prov(s) {
+  if (s.klar) return 0;
+  var d = LATEN[s.late].delar[s.del], kl = KLANGER[s.klang];
+
+  var u = shr(s.k * s.stegN, 16);
+  var fq = d.f0 * 65536 + (d.f1 - d.f0) * kurva(d.kurva, u);
+  if (s.vibQ > 0) {
+    fq += shr(shr(fq * s.vibQ, 16) * sinq(s.vibFas), 15);
+    s.vibFas = (s.vibFas + s.vibSteg) >>> 0;
+  }
+  var inc = shr(fq * INC_K, 16);
+
+  var fmoff = 0;
+  if (s.fmI > 0) {
+    var i = shr(s.fmI * shr(s.fmEnv, 15), 15);
+    var pm = Math.imul(s.fas, kl.fmKvot) >>> 0;
+    fmoff = shr(i * sinq(pm), 15);
+    if (s.k >= s.a) s.fmEnv = shr(s.fmEnv * s.fmD, 16);   // anslaget klingar av efter ansatsen
+  }
+  var summa = 0;
+  for (var h = 0; h < 4; h++) {
+    if (s.tonQ[h] === 0) continue;
+    var ph = (Math.imul(s.fas, h + 1) + fmoff) >>> 0;
+    summa += s.tonQ[h] * sinq(ph);
+  }
+  var ton = shr(summa, 15);
+
+  s.brusFro = (Math.imul(s.brusFro, 1664525) + 1013904223) >>> 0;
+  var n = (s.brusFro >>> 16) - 32768;
+  s.lp1 += shr((n - s.lp1) * BRUS_LP, 16);
+  s.lp2 += shr((s.lp1 - s.lp2) * BRUS_LP, 16);
+  var nz = Math.max(-32767, Math.min(32767, s.lp2 * 3));
+  var mix = shr(ton * (32768 - s.brusQ) + nz * s.brusQ, 15);
+
+  var e = 65536;
+  if (s.k < s.a) e = mjuk(shr(s.k * s.stegA, 16));
+  if (s.r > 0 && s.k >= s.r0) {
+    var j = s.k + 1 - s.r0;
+    var v = j >= s.r ? 65536 : shr(j * s.stegR, 16);
+    var w = 65536 - v;
+    var er = shr(w * w, 16);
+    if (er < e) e = er;
+  }
+
+  var ut = shr(mix * e, 16);
+  ut = shr(ut * s.styrkaQ, 15);
+  if (s.slagD < 65536) {
+    ut = shr(ut * shr(s.slagEnv, 15), 15);
+    if (s.k >= s.a) s.slagEnv = shr(s.slagEnv * s.slagD, 16);
+  }
+  ut = shr(ut * s.volymQ, 15);
+  if (ut > 32767) { ut = 32767; s.klippta++; }
+  if (ut < -32767) { ut = -32767; s.klippta++; }
+
+  s.fq = fq; s.holje = e;
+  s.fas = (s.fas + inc) >>> 0;
+  if (++s.k >= s.n) {
+    if (++s.del >= LATEN[s.late].delar.length) s.klar = true;
+    else startaDel(s);
+  }
+  return ut;
+}
+// Hela lätet som 16-bitarsprov.
+function rendera(late, klang, styrka) {
+  var s = starta(late, klang, styrka), n = langd(late), ut = new Int16Array(n);
+  for (var i = 0; i < n; i++) ut[i] = prov(s);
+  return ut;
+}
+// MOTOR-SLUT
+
+(function () {
+  var klang = 0, styrka = 40, liten = false, ctx = null, kalla = null, alla = null;
+  var elKl = document.getElementById('klanger'), elSt = document.getElementById('styrka'), elStV = document.getElementById('styrka-v');
+  var elLiten = document.getElementById('liten'), elAlla = document.getElementById('alla'), elLaten = document.getElementById('laten');
+
+  function ljud() {
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  // Spelar de framräknade proven. Webbläsarens egna oscillatorer används inte.
+  function spela(late) {
+    var c = ljud(); if (!c) return 0;
+    var p = rendera(late, klang, styrka), buf = c.createBuffer(1, p.length, FS), ch = buf.getChannelData(0);
+    for (var i = 0; i < p.length; i++) ch[i] = p[i] / 32768;
+    if (kalla) { try { kalla.stop(); } catch (e) {} }
+    var src = c.createBufferSource(); src.buffer = buf;
+    var sista = src;
+    if (liten) {   // grov bild av en liten högtalare, bara här på sidan
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 450; hp.Q.value = 0.7;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000; lp.Q.value = 0.7;
+      src.connect(hp); hp.connect(lp); sista = lp;
+    }
+    sista.connect(c.destination);
+    src.start(); kalla = src;
+    return p.length / FS;
+  }
+
+  KLANGER.forEach(function (k, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = k.namn;
+    b.setAttribute('aria-pressed', String(i === klang));
+    b.addEventListener('click', function () { klang = i; synk(); ritaAlla(); });
+    elKl.appendChild(b);
+  });
+  function synk() {
+    [].forEach.call(elKl.children, function (b, i) { b.setAttribute('aria-pressed', String(i === klang)); });
+    elStV.textContent = styrka + ' %';
+  }
+  elSt.addEventListener('input', function () { styrka = +elSt.value; synk(); });
+  elLiten.addEventListener('change', function () { liten = elLiten.checked; });
+
+  var kurvor = [];
+  LATEN.forEach(function (l, i) {
+    var d = document.createElement('div'); d.className = 'late';
+    var ms = Math.round(langd(i) / FS * 1000);
+    d.innerHTML = '<div class="lh"><button type="button">' + l.namn + '</button><span class="sm">' + ms + ' ms</span></div>' +
+      '<canvas width="1056" height="128" role="img" aria-label="Tonhöjden i lätet ' + l.namn + '"></canvas>';
+    d.querySelector('button').addEventListener('click', function () { spela(i); });
+    elLaten.appendChild(d);
+    kurvor.push(d.querySelector('canvas'));
+  });
+  var ax = document.createElement('div'); ax.className = 'axel';
+  ax.innerHTML = '<span>0</span><span>200 ms</span><span>400 ms</span><span>600 ms</span>';
+  elLaten.appendChild(ax);
+
+  // Kurvan räknas med samma motor: tonhöjd och hölje, en punkt per millisekund.
+  function rita(i) {
+    var cv = kurvor[i], g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var farg = getComputedStyle(document.querySelector('.wrap')).color;
+    g.clearRect(0, 0, W, H);
+    var lo = Math.log(350), hi = Math.log(1100);
+    function y(hz) { return H - 8 - (Math.log(hz) - lo) / (hi - lo) * (H - 16); }
+    g.globalAlpha = 0.25; g.strokeStyle = farg; g.lineWidth = 1;
+    [500, 1000].forEach(function (hz) { g.beginPath(); g.moveTo(0, y(hz)); g.lineTo(W, y(hz)); g.stroke(); });
+    g.globalAlpha = 0.6; g.fillStyle = farg; g.font = '18px system-ui, sans-serif';
+    g.textAlign = 'right'; g.fillText('500 Hz', W - 4, y(500) - 4); g.fillText('1 kHz', W - 4, y(1000) - 4);
+    var s = starta(i, klang, 100), n = langd(i), steg = 44, forra = null;
+    g.globalAlpha = 1; g.lineCap = 'round';
+    for (var k = 0; k < n; k++) {
+      prov(s);
+      if (k % steg !== 0) continue;
+      var x = k / (FS * MAX_MS / 1000) * W, py = y(s.fq / 65536);
+      var tj = 1 + 7 * Math.sqrt(s.holje / 65536);
+      if (forra) { g.lineWidth = tj; g.beginPath(); g.moveTo(forra[0], forra[1]); g.lineTo(x, py); g.stroke(); }
+      forra = [x, py];
+    }
+  }
+  function ritaAlla() { for (var i = 0; i < LATEN.length; i++) rita(i); }
+
+  elAlla.addEventListener('click', function () {
+    if (alla) { clearTimeout(alla); alla = null; elAlla.textContent = 'Spela alla, med en sekund emellan'; return; }
+    var i = 0;
+    elAlla.textContent = 'Sluta';
+    (function nasta() {
+      if (i >= LATEN.length) { alla = null; elAlla.textContent = 'Spela alla, med en sekund emellan'; return; }
+      var t = spela(i++);
+      alla = setTimeout(nasta, (t + 1) * 1000);
+    })();
+  });
+
+  // Tabellen byggs ur samma data som ljudet.
+  var rader = '<tr><th>Läte</th><td><b>Delar</b></td></tr>';
+  LATEN.forEach(function (l) {
+    var t = l.delar.map(function (d) {
+      return d.ms + ' ms, ' + d.f0 + ' → ' + d.f1 + ' Hz, ' + d.styrka + ' %, in ' + d.in + ', ut ' + d.ut + (d.brus ? ', andning ' + d.brus + ' %' : '');
+    }).join('<br>');
+    rader += '<tr><th>' + l.namn + '<small>' + Math.round(langd(LATEN.indexOf(l)) / FS * 1000) + ' ms</small></th><td class="num">' + t + '</td></tr>';
+  });
+  document.getElementById('tabell').innerHTML = rader;
+
+  synk(); ritaAlla();
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', ritaAlla);
+  }
+})();
+</script>
+</body>
+</html>
