@@ -27,7 +27,7 @@ Inköpslista med status: [docs/bom.md](docs/bom.md). Granskning och byggplan fö
 
 ## Mjukvara
 
-PlatformIO med Arduino-ramverket och LVGL för ansiktet. Servona styrs direkt från ESP32 med PWM (LEDC).
+PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, utan LVGL (B31). Servona styrs direkt från ESP32 med PWM (LEDC).
 
 ## Mappar
 
@@ -46,3 +46,4 @@ PlatformIO med Arduino-ramverket och LVGL för ansiktet. Servona styrs direkt fr
 - [Sprängskiss över hela bygget](docs/sprangskiss.html). Visar läget före B23 till B29
 - [Formskisser](docs/formskisser.html)
 - [Ansiktet i rörelse, skiss](docs/ansikte-skiss.html)
+- [Beteendet, skiss](docs/beteende-skiss.html)

@@ -164,7 +164,7 @@ Kompletterar tippningen i B9.
 
 Planen står i [granskning-v1.md](granskning-v1.md), del 5. Dennis sa ja till den 2026-12-03. Koden skrivs från etapp 2.
 
-- Sju moduler: `servo`, `ansikte`, `rorelse`, `sinnen`, `lagen`, `skydd`, `nat`.
+- Sju moduler: `servo`, `ansikte`, `rorelse`, `sinnen`, `lagen`, `skydd`, `nat`. (B31: `ansikte` ritar med egen kod, inte LVGL.)
 - Mittlägen sparas per servo i mikrosekunder och mäts om när hornen monteras i roboten.
 - Start utan ryck, släppta servon i vila, fyra synliga lägen.
 - Vakthund, räknare för omstarter, säkert läge utan servon, stopp vid vält.
@@ -329,9 +329,27 @@ Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 
 - **Munnen syns bara när Lo pratar.** En mun som alltid ler låser ansiktet i ett enda uttryck, och det ger mycket av leksakskänslan.
 - **Ögonen bär uttrycket** och ska vara inlevelsefulla: ögonlock uppifrån och nerifrån, ögats form, blickens hopp och ojämna blinkningar. Statusringen i kanten står kvar (B7), och blicken går fortfarande före huvudet (B10).
-- **Förslag i skissen, inte beslutat:** inga pupiller, en enda färg (skalets ljusa grågröna), tårar, svettdroppar och elva uttryck. Se [ansikte-skiss.html](ansikte-skiss.html).
+- **Förslag i skissen, inte beslutat:** inga pupiller, en enda färg (skalets ljusa grågröna), tårar, svettdroppar och elva uttryck. Se [ansikte-skiss.html](ansikte-skiss.html). (Tårar och svett: B32.)
 - **Kortet bör orka, men det är inte mätt.** En hel bild är 339 kB och tar som bäst cirka 17 ms att skicka (40 MHz på fyra ledare, ur displaytestets inställningar). Ögonen rör en fjärdedel till knappt hälften av raderna, alltså cirka 4 till 8 ms. En tår eller svettdroppe lägger till ett tjugotal rader.
 - **Inte ändrat:** [utseende-forhandsvisning.html](utseende-forhandsvisning.html) visar fortfarande ansiktet i B7.
+
+## B31 Ansiktet ritas med egen kod, inte LVGL (2026-12-04)
+
+Ändrar B18 och mjukvaran i README. Dennis valde det 2026-12-04: egen ritning är roligare.
+
+- **Ansiktet ritas rad för rad med egen kod,** på samma sätt som i animeringstestet `firmware/ansikte-test`. LVGL utgår.
+- **Ritkoden finns redan** (`ansikte.cpp`). Den sparar ingen hel bild, ritar bara de rader som ändrats och går att provköra på en dator.
+- **Inte mätt.** Bildtakten är fortfarande inte mätt på kortet. Håller kortet inte 30 bilder per sekund förenklas ritningen först, till exempel med färre delrader i kantutjämningen.
+- **Text behöver en egen lösning.** Säkert läge visar en kort text, och räknarna visas på en dold skärm (B18). Utan LVGL finns inget typsnitt. Står som öppet beslut.
+
+## B32 Tårar och svett (2026-12-04)
+
+Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12-04.
+
+- **Tårar kommer bara efter vält eller hårdhänt hantering.**
+- **Svett kommer vid lyft och skakning.**
+- **Inte beslutat:** vad som räknas som hårdhänt. Beteendeskissen räknar skakning och flera knuffar tätt efter varandra (F3).
+- Vilka av de elva uttrycken v1 får är fortfarande öppet.
 
 ## Öppna beslut
 
@@ -368,8 +386,10 @@ Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 - Skriv om etapp 4 till 6 i granskningen: delarna printas i slutform och slutfärg från början (B24).
 - Uppdatera sprängskissen efter B23 till B29. Den visar fortfarande sockeln i B19 och Wago-klämmorna.
 - Mät bildtakten på kortet med animeringstestet `firmware/ansikte-test`, före etapp 2 (B30). Testet är skrivet men inte kompilerat eller provat på kortet. Resultatet fylls i tabellen i mappens `README.md`.
-- Välj vilka uttryck v1 får, och när tårar och svett används (B30).
+- Välj vilka uttryck v1 får, och när tårar och svett används (B30). (När tårar och svett används: B32. Vilka uttryck v1 får är kvar.)
 - Uppdatera ansiktena i `utseende-forhandsvisning.html` efter B30.
+- Pröva beteendeskissen `docs/beteende-skiss.html`. Avgör om F3 blir beslut, vad som räknas som hårdhänt (B32) och om modellen blir en egen modul i B18.
+- Avgör hur text ritas utan LVGL: den korta texten i säkert läge och skärmen med räknarna (B18, B31).
 
 ## Förslag
 
@@ -389,3 +409,17 @@ Tas efter att ansiktet och servona fungerar.
 ESP32 kan inte köra Tailscale själv. Hemma behövs det inte. På kontoret kan röst-tjänsten på pve2 nås via Tailscale Funnel på en publik HTTPS-adress. Tjänsten måste då kräva en nyckel, som ligger i den gitignorerade filen på roboten och i Bitwarden.
 
 Blir aktuellt när roboten ska följa med till kontoret, kanske i en senare version med ankkropp och ben.
+
+### F3 Ett inre tillstånd väljer uttryck (2026-12-04)
+
+Ansiktet kan rita elva uttryck, men inget bestämmer när de visas. `lagen` i B18 har fyra lägen och ingen koppling till uttrycken. Förslaget går att pröva i [beteende-skiss.html](beteende-skiss.html).
+
+- **Tre värden ändras långsamt:** pigghet, humör och oro. Händelser knuffar dem, och tiden drar dem tillbaka.
+- **Två värden är kortlivade:** nyfikenhet och tålamod. De gör att samma petning ger olika svar: nyfiken de första gångerna, skeptisk när tålamodet är slut.
+- **Uttrycket väljs ur värdena och får en styrka,** så att Lo kan vara lite eller mycket trött. Korta reaktioner läggs ovanpå: hoppa till, kisa nöjt.
+- **Alla tal i skissen är startvärden.** De är inte beslutade.
+- **Kräver i firmware:**
+  - Händelser från pekytan (petning, klapp) och rörelsesensorn (knuff, lyft, skakning, vält). En drivrutin för QMI8658 finns inte bland Waveshares filer i repot.
+  - Fyra ändringar i ritkoden: styrka per uttryck, korta reaktioner ovanpå grunduttrycket, en blick som går att sätta utifrån (B10) och byte utan blinkning när Lo hoppar till.
+- **Inte med:** huvudets rörelse för varje uttryck. Pratar och Lyssnar väntar på rösten (F1).
+- Blir förslaget beslut får B18 en modul till, eller så växer `lagen`.

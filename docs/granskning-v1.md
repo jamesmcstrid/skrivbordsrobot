@@ -477,12 +477,12 @@ Ingen kod är skriven än. Dennis sa ja till planen 2026-12-03, och koden skrivs
 
 ### Struktur
 
-Ett PlatformIO-projekt i `firmware/lo/`, Arduino-ramverket och LVGL. Samma plattform som displaytestet, så Waveshares drivrutiner följer med. En huvudslinga som går 50 gånger per sekund, samma takt som servopulsen.
+Ett PlatformIO-projekt i `firmware/lo/`, Arduino-ramverket och LVGL. (Ändrat av B31: ansiktet ritas med egen kod, LVGL utgår.) Samma plattform som displaytestet, så Waveshares drivrutiner följer med. En huvudslinga som går 50 gånger per sekund, samma takt som servopulsen.
 
 | Modul | Ansvar |
 |---|---|
 | `servo` | Puls till de två servona, mjuka rörelser, gränser, släppa och ta tillbaka |
-| `ansikte` | Ritar ögon, ögonlock, mun och statusring med LVGL |
+| `ansikte` | Ritar ögon, ögonlock, mun och statusring med LVGL (B31: med egen kod) |
 | `rorelse` | Blicken leder, huvudet följer. Delar en önskad blick mellan skärm och servon |
 | `sinnen` | Pekyta och rörelsesensor blir händelser: tryck, strykning, knuff, lyft, vält |
 | `lagen` | De få lägena och bytena mellan dem |
