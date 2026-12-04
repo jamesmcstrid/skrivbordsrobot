@@ -253,7 +253,7 @@ Ersätter "grå PLA" i B7. Matt PLA står kvar.
 - **Brun `#5B4A3B`:** krage, bygel, poddar, poddlock, hålig axel och nackgaller. Det bruna är det som rör sig.
 - **Röd `#E6423A`:** bara transportlåsets knopp.
 - **Filament:** två spolar matt PLA och en rest rött. Kandidaterna står i [formgivning.md](formgivning.md). Tonerna jämförs mot färgprov innan köp. Är brunt för varmt mot det svarta glaset är svart reserven.
-- **Följd för bygget:** delarna i etapp 4 och 5 printas i slutform och slutfärg. En del som ritas om printas om i samma färg. Etapp 4 till 6 i granskningen bygger på skelett först och skal sist, och skrivs om när delarna ritas.
+- **Följd för bygget:** delarna i etapp 4 och 5 printas i slutform och slutfärg. En del som ritas om printas om i samma färg. Etapp 4 till 6 i granskningen bygger på skelett först och skal sist, och skrivs om när delarna ritas. (Omskrivna 2026-12-04.)
 
 ## B25 Plattan: 76 × 120 × 9 mm med plattjärn (2026-12-03)
 
@@ -331,7 +331,7 @@ Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 - **Ögonen bär uttrycket** och ska vara inlevelsefulla: ögonlock uppifrån och nerifrån, ögats form, blickens hopp och ojämna blinkningar. Statusringen i kanten står kvar (B7), och blicken går fortfarande före huvudet (B10).
 - **Förslag i skissen, inte beslutat:** inga pupiller, en enda färg (skalets ljusa grågröna), tårar, svettdroppar och elva uttryck. Se [ansikte-skiss.html](ansikte-skiss.html). (Tårar och svett: B32.)
 - **Kortet bör orka, men det är inte mätt.** En hel bild är 339 kB och tar som bäst cirka 17 ms att skicka (40 MHz på fyra ledare, ur displaytestets inställningar). Ögonen rör en fjärdedel till knappt hälften av raderna, alltså cirka 4 till 8 ms. En tår eller svettdroppe lägger till ett tjugotal rader.
-- **Inte ändrat:** [utseende-forhandsvisning.html](utseende-forhandsvisning.html) visar fortfarande ansiktet i B7.
+- **Inte ändrat:** [utseende-forhandsvisning.html](utseende-forhandsvisning.html) visar fortfarande ansiktet i B7. (Ändrat 2026-12-04: ansiktena där följer B30.)
 
 ## B31 Ansiktet ritas med egen kod, inte LVGL (2026-12-04)
 
@@ -353,24 +353,19 @@ Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12
 
 ## Öppna beslut
 
-- Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13).
-- Mät servona med skjutmått: kropp, flänsar, var axeln sitter och hornen (2 dec).
+- Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Multimetern återstår.)
 - Kontrollera om högtalaren följer med i paketet och mät exakt placering av mikrofon, högtalare och Wi-Fi-antenn på kortet. (Högtalaren följde med. Lägena är lästa ur foto och inte mätta, se B29.)
-- Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen.
-- Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln.
+- Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen. (Glas, djup och de nedre hålen stämmer 2026-12-03, och lutservot får cirka 2,9 mm luft. Antennens läge är bara läst ur foto, och hålbildens läge mot glasets mitt är inte mätt.)
+- Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln. (Kortet vägt 2026-12-03: 14 g. Skalet är inte printat.)
 - Lås kroppens mått (cirka 38 × 38 mm) och poddarnas storlek (för den håliga axeln och M2-tappen, B11) när servon och kort är uppmätta. (Formen: B23 och B28.)
-- Prova testbiten (`hardware/skal/testbit_v2.stl`): servofack, M2-hål, insatshål och glasets fördjupning. Välj håldiametrar efter resultatet.
-- Servoskruvarna får gå direkt i plasten: hålen sitter 27,0 mm isär och en insats får inte plats mellan hålet och facket (mindre än 0,5 mm vägg). Bekräftat 2026-12-03: servots medföljande spetsiga skruvar passar perfekt i 1,7 mm.
+- Prova testbiten (`hardware/skal/testbit_v2.stl`): servofack, M2-hål, insatshål och glasets fördjupning. Välj håldiametrar efter resultatet. (Provat 2026-12-03: servofack, M2-hål och glaset. Insatshålen är inte provade.)
 - Kabelskåran i testbit v1 överlappade höger servoskruvhål och är borttagen i v2. Ny skåra ritas när kabeluttaget är mätt.
 - Väg den hopsatta roboten och prova tippning med snöre och muttrar (B16).
 - Bänkprov: vad håller hornet utan puls? Avgör om servona släpps i vila (B14).
-- Mät servots centrumskruv och hornets hål. Avgör hålet i den håliga axeln (B11).
+- Mät servots centrumskruv och hornets hål. Avgör hålet i den håliga axeln (B11). (Mätt 2026-12-03: skruvhuvudet Ø 4,0 mm, hornets hål 3,5 och 14,0 mm från mitten. Hålet i axeln är inte avgjort.)
 - Kontrollera i CAD att lutningen kan gå till +25° (B10).
-- Väg stålet som finns hemma och se hur mycket som ryms i viktfacket, 70 × 55 mm och högst 11 mm högt. Under cirka 180 g köps plattjärn (B19). (Utgår, B25: plattjärn köps.)
-- Mät kortets baksida där lutservot hamnar, och var J9, högtalarkontakten och antennen sitter. Avgör om 1,65 mm luft räcker (B20).
 - Mät var kabeln lämnar servohuset. Avgör kabelskåran och hur servot fästs med långsidan nedåt (B20). Mätt 2026-12-03: kortsidan närmast axeln, 2 mm över botten. Skåran och infästningen ritas härnäst.
 - Prova i etapp 3 att kopplingen i B21 håller, och i etapp 4 och 5 att två kablar genom lederna är mjuka nog. Annars gäller reserven i B21.
-- Bekräfta sockelns mått när Wago-klämmorna är mätta (B19). (Utgår, B25 och B26.)
 - Mät strömkabelns ytterdiameter och polaritet. Avgör hålet i bakväggen och klämman (B22). (Ändrat av B27: avgör skåran i plattans sida och dragavlastningen.)
 - Köp plattjärn 30 × 6 mm, 1 m. Mät stångens verkliga bredd och tjocklek innan fickorna i plattan ritas (B25).
 - Mät gummifötterna. Avgör försänkningarna och skuggfogen under plattan (B25).
@@ -383,13 +378,28 @@ Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12
 - Prova presspassningen för poddlock och nackgaller i en testbit, tillsammans med insatshålen (B23, B28).
 - Kontrollera om M2-satsens skruvar är svarta eller blanka. Avgör hur mycket de tre skruvarna bak syns (B23).
 - Bestäm var transportlåsets hål i huvudet sitter (B17, B23).
-- Skriv om etapp 4 till 6 i granskningen: delarna printas i slutform och slutfärg från början (B24).
-- Uppdatera sprängskissen efter B23 till B29. Den visar fortfarande sockeln i B19 och Wago-klämmorna.
-- Mät bildtakten på kortet med animeringstestet `firmware/ansikte-test`, före etapp 2 (B30). Testet är skrivet men inte kompilerat eller provat på kortet. Resultatet fylls i tabellen i mappens `README.md`.
+- Mät bildtakten på kortet med `firmware/ansikte-test` före etapp 2 (B30). Testet är kompilerat 2026-12-04 men inte provat på kortet. Resultatet fylls i tabellen i mappens `README.md`.
+- Prova `firmware/lo` på kortet: bildtakt, petning och klapp på pekytan och tangenterna. Avgör om F3 blir beslut och om `beteende` blir en modul i B18.
+- Spela in sensortestet `firmware/sensor-test` och sätt trösklarna i `sinnen` efter mätningen (B15, B16). Avgör om Lo räknas som vält vid 45 eller 60 grader: granskningen (fråga 9) säger 45, sensortestet använder 60. Gör om inspelningen när Lo är hopsatt.
 - Välj vilka uttryck v1 får, och när tårar och svett används (B30). (När tårar och svett används: B32. Vilka uttryck v1 får är kvar.)
-- Uppdatera ansiktena i `utseende-forhandsvisning.html` efter B30.
 - Pröva beteendeskissen `docs/beteende-skiss.html`. Avgör om F3 blir beslut, vad som räknas som hårdhänt (B32) och om modellen blir en egen modul i B18.
-- Avgör hur text ritas utan LVGL: den korta texten i säkert läge och skärmen med räknarna (B18, B31).
+- Välj typsnitt för text utan LVGL bland Inter, Nunito och Atkinson Hyperlegible Next (B31). Förslaget finns i `firmware/text-test`: egen textritning rad för rad, OFL-typsnitt med 16 nivåer, cirka 52 kB flash per typsnitt. Provat på datorn, inte på kortet.
+- Lyssna på lätena i [laten-skiss.html](laten-skiss.html) och på kortet med `firmware/ljud-test`. Avgör om Lo ska ha läten, vilka, klangfärg och styrka (F4).
+- Titta på kortet om en dubbel blinkning syns direkt efter att Lo hoppat till. En blinkning som börjar under hoppet döljs bara så länge hoppet pågår, och resten kan synas direkt efteråt. Skissen och `firmware/lo` gör likadant. Förslaget är att skjuta upp blinkningar som börjar under hoppet.
+- När säkert läge flyttas från texttestet till `firmware/lo` ska statusringens färg bli ett val i ansiktet. Rad två i säkert läge rymmer bara cirka 240 punkter, så texterna måste vara korta.
+
+## Avklarade punkter ur Öppna beslut
+
+Flyttade hit 2026-12-04. Punkten står som den stod i listan, följd av när och hur den avgjordes. Underlaget är [build-log.md](build-log.md) och [matt.md](matt.md).
+
+- Mät servona med skjutmått: kropp, flänsar, var axeln sitter och hornen (2 dec). Avklarad 2026-12-02: servo V mätt med skjutmått, värdena står i [matt.md](matt.md).
+- Servoskruvarna får gå direkt i plasten: hålen sitter 27,0 mm isär och en insats får inte plats mellan hålet och facket (mindre än 0,5 mm vägg). Bekräftat 2026-12-03: servots medföljande spetsiga skruvar passar perfekt i 1,7 mm. Avklarad 2026-12-03: provat i testbit v2 ([matt.md](matt.md), Testbiten).
+- Väg stålet som finns hemma och se hur mycket som ryms i viktfacket, 70 × 55 mm och högst 11 mm högt. Under cirka 180 g köps plattjärn (B19). (Utgår, B25: plattjärn köps.) Utgick 2026-12-03 genom B25: plattjärn 30 × 6 mm köps, och viktfacket finns inte längre.
+- Mät kortets baksida där lutservot hamnar, och var J9, högtalarkontakten och antennen sitter. Avgör om 1,65 mm luft räcker (B20). Avklarad 2026-12-03: högsta punkten bakom mitten är 11 mm, så luften blir cirka 2,9 mm och axeln flyttas inte (B20, [matt.md](matt.md)). J9:s djup är mätt (12,1 mm). Lägena för J9, högtalaren och antennen är lästa ur foto, och det som inte är mätt står kvar som egna öppna punkter (J9:s avstånd från mitten, högtalaren, mikrofonen).
+- Bekräfta sockelns mått när Wago-klämmorna är mätta (B19). (Utgår, B25 och B26.) Utgick 2026-12-03 genom B25 och B26: sockeln ersattes av plattan och klämmorna av lödda skarvar.
+- Skriv om etapp 4 till 6 i granskningen: delarna printas i slutform och slutfärg från början (B24). Avklarad 2026-12-04: etapp 4 till 6 i [granskning-v1.md](granskning-v1.md) är omskrivna efter B24, och meningen om skelettet i början av del 4 har fått en parentes.
+- Uppdatera sprängskissen efter B23 till B29. Den visar fortfarande sockeln i B19 och Wago-klämmorna. Avklarad 2026-12-04: [sprangskiss.html](sprangskiss.html) visar platta, kropp, krage, bygel, poddar och klot efter B23 till B29, med lödda skarvar och färgerna i B24. Mått som är antagna står på sidan.
+- Uppdatera ansiktena i `utseende-forhandsvisning.html` efter B30. Avklarad 2026-12-04: ansiktena följer B30. Resten av sidan visar läget före granskningen och säger det.
 
 ## Förslag
 
@@ -419,7 +429,18 @@ Ansiktet kan rita elva uttryck, men inget bestämmer när de visas. `lagen` i B1
 - **Uttrycket väljs ur värdena och får en styrka,** så att Lo kan vara lite eller mycket trött. Korta reaktioner läggs ovanpå: hoppa till, kisa nöjt.
 - **Alla tal i skissen är startvärden.** De är inte beslutade.
 - **Kräver i firmware:**
-  - Händelser från pekytan (petning, klapp) och rörelsesensorn (knuff, lyft, skakning, vält). En drivrutin för QMI8658 finns inte bland Waveshares filer i repot.
+  - Händelser från pekytan (petning, klapp) och rörelsesensorn (knuff, lyft, skakning, vält). En drivrutin för QMI8658, Waveshares `Gyro_QMI8658`, finns sedan 2026-12-04 i `firmware/sensor-test`. Den är kompilerad men inte provad på kortet.
   - Fyra ändringar i ritkoden: styrka per uttryck, korta reaktioner ovanpå grunduttrycket, en blick som går att sätta utifrån (B10) och byte utan blinkning när Lo hoppar till.
 - **Inte med:** huvudets rörelse för varje uttryck. Pratar och Lyssnar väntar på rösten (F1).
 - Blir förslaget beslut får B18 en modul till, eller så växer `lagen`.
+- Ritkodens fyra ändringar, modellen (`beteende`) och kopplingen (`koppling`) finns i `firmware/lo/`. Kompilerat och provkört på en dator 2026-12-04, inte provat på kortet.
+
+### F4 Korta läten utan röst (2026-12-04)
+
+Ett mellansteg före rösten (F1). Lo gör korta, mjuka läten vid tydliga reaktioner. De räknas fram på kortet, utan server och utan inspelade ljud. Går att höra i [laten-skiss.html](laten-skiss.html) och på kortet med `firmware/ljud-test`. Dennis gillade idén 2026-12-04.
+
+- **Sju läten:** hoppar till, kisar nöjt, blir nyfiken, blir skeptisk, blir ledsen, somnar och vaknar. Högst 600 ms. Inga melodier och inget tal.
+- **Tre klangfärger att välja mellan:** Ren, Trä och Nynna.
+- **Sällsynta:** minst 8 s mellan två läten, samma läte högst en gång per minut, och inga i vila (B14).
+- **Inte beslutat:** om Lo ska ha läten, vilka, klangfärg och styrka. Ingen har lyssnat än.
+- **Förstärkaren (NS8002) är alltid på.** Om den susar i vila går det inte att stänga av i programvaran. Avstängningsstiftet SD (stift 1) stänger av förstärkaren vid hög nivå. Det står i ett allmänt datablad för 8002-kretsar ("8002 DataSheet V1.0", samma stiftordning), inte i Nsiways eget datablad för NS8002, som inte gick att hämta. I texten ur Waveshares schema ligger SD i samma nät som förstärkarens GND (stift 7). Inte kontrollerat på kortet eller i en läsbar bild av schemat.

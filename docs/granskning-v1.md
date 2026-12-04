@@ -310,12 +310,12 @@ Verktyg: en insexnyckel 1,5 mm för alla M2-skruvar och en liten krysspårmejsel
 |---|---|---|
 | 1 | Dra ur strömmen | |
 | 2 | Bakskalet av | 3 × M2 |
-| 3 | Dra ur de två kablarna från sockeln inne i huvudet (B21) | |
+| 3 | Dra ur de två kablarna från kroppen inne i huvudet (B21, B26) | |
 | 4 | Lossa centrumskruven genom den håliga axeln och dra ut axeln | 1 centrumskruv, 1 × M2 |
 | 5 | Skruva ut tappen i höger podd. Huvudet är loss | 1 × M2 |
 | 6 | **Byta lutservo:** dra ur kontakten, lossa servot | 2 × M2 |
 | 7 | Lossa vridservots centrumskruv genom hålet i kragen. Krage och gaffel lyfts av | 1 centrumskruv |
-| 8 | Sockelns lock av (undersidan). Dra ur vridservots kontakt | M2 |
+| 8 | Dra ur vridservots kontakt. Den ligger i kroppen bredvid servot, med skarvarna (B26). Hur den nås är inte ritat. Ligger den i plattans bakre springa, som är reserven i B26: plattans lock av först (undersidan) | M2, om locket skruvas av |
 | 9 | **Byta vridservo:** lossa servot och lyft det uppåt | 2 × M2 |
 
 Krav som följer av det här: kragen får ett hål ovanför vridservots centrumskruv, hålen för kabeln är stora nog för kontakten, och inget limmas utom hornet i axeln.
@@ -354,7 +354,7 @@ Checklistan står i [fardig-v1.md](fardig-v1.md). Ändringar mot förslaget:
 
 ## Del 4: Byggplan i etapper
 
-Sex etapper. Varje etapp är en kväll, med utskrifter som får gå för sig själva. Mellan etapp 3 och 4 ritar jag skelettet i build123d, när måtten från etapp 1 finns.
+Sex etapper. Varje etapp är en kväll, med utskrifter som får gå för sig själva. Mellan etapp 3 och 4 ritar jag skelettet i build123d, när måtten från etapp 1 finns. (Ändrat av B24: jag ritar delarna i slutform, med skelettet inuti dem: kortets bärare, fogarna, facken och skruvlägena. Måtten i avsnittet Mått som väntar i [formgivning.md](formgivning.md) behövs också.)
 
 ### Etapp 1: Kortet, testbiten och två bänkprov
 
@@ -391,7 +391,7 @@ Mått som saknas och hur de tas:
 | Vad hornet håller utan puls | Vikt i yttersta hålet, se fråga 8 |
 | Kortets djup där lutservot hamnar, och var J9 och högtalarkontakten sitter | Skjutmåttets djupsticka från glasets framsida, se tillägget |
 | Var kabeln lämnar servohuset | Titta och mät från botten |
-| Hur mycket stål som ryms på 70 × 55 mm, högst 11 mm högt | Våg och linjal, se tillägget |
+| Hur mycket stål som ryms på 70 × 55 mm, högst 11 mm högt (Utgår, B25: tre bitar plattjärn 30 × 6 mm köps, och stångens verkliga mått mäts innan plattans fickor ritas.) | Våg och linjal, se tillägget |
 
 ### Etapp 2: Ansiktet lever
 
@@ -411,9 +411,12 @@ Görs medan beställningen är på väg, när etapp 1 har visat att skärmen och
 
 När beställningen kommit. Hela kopplingen byggs på bordet, utan tryckta delar.
 
+Omskrivet 2026-12-04 efter B26: skarvarna löds, och Wago-klämmorna köps inte.
+
 - **Görs:**
-  - Sockelns del av schemat kopplas först, utan kortet.
-  - Sedan huvudets del, och sist J9.
+  - Kroppens del av schemat kopplas först på kopplingsplattan, utan kortet: S1, S2 och S3, dioden och kondensatorn.
+  - Sedan huvudets del (H1), och sist J9.
+  - Inget löds än. Skarvarna löds när kablarnas längder är kända med delarna på plats, i etapp 4 (B26).
   - Firmware med servomodulen flashas.
 - **Fungerar efteråt:** båda servona rör sig mjukt från kortet, med ström från väggen.
 - **Test på 15 minuter:**
@@ -424,35 +427,41 @@ När beställningen kommit. Hela kopplingen byggs på bordet, utan tryckta delar
 - **Om det misslyckas:**
   - Kortet startar om: kortare och tjockare laddkabel, sedan större kondensator.
   - Servona rycker vid start: ett motstånd på 10 kΩ mellan signal och GND.
-  - Ledare lossnar ur Wago: vik ledaren tre gånger, eller byt till den tjockare servokabeln.
-- **Låses:** kopplingsschemat (B13), kondensatorns storlek, pinnarna.
+  - Ledare glappar i kopplingsplattan: byt till bygelkablar med fasta stift. Det gäller bara provet, eftersom skarvarna sedan löds (B26).
+- **Låses:** kopplingsschemat (B13, med ändringarna i B21 och B26), kondensatorns storlek, pinnarna.
 
-### Etapp 4: Skelett som vrider
+### Etapp 4: Lo står och vrider
 
-Skelettet är robotens bärande delar utan det snygga skalet.
+Omskriven 2026-12-04 efter B24. Delarna printas i slutform och slutfärg från början. Det finns alltså inget skelett som sedan får ett skal: skelettet är fästena, facken och fogarna inuti delarna. En del som ritas om printas om i samma färg. Formen står i [formgivning.md](formgivning.md).
 
 - **Görs:**
-  - Sockel, kropp, styrring, krage, gaffel, huvudets stomme och axeln printas.
-  - Allt monteras med båda servona.
-  - Lutningen är låst med transportlåset. Lutservot är inte inkopplat.
-- **Fungerar efteråt:** Lo står på bordet, visar ansiktet och vrider huvudet efter blicken.
+  - Plattjärnet mäts och sågas till tre bitar på 68 mm (B25).
+  - I ljust printas platta, lock, kropp, frontring och bakskal. I brunt printas krage, bygel, poddar, poddlock, hålig axel och nackgaller. Transportlåsets knopp printas i rött (B24). Styrringen printas också (B12).
+  - Skarvarna löds när kablarnas längder är kända med delarna på plats: S1, S2 och S3, dioden och kondensatorn i kroppen, H1 i huvudet och strömkabeln (B26). Polariteten mäts innan något löds (B22).
+  - Allt monteras med båda servona. Fötterna sätts i locket.
+  - Lutningen är låst med transportlåset. Lutservot är inte inkopplat (B17).
+- **Fungerar efteråt:** Lo står på bordet i sin färdiga form, visar ansiktet och vrider huvudet efter blicken.
 - **Test på 15 minuter:**
   - Vrid till ±40° och se att rörelsen är jämn.
   - Kör till ±90° en gång och se att kabeln inte spänns.
   - Väg huvudet.
-  - Tipprovet: ett snöre runt huvudet i skärmhöjd, bakåt över en bokkant, med en påse muttrar. Lo ska tåla minst 250 g.
+  - Tipprovet: ett snöre runt huvudet i skärmhöjd, bakåt över en bokkant, med en påse muttrar. Lo ska tåla minst 250 g. Gör det också med huvudet vridet 40° åt vardera hållet (B25).
+  - Lyft Lo i strömkabeln. Kabeln rör sig inte i plattan (B27).
+  - Titta framifrån i viloläget och vid ±40°: glappet mellan klot och bygel är lika brett på båda sidor (B23).
 - **Om det misslyckas:**
   - Ryckig vridning: mer spel i styrringen. Hjälper inte det är två kablar för styvt, och reserven i B21 används.
   - Kabeln spänns: längre slinga.
-  - Lo tippar: stålet längre fram, sedan längre platta.
-- **Låses:** kroppens mått, poddarnas storlek, stålets mängd och plats, kabelns längd.
+  - Lo tippar: en längre platta med samma stålbitar. Med vridet huvud hjälper en bredare platta (B25).
+  - Skarvarna, dioden eller kondensatorn ryms inte i kroppen: skarvarna, dioden och vridservots kontakt läggs i plattans bakre springa. Kondensatorn står kvar i kroppen (B26).
+  - En del passar inte: den ritas om och printas om i samma färg. Bara den delen (B24).
+- **Låses:** plattans mått, kroppen med sina fack, poddarna och fogen mot bygeln, kablarnas längder.
 
 ### Etapp 5: Lutningen in
 
-- **Görs:** transportlåset tas bort, lutservots kontakt sätts i, firmware med lutning och rörelsesensor flashas.
+- **Görs:** transportlåset tas bort, lutservots kontakt sätts i, firmware med lutning och rörelsesensor flashas. (B23: låset tas inte bort utan parkeras bak på bygeln, så att skruven inte kommer bort.)
 - **Fungerar efteråt:** Lo nickar och tittar upp, är tyst i vila och reagerar på knuff.
 - **Test på 15 minuter:**
-  - Luta mellan -5° och +18° och se att inget tar i gaffeln.
+  - Luta mellan -5° och +18° och se att inget tar i gaffeln. (B23: bygeln.)
   - Låt Lo stå still i 10 minuter: inget ljud, och huvudet har inte sjunkit.
   - Slå av och på strömmen: huvudet ska inte hoppa.
   - Lägg ett finger på skärmen: huvudet ska hålla emot.
@@ -461,19 +470,24 @@ Skelettet är robotens bärande delar utan det snygga skalet.
   - Huvudet sjunker: lägg kontakterna och kabelöverskottet längre bak i huvudet, eller håll servot i stället för att släppa det.
   - Glapp i lutningen: lim i axelns ficka.
   - Kortet startar om vid lutning: kondensator i huvudet.
+  - (B24: en del i huvudet som måste ändras printas om i sin färg.)
 - **Låses:** rörelseomfång, viloläge, om servona släpps (B14).
 
-### Etapp 6: Skal och en arbetsdag
+### Etapp 6: En arbetsdag
 
-- **Görs:** skalets delar printas och monteras över skelettet. Öppningar för mikrofon och högtalare finns, men används inte.
+Omskriven 2026-12-04 efter B24. Förut printades skalet här och monterades över skelettet. Nu är Lo redan i sin färdiga form efter etapp 4 och 5.
+
+- **Görs:** delar som har ritats om under etapp 4 och 5 printas om i sin färg. Öppningarna för mikrofon och högtalare finns, men används inte. Lo ställs på skrivbordet.
 - **Fungerar efteråt:** Lo är hel och står på skrivbordet.
 - **Test:** checklistan i [fardig-v1.md](fardig-v1.md). Själva kontrollen tar 15 minuter. Sista raden är en hel arbetsdag med avläsning på kvällen.
-- **Om det misslyckas:** räknarna för omstarter visar orsaken (strömfall, vakthund eller krasch), och den åtgärdas i sin etapp.
+- **Om det misslyckas:**
+  - Räknarna för omstarter visar orsaken (strömfall, vakthund eller krasch), och den åtgärdas i sin etapp.
+  - En punkt under Form i checklistan håller inte, till exempel en ojämn fog: den delen ritas om och printas om i samma färg.
 - **Låses:** v1.
 
 ## Del 5: Firmware som tål vardag
 
-Ingen kod är skriven än. Dennis sa ja till planen 2026-12-03, och koden skrivs från etapp 2.
+Ingen kod är skriven än. (Sedan 2026-12-04 finns en första del i `firmware/lo/`: `ansikte`, beteendemodellen `beteende` ur förslaget F3 och kopplingen mellan dem. Testprogrammen `firmware/sensor-test` (med `sinnen`), `firmware/text-test` och `firmware/ljud-test` finns också. Allt är kompilerat och provat på en dator, inget på kortet.) Dennis sa ja till planen 2026-12-03, och koden skrivs från etapp 2.
 
 ### Struktur
 
@@ -547,7 +561,7 @@ Etapp 2: `ansikte`, `sinnen`, `lagen`, `skydd`, `nat`. Etapp 3: `servo` och `ror
 
 ## Tillägg 2026-12-03: det sprängskissen visade, och lösningarna
 
-[sprangskiss.html](sprangskiss.html) ritar alla delar skalenligt i 3D. Det är ett utkast och inte en ritning, men tre saker syntes när delarna lades på plats. Alla tre är lösta samma dag i besluten B19, B20 och B21, och sprängskissen visar nu lösningarna. Siffrorna bygger på mått som inte är låsta och bekräftas i etapp 1.
+[sprangskiss.html](sprangskiss.html) ritar alla delar skalenligt i 3D. Det är ett utkast och inte en ritning, men tre saker syntes när delarna lades på plats. Alla tre är lösta samma dag i besluten B19, B20 och B21, och sprängskissen visar nu lösningarna. (Sedan 2026-12-04 visar sprängskissen formen i B23 till B29, med platta och lödda skarvar i stället för sockeln och klämmorna.) Siffrorna bygger på mått som inte är låsta och bekräftas i etapp 1.
 
 ### Stålet ryms inte som muttrar. Löst i B19: större sockel med viktfack
 
@@ -570,7 +584,7 @@ Etapp 2: `ansikte`, `sinnen`, `lagen`, `skydd`, `nat`. Etapp 3: `servo` och `ror
 | Kravet i checklistan | 250 g i snöret | 2,45 N |
 
 - Fyllnadsgraderna är uppskattade (brickor 65 %, muttrar 50 %). Övriga antaganden är samma som i fråga 7.
-- **Mät i etapp 1:** lägg stålet i en rektangel på 70 × 55 mm, högst 11 mm högt, och väg det som ryms.
+- **Mät i etapp 1:** lägg stålet i en rektangel på 70 × 55 mm, högst 11 mm högt, och väg det som ryms. (Utgår, B25: plattjärn köps, och stångens verkliga mått mäts innan plattans fickor ritas.)
 - **Ryms under cirka 180 g:** köp en bit plattjärn. 50 × 10 mm, 65 mm långt, väger cirka 255 g och passar facket.
 - Löst stål läggs i en påse som locket trycker fast, så att det inte skramlar när huvudet rör sig.
 
@@ -696,11 +710,11 @@ USB-laddare       fast USB-A-kabel, avklippt (B22)
 
 ## Det som står kvar som det är
 
-- Formen i B7: runt huvud, krage, gaffel, kropp på sockel.
+- Formen i B7: runt huvud, krage, gaffel, kropp på sockel. (Ersatt av B23: klot i en bygel, kropp utan armar och ben, tunn platta.)
 - Två axlar, vrid och lut, med servona där de sitter.
 - Servoförlängningskabel genom lederna. (Antalet är ändrat av B21: två kablar.)
-- Lödfritt med Wago 221.
-- Cirka 250 g stål i sockeln. (Sockelns mått och viktfack: B19.)
+- Lödfritt med Wago 221. (Ersatt av B26: lödda skarvar i kroppen.)
+- Cirka 250 g stål i sockeln. (Sockelns mått och viktfack: B19.) (Ersatt av B25: cirka 290 g plattjärn i en 9 mm platta.)
 - OTA i stället för servicelucka.
-- Skelettet före skalet.
+- Skelettet före skalet. (Ersatt av B24: delarna printas i slutform och slutfärg från början.)
 - Ritningen i [utseende-forhandsvisning.html](utseende-forhandsvisning.html) visar läget före granskningen. Den ritas om när skelettet finns i CAD.

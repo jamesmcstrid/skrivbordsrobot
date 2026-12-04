@@ -23,7 +23,7 @@
   .live .lbl { font-size: 18px; font-weight: 600; min-width: 110px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; max-width: 520px; }
   .cell { text-align: center; font-size: 12px; }
-  .bezel { border-radius: 50%; padding: 5%; background: #8d9094; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .bezel { border-radius: 50%; padding: 5%; background: linear-gradient(#DDE1DC, #C2C8C1); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
   .bezel svg { display: block; width: 100%; height: auto; border-radius: 50%; }
   .cell .bezel { margin-bottom: 4px; }
   .talk { animation: talk .45s ease-in-out infinite alternate; }
@@ -39,13 +39,16 @@
 <body>
 
 <h2>Ansikte</h2>
-<p class="note">Ovala ögon med ögonlock och en liten mun som alltid syns. Statusfärgen ligger som en ring i kanten av skärmen: grön lyssnar, gul tänker, röd tyst. Uttrycket bär ändå informationen, färgen är aldrig ensam.</p>
+<p class="note">Ansiktet efter B30 (2026-12-04): ögonen bär uttrycket, och munnen syns bara när Lo pratar. Ögonen har inga pupiller och en enda färg, skalets ljusa grågröna. Det är förslag i B30 och inte beslutat. Statusfärgen ligger som en ring i kanten av skärmen: grön lyssnar, gul tänker, röd tyst. Uttrycket bär ändå informationen, färgen är aldrig ensam (B7).</p>
+<p class="note">Ögonens form, mått och uttryck kommer från <a href="ansikte-skiss.html">ansikte-skiss.html</a>, där alla elva uttryck finns i rörelse. Tänker och Tyst finns inte i skissen. Här är Tänker ritat som förut, med blicken upp åt sidan och ett öga halvslutet, och Tyst med slutna ögon. Vilka uttryck v1 får är inte beslutat.</p>
 
 <div class="live">
   <div class="big"><div class="bezel" id="liveFace"></div></div>
   <div class="lbl" id="liveLbl"></div>
 </div>
 <div class="grid" id="grid"></div>
+
+<p class="note"><b>Resten av sidan visar läget före granskningen 2026-12-03,</b> före formen i B23 till B29 och före ansiktet i B30. Det gäller silhuetten med sitt lilla ansikte, hopbyggnaden, delarna och byggordningen. Den delen ritas om senare. Formen som gäller nu finns i <a href="formskisser.html">formskisser.html</a> och <a href="sprangskiss.html">sprangskiss.html</a>.</p>
 
 <h2>Silhuett C</h2>
 <p class="note">Runt huvud med tjock ring och sidopoddar, en halvring (gaffel) under huvudet, krage och knubbig sittande kropp. Proportionerna är relativa, inga riktiga mått ännu.</p>
@@ -133,55 +136,62 @@
 
 <script>
 (function () {
-  var WH = '#ECEAE5';
+  var WH = '#ECEAE5';   // silhuettens färg, oförändrad
+  var EYE = '#D3D8D2', BG = '#060607';   // B30: en enda färg, skalets ljusa grågröna, på svart
   var RING = { listen: '#0D703F', think: '#F1B73A', mute: '#E6423A' };
   var NAMES = { neutral: 'Neutral', blink: 'Blinkar', glad: 'Glad', sleepy: 'Sömnig', surprised: 'Förvånad', listen: 'Lyssnar', think: 'Tänker', talk: 'Pratar', mute: 'Tyst' };
   var ORDER = ['neutral', 'blink', 'glad', 'sleepy', 'surprised', 'listen', 'think', 'talk', 'mute'];
   var state = { ratio: '1.6', depth: 'rund', layer: 'finish', pose: 'rakt' };
 
-  /* ---------- Ansikte: ovala ögon, mun alltid ---------- */
-  function line(x1, y1, x2, y2, w) {
-    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + WH + '" stroke-width="' + (w || 8) + '" stroke-linecap="round"/>';
-  }
-  function path(d, w) { return '<path d="' + d + '" fill="none" stroke="' + WH + '" stroke-width="' + (w || 8) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
-  function ringShape(x, y, r, w) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + WH + '" stroke-width="' + (w || 8) + '"/>'; }
-  function talkMouth(cx, cy, rx, ry) {
-    return '<g class="talk" style="transform-origin:' + cx + 'px ' + cy + 'px"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + WH + '"/></g>';
-  }
-  function eye(cx, cy, rx, ry, open) {
-    var h = 2 * ry * (1 - open) + 1;
-    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + WH + '"/>' +
-      '<rect x="' + (cx - rx - 2) + '" y="' + (cy - ry - 1) + '" width="' + (2 * rx + 4) + '" height="' + h + '" fill="#000"/>';
-  }
-  function mouth(expr) {
-    switch (expr) {
-      case 'glad': return path('M176 262 Q206 296 236 262', 7);
-      case 'sleepy': return line(192, 272, 220, 272, 7);
-      case 'surprised': return ringShape(206, 274, 10, 7);
-      case 'listen': return line(192, 270, 220, 270, 7);
-      case 'think': return line(206, 268, 238, 262, 7);
-      case 'talk': return talkMouth(206, 270, 26, 14);
-      case 'mute': return line(190, 270, 222, 270, 7);
-      default: return path('M186 268 Q206 281 226 268', 7);
-    }
-  }
-  var EYES = {
-    neutral:   function () { return [eye(138, 170, 36, 46, 1) + eye(274, 170, 36, 46, 1), null]; },
-    blink:     function () { return [eye(138, 170, 36, 46, 0.08) + eye(274, 170, 36, 46, 0.08), null]; },
-    glad:      function () { return [path('M104 186 Q138 126 172 186', 14) + path('M240 186 Q274 126 308 186', 14), null]; },
-    sleepy:    function () { return [eye(138, 190, 36, 46, 0.35) + eye(274, 190, 36, 46, 0.35), null]; },
-    surprised: function () { return [eye(138, 160, 42, 56, 1) + eye(274, 160, 42, 56, 1), null]; },
-    listen:    function () { return [eye(138, 170, 40, 50, 1) + eye(274, 170, 40, 50, 1), RING.listen]; },
-    think:     function () { return [eye(154, 152, 36, 46, 1) + eye(290, 152, 36, 46, 0.55), RING.think]; },
-    talk:      function () { return [eye(138, 170, 36, 46, 1) + eye(274, 170, 36, 46, 1), null]; },
-    mute:      function () { return [eye(138, 170, 36, 46, 0.08) + eye(274, 170, 36, 46, 0.08), RING.mute]; }
+  /* ---------- Ansikte efter B30: ögonen bär uttrycket, munnen bara när Lo pratar ----------
+     Mått och uttryck ur ansikte-skiss.html, i bildens 412 × 412 punkter: ögat 68 × 100 med helt runda
+     ändar, 78 punkter från mitten och 18 över. Inga pupiller. Locken ritas som svarta ytor över ögat. */
+  var EW = 68, EH = 100, EX = 78, EY = 188, MY = 280;
+  var FACES = {   // namn i ansikte-skiss.html inom parentes
+    neutral:   {},                                                          // (Vaken)
+    blink:     { closed: 0.35 },                                            // blinkning, mitt i
+    glad:      { glad: 1, open: 0.92, w: 1.08, y: -4 },                     // (Glad)
+    sleepy:    { lid: 0.46, slope: -0.1, roll: -3, gy: 6 },                 // (Trött)
+    surprised: { w: 1.14, h: 1.2, y: -6 },                                  // (Förvånad)
+    listen:    { lid: 0.06, slope: 0.07, open: 1.04, ring: RING.listen },   // (Lyssnar)
+    think:     { lidL: 0.36, gx: 16, gy: -14, ring: RING.think },           // inte i skissen: blicken upp åt sidan, ett halvslutet öga, som förut
+    talk:      { glad: 0.12, talk: true },                                  // (Pratar)
+    mute:      { closed: 0.35, ring: RING.mute }                            // inte i skissen: slutna ögon, som förut
   };
+  function f1(v) { return Math.round(v * 10) / 10; }
+  function eyeSvg(f, side) {
+    var ww = EW * (f.w || 1), hh = EH * (f.h || 1) * (f.open || 1);
+    var cx = 206 + side * EX + (f.gx || 0), cy = EY + (f.y || 0) + (f.gy || 0);
+    if (f.closed) {   // slutet öga: en mjuk linje
+      var w2 = ww * 1.14 / 2;
+      return '<path d="M' + f1(cx - w2) + ' ' + f1(cy + 2) + ' Q' + f1(cx) + ' ' + f1(cy + 2 + 9 * f.closed) + ' ' + f1(cx + w2) + ' ' + f1(cy + 2) + '" fill="none" stroke="' + EYE + '" stroke-width="5" stroke-linecap="round"/>';
+    }
+    var x = cx - ww / 2, y = cy - hh / 2, r = Math.min(ww, hh) / 2;
+    var s = '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(ww) + '" height="' + f1(hh) + '" rx="' + f1(r) + '" fill="' + EYE + '"/>';
+    var lid = (f.lid || 0) + (side < 0 ? (f.lidL || 0) : 0), slope = f.slope || 0;
+    if (lid > 0.002 || Math.abs(slope) > 0.002) {   // övre ögonlock, med lutning: minus är yttre hörnet ned
+      var yl = y + hh * lid, k = -side * slope * ww;
+      s += '<path d="M' + f1(x - 6) + ' ' + f1(y - 8) + ' L' + f1(x + ww + 6) + ' ' + f1(y - 8) + ' L' + f1(x + ww + 6) + ' ' + f1(yl + k) + ' L' + f1(x - 6) + ' ' + f1(yl - k) + ' Z" fill="' + BG + '"/>';
+    }
+    if (f.glad) {     // undre lock i båge, när Lo ler med ögonen
+      var R = ww * 0.95;
+      s += '<circle cx="' + f1(cx) + '" cy="' + f1(y + hh + R - f.glad * hh * 0.5) + '" r="' + f1(R) + '" fill="' + BG + '"/>';
+    }
+    return s;
+  }
+  function mouthSvg(f) {   // munnen finns bara när Lo pratar
+    if (!f.talk) return '';
+    var mw = 47, mh = 20;
+    return '<g class="talk" style="transform-origin:206px ' + MY + 'px"><rect x="' + (206 - mw / 2) + '" y="' + (MY - mh / 2) + '" width="' + mw + '" height="' + mh + '" rx="' + (mh / 2) + '" fill="' + EYE + '"/></g>';
+  }
   function faceSvg(expr) {
-    var r = EYES[expr]();
-    return '<svg viewBox="0 0 412 412" role="img" aria-label="' + NAMES[expr] + '">' +
-      '<circle cx="206" cy="206" r="206" fill="#000"/>' +
-      (r[1] ? '<circle cx="206" cy="206" r="198" fill="none" stroke="' + r[1] + '" stroke-width="10"/>' : '') +
-      r[0] + mouth(expr) + '</svg>';
+    var f = FACES[expr];
+    return '<svg viewBox="-34 -34 480 480" role="img" aria-label="' + NAMES[expr] + '">' +
+      '<circle cx="206" cy="206" r="240" fill="#020203"/>' +                                  // glasets svarta kant, Ø 43 i ringen
+      '<circle cx="206" cy="206" r="206" fill="' + BG + '"/>' +
+      '<circle cx="206" cy="206" r="204.5" fill="none" stroke="#2B2E2C" stroke-width="1.5"/>' +   // bildens kant, ritad
+      (f.ring ? '<circle cx="206" cy="206" r="200" fill="none" stroke="' + f.ring + '" stroke-width="7"/>' : '') +
+      '<g transform="rotate(' + (f.roll || 0) + ' 206 206)">' + eyeSvg(f, -1) + eyeSvg(f, 1) + mouthSvg(f) + '</g></svg>';
   }
   var liveIdx = 0;
   function renderLive() {

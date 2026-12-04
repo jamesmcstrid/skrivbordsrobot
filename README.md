@@ -37,13 +37,23 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 | `hardware/skal/` | build123d-skript och STL för skalet |
 | `firmware/servo-test/` | Testprogram för servona |
 | `firmware/display-test/` | Testprogram för skärm och pekyta |
+| `firmware/ansikte-test/` | Testprogram för ansiktet i rörelse, mäter bilder per sekund |
+| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen |
+| `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, och modulen `sinnen` |
+| `firmware/text-test/` | Testprogram för text på skärmen, tre typsnitt att välja mellan |
+| `firmware/ljud-test/` | Testprogram som spelar lätena |
 
 ## Testguider
 
 - [Testbänk för servon](docs/testbank.html)
 - [Testbänk för displayen](docs/display-test.html)
 - [Animeringstest för ansiktet](firmware/ansikte-test/README.md)
-- [Sprängskiss över hela bygget](docs/sprangskiss.html). Visar läget före B23 till B29
+- [Sprängskiss över hela bygget](docs/sprangskiss.html). Visar formen efter B23 till B29
 - [Formskisser](docs/formskisser.html)
 - [Ansiktet i rörelse, skiss](docs/ansikte-skiss.html)
 - [Beteendet, skiss](docs/beteende-skiss.html)
+- [Lo, robotens firmware](firmware/lo/README.md)
+- [Sensortest för rörelse och beröring](firmware/sensor-test/README.md)
+- [Texttest med tre typsnitt](firmware/text-test/README.md)
+- [Ljudtest för lätena](firmware/ljud-test/README.md)
+- [Lätena, skiss](docs/laten-skiss.html)

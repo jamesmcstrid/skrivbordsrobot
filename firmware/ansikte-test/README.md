@@ -10,7 +10,8 @@ Testet svarar på två frågor:
 ## Läget
 
 - Inte provat på kortet.
-- Inte kompilerat med PlatformIO, eftersom det saknas på datorn där koden skrevs. Huvudprogrammet är bara kontrollerat för syntax.
+- Kompilerat med PlatformIO 2026-12-04, utan andra ändringar än expanderns start och utan varningar i projektets egna filer. Flash 6,4 % (422 088 byte), RAM 9,2 % (29 992 byte). Buffertarna för banden reserveras när programmet startar och räknas inte in i RAM-siffran.
+- Expandern startas med EXIO4 och EXIO5 som ingångar, `TCA9554PWR_Init(0x18)`, eftersom rörelsesensorns avbrottsstift sitter där. Förklaringen står i [sensortestets README](../sensor-test/README.md#avbrottsstiften). Inte provat på kortet.
 - Ritkoden (`src/ansikte.cpp`) är provkörd på en dator: 60 000 bilder, där de ändrade raderna gav exakt samma bild som en hel omritning.
 
 ## Så kör du

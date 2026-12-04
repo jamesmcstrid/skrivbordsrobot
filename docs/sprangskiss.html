@@ -64,6 +64,7 @@ h1 { font-size: 22px; margin: 0 0 6px; }
 .d-print { background: var(--in); }
 .d-finns { background: var(--ok); }
 .d-kop { background: var(--wa); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--bd); }
 
 .legend { display: grid; grid-template-columns: 1fr; gap: 0 20px; border-top: 1px solid var(--bd); }
 @media (min-width: 620px) { .legend { grid-template-columns: 1fr 1fr; } }
@@ -76,13 +77,15 @@ h1 { font-size: 22px; margin: 0 0 6px; }
 .row .nt { grid-column: 2 / 4; font-size: 12.5px; color: var(--mu); }
 .note { margin: 14px 0 0; font-size: 12.5px; color: var(--mu); max-width: 78ch; }
 .note b { color: var(--fg); font-weight: 600; }
+ul.note { padding-left: 18px; }
+ul.note li { margin-bottom: 4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="only-standalone">
     <h1>Sprängskiss: Lo v1</h1>
-    <p class="lead">Alla delar i bygget, efter besluten B10 till B22. Dra reglaget för att sätta ihop eller ta isär roboten, och dra i bilden för att vrida den.</p>
+    <p class="lead">Alla delar i bygget, efter besluten B10 till B29: riktning A (Bygel), tunn platta med plattjärn och lödda skarvar i kroppen. Dra reglaget för att sätta ihop eller ta isär roboten, och dra i bilden för att vrida den.</p>
   </header>
 
   <div class="controls">
@@ -103,9 +106,23 @@ h1 { font-size: 22px; margin: 0 0 6px; }
   <p class="cap" id="cap"></p>
 
   <p class="sum" id="sum"></p>
+  <p class="sum"><span><span class="sw" style="background:#D3D8D2"></span>Ljus grågrön: platta, lock, kropp, frontring, bakskal</span><span><span class="sw" style="background:#5B4A3B"></span>Brun: krage, bygel, poddar, lock, axel, galler</span><span><span class="sw" style="background:#E6423A"></span>Röd: transportlåsets knopp</span></p>
   <div class="legend" id="legend"></div>
 
-  <p class="note"><b>Utkast, inte ritning.</b> Måtten kommer från B9, Waveshares ritning och <code>matt.md</code>. Inget är låst förrän kortet är mätt. Skalets yttre form med armar och ben saknas, liksom bygelkablarna till J9, pluggen i podden och skruvarna till bakskalet. Viktfacket är ritat fullt. Hur mycket stål som behövs beror på vad det är, se B19. Lutservots kontakt och kortets kabelände i huvudet är inte ritade.</p>
+  <p class="note"><b>Utkast, inte ritning.</b> Inget är ritat i build123d. Formen och måtten kommer från <code>formgivning.md</code> och besluten B20 till B29, delarnas mått från <code>matt.md</code>. De printade delarna har sina färger ur B24. Sedan 2026-12-04 visar skissen läget efter B23 till B29. Den förra versionen, med sockeln i B19 och Wago-klämmorna, finns i git-historiken.</p>
+  <p class="note"><b>Mätt eller provat:</b> servots hus, flänsar, axel, horn och centrumskruv. Kortets glas, djup (12,3 och 11 mm bakom mitten), distansernas djup (10,9 mm) och vikt. Servofacket, servoskruvarna i 1,7 mm och glasets ficka i testbiten.</p>
+  <p class="note"><b>Antaget och inte mätt:</b></p>
+  <ul class="note">
+    <li>Gummifötterna, Ø 10 × 2,5 mm, och strömkabeln, Ø 3,8 mm.</li>
+    <li>Plattjärnet har sina nominella mått, 30 × 6 mm. Stången är inte köpt.</li>
+    <li>Kondensatorn (Ø 8 × 16 mm), dioden och de tre skarvarna. Var de ligger i kroppen är inte ritat (B26). Här står de där det finns plats bredvid och bakom vridservot.</li>
+    <li>Skruvarnas lägen: lockets fyra, kroppens tre och bakskalets tre. Lägena avgörs i skelettet.</li>
+    <li>Transportlåsets hål. Knoppen är ritad i låst läge, radiellt genom bygeln. Var hålet i huvudet sitter är inte bestämt (B17, B23).</li>
+    <li>J9 sitter på Los högra sida enligt foto, men avståndet från kortets mitt är inte mätt.</li>
+    <li>Styrringens mått. B24 nämner inte ringen, så den är ritad ljus, eftersom den står still med kroppen.</li>
+    <li>Den håliga axelns diameter (11 mm) och servokablarnas tjocklek.</li>
+  </ul>
+  <p class="note"><b>Inte ritat:</b> kortets bärare och distanserna (hålbildens läge mot glasets mitt är inte mätt), fogen mellan podd och bygel, bygelkablarna till J9, kontakterna i ändarna på kabel A och B, och högtalaren. Att högtalaren flyttas till nackgallret är ett förslag i B29. Dragavlastningen är ritad som tappar, ett av de två sätten i B27.</p>
 </div>
 
 <script>
@@ -115,49 +132,56 @@ var root = document.documentElement, body = document.body;
 if (!getComputedStyle(root).getPropertyValue('--background').trim()) body.classList.add('standalone');
 
 /* ---------- Delar ---------- */
-var ST = { print: 'Printas', finns: 'Finns', kop: 'Beställs' };
+var ST = { print: 'Printas', finns: 'Finns', kop: 'Köps' };
 var ITEMS = [null,
-  { n: 'Gummifötter', st: 'finns', note: '4 st under locket, mot glidning' },
-  { n: 'Sockellock', st: 'print', note: 'Skruvas underifrån med M2', shell: 1 },
-  { n: 'Stålvikt', st: 'finns', note: 'Viktfack fram, 71 × 58 × 11,5 mm. Plattjärn, brickor eller muttrar (B19)' },
-  { n: 'Wago S1, S2, S3 och diod', st: 'kop', note: '5 V, GND och 5 V till kortet genom dioden (B21)' },
-  { n: 'Kondensator', st: 'finns', note: '470 till 1000 µF över servomatningen' },
-  { n: 'Strömkabel', st: 'finns', note: 'Avklippt USB-A-kabel, fast i sockeln med en klämma (B22)' },
-  { n: 'Sockel', st: 'print', note: 'Printas upp och ned. 76 × 104 × 16 mm (B19)', shell: 1 },
-  { n: 'Kropp', st: 'print', note: 'Cirka 38 × 38 mm. Vridservot sänks ned ovanifrån', shell: 1 },
-  { n: 'Vridservo (V)', st: 'finns', note: 'MG90S med axeln uppåt. Bär huvudets vikt' },
-  { n: 'Styrring', st: 'print', note: 'Tar bara sidotryck. 0,2 till 0,3 mm spel' },
+  { n: 'Gummifötter', st: 'finns', note: '4 st i försänkningar i locket, 3 mm innanför kanten. Lo tippar runt dem. Ø 10 × 2,5 antaget (B25)' },
+  { n: 'Lock', st: 'print', note: 'Ljust. Hela undersidan, 1,4 mm, indraget 1,5 mm så att plattan ser ut att sväva. M2 underifrån', shell: 1 },
+  { n: 'Plattjärn', st: 'kop', note: 'Tre bitar 30 × 6 × 68 mm tvärs över plattan, cirka 290 g. Mäts innan fickorna ritas (B25)' },
+  { n: 'Platta', st: 'print', note: 'Ljus. 76 × 120 × 9 mm, hörnradie 8, 1,5 mm fas. Springa 5 mm fram och 18 mm bak. Printas upp och ned (B25)', shell: 1 },
+  { n: 'Strömkabel', st: 'finns', note: 'Avklippt USB-A-kabel. Ut på Los högra sida 20 mm bakom vridaxeln, i en S-kurva mellan tappar, upp i kroppen (B22, B27)' },
+  { n: 'Kropp', st: 'print', note: 'Ljus. 38 × 43,5 × 28 mm i ett stycke, rak mage och rund rygg. Vridservot sänks ned ovanifrån (B23)', shell: 1 },
+  { n: 'Lödda skarvar S1, S2, S3 och H1', st: 'kop', note: 'Lödda och krympta (B26). S1 till S3 i facket bakom vridservot, H1 i huvudet bakom lutaxeln. Krympslang köps' },
+  { n: 'Schottky-diod', st: 'kop', note: '1N5819 eller 1N5822, lödd mellan S1 och S3, i facket bredvid vridservot (B21, B26)' },
+  { n: 'Kondensator', st: 'finns', note: '470 till 1000 µF över servomatningen, i facket bredvid vridservot (B26). Måtten är inte mätta' },
+  { n: 'Vridservo (V)', st: 'finns', note: 'MG90S med långsidan framåt-bakåt och axeln uppåt. Axeln bär huvudets vikt (B12)' },
+  { n: 'Servoskruvar', st: 'finns', note: 'Servots egna spetsiga skruvar, direkt i plasten i 1,7 mm hål (provat i testbiten)' },
+  { n: 'Styrring', st: 'print', note: 'Tar bara sidotryck, 0,2 till 0,3 mm spel (B12). Färgen står inte i B24' },
   { n: 'Horn', st: 'finns', note: 'På vridservot. Kragen skruvas i hornet' },
-  { n: 'Krage', st: 'print', note: 'Hål ovanför servots centrumskruv', shell: 1 },
-  { n: 'Gaffel med poddar', st: 'print', note: 'Halvring som bär huvudet. Printas platt' },
-  { n: 'Transportlås', st: 'finns', note: 'M2 genom gaffeln. Låser lutningen tills etapp 5' },
-  { n: 'M2-tapp med insats', st: 'finns', note: 'Insatsen sitter i podden, skruvens spets är tapp' },
-  { n: 'Bakskal', st: 'print', note: 'Hålls av tre M2. Öppningar för ljud', shell: 1 },
-  { n: 'Wago H1', st: 'kop', note: 'En 2-polig för lutservots signal. Enda klämman i huvudet (B21)' },
-  { n: 'Lutservo (L)', st: 'finns', note: 'MG90S med axeln åt sidan och långsidan nedåt (B20)' },
-  { n: 'Kapat horn och centrumskruv', st: 'finns', note: 'Hornet pressas in i axeln. Skruven dras utifrån' },
-  { n: 'Hålig axel', st: 'print', note: 'Printas liggande. Skjuts in genom podden' },
-  { n: 'Skärmkort', st: 'finns', note: 'Waveshare 1.46 med glas, mikrofon och rörelsesensor' },
-  { n: 'Frontring', st: 'print', note: 'Kortet skruvas i sina tre M2-hål', shell: 1 },
-  { n: 'Kablar genom lederna', st: 'kop', note: 'Två servoförlängningar: en till kortet, en till lutservot (B21)' },
-  { n: 'M2-skruvar', st: 'finns', note: 'Ur satsen. Allt går med en insexnyckel på 1,5 mm' }
+  { n: 'Krage', st: 'print', note: 'Brun. Ø 32, 14 mm hals med fasad topp, 0,6 mm glapp mot kroppen. Slits för kablarna bredvid axeln', shell: 1 },
+  { n: 'Bygel', st: 'print', note: 'Brun. Plant band 6 × 12 mm, insidan 4 mm från klotet. Kablarna i en skåra på baksidan. Printas platt (B23)' },
+  { n: 'Poddar', st: 'print', note: 'Bruna, runda nav Ø 20 × 10, egna delar. Bygelns ände går in i ett spår och en M2 håller. Fogen är inte ritad (B28)', shell: 1 },
+  { n: 'Poddlock', st: 'print', note: 'Bruna, infällda, Ø 13. Trycks i. Passningen är inte provad (B28)' },
+  { n: 'Transportlås', st: 'print', note: 'Röd knopp Ø 5 på en M2 genom bygeln. Låser lutningen till etapp 5. Låshålets läge är inte bestämt (B17, B23)' },
+  { n: 'M2-tapp med insats', st: 'finns', note: 'Höger podd. Insatsen sitter i podden, skruvens spets är tapp i huvudets vägg (B11)' },
+  { n: 'Hålig axel', st: 'print', note: 'Brun. Vänster podd. Printas liggande och skjuts in utifrån (B11)' },
+  { n: 'Kapat horn och centrumskruv', st: 'finns', note: 'Hornet pressas in i axeln. Skruven dras utifrån, genom axeln' },
+  { n: 'Lutservo (L)', st: 'finns', note: 'MG90S i mitten bakom kortet, långsidan nedåt. Cirka 2,9 mm luft mot kortet (B20, matt.md)' },
+  { n: 'Skärmkort', st: 'finns', note: 'Waveshare 1.46, 14 g. Skruvas bakifrån i sina distanser, 10,9 mm bakom glaset (B29). J9 på Los högra sida' },
+  { n: 'Frontring', st: 'print', note: 'Ljus täckring, Ø 50 med öppning Ø 43, 8,8 mm djup. Bär inte kortet (B29)', shell: 1 },
+  { n: 'Nackgaller', st: 'print', note: 'Brunt, Ø 21,4 med 19 hål. Trycks i inifrån. Passningen är inte provad (B23)', shell: 1 },
+  { n: 'Bakskal', st: 'print', note: 'Ljust klot Ø 62. Skarven 8 mm bakom glaset, mikrofonhål på undersidan (B29)', shell: 1 },
+  { n: 'Kablar genom lederna', st: 'kop', note: 'Två servoförlängningar: A till kortet, B till lutservot (B21). Synliga i bygelns skåra' },
+  { n: 'M2-skruvar', st: 'finns', note: 'Ur satsen: locket, kroppen och bakskalet. Lägena är antagna. Allt går med en insexnyckel 1,5 mm' }
 ];
+var CABLE_ITEM = 27;
 
 /* ---------- Färger ---------- */
 var PAL = [];
 function pal(r, g, b, em) { PAL.push([r, g, b, em ? 1 : 0]); return PAL.length - 1; }
 var C = {
-  print: pal(192, 196, 202), print2: pal(158, 164, 173), servo: pal(52, 110, 192), servoTop: pal(74, 132, 208),
-  shaft: pal(230, 228, 218), horn: pal(240, 240, 234), glass: pal(28, 30, 38), screen: pal(10, 14, 28),
-  eye: pal(150, 226, 255, 1), pcb: pal(34, 106, 74), comp: pal(48, 52, 60), gold: pal(206, 174, 86),
-  wago: pal(216, 220, 225), lever: pal(240, 130, 30), cap: pal(36, 48, 108), diode: pal(36, 36, 38),
-  steel: pal(138, 146, 156), rubber: pal(54, 54, 58), brass: pal(200, 164, 74), screw: pal(98, 104, 114),
-  usbPcb: pal(94, 60, 152), metal: pal(204, 208, 214), term: pal(38, 124, 94), cable: pal(208, 86, 46)
+  light: pal(211, 216, 210), brown: pal(91, 74, 59), red: pal(230, 66, 58),                       // DR10, B24
+  servo: pal(52, 110, 192), servoTop: pal(74, 132, 208), shaft: pal(230, 228, 218), horn: pal(240, 240, 234),
+  glass: pal(18, 19, 22), screen: pal(6, 6, 7), eye: pal(211, 216, 210, 1), pcb: pal(34, 106, 74), comp: pal(48, 52, 60),
+  gold: pal(206, 174, 86), metal: pal(204, 208, 214), cap: pal(36, 48, 108), diode: pal(36, 36, 38), shrink: pal(40, 40, 44),
+  steel: pal(92, 95, 102), rubber: pal(54, 54, 58), brass: pal(200, 164, 74), screw: pal(98, 104, 114), hole: pal(13, 13, 15),
+  usb: pal(37, 37, 40), wA: pal(208, 86, 46), wB: pal(150, 92, 52)
 };
 
 /* ---------- Geometri ---------- */
-var ZC = 99;   // lutaxelns höjd över bordet, mm
-var HZ = 162;  // hur långt huvudets delar lyfts i sprängt läge
+/* Fram är -Y, upp är +Z, vridaxeln går genom origo. Plattans undersida ligger på z = 0, fötterna under.
+   Lutaxeln: platta 9 + kropp 28 + hals 14 + bygel och glapp 10 + klotets radie 31 = 92 mm (formgivning.md). */
+var ZC = 92;
+var HZ = 170;  // hur långt huvudets delar lyfts i sprängt läge
 var insts = [], cur = null, xf = null, GI = [0];
 
 function inst(item, ex) { cur = { item: item, ex: ex, p: [], n: [], t: [], g: [], c: [] }; insts.push(cur); return cur; }
@@ -178,8 +202,9 @@ function V(x, y, z, nx, ny, nz) {
 }
 function T(a, b, c, g, col) { cur.t.push(a, b, c); cur.g.push(g); cur.c.push(col); }
 function Q(a, b, c, d, g, col) { T(a, b, c, g, col); T(a, c, d, g, col); }
-function lift(d) { for (var i = 2; i < cur.p.length; i += 3) cur.p[i] += d; } // delar ovanför sockeln, som blev 2 mm högre i B19
 function withXf(x, y, z, o, fn) { xf = { x: x, y: y, z: z, o: o }; fn(); xf = null; }
+function head(fn) { withXf([1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, ZC], fn); }   // huvudets koordinater: origo i klotets mitt
+function rad(d) { return d * Math.PI / 180; }
 
 function flat(pts, col, g) {
   var a = pts[0], b = pts[1], c = pts[2];
@@ -199,10 +224,10 @@ function box(cx, cy, cz, sx, sy, sz, col) {
   flat([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], col);
   flat([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col);
 }
-// Rotationskropp. prof = [[radie, läge längs axeln], ...]
+// Rotationskropp. prof = [[radie, läge längs axeln], ...]. a0 och a1 ger en del av varvet.
 function lathe(axis, c, prof, col, o) {
   o = o || {};
-  var segs = o.segs || 28, m = prof.length, sn = [], k, s;
+  var a0 = o.a0 || 0, a1 = o.a1 === undefined ? 2 * Math.PI : o.a1, segs = o.segs || 28, m = prof.length, sn = [], k, s;
   for (k = 0; k < m - 1; k++) {
     var dr = prof[k + 1][0] - prof[k][0], da = prof[k + 1][1] - prof[k][1], l = Math.hypot(dr, da) || 1;
     sn.push([da / l, -dr / l]);
@@ -214,23 +239,23 @@ function lathe(axis, c, prof, col, o) {
     return V(c[0] + a, c[1] + r * ct, c[2] + r * st, n[1], n[0] * ct, n[0] * st);
   }
   function avg(a, b) { var x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
-  var gAll = o.smooth ? grp() : 0;
+  var gAll = o.smooth ? (o.g || grp()) : 0;
   for (k = 0; k < m - 1; k++) {
-    var r0 = prof[k][0], a0 = prof[k][1], r1 = prof[k + 1][0], a1 = prof[k + 1][1];
-    if (r0 === r1 && a0 === a1) continue;
+    var r0 = prof[k][0], q0 = prof[k][1], r1 = prof[k + 1][0], q1 = prof[k + 1][1];
+    if (r0 === r1 && q0 === q1) continue;
     var g = gAll || grp(), n0 = sn[k], n1 = sn[k];
     if (o.smooth) { if (k > 0) n0 = avg(sn[k - 1], sn[k]); if (k < m - 2) n1 = avg(sn[k], sn[k + 1]); }
     for (s = 0; s < segs; s++) {
-      var th = 2 * Math.PI * s / segs, th2 = 2 * Math.PI * (s + 1) / segs;
-      Q(P(r0, a0, th, n0), P(r0, a0, th2, n0), P(r1, a1, th2, n1), P(r1, a1, th, n1), g, col);
+      var th = a0 + (a1 - a0) * s / segs, th2 = a0 + (a1 - a0) * (s + 1) / segs;
+      Q(P(r0, q0, th, n0), P(r0, q0, th2, n0), P(r1, q1, th2, n1), P(r1, q1, th, n1), g, col);
     }
   }
 }
-// Del av klot runt lutaxelns mitt, mellan två plan längs Y
-function zone(R, y0, y1, col, steps) {
-  var f0 = Math.asin(Math.max(-1, y0 / R)), f1 = Math.asin(Math.min(1, y1 / R)), prof = [];
+// Del av klotet runt lutaxelns mitt, mellan två plan längs Y. Huvudets koordinater.
+function zone(R, y0, y1, col) {
+  var f0 = Math.asin(Math.max(-1, y0 / R)), f1 = Math.asin(Math.min(1, y1 / R)), steps = Math.max(3, Math.round(Math.abs(f1 - f0) / 0.09)), prof = [];
   for (var i = 0; i <= steps; i++) { var f = f0 + (f1 - f0) * i / steps; prof.push([R * Math.cos(f), R * Math.sin(f)]); }
-  lathe('y', [0, 0, ZC], prof, col, { smooth: true, segs: 44 });
+  lathe('y', [0, 0, 0], prof, col, { smooth: true, segs: 56 });
 }
 function rrect(cx, cy, w, h, r, n) {
   n = n || 5;
@@ -240,40 +265,96 @@ function rrect(cx, cy, w, h, r, n) {
   });
   return pts;
 }
-function sides(out, z0, z1, col) {
-  var g = grp(), m = out.length, en = [], nr = [], i;
-  for (i = 0; i < m; i++) { var a = out[i], b = out[(i + 1) % m], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; en.push([dy / l, -dx / l]); }
-  for (i = 0; i < m; i++) { var p = en[(i + m - 1) % m], q = en[i], x = p[0] + q[0], y = p[1] + q[1], l2 = Math.hypot(x, y) || 1; nr.push([x / l2, y / l2]); }
+// Kroppens plan: rak mage, rund rygg kring vridaxeln (B23)
+function dPlan(h, yFront, rf) {
+  var pts = [], i, a, n = 22;
+  for (i = 0; i <= n; i++) { a = Math.PI * i / n; pts.push([h * Math.cos(a), h * Math.sin(a)]); }
+  for (i = 0; i <= 4; i++) { a = Math.PI + Math.PI / 2 * i / 4; pts.push([-h + rf + rf * Math.cos(a), yFront + rf + rf * Math.sin(a)]); }
+  for (i = 0; i <= 4; i++) { a = 1.5 * Math.PI + Math.PI / 2 * i / 4; pts.push([h - rf + rf * Math.cos(a), yFront + rf + rf * Math.sin(a)]); }
+  return pts;
+}
+function clean(out) {
+  var r = [], i, a, b;
+  for (i = 0; i < out.length; i++) { a = out[i]; b = r[r.length - 1]; if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-6) r.push(a); }
+  if (r.length > 1 && Math.hypot(r[0][0] - r[r.length - 1][0], r[0][1] - r[r.length - 1][1]) < 1e-6) r.pop();
+  return r;
+}
+function area(out) { var s = 0, i, a, b; for (i = 0; i < out.length; i++) { a = out[i]; b = out[(i + 1) % out.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; }
+// Parallellförskjutning av en moturs kontur. Positivt d är utåt.
+function offs(out, d) {
+  var m = out.length, res = [], i;
   for (i = 0; i < m; i++) {
-    var j = (i + 1) % m;
-    Q(V(out[i][0], out[i][1], z0, nr[i][0], nr[i][1], 0), V(out[j][0], out[j][1], z0, nr[j][0], nr[j][1], 0),
-      V(out[j][0], out[j][1], z1, nr[j][0], nr[j][1], 0), V(out[i][0], out[i][1], z1, nr[i][0], nr[i][1], 0), g, col);
+    var a = out[(i + m - 1) % m], b = out[i], c = out[(i + 1) % m];
+    var l1 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, l2 = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1;
+    var n1 = [(b[1] - a[1]) / l1, -(b[0] - a[0]) / l1], n2 = [(c[1] - b[1]) / l2, -(c[0] - b[0]) / l2];
+    var nx = n1[0] + n2[0], ny = n1[1] + n2[1], l = Math.hypot(nx, ny);
+    if (l < 1e-9) { nx = n1[0]; ny = n1[1]; l = 1; }
+    nx /= l; ny /= l;
+    var k = d / Math.max(nx * n1[0] + ny * n1[1], 0.5);
+    res.push([b[0] + nx * k, b[1] + ny * k]);
   }
+  return res;
 }
-function capz(out, z, col) {
-  var cx = 0, cy = 0; out.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= out.length; cy /= out.length;
-  var pts = [[cx, cy, z]]; out.forEach(function (p) { pts.push([p[0], p[1], z]); }); pts.push([out[0][0], out[0][1], z]);
-  flat(pts, col);
+function fan(out, z, col, g) {
+  var cx = 0, cy = 0, m = out.length, i;
+  out.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= m; cy /= m; g = g || grp();
+  var c = V(cx, cy, z, 0, 0, 1), id = out.map(function (p) { return V(p[0], p[1], z, 0, 0, 1); });
+  for (i = 0; i < m; i++) T(c, id[i], id[(i + 1) % m], g, col);
 }
-function ringz(a, b, z, col) {
-  var g = grp(), m = a.length;
-  for (var i = 0; i < m; i++) {
-    var j = (i + 1) % m;
-    Q(V(a[i][0], a[i][1], z, 0, 0, 1), V(a[j][0], a[j][1], z, 0, 0, 1), V(b[j][0], b[j][1], z, 0, 0, 1), V(b[i][0], b[i][1], z, 0, 0, 1), g, col);
+function mixN(a, b) { var h = a.h + b.h, v = a.v + b.v, l = Math.hypot(h, v) || 1; return { h: h / l, v: v / l }; }
+// Rak kropp längs z med fas: cb nere, ct uppe
+function prism(out, z0, z1, col, o) {
+  o = o || {};
+  out = clean(out); if (area(out) < 0) out = out.slice().reverse();
+  var m = out.length, en = [], nr = [], sharp = [], i, j, a, b, l, R = [], S = [];
+  for (i = 0; i < m; i++) { a = out[i]; b = out[(i + 1) % m]; l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; en.push([(b[1] - a[1]) / l, -(b[0] - a[0]) / l]); }
+  for (i = 0; i < m; i++) { a = en[(i + m - 1) % m]; b = en[i]; sharp.push(a[0] * b[0] + a[1] * b[1] < 0.82); l = Math.hypot(a[0] + b[0], a[1] + b[1]) || 1; nr.push([(a[0] + b[0]) / l, (a[1] + b[1]) / l]); }
+  function add(d, z, ty) { R.push({ o: d ? offs(out, d) : out, z: z, d: d, ty: ty }); }
+  if (o.cb) { add(-o.cb, z0, ''); add(0, z0 + o.cb, 'c'); } else add(0, z0, '');
+  var zTop = z1 - (o.ct || 0);
+  if (zTop > R[R.length - 1].z + 1e-6) add(0, zTop, 'w');
+  if (o.ct) add(-o.ct, z1, 'c');
+  var nS = R.length - 1;
+  for (j = 1; j <= nS; j++) { var dz = R[j].z - R[j - 1].z, dd = R[j].d - R[j - 1].d; l = Math.hypot(dz, dd) || 1; S.push({ h: dz / l, v: -dd / l, ty: R[j].ty }); }
+  var s0 = 0; for (i = 0; i < m; i++) if (sharp[i]) { s0 = i; break; }
+  var gKey = {}, sg = 0;
+  for (j = 0; j < nS; j++) {
+    var s = S[j], pv = S[j - 1], nx = S[j + 1];
+    if (j === 0 || s.ty === 'c' || pv.ty === 'c') sg++;
+    var lo = (pv && s.ty !== 'c' && pv.ty !== 'c') ? mixN(pv, s) : s, hi = (nx && s.ty !== 'c' && nx.ty !== 'c') ? mixN(s, nx) : s;
+    var A = R[j], Bq = R[j + 1], seg = 0;
+    for (var e = 0; e < m; e++) {
+      i = (s0 + e) % m; var i2 = (i + 1) % m;
+      if (sharp[i]) seg++;
+      var key = sg + ':' + seg, g = gKey[key] || (gKey[key] = grp());
+      var n1 = sharp[i] ? en[i] : nr[i], n2 = sharp[i2] ? en[i] : nr[i2];
+      Q(V(A.o[i][0], A.o[i][1], A.z, n1[0] * lo.h, n1[1] * lo.h, lo.v), V(A.o[i2][0], A.o[i2][1], A.z, n2[0] * lo.h, n2[1] * lo.h, lo.v),
+        V(Bq.o[i2][0], Bq.o[i2][1], Bq.z, n2[0] * hi.h, n2[1] * hi.h, hi.v), V(Bq.o[i][0], Bq.o[i][1], Bq.z, n1[0] * hi.h, n1[1] * hi.h, hi.v), g, col);
+    }
   }
+  fan(R[0].o, R[0].z, col); fan(R[nS].o, R[nS].z, col);
 }
-function arc(Ri, Ro, y0, y1, a0, a1, n, col) {
-  var gO = grp(), gI = grp(), gF = grp(), gB = grp();
-  for (var i = 0; i < n; i++) {
-    var A = a0 + (a1 - a0) * i / n, B = a0 + (a1 - a0) * (i + 1) / n, ca = Math.cos(A), sa = Math.sin(A), cb = Math.cos(B), sb = Math.sin(B);
-    Q(V(Ro * ca, y0, ZC + Ro * sa, ca, 0, sa), V(Ro * cb, y0, ZC + Ro * sb, cb, 0, sb), V(Ro * cb, y1, ZC + Ro * sb, cb, 0, sb), V(Ro * ca, y1, ZC + Ro * sa, ca, 0, sa), gO, col);
-    Q(V(Ri * ca, y0, ZC + Ri * sa, -ca, 0, -sa), V(Ri * cb, y0, ZC + Ri * sb, -cb, 0, -sb), V(Ri * cb, y1, ZC + Ri * sb, -cb, 0, -sb), V(Ri * ca, y1, ZC + Ri * sa, -ca, 0, -sa), gI, col);
-    Q(V(Ri * ca, y0, ZC + Ri * sa, 0, -1, 0), V(Ro * ca, y0, ZC + Ro * sa, 0, -1, 0), V(Ro * cb, y0, ZC + Ro * sb, 0, -1, 0), V(Ri * cb, y0, ZC + Ri * sb, 0, -1, 0), gF, col);
-    Q(V(Ri * ca, y1, ZC + Ri * sa, 0, 1, 0), V(Ro * ca, y1, ZC + Ro * sa, 0, 1, 0), V(Ro * cb, y1, ZC + Ro * sb, 0, 1, 0), V(Ri * cb, y1, ZC + Ri * sb, 0, 1, 0), gB, col);
-  }
+// Plan skiva eller ring med valfri riktning
+function disc(c, n, r, col, o) {
+  o = o || {};
+  var l = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / l, n[1] / l, n[2] / l];
+  var u = Math.abs(n[2]) < 0.9 ? [n[1], -n[0], 0] : [0, n[2], -n[1]]; l = Math.hypot(u[0], u[1], u[2]); u = [u[0] / l, u[1] / l, u[2] / l];
+  var v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  var segs = o.segs || 16, g = grp(), i, ring = [];
+  for (i = 0; i < segs; i++) { var th = 2 * Math.PI * i / segs; ring.push(V(c[0] + r * (u[0] * Math.cos(th) + v[0] * Math.sin(th)), c[1] + r * (u[1] * Math.cos(th) + v[1] * Math.sin(th)), c[2] + r * (u[2] * Math.cos(th) + v[2] * Math.sin(th)), n[0], n[1], n[2])); }
+  var ce = V(c[0], c[1], c[2], n[0], n[1], n[2]);
+  for (i = 0; i < segs; i++) T(ce, ring[i], ring[(i + 1) % segs], g, col);
 }
-function tube(pts, rad, col, g) {
+// Plan kontur (punkter i x och z) på en yta som pekar mot -Y, för ansiktet på skärmen
+function faceShape(pts, y, col) {
+  var g = grp(), cx = 0, cz = 0, id, ce, i;
+  pts.forEach(function (p) { cx += p[0]; cz += p[1]; }); cx /= pts.length; cz /= pts.length;
+  ce = V(cx, y, cz, 0, -1, 0); id = pts.map(function (p) { return V(p[0], y, p[1], 0, -1, 0); });
+  for (i = 0; i < id.length; i++) T(ce, id[i], id[(i + 1) % id.length], g, col);
+}
+function tube(pts, rad_, col, g) {
   var S = 6;
+  g = g || grp();
   for (var i = 0; i < pts.length - 1; i++) {
     var a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dx, dy, dz);
     if (l < 1e-6) continue;
@@ -285,7 +366,7 @@ function tube(pts, rad, col, g) {
     for (var s = 0; s <= S; s++) {
       var th = 2 * Math.PI * s / S, c = Math.cos(th), sn = Math.sin(th);
       var nx = ux * c + vx * sn, ny = uy * c + vy * sn, nz = uz * c + vz * sn;
-      var va = V(a[0] + nx * rad, a[1] + ny * rad, a[2] + nz * rad, nx, ny, nz), vb = V(b[0] + nx * rad, b[1] + ny * rad, b[2] + nz * rad, nx, ny, nz);
+      var va = V(a[0] + nx * rad_, a[1] + ny * rad_, a[2] + nz * rad_, nx, ny, nz), vb = V(b[0] + nx * rad_, b[1] + ny * rad_, b[2] + nz * rad_, nx, ny, nz);
       if (pa >= 0) Q(pa, va, vb, pb, g, col);
       pa = va; pb = vb;
     }
@@ -303,150 +384,194 @@ function servoScrews() {
     lathe('z', [0, y, 0], [[0, 21.2], [1.9, 21.2], [1.9, 19.6], [1, 19.6], [1, 11], [0, 11]], C.screw, { segs: 10 });
   });
 }
-function wago(cx, cy, cz, poles) {
-  var w = poles === 5 ? 30 : poles === 3 ? 19 : 13;
-  box(cx, cy, cz, w, 19, 8.3, C.wago);
-  for (var i = 0; i < poles; i++) box(cx - w / 2 + (i + 0.5) * w / poles, cy + 3, cz + 4.75, w / poles - 1.8, 9, 1.2, C.lever);
+// M2 med insexhuvud, längs z från huvudet och uppåt
+function m2(x, y, z, len) { lathe('z', [x, y, z], [[0, 0], [1.9, 0], [1.9, 1.6], [1, 1.6], [1, len], [0, len]], C.screw, { segs: 10 }); }
+// Samma, längs en valfri riktning n med huvudet i p
+function m2Along(p, n, len) {
+  var l = Math.hypot(n[0], n[1], n[2]); n = [n[0] / l, n[1] / l, n[2] / l];
+  var u = Math.abs(n[2]) < 0.9 ? [n[1], -n[0], 0] : [0, n[2], -n[1]]; l = Math.hypot(u[0], u[1], u[2]); u = [u[0] / l, u[1] / l, u[2] / l];
+  var v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  withXf(u, v, n, p, function () { lathe('z', [0, 0, 0], [[0, 0], [1.9, 0], [1.9, 1.6], [1, 1.6], [1, len], [0, len]], C.screw, { segs: 10 }); });
 }
 
-/* Fram är -Y, upp är +Z. Vridaxeln går genom origo. */
-var socOut = rrect(0, 12, 76, 104, 8), socIn = rrect(0, 12, 71, 99, 5.5);
+/* ---------- Platta, fötter och lock (B25) ---------- */
+var PL = { w: 76, l: 120, t: 9, r: 8, cy: 4 };   // plattans mitt ligger 4 mm bakom vridaxeln
+var plOut = rrect(0, PL.cy, PL.w, PL.l, PL.r);
 
-inst(1, [0, 0, -52]);
-[[-22, -30], [22, -30], [-22, 54], [22, 54]].forEach(function (p) {
+inst(1, [0, 0, -40]);
+[[-30, -48], [30, -48], [-30, 56], [30, 56]].forEach(function (p) {
   lathe('z', [p[0], p[1], 0], [[0, -2.5], [5, -2.5], [5, 0], [0, 0]], C.rubber, { segs: 20 });
 });
 
-inst(2, [0, 0, -40]);
-sides(socOut, 0, 2, C.print2); capz(socOut, 0, C.print2); capz(socOut, 2, C.print2);
+inst(2, [0, 0, -28]);
+prism(rrect(0, PL.cy, PL.w - 3, PL.l - 3, PL.r - 1.5), 0, 1.4, C.light, { cb: 0.6 });
 
-inst(3, [0, 0, -24]); // viktfacket: de främre 58 mm av hålrummet (B19)
-box(0, -8.5, 7, 68, 55, 9.5, C.steel);
+inst(3, [0, 0, -14]); // tre bitar plattjärn: springa 5 mm fram, 18 mm bak (formskisser.html, Plattan inuti)
+[-37.5, -2.5, 45.5].forEach(function (y) { box(0, y, 4.6, 68, 30, 6, C.steel); });
 
-inst(4, [0, 0, -24]); // S1, S2, S3 och dioden (B21)
-wago(-17, 32, 6.4, 5); wago(17, 32, 6.4, 5); wago(23, 52, 6.4, 2);
-lathe('x', [11, 45.5, 6.5], [[0, -2.5], [1.3, -2.5], [1.3, 2.5], [0, 2.5]], C.diode, { segs: 10 });
-lathe('x', [11, 45.5, 6.5], [[0, -8], [0.4, -8], [0.4, 8.5], [0, 8.5]], C.metal, { segs: 6 });
-
-inst(5, [0, 0, -24]);
-lathe('y', [-24, 51.5, 6.5], [[0, -6.5], [4, -6.5], [4, 6.5], [0, 6.5]], C.cap, { segs: 20 });
-
-inst(6, [0, 24, -24]);
-tube([[-6, 43, 6.5], [-2, 49, 6.5], [0, 54, 6.5], [0, 64, 6.5], [0, 90, 6.5]], 1.8, C.comp, grp()); // fast strömkabel (B22)
-box(0, 57.5, 9.4, 11, 5, 2.2, C.print2); // klämman som avlastar kabeln
-
-inst(7, [0, 0, 0]);
-sides(socOut, 2, 16, C.print2); capz(socOut, 16, C.print2); ringz(socOut, socIn, 2, C.print2);
-sides(socIn, 2, 13.5, C.print2); capz(socIn, 13.5, C.print2);
-box(0, 21.25, 7.75, 71, 1.5, 11.5, C.print2); // vägg mellan viktfack och kopplingsfack
-
-inst(24, [0, 0, -64]);
-[[-31, -33], [31, -33], [-31, 57], [31, 57]].forEach(function (p) {
-  lathe('z', [p[0], p[1], 0], [[0, -0.2], [1.9, -0.2], [1.9, 1.4], [1, 1.4], [1, 9], [0, 9]], C.screw, { segs: 10 });
+inst(4, [0, 0, 0]);
+prism(plOut, 1.4, PL.t, C.light, { ct: 1.5 });
+box(-PL.w / 2 - 0.08, 20, 3.9, 0.3, 5, 5, C.hole);                                       // skåran i högra sidan, öppen nedåt
+disc([-6, 14.5, PL.t + 0.02], [0, 0, 1], 2.4, C.hole, { segs: 14 });                    // hålet upp i kroppen
+[[-29, 19.4], [-22, 23.6], [-15, 19.4]].forEach(function (p) {                         // tappar för dragavlastningen
+  lathe('z', [p[0], p[1], 0], [[0, 1.6], [1.5, 1.6], [1.5, 7.6], [0, 7.6]], C.light, { segs: 10 });
 });
 
-var bodOut = rrect(0, -5.5, 38, 38, 7), bodIn = rrect(0, -5.05, 13, 33.5, 1.5);
-inst(8, [0, 0, 26]);
-sides(bodOut, 14, 42, C.print); capz(bodOut, 14, C.print); ringz(bodOut, bodIn, 42, C.print);
-sides(bodIn, 18, 42, C.print); capz(bodIn, 18, C.print); lift(2);
+inst(5, [0, 0, 0]); // strömkabeln, Ø 3,8 antaget
+tube([[-62, 64, -0.6], [-61, 48, -0.6], [-58, 33, -0.6], [-53, 25, -0.6], [-48, 21.5, 2.2], [-43, 20, 4.6], [-36, 20, 4.6],
+  [-32.5, 22.2, 4.6], [-29, 24, 4.6], [-25.5, 21.6, 4.6], [-22, 19, 4.6], [-18.5, 21.6, 4.6], [-15, 24, 4.6], [-10, 21.5, 4.6],
+  [-6, 14.5, 5.5], [-6, 14.5, 9], [-6, 14.5, 13]], 1.9, C.usb);
 
-inst(9, [0, 0, 62]);
-withXf([1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, 16], servo); lift(2);
-inst(24, [0, 0, 76]);
-withXf([1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, 16], servoScrews); lift(2);
+inst(28, [0, 0, -56]); // lockets skruvar, i springorna
+[[-30, -20], [30, -20], [-30, 21.5], [30, 21.5]].forEach(function (p) { m2(p[0], p[1], -0.2, 7.8); });
+inst(28, [0, 0, 12]); // kroppens skruvar: två fram, en bak bredvid kabelhålet
+[[-12, -20], [12, -20], [6, 16]].forEach(function (p) { m2(p[0], p[1], 1.6, 12); });
 
-inst(10, [0, 0, 76]);
-lathe('z', [0, 0, 0], [[12, 42], [16, 42], [16, 47.7], [12, 47.7], [12, 42]], C.print, { segs: 36 }); lift(2);
+/* ---------- Kropp och det som ligger i den (B23, B26) ---------- */
+var ZB = PL.t, ZK = ZB + 28;   // kroppens undersida och ovansida
+inst(6, [0, 0, 26]);
+prism(dPlan(19, -24.5, 6), ZB, ZK, C.light, { ct: 1.5, cb: 0.5 });
 
-inst(11, [0, 0, 90]);
-lathe('z', [0, 0, 0], [[0, 44], [3.5, 44], [3.5, 48], [0, 48]], C.horn, { segs: 16 });
-box(0, -8.5, 47.25, 5.5, 14, 1.5, C.horn); lift(2);
+inst(7, [0, 46, 26]); // S1, S2, S3: lödda skarvar med krympslang, bakom vridservot
+[-8, -4, 0].forEach(function (x) {
+  lathe('z', [x, 13, 0], [[0, 16], [1.6, 16], [1.6, 30], [0, 30]], C.shrink, { segs: 10 });
+  lathe('z', [x, 13, 0], [[0, 30], [0.45, 30], [0.45, 33], [0, 33]], C.metal, { segs: 6 });
+});
+inst(7, [0, 36, HZ]); // H1 i huvudet, bakom lutaxeln (B14, B26)
+lathe('x', [0, 16, ZC - 6], [[0, -20], [1.4, -20], [1.4, -8], [0, -8]], C.shrink, { segs: 10 });
 
-inst(12, [0, 0, 102]);
-lathe('z', [0, 0, 0], [[2.2, 56], [15, 56], [15, 48], [13, 48], [13, 54.5], [2.2, 54.5], [2.2, 56]], C.print2, { segs: 36 }); lift(2);
+inst(8, [-46, 0, 26]); // dioden, stående i facket på Los högra sida
+lathe('z', [-12, -6, 0], [[0, 15.5], [1.35, 15.5], [1.35, 20.7], [0, 20.7]], C.diode, { segs: 10 });
+lathe('z', [-12, -6, 0], [[0, 11], [0.4, 11], [0.4, 25], [0, 25]], C.metal, { segs: 6 });
+lathe('z', [-12, -6, 0], [[1.36, 20.1], [1.36, 20.5]], C.metal, { segs: 10 });            // ringen på katoden
 
-inst(13, [0, 0, 114]);
-arc(35, 41, -5, 5, Math.PI, 2 * Math.PI, 32, C.print);
-lathe('x', [0, 0, ZC], [[5.7, 34.5], [8.5, 34.5], [8.5, 43.5], [5.7, 43.5], [5.7, 34.5]], C.print, { segs: 28 });
-lathe('x', [0, 0, ZC], [[1.3, -34.5], [8.5, -34.5], [8.5, -43.5], [1.3, -43.5], [1.3, -34.5]], C.print, { segs: 28 });
+inst(9, [46, 0, 26]); // kondensatorn, stående i facket på Los vänstra sida. Ø 8 × 16 antaget
+lathe('z', [12, -8, 0], [[0, 11], [4, 11], [4, 27], [0, 27]], C.cap, { segs: 20 });
 
-(function () { // transportlås, radiellt genom gaffeln
-  var a = 300 * Math.PI / 180, dx = Math.cos(a), dz = Math.sin(a);
-  inst(14, [dx * 16, 0, 114 + dz * 16]);
-  withXf([0, 1, 0], [-dz, 0, dx], [-dx, 0, -dz], [dx * 44.5, 0, ZC + dz * 44.5], function () {
-    lathe('z', [0, 0, 0], [[0, 0], [1.9, 0], [1.9, 1.6], [1, 1.6], [1, 12.5], [0, 12.5]], C.screw, { segs: 10 });
+inst(10, [0, 0, 58]);
+withXf([1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, ZB], servo);
+inst(11, [0, 0, 72]);
+withXf([1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, ZB], servoScrews);
+
+inst(12, [0, 0, 80]);
+lathe('z', [0, 0, 0], [[12, 35.5], [14.5, 35.5], [14.5, 40], [12, 40], [12, 35.5]], C.light, { segs: 36 });
+
+inst(13, [0, 0, 92]);
+lathe('z', [0, 0, 0], [[0, 37], [3.5, 37], [3.5, 41], [0, 41]], C.horn, { segs: 16 });
+box(0, -8.5, 40.25, 5.5, 14, 1.5, C.horn);
+
+/* ---------- Krage, bygel, poddar (B23, B28) ---------- */
+var EXB = 118;   // bygel och poddar i sprängt läge
+inst(14, [0, 0, 104]);
+lathe('z', [0, 0, 0], [[0, ZK + 0.6], [14.6, ZK + 0.6], [16, ZK + 2], [16, ZK + 8.5], [10.5, ZK + 14], [0, ZK + 14]], C.brown, { segs: 48 });
+
+inst(15, [0, 0, EXB]);
+lathe('y', [0, 0, ZC], [[35, -5.2], [35.8, -6], [40.2, -6], [41, -5.2], [41, 5.2], [40.2, 6], [35.8, 6], [35, 5.2], [35, -5.2]], C.brown, { a0: Math.PI, a1: 2 * Math.PI, segs: 56 });
+
+[-1, 1].forEach(function (s) {
+  inst(16, [s * 14, 0, EXB]);
+  lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [7, s * 44.5], [7, s * 44.1], [0, s * 44.1]], C.brown, { segs: 40 });
+  inst(17, [s * 30, 0, EXB]);
+  lathe('x', [0, 0, ZC], [[0, s * 44.1], [6.6, s * 44.1], [6.6, s * 44.6], [6.2, s * 45], [0, s * 45]], C.brown, { segs: 32 });
+});
+
+(function () { // transportlåset i låst läge: röd knopp på bygelns undersida, M2 radiellt in i huvudet
+  var a = rad(300), dx = Math.cos(a), dz = Math.sin(a);
+  inst(18, [dx * 18, 0, EXB + dz * 18]);
+  withXf([0, 1, 0], [-dz, 0, dx], [-dx, 0, -dz], [dx * 41, 0, ZC + dz * 41], function () {
+    lathe('z', [0, 0, 0], [[0, -4], [2.5, -4], [2.5, 0], [0, 0]], C.red, { segs: 20 });
+    lathe('z', [0, 0, 0], [[0, 0], [1, 0], [1, 12.5], [0, 12.5]], C.screw, { segs: 10 });
   });
 })();
 
-inst(15, [-14, 0, 114]);
-lathe('x', [0, 0, ZC], [[1.1, -43], [1.9, -43], [1.9, -39], [1.1, -39], [1.1, -43]], C.brass, { segs: 12 });
-inst(15, [-34, 0, 114]);
-lathe('x', [0, 0, ZC], [[0, -45.5], [1.9, -45.5], [1.9, -43.5], [1, -43.5], [1, -27.5], [0, -27.5]], C.screw, { segs: 10 });
+inst(19, [-14, 0, EXB]); // insatsen sitter i höger podd
+lathe('x', [0, 0, ZC], [[1.1, -42], [1.9, -42], [1.9, -38], [1.1, -38], [1.1, -42]], C.brass, { segs: 12 });
+inst(19, [-34, 0, EXB]);
+lathe('x', [0, 0, ZC], [[0, -43.9], [1.9, -43.9], [1.9, -42.3], [1, -42.3], [1, -27.5], [0, -27.5]], C.screw, { segs: 10 });
 
-inst(16, [0, 70, HZ]);
-zone(31, -8, 31, C.print, 14); zone(29, -8, 29, C.print, 12);
-lathe('y', [0, 0, ZC], [[Math.sqrt(29 * 29 - 64), -8], [Math.sqrt(31 * 31 - 64), -8]], C.print, { segs: 44 });
+/* ---------- Huvudet (B11, B20, B29) ---------- */
+inst(20, [50, 0, HZ]);
+lathe('x', [0, 0, ZC], [[2.3, 9.5], [5.5, 9.5], [5.5, 43.5], [2.3, 43.5], [2.3, 9.5]], C.brown, { segs: 28 });
 
-inst(17, [0, 34, HZ]); // H1: lutservots signal. Enda klämman i huvudet (B21)
-wago(0, 17, ZC - 3, 2);
-
-// Lutservot är vänt ett kvarts varv runt sin axel: långsidan nedåt, smala sidan mot kortet (B20)
-inst(18, [0, 0, HZ]);
-withXf([0, -1, 0], [0, 0, -1], [1, 0, 0], [-19, 0, ZC], servo);
-inst(24, [14, 0, HZ]);
-withXf([0, -1, 0], [0, 0, -1], [1, 0, 0], [-19, 0, ZC], servoScrews);
-
-inst(19, [24, 0, HZ]);
+inst(21, [24, 0, HZ]);
 lathe('x', [0, 0, ZC], [[0, 9], [3.5, 9], [3.5, 13], [0, 13]], C.horn, { segs: 16 });
 box(12.25, 5, ZC, 1.5, 7, 5, C.horn);
-inst(19, [96, 0, HZ]);
+inst(21, [96, 0, HZ]);
 lathe('x', [0, 0, ZC], [[0, 10], [0.9, 10], [0.9, 13.5], [1.8, 13.5], [1.8, 15], [0, 15]], C.screw, { segs: 10 });
 
-inst(20, [50, 0, HZ]);
-lathe('x', [0, 0, ZC], [[2.3, 9.5], [5.5, 9.5], [5.5, 43.5], [2.3, 43.5], [2.3, 9.5]], C.print, { segs: 28 });
+// Lutservot är vänt ett kvarts varv runt sin axel: långsidan nedåt, smala sidan mot kortet (B20)
+inst(22, [0, 0, HZ]);
+withXf([0, -1, 0], [0, 0, -1], [1, 0, 0], [-19, 0, ZC], servo);
+inst(11, [14, 0, HZ]);
+withXf([0, -1, 0], [0, 0, -1], [1, 0, 0], [-19, 0, ZC], servoScrews);
 
-inst(21, [0, -26, HZ]);
-lathe('y', [0, 0, ZC], [[0, -20], [22.39, -20], [22.39, -18], [0, -18]], C.glass, { segs: 44 });
-lathe('y', [0, 0, ZC], [[0, -20.08], [18.48, -20.08]], C.screen, { segs: 44 });
-[-7.5, 7.5].forEach(function (x) { // ögon
-  var pts = [], g = grp(), i;
-  for (i = 0; i < 18; i++) { var a = 2 * Math.PI * i / 18; pts.push(V(x + 3 * Math.cos(a), -20.16, ZC + 2.5 + 4.6 * Math.sin(a), 0, -1, 0)); }
-  for (i = 1; i < 17; i++) T(pts[0], pts[i], pts[i + 1], g, C.eye);
+inst(23, [0, -26, HZ]);
+head(function () {
+  lathe('y', [0, 0, 0], [[0, -20], [22.39, -20], [22.39, -18], [0, -18]], C.glass, { segs: 56 });   // glas Ø 44,77
+  lathe('y', [0, 0, 0], [[0, -20.05], [18.48, -20.05]], C.screen, { segs: 56 });                  // bilden Ø 36,96
+  // Ögonen i B30, ur ansikte-skiss.html: 68 × 100 bildpunkter, 78 punkter från mitten, 18 över. 1 punkt = 0,0897 mm
+  [-1, 1].forEach(function (s) {
+    var pts = [], i, w = 3.05, cz = 1.6, hh = 4.5 - w;
+    for (i = 0; i <= 10; i++) { var a = Math.PI * i / 10; pts.push([s * 7 + w * Math.cos(a), cz + hh + w * Math.sin(a)]); }
+    for (i = 0; i <= 10; i++) { var b = Math.PI + Math.PI * i / 10; pts.push([s * 7 + w * Math.cos(b), cz - hh + w * Math.sin(b)]); }
+    faceShape(pts, -20.1, C.eye);
+  });
+  lathe('y', [0, 0, 0], [[0, -18], [21, -18], [21, -16.4], [0, -16.4]], C.pcb, { segs: 40 });
+  box(0, -12.05, 3, 26, 8.7, 20, C.comp);                         // komponenter, högst 12,3 mm bakom glaset
+  box(-15, -12.15, -2, 2.6, 8.5, 12.7, C.gold);                   // J9, stiften når 12,1 mm bakom glaset. Avståndet från mitten är antaget
+  box(0, -14.7, -18.5, 9, 3.4, 5, C.metal);                       // USB-C pekar nedåt
 });
-(function () { // mun
-  var g = grp();
-  for (var i = 0; i < 10; i++) {
-    var x0 = -5 + i, x1 = x0 + 1, z0 = ZC - 9.2 + x0 * x0 / 16, z1 = ZC - 9.2 + x1 * x1 / 16;
-    Q(V(x0, -20.16, z0 - 0.6, 0, -1, 0), V(x1, -20.16, z1 - 0.6, 0, -1, 0), V(x1, -20.16, z1 + 0.6, 0, -1, 0), V(x0, -20.16, z0 + 0.6, 0, -1, 0), g, C.eye);
-  }
-})();
-lathe('y', [0, 0, ZC], [[0, -18], [21, -18], [21, -16.4], [0, -16.4]], C.pcb, { segs: 40 });
-box(0, -12.05, ZC + 3, 26, 8.7, 20, C.comp);
-box(0, -14.4, ZC - 13.5, 14, 4, 3, C.gold);
-box(0, -14.7, ZC - 18.5, 9, 3.4, 5, C.metal);
 
-inst(22, [0, -64, HZ]);
-zone(31, -20, -8, C.print, 6); zone(29, -17, -8, C.print, 5);
-lathe('y', [0, 0, ZC], [[22.5, -20], [Math.sqrt(31 * 31 - 400), -20]], C.print, { segs: 44 });
-lathe('y', [0, 0, ZC], [[22.5, -20], [22.5, -17], [Math.sqrt(29 * 29 - 289), -17]], C.print, { segs: 44 });
-lathe('y', [0, 0, ZC], [[Math.sqrt(29 * 29 - 64), -8], [Math.sqrt(31 * 31 - 64), -8]], C.print, { segs: 44 });
+inst(24, [0, -64, HZ]); // frontring: läpp, plan ring, skarp kant, skarven 8 mm bakom glaset
+head(function () {
+  lathe('y', [0, 0, 0], [[21.5, -20.05], [22.1, -20.8], [24.6, -20.8], [25.2, -20.2], [25.2, -18.05]], C.light, { segs: 64 });
+  zone(31, -18.05, -12, C.light);
+  lathe('y', [0, 0, 0], [[Math.sqrt(31 * 31 - 144), -12], [Math.sqrt(29 * 29 - 144), -12]], C.light, { segs: 56 });
+  zone(29, -18.05, -12, C.light);
+  lathe('y', [0, 0, 0], [[Math.sqrt(29 * 29 - 18.05 * 18.05), -18.05], [21.5, -18.05], [21.5, -20.05]], C.light, { segs: 56 });
+});
 
-// Kabeln byggs om för varje läge, eftersom varje punkt följer sin del.
-var cable = inst(23, [0, 0, 0]), gCable = grp();
-var EX = { cont: [0, 0, -24], soc: [0, 0, 0], body: [0, 0, 26], collar: [0, 0, 102], fork: [0, 0, 114], head: [0, 0, HZ], wagoH: [0, 34, HZ] };
+inst(25, [0, 14, HZ]); // nackgaller Ø 21,4 med 19 hål
+head(function () {
+  lathe('y', [0, 0, 0], [[0, 28.3], [10.7, 28.3], [10.7, 28.75], [0, 28.75]], C.brown, { segs: 40 });
+  var dots = [[0, 0]], i;
+  for (i = 0; i < 6; i++) { dots.push([3.6 * Math.cos(rad(60 * i)), 3.6 * Math.sin(rad(60 * i))]); dots.push([7.2 * Math.cos(rad(60 * i)), 7.2 * Math.sin(rad(60 * i))]); dots.push([6.235 * Math.cos(rad(60 * i + 30)), 6.235 * Math.sin(rad(60 * i + 30))]); }
+  dots.forEach(function (d) { disc([d[0], 28.8, d[1]], [0, 1, 0], 1, C.hole, { segs: 10 }); disc([d[0], 28.25, d[1]], [0, -1, 0], 1, C.hole, { segs: 10 }); });
+});
+
+inst(26, [0, 78, HZ]); // bakskal: klot Ø 62, öppning Ø 22 i nacken
+head(function () {
+  zone(31, -12, 28.98, C.light);
+  zone(29, -12, 26.83, C.light);
+  lathe('y', [0, 0, 0], [[Math.sqrt(29 * 29 - 144), -12], [Math.sqrt(31 * 31 - 144), -12]], C.light, { segs: 56 });
+  lathe('y', [0, 0, 0], [[11, 26.83], [11, 28.98]], C.light, { segs: 40 });
+  disc([-13.05, 1.56, -28.2], [-0.42, 0.05, -0.906], 0.9, C.hole, { segs: 10 });   // mikrofonhål, Los högra sida. Läget är inte mätt
+  [90, 210, 330].forEach(function (aDeg) {                                         // försänkningar för tre M2 på Ø 47
+    var a = rad(aDeg), yy = Math.sqrt(31 * 31 - 23.5 * 23.5), n = [23.5 * Math.cos(a) / 31, yy / 31, 23.5 * Math.sin(a) / 31];
+    disc([23.5 * Math.cos(a) + n[0] * 0.08, yy + n[1] * 0.08, 23.5 * Math.sin(a) + n[2] * 0.08], n, 2.3, C.hole, { segs: 14 });
+  });
+});
+inst(28, [0, 96, HZ]); // bakskalets tre M2
+[90, 210, 330].forEach(function (aDeg) {
+  var a = rad(aDeg), yy = Math.sqrt(31 * 31 - 23.5 * 23.5), n = [23.5 * Math.cos(a) / 31, yy / 31, 23.5 * Math.sin(a) / 31];
+  m2Along([23.5 * Math.cos(a) + n[0] * 0.25, yy + n[1] * 0.25, ZC + 23.5 * Math.sin(a) + n[2] * 0.25], [-n[0], -n[1], -n[2]], 10);
+});
+
+// Kablarna byggs om för varje läge, eftersom varje punkt följer sin del.
+var cable = inst(CABLE_ITEM, [0, 0, 0]), gCable = grp();
+var EX = { body: [0, 0, 26], collar: [0, 0, 104], bygel: [0, 0, EXB], head: [0, 0, HZ] };
 var cablePts = [
-  [[-10, 34, 9], EX.cont], [[-9, 24, 12.4], EX.soc], [[-9, 12.5, 12.8], EX.soc], [[-9, 12.5, 16], EX.soc],
-  [[-9, 12.5, 19], EX.body], [[-9, 12.5, 43], EX.body],
-  [[-9, 14, 50], EX.collar], [[-10, 10.5, 59], EX.collar]
+  [[-4, 13, 30], EX.body], [[-8, 13, 31], EX.body], [[-9, 12, 36], EX.body],
+  [[-9, 10, 42], EX.collar], [[-8.5, 7, 50], EX.collar]
 ];
-[255, 235, 215, 195].forEach(function (d) {
-  var a = d * Math.PI / 180; cablePts.push([[38 * Math.cos(a), 7, ZC + 38 * Math.sin(a)], EX.fork]);
+[262, 248, 232, 216, 200].forEach(function (d) {   // i skåran på bygelns baksida, Los högra sida
+  var a = rad(d); cablePts.push([[38 * Math.cos(a), 5, ZC + 38 * Math.sin(a)], EX.bygel]);
 });
-cablePts.push([[-32, 6.5, ZC - 4], EX.fork], [[-24, 8, ZC - 5], EX.head], [[-9, 12, ZC - 10], EX.head]);
+cablePts.push([[-37, 6, ZC - 7], EX.bygel], [[-27.6, 9, ZC - 10.6], EX.head], [[-20, 10, ZC - 12], EX.head]);
 function buildCable(t) {
   cur = cable; cable.p.length = 0; cable.n.length = 0; cable.t.length = 0; cable.g.length = 0; cable.c.length = 0;
-  [0, 2.6].forEach(function (dx) { // två kablar: en till kortet, en till lutservot (B21)
-    tube(cablePts.map(function (q) { return [q[0][0] + dx + q[1][0] * t, q[0][1] + q[1][1] * t, q[0][2] + q[1][2] * t]; }), 1.15, C.cable, gCable);
+  [[-1.2, C.wA], [1.2, C.wB]].forEach(function (k) { // två kablar platt mot varandra: A till kortet, B till lutservot (B21)
+    tube(cablePts.map(function (q) { return [q[0][0] + q[1][0] * t, q[0][1] + k[0] + q[1][1] * t, q[0][2] + q[1][2] * t]; }), 1.15, k[1], gCable);
   });
 }
 
@@ -627,10 +752,10 @@ for (var li = 1; li < ITEMS.length; li++) (function (i) {
 
 function layoutLabels(hl) {
   var P = lastProj, L = [], Rr = [], i;
-  var midPt = cablePts[5], cab = [midPt[0][0] + midPt[1][0] * t + 0, midPt[0][1] + midPt[1][1] * t, (midPt[0][2] + midPt[1][2] * t + cablePts[4][0][2] + cablePts[4][1][2] * t) / 2];
+  var midPt = cablePts[7], cab = [midPt[0][0] + midPt[1][0] * t, midPt[0][1] + midPt[1][1] * t, midPt[0][2] + midPt[1][2] * t]; // kablarna i bygelns skåra
   for (i = 1; i < ITEMS.length; i++) {
     var a = anchors[i], x, y, z;
-    if (i === 23) { x = cab[0]; y = cab[1]; z = cab[2]; }
+    if (i === CABLE_ITEM) { x = cab[0]; y = cab[1]; z = cab[2]; }
     else { x = a.c[0] + a.ex[0] * t; y = a.c[1] + a.ex[1] * t; z = a.c[2] + a.ex[2] * t; }
     var sx = P.ox + (x * P.r[0] + y * P.r[1]) * P.sc, sy = P.oy - (x * P.u[0] + y * P.u[1] + z * P.u[2]) * P.sc;
     var o = { i: i, ax: sx, ay: sy, y: sy };
@@ -682,7 +807,7 @@ for (var ri = 1; ri < ITEMS.length; ri++) (function (i) {
 document.getElementById('sum').innerHTML =
   '<span><span class="dot d-print"></span>' + counts.print + ' delar printas</span>' +
   '<span><span class="dot d-finns"></span>' + counts.finns + ' finns redan</span>' +
-  '<span><span class="dot d-kop"></span>' + counts.kop + ' kommer med beställningen</span>';
+  '<span><span class="dot d-kop"></span>' + counts.kop + ' ska köpas</span>';
 
 function syncUi() {
   var hl = pinned || hover;

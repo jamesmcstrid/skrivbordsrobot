@@ -87,3 +87,29 @@ Ansiktet (B30): Dennis tyckte att displaytestets ansikte kändes som en leksak. 
 Skrev animeringstestet `firmware/ansikte-test` (2026-12-04). Det visar ansiktet ur skissen på skärmkortet och skriver bilder per sekund, ritad tid och skickad tid i seriell monitor. Ingen hel bild sparas: bara ändrade rader ritas om och skickas, i band om 20 rader med två växlande buffertar. Kanterna jämnas ut med fyra delrader per rad. Inte kompilerat med PlatformIO och inte provat på kortet. Ritkoden är provkörd på datorn: 60 000 bilder där de ändrade raderna gav samma bild som en hel omritning, i snitt cirka 105 rader per bild.
 
 Beteendet (2026-12-04): ansiktet kan rita uttrycken, men inget väljer dem. Dennis valde egen ritning i stället för LVGL (B31) och sa ja till när tårar och svett används (B32). Skrev `docs/beteende-skiss.html`: klapp, petning, knuff, lyft, skakning och vält knuffar pigghet, humör och oro, och uttrycket väljs ur värdena. Förslaget står som F3 och är inte beslutat, och alla tal är startvärden. Skissens modell är provkörd på datorn i tretton händelseförlopp och med slumpade tryck, utan fel. Dennis har inte prövat den än, och inget av det finns i firmware.
+
+Dokumenten ikapp med besluten (2026-12-04). Pappersarbete: inget är ritat i build123d och inget är printat.
+
+- `docs/sprangskiss.html` visar nu formen efter B23 till B29: plattan med tre bitar plattjärn, lock och fötter, kroppen i ett stycke, krage, bygel, poddar med lock, klotet med frontring, skärmkort, bakskal och nackgaller, lutservot med långsidan nedåt, hålig axel och M2-tapp, lödda skarvar, diod och kondensator i kroppen, strömkabeln på Los högra sida och transportlåsets röda knopp. Delarna har färgerna i B24 och skärmen ögonen i B30. Mått som är antagna står på sidan.
+- Etapp 4 till 6 i `docs/granskning-v1.md` är omskrivna efter B24: delarna printas i slutform och slutfärg i etapp 4, och etapp 6 är arbetsdagen. Meningen om skelettet i början av del 4 och listan Det som står kvar har fått parenteser. `docs/fardig-v1.md` sa inte emot och är inte ändrad.
+- Ansiktena i `docs/utseende-forhandsvisning.html` följer B30. Resten av sidan visar läget före granskningen och säger det.
+- Åtta punkter i Öppna beslut flyttades till ett nytt avsnitt, Avklarade punkter. Fem punkter som är delvis gjorda står kvar med en parentes om vad som återstår.
+- Kontrollerat i headless Chromium: båda sidorna laddar utan konsolfel, och sprängskissen är granskad på skärmbilder ihop, halvvägs och isär i fyra vyer. Reglaget ställdes i kopior av sidan med ett annat startvärde. Musdragning och pekning på delar är inte provade.
+
+Firmware på datorn (2026-12-04). Arbetet gjordes av agenter på en server, och allt är kompilerat där med PlatformIO 6.2.0. Inget är provat på kortet.
+
+- Animeringstestet `firmware/ansikte-test` kompilerat utan ändringar: flash 6,4 %, RAM 9,2 %.
+- `firmware/lo` skapat: ansiktet styrt av beteendemodellen, med petning och klapp på pekytan och tangenter för knuff, lyft, skakning och vält. Modellen ger samma tal som skissen i 55 396 steg (byggd med double), och ritningen är provad i 60 000 bilder. Kompilerat: flash 6,5 %, RAM 9,2 %.
+- Sensortestet `firmware/sensor-test`: modulen `sinnen` gör om pekyta och rörelsesensor till peta, klapp, knuff, lyft, ner, skaka, vält och upp. Waveshares drivrutin för QMI8658 hämtad. Den har två fel, som kringgås genom att registren skrivs efter databladet. 20 prov på datorn godkända. Alla trösklar är gissade. Kompilerat: flash 6,3 %, RAM 7,1 %.
+- Texttestet `firmware/text-test`: tre typsnitt med OFL-licens, textritning rad för rad utan LVGL. Proven på datorn godkända: band om 20 rader ger samma bild som hel omritning. Kompilerat: flash 8,9 %, RAM 10,6 %.
+- Läten som förslag (F4): skissen `docs/laten-skiss.html` och testprogrammet `firmware/ljud-test`. Sidan och C++-koden ger exakt samma prov. Ingen har lyssnat än. Kompilerat: flash 6,4 %, RAM 7,3 %.
+
+Samlat ihop efteråt (2026-12-04):
+
+- Ansiktets klocka i `firmware/lo` var float och skulle ha stannat efter cirka tolv dygn. Nu går den ett varv var 1024:e sekund, och alla sparade tider flyttas med (`ansikte::framat`). Nytt prov: efter trettio dygn hoppar blicken och blinkar ögonen exakt som vid start.
+- Sensortestet startade I/O-expandern med alla stift som utgångar, också EXIO4 och EXIO5 där sensorns INT2 och INT1 sitter. Databladet för QMI8658C har ingen bit som stänger av INT-stiften, och INT2 pulsar i sensorns takt. Nu är EXIO4 och EXIO5 ingångar. Övriga program startar expandern som förut.
+- Tre ställen i granskningen rättade efter B25 och B26: etapp 1 (stål på 70 × 55 mm), etapp 3 (kopplingsplattan i stället för Wago och sockeln) och steg 8 i fråga 10 (vridservots kontakt i kroppen).
+- Förstärkarens avstängningsstift lästes i ett allmänt 8002-datablad och i texten ur Waveshares schema. Står i F4.
+- Raderna från agenterna förda in i `decisions.md` (öppna beslut, F3 och nya F4), `granskning-v1.md`, `README.md` och `AGENTS.md`. Alla fem programmen byggda och alla prov körda igen.
+
+Expandern i de andra programmen (2026-12-04). `firmware/lo`, `firmware/ansikte-test`, `firmware/text-test` och `firmware/ljud-test` startar nu också expandern med EXIO4 och EXIO5 som ingångar, medan `firmware/display-test` har kvar Waveshares start med alla stift som utgångar eftersom det är provat och godkänt på kortet. Inget av det är provat på kortet, och flash och RAM är oförändrade.

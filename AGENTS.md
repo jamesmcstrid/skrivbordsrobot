@@ -22,14 +22,20 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `docs/matt.md` | Uppmätta mått på delarna |
 | `docs/granskning-v1.md` | Granskning inför v1: mekanik, kopplingsschema, byggplan i etapper, firmwareplan |
 | `docs/fardig-v1.md` | Checklista för när v1 är färdig |
-| `docs/sprangskiss.html` | Sprängskiss i 3D över alla delar. Utkast, inte ritning. Visar läget före B23 till B29 |
+| `docs/sprangskiss.html` | Sprängskiss i 3D över alla delar. Utkast, inte ritning. Visar formen efter B23 till B29. Antagna mått står på sidan |
 | `docs/formgivning.md` | Formbeskrivning: varje del med form, mått, färg, skarvar, skruvar och lagerriktning. Även det som valdes bort |
 | `docs/formskisser.html` | Skisser över formen: vald riktning (B23) överst, de tre riktningar som valet gjordes från under den |
 | `docs/ansikte-skiss.html` | Rörlig skiss av ansiktet: elva uttryck, tårar, svett och munnen när Lo pratar (B30). Utkast, inte firmware |
 | `docs/beteende-skiss.html` | Skiss av beteendet: händelser knuffar pigghet, humör och oro, och uttrycket väljs ur värdena (B32, F3). Utkast, inte firmware |
+| `docs/laten-skiss.html` | Skiss av lätena: sju korta läten i tre klangfärger, samma räknesätt som `firmware/ljud-test` (F4). Utkast, inte firmware |
 | `docs/testbank.html` | Bildguide för servotestbänken (WROOM, kopplingsplatta, mittläge) |
 | `firmware/servo-test/` | PlatformIO-testprogram för servon på WROOM-32 |
 | `firmware/display-test/` | PlatformIO-testprogram för skärmkortet: färger, ansikte och pektest. Provat på kortet |
 | `firmware/ansikte-test/` | PlatformIO-testprogram som visar ansiktet i rörelse och mäter bilder per sekund (B30). Läs `README.md` i mappen |
+| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen (F3). `ansikte`, `beteende` och `koppling` saknar Arduino-kod och går att provköra på en dator. Läs `README.md` i mappen |
+| `firmware/lo/test/` | Prov på datorn. `make` jämför modellen med beteendeskissen, provar ritningen och klockan. `make bilder` ritar bilder av ansiktet |
+| `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, modulen `sinnen` och Waveshares drivrutin för QMI8658. Prov på datorn i `test/` |
+| `firmware/text-test/` | Testprogram för text utan LVGL: tre typsnitt, textritning rad för rad och prov på datorn |
+| `firmware/ljud-test/` | Testprogram som spelar lätena (F4). Prov på datorn: `sh firmware/ljud-test/test/kor-prov.sh` |
 | `hardware/skal/` | Skalet |
-| `firmware/` | PlatformIO-projektet |
+| `firmware/` | PlatformIO-projekten, ett per mapp. Robotens firmware är `firmware/lo/`, de andra är testprogram |

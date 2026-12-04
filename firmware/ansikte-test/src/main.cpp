@@ -226,7 +226,11 @@ void setup() {
   Serial.println("Startar skärm, bakgrundsljus och pekyta...");
 
   I2C_Init();
-  TCA9554PWR_Init(0x00);
+  // I/O-expandern: EXIO4 och EXIO5 (bit 3 och 4) är ingångar, övriga utgångar
+  // som i Waveshares exempel. Där sitter rörelsesensorns INT2 och INT1, som
+  // sensorn driver själv. Som utgångar skulle expandern driva mot sensorn.
+  // Se firmware/sensor-test/README.md, Avbrottsstiften.
+  TCA9554PWR_Init(0x18);
   Backlight_Init();
   Set_Backlight(70);
   LCD_Init();

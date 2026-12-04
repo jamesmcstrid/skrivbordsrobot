@@ -256,7 +256,7 @@ De här sakerna behövs för formen men är inte bestämda. De ritas när skelet
 - **Kroppens fack.** Skarvar, diod, kondensator och vridservots kabel ska rymmas bredvid och bakom servot. Ryms de inte läggs skarvar och diod i plattans bakre springa.
 - **Kroppens skruvar och kabelhålet** i plattans ovansida.
 - **Låshålet för transportlåset** i huvudet.
-- **Sprängskissen** visar fortfarande sockeln i B19 och Wago-klämmorna.
+- **Sprängskissen** visade sockeln i B19 och Wago-klämmorna. Uppdaterad 2026-12-04 efter B23 till B29. Skelettets delar i listan ovan är inte ritade där.
 
 ## Prövat och valt bort
 
