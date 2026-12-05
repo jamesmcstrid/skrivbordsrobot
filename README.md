@@ -38,11 +38,11 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 | `firmware/servo-test/` | Testprogram för servona |
 | `firmware/display-test/` | Testprogram för skärm och pekyta |
 | `firmware/ansikte-test/` | Testprogram för ansiktet i rörelse, mäter bilder per sekund |
-| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen, med händelser från pekytan och rörelsesensorn |
+| `firmware/lo/` | Robotens firmware: ansiktet och huvudets två servon styrda av beteendemodellen, med händelser från pekytan och rörelsesensorn, säkert läge, statusring och uppdatering via Wi-Fi |
 | `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, och modulen `sinnen` |
 | `firmware/text-test/` | Testprogram för text på skärmen, tre typsnitt att välja mellan |
 | `firmware/ljud-test/` | Testprogram som spelar lätena |
-| `firmware/rorelse-test/` | Rörelsetest på servobänken: modulerna `servo` och `rorelse` |
+| `firmware/rorelse-test/` | Rörelsetest på servobänken: kopior av modulerna `servo` och `rorelse` från `firmware/lo` |
 | `firmware/skydd-test/` | Testprogram för skydd och nät: omstarter, säkert läge, uppdatering via Wi-Fi |
 | `firmware/mikrofon-test/` | Testprogram som visar mikrofonens ljudnivå, för att prova mikrofonhålet |
 

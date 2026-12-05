@@ -10,6 +10,9 @@
 //
 // Ren C++ utan Arduino-kod. Här finns bara beslutet. Anropen till
 // startprogrammet görs i nat.cpp. Provas i test/intyg-prov.cpp.
+//
+// Modulens hem är firmware/lo sedan 2026-12-05. Den här filen är en kopia
+// därifrån med samma kod. Ändra i firmware/lo och kopiera hit.
 
 #pragma once
 

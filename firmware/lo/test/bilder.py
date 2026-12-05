@@ -4,6 +4,7 @@
 #   uttryck.png     alla elva uttryck i full styrka
 #   styrka.png      fem uttryck i styrka 30, 60 och 100 %
 #   reaktioner.png  hoppa till och kisa nöjt, bild för bild
+#   huvud.png       lutning av hela ansiktet och förskjutning av blicken (B10)
 
 import os
 import sys
@@ -67,3 +68,6 @@ s = lista["styrka"]
 ark("Styrka 30, 60 och 100 %", [s[i:i + 3] for i in range(0, len(s), 3)], 190, "styrka.png")
 ark("Hoppa till (överst) och kisa nöjt (underst), tid efter reaktionen",
     [lista["hoppar"], lista["kisar"]], 170, "reaktioner.png")
+h = lista["huvud"]
+ark("Lutning av hela ansiktet (överst) och förskjutning av blicken (underst), utifrån",
+    [h[0:5], h[5:10]], 190, "huvud.png")

@@ -1,9 +1,10 @@
 // Los ansikte. Se ansikte.h.
 //
 // En kopia av firmware/ansikte-test/src/ansikte.cpp med styrka, korta
-// reaktioner, blick utifrån och byte utan blinkning. Ritningen rad för rad
-// och bokföringen av ändrade rader är oförändrade. Tilläggen ritar inga nya
-// former, så de rör inte fler rader per bild än förut.
+// reaktioner, blick utifrån, byte utan blinkning och huvudets rörelse utifrån
+// (lutning och förskjutning av blicken). Ritningen rad för rad och
+// bokföringen av ändrade rader är oförändrade. Tilläggen ritar inga nya
+// former. En lutning gör att ögonen rör fler rader, se byggFormer.
 //
 // Bilden byggs av några få former: kapslar (ögon, mun, slutna ögon), droppar
 // (tårar och svett) och statusringen. Ingen hel bild sparas. Varje rad ritas
@@ -229,6 +230,10 @@ float hopp0 = -9.0f, hoppLangd = 0.7f;   // när Lo hoppade till, och hur länge
 float kis0 = -9.0f;           // när Lo började kisa nöjt
 bool malPa = false;           // blickens mål utifrån
 float malX = 0.0f, malY = 0.0f;
+bool lutPa = false;           // lutning utifrån på eller av, och hur många grader
+float lutGrader = 0.0f;
+float forskX = 0.0f, forskY = 0.0f;   // blickens förskjutning utifrån, bildpunkter
+float ritadX = 0.0f, ritadY = 0.0f;   // blicken som den ritades senast, med förskjutningen
 
 struct Oga {
   float cx, cy, ww, hh;       // mitt och storlek före blinkning
@@ -268,6 +273,7 @@ Form former[MAX_FORMER];
 int antalFormer = 0;
 
 float vridC = 1.0f, vridS = 0.0f;   // ansiktets lutning den här bilden
+float vridGrader = 0.0f;
 
 // Från ansiktets koordinater till skärmens. Ansiktet vrids kring mitten.
 void tillSkarm(float x, float y, float &ux, float &uy) {
@@ -563,7 +569,9 @@ void rorPaSig(float t, float dt) {
   }
 
   if (!grund.sover) {
-    if (t >= nastaBlink) {
+    // En blinkning som skulle börja under ett hopp väntar tills hoppet är över.
+    // Annars döljs bara början av den, och resten syns direkt efter hoppet.
+    if (t >= nastaBlink && !hp) {
       blink.t0 = t;
       blink.dubbel = slump() < 0.15f;
       blink.langsam = m.langsam;
@@ -589,7 +597,7 @@ void rorPaSig(float t, float dt) {
           titta(t, hx + slump(-1.0f, 1.0f) * (stort ? 20.0f : 8.0f) * m.vidd,
                 hy + slump(-1.0f, 1.0f) * (stort ? 11.0f : 5.0f) * m.vidd, 0.0f);
         }
-        if (stort && slump() < 0.5f && t - blink.t0 > 0.6f) {   // stora hopp får ofta en blinkning
+        if (stort && slump() < 0.5f && t - blink.t0 > 0.6f && !hp) {   // stora hopp får ofta en blinkning
           blink.t0 = t;
           blink.dubbel = false;
           blink.langsam = m.langsam;
@@ -611,27 +619,40 @@ void byggFormer(float t) {
   const bool sover = uttryck[vald].sover;
   antalFormer = 0;
 
-  float vinkel = v[V_RULL] * (TAU / 360.0f);
+  // Hela ansiktet vrids kring mitten. Vridningen görs på formernas hörn och
+  // mittpunkter (tillSkarm), inte per bildpunkt: en cosf och en sinf per bild.
+  // Med en lutning rör ögonen fler rader, cirka 160 · sin(vinkel) fler.
+  vridGrader = lutPa ? lutGrader : v[V_RULL];
+  float vinkel = vridGrader * (TAU / 360.0f);
   vridC = cosf(vinkel);
   vridS = sinf(vinkel);
+
+  // Blicken som den ritas: blicken och förskjutningen utifrån. Förskjutningen
+  // tar den inte längre ut än ±24 och ±15, men blickens eget ryck (medRyck)
+  // får skjuta över som förut. Utan förskjutning blir det exakt blicken.
+  float gx = blick.x, gy = blick.y;
+  if (forskX != 0.0f) gx = maxf(minf(-24.0f, blick.x), minf(maxf(24.0f, blick.x), blick.x + forskX));
+  if (forskY != 0.0f) gy = maxf(minf(-15.0f, blick.y), minf(maxf(15.0f, blick.y), blick.y + forskY));
+  ritadX = gx;
+  ritadY = gy;
 
   float andas = sinf(fasAndning);
   float b = (sover || hopparNu(t)) ? 1.0f : blinkVid(t);   // ingen blinkning när Lo hoppar till
   float sedanKis = t - kis0;                   // kisar nöjt, ovanpå uttrycket
   float kis = mjuk(sedanKis / 0.2f) * (1.0f - mjuk((sedanKis - 1.0f) / 0.5f));
   float vidgad = pekNere ? 0.07f : 0.0f;
-  float djup = blick.x / 22.0f * 0.06f;   // ögat som blicken går mot blir lite större
+  float djup = gx / 22.0f * 0.06f;   // ögat som blicken går mot blir lite större
   float nick = nickVid(t - nick0);
   float skakX = darr * (sinf(fasDarr1) * 1.3f + sinf(fasDarr2) * 0.7f);
   float skakY = darr * sinf(fasDarr3) * 0.8f;
   float skalv = 1.0f + kval * 0.014f * sinf(fasKval);
-  float cy = OGA_Y + v[V_Y] - m.gung * andas + blick.y + skakY;
+  float cy = OGA_Y + v[V_Y] - m.gung * andas + gy + skakY;
 
   for (int i = 0; i < 2; ++i) {
     float s = i == 0 ? -1.0f : 1.0f;
     float skala = 1.0f + s * djup + (i == 1 ? v[V_OLIKA] : -v[V_OLIKA] * 0.4f);
     Oga &e = ogon[i];
-    e.cx = MITT + s * OGA_X + blick.x + skakX;
+    e.cx = MITT + s * OGA_X + gx + skakX;
     e.cy = cy;
     e.ww = OGA_BREDD * v[V_BRED] * skala;
     e.hh = OGA_HOJD * v[V_HOG] * skala * (1.0f + 0.02f * andas) * skalv * (1.0f + 0.03f * ljud);
@@ -645,7 +666,7 @@ void byggFormer(float t) {
 
   if (mun > 0.03f) {   // munnen finns bara när Lo pratar
     float mw = (40.0f + 12.0f * ljud) * mun, mh = minf(mw, 6.0f + 24.0f * ljud);
-    float mx = MITT + blick.x * 0.6f, my = MUN_Y + v[V_Y] * 0.5f + blick.y * 0.5f;
+    float mx = MITT + gx * 0.6f, my = MUN_Y + v[V_Y] * 0.5f + gy * 0.5f;
     kapsel(mx - (mw - mh) / 2.0f, my, mx + (mw - mh) / 2.0f, my, mh / 2.0f);
   }
 }
@@ -806,6 +827,7 @@ void start(uint32_t nyttFro) {
   nastaSvett = 0.5f;
   nastaNick = 2.2f;
   nick0 = -99.0f;
+  flackSida = tarSida = 1.0f;
   pekNere = false;
   styrkaNu = 1.0f;
   tararPa = svettPa = false;
@@ -814,6 +836,11 @@ void start(uint32_t nyttFro) {
   kis0 = -9.0f;
   malPa = false;
   malX = malY = 0.0f;
+  lutPa = false;
+  lutGrader = 0.0f;
+  forskX = forskY = 0.0f;
+  ritadX = ritadY = 0.0f;
+  vridGrader = 0.0f;
   for (int i = 0; i < MAX_DROPPAR; ++i) droppar[i].aktiv = false;
   for (int i = 0; i <= 32; ++i) ogaOverSvart[i] = blanda(BAK, OGA, (uint32_t)i);
   memset(tack, 0, sizeof(tack));
@@ -877,7 +904,7 @@ void valj(int i, float t, bool blinka) {
   vald = i;
   nastaHopp = t + 0.4f;
   nastaBlink = t + 1.2f;
-  if (blinka && t - blink.t0 > 0.6f) {   // uttrycket byts under en blinkning
+  if (blinka && t - blink.t0 > 0.6f && !hopparNu(t)) {   // uttrycket byts under en blinkning
     blink.t0 = t;
     blink.dubbel = false;
     blink.langsam = false;
@@ -932,6 +959,27 @@ void blickNu(float *x, float *y) {
 void blickensMal(float *x, float *y) {
   *x = blick.tx;
   *y = blick.ty;
+}
+
+void lutning(bool pa, float grader) {
+  lutPa = pa;
+  if (!(grader == grader)) grader = 0.0f;   // inte ett tal
+  lutGrader = maxf(-LUTNING_MAX, minf(LUTNING_MAX, grader));
+}
+
+float lutningNu() { return vridGrader; }
+
+void blickForskjutning(float x, float y) {
+  if (!(x == x)) x = 0.0f;   // inte ett tal
+  if (!(y == y)) y = 0.0f;
+  // Mer än hela blickens bredd behövs aldrig. Gränsen håller också orimliga tal borta.
+  forskX = maxf(-48.0f, minf(48.0f, x));
+  forskY = maxf(-30.0f, minf(30.0f, y));
+}
+
+void blickPaSkarmen(float *x, float *y) {
+  *x = ritadX;
+  *y = ritadY;
 }
 
 void pek(bool nere, float x, float y, float t) {

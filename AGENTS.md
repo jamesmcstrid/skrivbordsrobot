@@ -26,19 +26,19 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `docs/formgivning.md` | Formbeskrivning: varje del med form, mått, färg, skarvar, skruvar och lagerriktning. Även det som valdes bort |
 | `docs/formskisser.html` | Skisser över formen: vald riktning (B23) överst, de tre riktningar som valet gjordes från under den |
 | `docs/ansikte-skiss.html` | Rörlig skiss av ansiktet: elva uttryck, tårar, svett och munnen när Lo pratar (B30). Utkast, inte firmware |
-| `docs/beteende-skiss.html` | Skiss av beteendet: händelser knuffar pigghet, humör och oro, och uttrycket väljs ur värdena (B32, F3). Visar också huvudets rörelse, blocket RORELSE, som `firmware/rorelse-test` jämförs mot. Utkast, inte firmware |
+| `docs/beteende-skiss.html` | Skiss av beteendet: händelser knuffar pigghet, humör och oro, och uttrycket väljs ur värdena (B32, F3). Visar också huvudets rörelse, blocket RORELSE, som `servo` och `rorelse` i `firmware/lo` och `firmware/rorelse-test` jämförs mot. Utkast, inte firmware |
 | `docs/laten-skiss.html` | Skiss av lätena: sju korta läten i tre klangfärger, samma räknesätt som `firmware/ljud-test` (F4). Utkast, inte firmware |
 | `docs/testbank.html` | Bildguide för servotestbänken (WROOM, kopplingsplatta, mittläge) |
 | `firmware/servo-test/` | PlatformIO-testprogram för servon på WROOM-32 |
 | `firmware/display-test/` | PlatformIO-testprogram för skärmkortet: färger, ansikte och pektest. Provat på kortet |
 | `firmware/ansikte-test/` | PlatformIO-testprogram som visar ansiktet i rörelse och mäter bilder per sekund (B30). Läs `README.md` i mappen |
-| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen (F3), med händelser från `sinnen` (pekyta och rörelsesensor). Hemmet för `sinnen`. Allt utom `main.cpp` och `rorelsesensor.cpp` saknar Arduino-kod och går att provköra på en dator. Läs `README.md` i mappen |
-| `firmware/lo/test/` | Prov på datorn. `make` jämför modellen med beteendeskissen och provar ritningen, klockan, sinnena, takten och hela kedjan från sensor till uttryck. `make bilder` ritar bilder av ansiktet |
+| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen (F3), med händelser från `sinnen` (pekyta och rörelsesensor), huvudet med två servon (`huvud`, `rorelse`, `servo`, `lim-ledc`: blicken leder, hållning per uttryck, spärr i säkert läge, stopp vid vält), skyddet (räknare, säkert läge, vakthund) och nätet (Wi-Fi, uppdatering med väg tillbaka). Statusringen och texten ovanpå ansiktet i `status`. Hemmet för `sinnen`, `servo`, `rorelse`, `skydd`, `intyg`, `nat` och `verktyg/hemligt.py`. Wi-Fi-uppgifterna i `hemligt.ini` (gitignorerad), mallen `hemligt-mall.ini`. Allt utom `main.cpp`, `rorelsesensor.cpp`, `skydd-kort.cpp`, `nat.cpp` och `lim-ledc.cpp` saknar Arduino-kod och går att provköra på en dator. Läs `README.md` i mappen |
+| `firmware/lo/test/` | Prov på datorn. `make` jämför modellen med beteendeskissen och provar ritningen, klockan, sinnena, takten och hela kedjan från sensor till uttryck, servona och rörelsen mot skissens block RORELSE, kopplingen till huvudet, och skyddet, intyget, `hemligt.py` och statusringen. `make bilder` ritar bilder av ansiktet |
 | `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, med en kopia av `sinnen` från `firmware/lo` och Waveshares drivrutin för QMI8658. Prov på datorn i `test/` |
 | `firmware/text-test/` | Testprogram för text utan LVGL: tre typsnitt, textritning rad för rad och prov på datorn |
 | `firmware/ljud-test/` | Testprogram som spelar lätena (F4). Prov på datorn: `sh firmware/ljud-test/test/kor-prov.sh` |
-| `firmware/rorelse-test/` | Bänkprogram för WROOM med modulerna `servo` och `rorelse` (B10, B14). Prov på datorn: `make` i `test/`. `skarmkort/` byggs inte här, men kompilerade för skärmkortet i ett tillfälligt projekt 2026-12-05. Inte provat |
-| `firmware/skydd-test/` | Testprogram för `skydd`, `intyg` och `nat` (B18, B33). Wi-Fi-uppgifterna i `hemligt.ini` (gitignorerad), mallen `hemligt-mall.ini`. Prov på datorn: `make` i `test/` |
+| `firmware/rorelse-test/` | Bänkprogram för WROOM med modulerna `servo` och `rorelse` (B10, B14). Modulernas hem är `firmware/lo` sedan 2026-12-05, kopiorna här har samma kod. Prov på datorn: `make` i `test/`. Inte provat på bänken |
+| `firmware/skydd-test/` | Testprogram för `skydd`, `intyg` och `nat` (B18, B33). Modulernas hem är `firmware/lo` sedan 2026-12-05, kopiorna här har samma kod. Wi-Fi-uppgifterna i `hemligt.ini` (gitignorerad), mallen `hemligt-mall.ini`. Prov på datorn: `make` i `test/` |
 | `firmware/mikrofon-test/` | Testprogram som visar mikrofonens ljudnivå och skillnaden mot en referens, för mikrofonhålet (B29). Prov på datorn: `make` i `test/` |
 | `hardware/skal/` | Skalet. `README.md` i mappen har provanvisningen för testbit v3 |
 | `firmware/` | PlatformIO-projekten, ett per mapp. Robotens firmware är `firmware/lo/`, de andra är testprogram |

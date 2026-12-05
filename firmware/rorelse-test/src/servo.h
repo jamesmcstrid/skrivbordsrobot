@@ -7,6 +7,9 @@
 // servo-del har samma namn som här: K, axlar och gemensamt. Bara namn(),
 // axelnamn() och kalibrering() saknas i skissen.
 //
+// Modulens hem är firmware/lo sedan 2026-12-05. Den här filen och servo.cpp är
+// kopior därifrån med samma kod. Ändra i firmware/lo och kopiera hit.
+//
 // Ingen Arduino-kod och inget dynamiskt minne. Modulen räknar ut pulsen men
 // skickar den inte: det gör en limfil (lim-esp32servo för bänken, lim-ledc för
 // skärmkortet). Filen följer C++11, eftersom Arduino-kärna 2.x bygger med det.

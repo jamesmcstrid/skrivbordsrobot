@@ -4,7 +4,9 @@
 // Allt går genom samma kod som på kortet: uppfattning, sinnen,
 // sensorlasning, koppling, beteende och ansikte, i den takt och med de
 // ojämna tidssteg som slingan i main.cpp har (varld.h). Sensorn läses
-// byte för byte, så halvlästa värden förekommer.
+// byte för byte, så halvlästa värden förekommer. Huvudet går som i main.cpp
+// (huvud, rorelse och servo), och sensorn får flaggan i B15 när servona rör
+// sig.
 //
 // Bygg och kör: make kedja (i den här mappen).
 
@@ -12,6 +14,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "servo.h"
 #include "varld.h"
 
 using namespace varld;
@@ -28,6 +31,7 @@ struct Bild {
 struct Logg {
   std::vector<Bild> bilder;
   float oroMax = 0, humorMin = 0, humorMax = 0, nyfikenMax = 0;
+  long liggande = 0, pulsLiggande = 0, medPuls = 0;   // bilder: Lo ligger, puls medan Lo ligger, puls alls
 
   void folj(Sim &s) {
     s.vidBild = [this](Sim &sim, float t) {
@@ -39,6 +43,12 @@ struct Logg {
       if (b.humor < humorMin) humorMin = b.humor;
       if (b.humor > humorMax) humorMax = b.humor;
       if (b.nyfiken > nyfikenMax) nyfikenMax = b.nyfiken;
+      bool puls = servo::lage(servo::VRID).steg != 0 || servo::lage(servo::LUT).steg != 0;
+      if (puls) ++medPuls;
+      if (b.valt) {
+        ++liggande;
+        if (puls || huvud::ror()) ++pulsLiggande;
+      }
     };
   }
 
@@ -81,6 +91,7 @@ std::vector<Prov> allaProv() {
 
   p.push_back({"skakning ger Svettas", {"Lyft", "Skaka", "Ställ ner"}, [](Sim &s, Logg &l, std::vector<std::string> &fel) {
                  s.borja();
+                 s.vantaPaStilla();
                  s.hissa(0.25f, 0.3f);
                  s.baras(0.6f, 5.0f, 0.8f);
                  s.skakas(1.5f, 1.5f, 5.0f, 9.0f);
@@ -93,6 +104,7 @@ std::vector<Prov> allaProv() {
 
   p.push_back({"vält ger Förvånad, och ledsen efter upp", {"Välter", "Res upp"}, [](Sim &s, Logg &l, std::vector<std::string> &fel) {
                  s.borja();
+                 if (huvud::lage() != huvud::Lage::gar) fel.push_back("servona hade inte startat före välten");
                  s.vrida(SIDAXEL, 90.0f, 0.4f);
                  s.stot(UPP, 0.5f, 30.0f, 0.04f, 0.2f, 20.0f);
                  s.vila(3.0f);
@@ -104,10 +116,12 @@ std::vector<Prov> allaProv() {
                  double upp = tidFor(s, "Res upp");
                  if (upp < 0 || !(l.sag("Ledsen", upp, upp + 2.0) || l.sag("Gråter", upp, upp + 2.0)))
                    fel.push_back("Lo blev inte ledsen inom 2 s efter att den rests upp");
+                 if (l.liggande < 30 || l.pulsLiggande != 0) fel.push_back("servona hade puls eller rörde sig medan Lo låg");
                }});
 
   p.push_back({"lyft och ner: orolig i luften, lugn efteråt", {"Lyft", "Ställ ner"}, [](Sim &s, Logg &l, std::vector<std::string> &fel) {
                  s.borja();
+                 s.vantaPaStilla();
                  s.hissa(0.25f, 0.3f);
                  s.baras(4.0f);
                  s.hissa(-0.2f, 0.25f);
@@ -121,10 +135,24 @@ std::vector<Prov> allaProv() {
 
   p.push_back({"knack i bordet ger knuff och Lo hoppar till", {"Knuff"}, [](Sim &s, Logg &l, std::vector<std::string> &fel) {
                  s.borja();
+                 s.vantaPaStilla();
                  s.stot(LUTAXEL, 0.20f, 25.0f, 0.03f, 0.2f, 3.0f);
                  s.vila(2.0f);
                  double t = tidFor(s, "Knuff");
                  if (t < 0 || !l.sag("Förvånad hopp", t, t + 0.5)) fel.push_back("Lo hoppade inte till efter knuffen");
+               }});
+
+  p.push_back({"knack medan huvudet rör sig ger ingen knuff (B15)", {}, [](Sim &s, Logg &, std::vector<std::string> &fel) {
+                 s.borja();
+                 // Blicken hoppar av sig själv, och huvudet följer den då och då. Vänta på en rörelse.
+                 float vantat = 0.0f;
+                 while (!huvud::ror() && vantat < 60.0f) {
+                   s.vila(0.02f);
+                   vantat += 0.02f;
+                 }
+                 if (!huvud::ror()) fel.push_back("huvudet rörde sig inte på en minut");
+                 s.stot(LUTAXEL, 0.20f, 25.0f, 0.03f, 0.2f, 3.0f);
+                 s.vila(2.0f);
                }});
 
   p.push_back({"tre snabba petningar", {"Peta", "Peta", "Peta"}, [](Sim &s, Logg &l, std::vector<std::string> &fel) {
@@ -194,8 +222,10 @@ std::vector<Prov> allaProv() {
   p.push_back({"micros() slår runt: knuff, lyft och ner som vanligt", {"Knuff", "Lyft", "Ställ ner"}, [](Sim &s, Logg &, std::vector<std::string> &) {
                  s.borja();   // micros() slår runt efter två sekunder, se main()
                  s.vila(2.0f);
+                 s.vantaPaStilla();
                  s.stot(LUTAXEL, 0.20f, 25.0f, 0.03f, 0.2f, 3.0f);
                  s.vila(2.0f);
+                 s.vantaPaStilla();
                  s.hissa(0.25f, 0.3f);
                  s.baras(3.0f);
                  s.hissa(-0.2f, 0.25f);
@@ -214,6 +244,7 @@ int main(int argc, char **argv) {
     uint32_t fro = grund * 15485863u + static_cast<uint32_t>(totalt) * 7919u + 3u;
     uint32_t mikrosStart = strncmp(p.namn, "micros", 6) == 0 ? 0xFFFFFFFFu - 2000000u : 0u;
     Sim s(fro, Lasning::lo, mikrosStart, fro % 33333u);
+    s.huvudPa = true;   // som på kortet
     Logg l;
     l.folj(s);
     std::vector<std::string> fel;
@@ -232,6 +263,8 @@ int main(int argc, char **argv) {
     }
     if (!h.empty()) printf("      händelser (s): %s\n", h.c_str());
     printf("      ansiktet (s): %s\n", l.forlopp(2.5).c_str());
+    if (!l.bilder.empty())
+      printf("      servona: puls i %.0f %% av bilderna, %s\n", 100.0 * l.medPuls / l.bilder.size(), huvud::namn(huvud::lage()));
     for (const std::string &f : fel) printf("      %s\n", f.c_str());
   }
   printf("\n%d av %d prov av kedjan godkända.\n", godkanda, totalt);

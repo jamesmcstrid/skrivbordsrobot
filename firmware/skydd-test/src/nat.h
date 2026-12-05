@@ -12,6 +12,9 @@
 // Uppdateringen tar emot data inne i tick() och håller huvudslingan i upp
 // till en halv minut. Under tiden anropas vidFramsteg, som ska mata
 // vakthunden och får rita.
+//
+// Modulens hem är firmware/lo sedan 2026-12-05. Den här filen är en kopia
+// därifrån med samma kod. Ändra i firmware/lo och kopiera hit.
 
 #pragma once
 

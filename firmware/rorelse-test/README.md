@@ -8,23 +8,24 @@ Testprogram för testbänken med ESP32 WROOM-32 och ett servo i taget ([testbank
 
 Alla tal är startvärden. De sätts när huvudet rör sig på riktigt.
 
+Modulernas hem är [firmware/lo](../lo/README.md) sedan 2026-12-05, där de styr Los huvud. `servo.*` och `rorelse.*` här är kopior med samma kod. Bara kommentaren överst om var hemmet är skiljer. Ändras något görs det i `firmware/lo` och kopieras hit. Proven `servo-prov.cpp`, `rorelse-prov.cpp` och `rorelse-prov.js` är också samma i båda mapparna.
+
 ## Läget
 
 - **Kompilerat med PlatformIO 2026-12-05** för WROOM-kortet (espressif32 6.9.0, ESP32Servo 3.0.6): flash 22,9 % (299 941 byte av 1 310 720), RAM 6,8 % (22 324 byte). Koden skrevs på en dator utan PlatformIO. Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller med `-Wall -Wextra`, och inget behövde ändras. **Inte provat på bänken.**
 - Modulerna (`servo`, `rorelse`, `bank`) är provkörda på en dator, med double och med float. Se Prov på datorn nedan.
 - `main.cpp` och `lim-esp32servo.cpp` provas också på datorn mot påhittade Arduino-filer (`test/pahitt/`), som ett komplement till kompileringen.
-- `skarmkort/lim-ledc.*` är limmet för skärmkortet (LEDC på GPIO12 och GPIO13, B13). Det används inte av bänkprogrammet. Kompilerat för skärmkortet 2026-12-05 i ett tillfälligt projekt utanför repot (`firmware/lo/platformio.ini`, limfilen, `servo.*` och en kort `main.cpp`), utan fel och utan varningar. Inte provat på kortet. **Öppet:** `ledcAttach` tar lägsta lediga kanal, och kanal 0 och 1 delar timer. Startas bakgrundsljuset först (kanal 0, 20 kHz) får vridservot kanal 1 och ställer om samma timer till 50 Hz och 14 bitar. Se kommentaren i `lim-ledc.cpp`.
+- Limmet för skärmkortet (LEDC på GPIO12 och GPIO13, B13) är flyttat till `firmware/lo/src/lim-ledc.*` 2026-12-05. Läget för det står i [firmware/lo/README.md](../lo/README.md).
 
 ## Filer
 
 | Fil | Innehåll |
 |---|---|
-| `src/servo.*` | Puls till två servon. Ingen Arduino-kod |
-| `src/rorelse.*` | Blicken leder, huvudet följer, hållning per uttryck. Ingen Arduino-kod |
+| `src/servo.*` | Puls till två servon. Ingen Arduino-kod. Kopia från `firmware/lo` |
+| `src/rorelse.*` | Blicken leder, huvudet följer, hållning per uttryck. Ingen Arduino-kod. Kopia från `firmware/lo` |
 | `src/bank.*` | Bänkprogrammets kommandon och logg. Ingen Arduino-kod |
 | `src/lim-esp32servo.*` | Limmet mot biblioteket ESP32Servo 3.0.6 |
 | `src/main.cpp` | Seriell monitor, takten 50 gånger per sekund |
-| `skarmkort/lim-ledc.*` | Limmet för skärmkortet. Kompilerat i ett tillfälligt projekt, inte provat |
 | `test/` | Prov på datorn (`make`) |
 
 ## Så kör du

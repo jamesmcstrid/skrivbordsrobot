@@ -2,6 +2,12 @@
 #
 #   make          modellen mot skissen, ritningen, klockan, sinnen, takten
 #                 och kedjan (kräver g++ och node)
+#   make ansikte  lutning och förskjutning av blicken utifrån, och
+#                 blinkningar kring ett hopp (ingår i make)
+#   make servo, make rorelse och make huvud: servona och huvudet, se längst
+#                 ned (ingår i make)
+#   make skydd, make intyg, make hemligt och make status: skyddet, nätet
+#                 och statusringen, se längst ned (ingår i make)
 #   make manga    sinnen med 50 olika brus och kedjan med 10
 #   make bilder   bilder av ansiktet till test/bilder/ (kräver också Pillow)
 #   make rent     tar bort build/
@@ -14,15 +20,15 @@ PYTHON ?= python3
 BYGG = build
 SRC = ../src
 
-.PHONY: prov modell ritning klocka sinnen takt kedja manga bilder rent
+.PHONY: prov modell ritning ansikte klocka sinnen takt kedja manga bilder rent
 
-prov: modell ritning klocka sinnen takt kedja
+prov: modell ritning ansikte klocka sinnen takt kedja
 
-# Allt som behövs från src för kedjan: sensorn, sinnen, beteendet och ansiktet.
+# Allt som behövs från src för kedjan: sensorn, sinnen, beteendet, ansiktet och huvudet.
 KEDJA_SRC = $(SRC)/ansikte.cpp $(SRC)/beteende.cpp $(SRC)/koppling.cpp $(SRC)/sinnen.cpp \
-            $(SRC)/sensorlasning.cpp $(SRC)/uppfattning.cpp
+            $(SRC)/sensorlasning.cpp $(SRC)/uppfattning.cpp $(SRC)/huvud.cpp $(SRC)/servo.cpp $(SRC)/rorelse.cpp
 KEDJA_H = $(SRC)/ansikte.h $(SRC)/beteende.h $(SRC)/koppling.h $(SRC)/sinnen.h \
-          $(SRC)/sensorlasning.h $(SRC)/uppfattning.h varld.h
+          $(SRC)/sensorlasning.h $(SRC)/uppfattning.h $(SRC)/huvud.h $(SRC)/servo.h $(SRC)/rorelse.h varld.h
 
 $(BYGG):
 	mkdir -p $(BYGG)
@@ -35,6 +41,9 @@ $(BYGG)/modell-prov-float: modell-prov.cpp $(SRC)/beteende.cpp $(SRC)/beteende.h
 
 $(BYGG)/ritning-prov: ritning-prov.cpp $(SRC)/ansikte.cpp $(SRC)/ansikte.h $(SRC)/beteende.cpp $(SRC)/koppling.cpp | $(BYGG)
 	$(CXX) $(CXXFLAGS) $(SRC)/ansikte.cpp $(SRC)/beteende.cpp $(SRC)/koppling.cpp ritning-prov.cpp -o $@
+
+$(BYGG)/ansikte-prov: ansikte-prov.cpp $(SRC)/ansikte.cpp $(SRC)/ansikte.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/ansikte.cpp ansikte-prov.cpp -o $@
 
 $(BYGG)/klocka-prov: klocka-prov.cpp $(SRC)/ansikte.cpp $(SRC)/ansikte.h $(SRC)/beteende.cpp $(SRC)/koppling.cpp | $(BYGG)
 	$(CXX) $(CXXFLAGS) $(SRC)/ansikte.cpp $(SRC)/beteende.cpp $(SRC)/koppling.cpp klocka-prov.cpp -o $@
@@ -56,6 +65,9 @@ modell: $(BYGG)/modell-prov-double $(BYGG)/modell-prov-float
 
 ritning: $(BYGG)/ritning-prov
 	./$(BYGG)/ritning-prov 30000
+
+ansikte: $(BYGG)/ansikte-prov
+	./$(BYGG)/ansikte-prov
 
 klocka: $(BYGG)/klocka-prov
 	./$(BYGG)/klocka-prov
@@ -81,3 +93,79 @@ bilder: $(BYGG)/bilder
 
 rent:
 	rm -rf $(BYGG)
+
+# Skyddet och nätet, flyttade från firmware/skydd-test 2026-12-05, och
+# statusringen med texten ovanpå ansiktet. Läggs till i make ovan.
+#   make skydd    räknare, säkert läge och lagringen (make skydd-manga: 30 slumpfrön)
+#   make intyg    när en ny version räknas som fungerande
+#   make hemligt  verktyg/hemligt.py (kräver python3)
+#   make status   ringens färgval, att texterna ryms och att bara ändrade rader ritas
+.PHONY: skydd skydd-manga intyg hemligt status
+prov: skydd intyg hemligt status
+
+$(BYGG)/skydd-prov: skydd-prov.cpp $(SRC)/skydd.cpp $(SRC)/skydd.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/skydd.cpp skydd-prov.cpp -o $@
+
+$(BYGG)/intyg-prov: intyg-prov.cpp $(SRC)/intyg.cpp $(SRC)/intyg.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/intyg.cpp intyg-prov.cpp -o $@
+
+STATUS_SRC = $(SRC)/status.cpp $(SRC)/text.cpp $(SRC)/typsnitt.cpp $(SRC)/ansikte.cpp
+$(BYGG)/status-prov: status-prov.cpp $(STATUS_SRC) $(SRC)/status.h $(SRC)/text.h $(SRC)/typsnitt.h $(SRC)/ansikte.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(STATUS_SRC) status-prov.cpp -o $@
+
+skydd: $(BYGG)/skydd-prov
+	./$(BYGG)/skydd-prov
+
+skydd-manga: $(BYGG)/skydd-prov
+	@fel=0; for f in $$(seq 1 30); do ./$(BYGG)/skydd-prov $$f 50000 > /dev/null || { echo "fel med frö $$f"; fel=1; }; done; \
+	if [ $$fel = 0 ]; then echo "skydd: alla prov godkända med 30 olika slumpfrön."; else exit 1; fi
+
+intyg: $(BYGG)/intyg-prov
+	./$(BYGG)/intyg-prov
+
+hemligt:
+	python3 hemligt-prov.py "$(CXX)"
+
+status: $(BYGG)/status-prov
+	./$(BYGG)/status-prov
+
+# Servona och huvudet: servo och rorelse flyttade från firmware/rorelse-test
+# 2026-12-05, och kopplingen till beteendet (huvud). Läggs till i make ovan.
+#   make servo    fart, acceleration, gränser, släppa och ta tillbaka
+#   make rorelse  servo och rorelse mot blocket RORELSE i docs/beteende-skiss.html
+#   make huvud    kopplingen: hållning, mjuk rörelse, servonRor, säkert läge, vält, gränser
+# servo-prov.cpp, rorelse-prov.cpp och rorelse-prov.js är samma som i
+# firmware/rorelse-test/test. -ffp-contract=off: kompilatorn får inte slå ihop
+# gånger och plus till en operation, så att C++ med double räknar som
+# JavaScript. Modulerna byggs också med -std=c++11, som där.
+.PHONY: servo rorelse huvud
+prov: servo rorelse huvud
+
+RORELSE_FLAGS = -O2 -Wall -Wextra -ffp-contract=off -I../src
+RORELSE_SRC = $(SRC)/servo.cpp $(SRC)/rorelse.cpp
+RORELSE_H = $(SRC)/servo.h $(SRC)/rorelse.h
+
+$(BYGG)/servo-prov-double: servo-prov.cpp $(SRC)/servo.cpp $(SRC)/servo.h | $(BYGG)
+	$(CXX) -std=c++17 $(RORELSE_FLAGS) -DRORELSE_DOUBLE $(SRC)/servo.cpp servo-prov.cpp -o $@
+
+$(BYGG)/servo-prov-float: servo-prov.cpp $(SRC)/servo.cpp $(SRC)/servo.h | $(BYGG)
+	$(CXX) -std=c++11 $(RORELSE_FLAGS) $(SRC)/servo.cpp servo-prov.cpp -o $@
+
+$(BYGG)/rorelse-prov-double: rorelse-prov.cpp $(RORELSE_SRC) $(RORELSE_H) | $(BYGG)
+	$(CXX) -std=c++17 $(RORELSE_FLAGS) -DRORELSE_DOUBLE $(RORELSE_SRC) rorelse-prov.cpp -o $@
+
+$(BYGG)/rorelse-prov-float: rorelse-prov.cpp $(RORELSE_SRC) $(RORELSE_H) | $(BYGG)
+	$(CXX) -std=c++11 $(RORELSE_FLAGS) $(RORELSE_SRC) rorelse-prov.cpp -o $@
+
+$(BYGG)/huvud-prov: huvud-prov.cpp $(KEDJA_SRC) $(KEDJA_H) | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(KEDJA_SRC) huvud-prov.cpp -o $@
+
+servo: $(BYGG)/servo-prov-double $(BYGG)/servo-prov-float
+	./$(BYGG)/servo-prov-double
+	./$(BYGG)/servo-prov-float
+
+rorelse: $(BYGG)/rorelse-prov-double $(BYGG)/rorelse-prov-float
+	node rorelse-prov.js $(BYGG)/rorelse-prov-double $(BYGG)/rorelse-prov-float $(BYGG)
+
+huvud: $(BYGG)/huvud-prov
+	./$(BYGG)/huvud-prov

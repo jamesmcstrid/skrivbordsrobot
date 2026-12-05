@@ -95,7 +95,7 @@ def del1():
         ("ota för kort", text(ota_losenord="Prov123"), "Prov123"),
         ("namn med stor bokstav", text(kortets_namn="Lo-prov"), "Lo-prov"),
         ("namn som slutar med bindestreck", text(kortets_namn="lo-"), "lo-"),
-        ("adress med mellanslag i", "kortets_adress = 10.0. 0.9\n", "10.0. 0.9"),
+        ("adress med mellanslag i", "kortets_adress = 192.0. 2.9\n", "192.0. 2.9"),
         ("styrtecken", "wifi_namn = a\tb\n", "a\tb"),
     ]
     for namn, inne, hemligt in fall:

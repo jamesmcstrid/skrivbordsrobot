@@ -90,7 +90,7 @@
   <p>Ögonen flyttar sig direkt. Huvudet startar cirka 0,2 sekunder senare och tar 60 procent av blickens vinkel, och ögonen glider tillbaka medan huvudet vrider (B10). Små rörelser, under 4 grader i vridning och 3 i lutning, görs bara med ögonen. Att lägga huvudet på sned görs på skärmen, högst 12 grader.</p>
   <p>Varje uttryck har en hållning: Nyfiken sträcker sig upp och lägger huvudet på sned, Skeptisk vänder bort huvudet, Trött och Gråter sjunker, Sover hänger med huvudet. Hoppar till lyfter huvudet direkt, och efter en petning tittar Lo upp mot den som petar.</p>
   <p>Servona släpps när huvudet har stått still i 0,3 sekunder, och huvudet vilar minst 6 sekunder mellan rörelser som blicken ber om. En reaktion får röra huvudet direkt. Ett finger på skärmen kopplar in servona så att de håller emot (B14). Vält stoppar allt. Strecket längst ner visar när servona har haft puls den senaste minuten.</p>
-  <p class="note">Rörelsen räknas i blocket RORELSE i sidans kod, och samma tal kommer ur C++-koden i <code>firmware/rorelse-test</code>. Alla tal är startvärden.</p>
+  <p class="note">Rörelsen räknas i blocket RORELSE i sidans kod, och samma tal kommer ur C++-koden i <code>firmware/lo</code>, där Los huvud styrs med den, och i kopian i <code>firmware/rorelse-test</code>. Alla tal är startvärden.</p>
 </div>
 <script>
 (function () {
@@ -229,7 +229,7 @@
   // MODELL-SLUT
 
   // RORELSE-START. Ingen ritning här. Blocket blir två moduler i firmware: servo och rorelse
-  // (firmware/rorelse-test/src). C++-koden är en rak översättning, rad för rad i samma ordning.
+  // (firmware/lo/src, kopior i firmware/rorelse-test/src). C++-koden är en rak översättning, rad för rad i samma ordning.
   // Alla tal är startvärden. Vinklar i grader: vrid plus är åt skärmens högra sida, lut plus är uppåt.
   var servo = (function () {
     var VRID = 0, LUT = 1;
@@ -683,7 +683,8 @@
     if (svettNu(mood) && t >= nextSweat) { drops.push({ kind: 'sweat', s: Math.random() < 0.75 ? 1 : -1, t0: t, r: 0, x: 0, y: 0 }); nextSweat = t + rnd(1.5, 2.8); }
     if (mood === 'trott' && styrka > 0.6 && t >= nextDoze) { doze0 = t; nextDoze = t + rnd(7, 11); }
     if (mood !== 'sover') {
-      if (t >= nextBlk) { blink = { t0: t, dbl: Math.random() < 0.15, slow: !!m.slow }; nextBlk = t + rnd(m.blk[0], m.blk[1]); }
+      // En blinkning som skulle börja under ett hopp väntar tills hoppet är över, som i firmware/lo.
+      if (t >= nextBlk && !hp) { blink = { t0: t, dbl: Math.random() < 0.15, slow: !!m.slow }; nextBlk = t + rnd(m.blk[0], m.blk[1]); }
       if (touch.down) { if (Math.abs(touch.x - gz.tx) + Math.abs(touch.y - gz.ty) > 1.5) look(t, touch.x, touch.y, 0.08); nextSac = t + 1.4; }
       else if (t >= nextSac) {
         if (m.dart) { dartSide = -dartSide; look(t, dartSide * rnd(10, 21), rnd(-3, 3), 0.06); }
@@ -692,7 +693,7 @@
           var big = Math.random() < 0.3, home = (Math.abs(gz.x - hx) + Math.abs(gz.y - hy) > 9) && Math.random() < 0.45;
           if (home) look(t, hx, hy);
           else look(t, hx + rnd(-1, 1) * (big ? 20 : 8) * m.amp, hy + rnd(-1, 1) * (big ? 11 : 5) * m.amp);
-          if (big && Math.random() < 0.5 && t - blink.t0 > 0.6) blink = { t0: t, dbl: false, slow: !!m.slow };
+          if (big && Math.random() < 0.5 && t - blink.t0 > 0.6 && !hp) blink = { t0: t, dbl: false, slow: !!m.slow };
         }
         nextSac = t + rnd(m.sac[0], m.sac[1]);
       }

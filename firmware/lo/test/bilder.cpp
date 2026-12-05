@@ -55,6 +55,18 @@ void uttryck(int i, float styrka, bool tarar, bool svett, const char *fil, const
   spara(fil, grupp, text);
 }
 
+// Huvudets rörelse utifrån (B10): lutning av hela ansiktet och förskjutning
+// av blicken, som rorelse ger dem. 1,1 sekunder efter start, som ovan.
+void huvud(int i, bool tarar, float lut, float fx, float fy, const char *fil, const char *text) {
+  ansikte::start(2000u + (uint32_t)i);
+  ansikte::valj(i, 0.0f, false);
+  ansikte::tarar(tarar);
+  ansikte::lutning(true, lut);
+  ansikte::blickForskjutning(fx, fy);
+  kor(0.0f, 1.1f);
+  spara(fil, "huvud", text);
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -113,6 +125,18 @@ int main(int argc, char **argv) {
       spara(fil, "kisar", text);
     }
   }
+
+  // Lutning och förskjutning. Plus är medurs och åt höger och nedåt.
+  huvud(ansikte::VAKEN, false, -12.0f, 0.0f, 0.0f, "l0", "lutning −12°");
+  huvud(ansikte::VAKEN, false, -6.0f, 0.0f, 0.0f, "l1", "lutning −6°");
+  huvud(ansikte::VAKEN, false, 0.0f, 0.0f, 0.0f, "l2", "lutning 0°");
+  huvud(ansikte::VAKEN, false, 6.0f, 0.0f, 0.0f, "l3", "lutning +6°");
+  huvud(ansikte::VAKEN, false, 12.0f, 0.0f, 0.0f, "l4", "lutning +12°");
+  huvud(ansikte::VAKEN, false, 0.0f, -16.0f, 0.0f, "f0", "förskjuten −16, 0");
+  huvud(ansikte::VAKEN, false, 0.0f, 16.0f, 0.0f, "f1", "förskjuten +16, 0");
+  huvud(ansikte::VAKEN, false, 0.0f, 0.0f, -10.0f, "f2", "förskjuten 0, −10");
+  huvud(ansikte::NYFIKEN, false, 12.0f, 12.0f, -6.0f, "f3", "Nyfiken +12°, +12, −6");
+  huvud(ansikte::GRATER, true, -8.0f, 0.0f, 0.0f, "f4", "Gråter −8°");
 
   fclose(lista);
   return 0;

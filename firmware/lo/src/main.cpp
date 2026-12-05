@@ -2,15 +2,36 @@
 //
 // Den här versionen visar ansiktet styrt av beteendemodellen (förslag F3),
 // i 30 bilder per sekund. Händelserna kommer från sinnen: pekytan och
-// rörelsesensorn (QMI8658). Inga servon, inget Wi-Fi, ingen OTA och inget
-// skydd än. Alla händelser kan också ges med tangenter i seriell monitor
-// (115200), utan att röra kortet.
+// rörelsesensorn (QMI8658). Alla händelser kan också ges med tangenter i
+// seriell monitor (115200), utan att röra kortet.
+//
+// Skyddet och nätet (B18, B33, flyttade från firmware/skydd-test 2026-12-05):
+// räknare för omstarter, säkert läge efter tre onormala omstarter i rad,
+// vakthund på huvudslingan, Wi-Fi och uppdatering via nätet med väg tillbaka.
+// Wi-Fi-uppgifterna kommer ur hemligt.ini (gitignorerad). Utan den står
+// Wi-Fi av. Statusringen och en kort text ovanpå ansiktet visar säkert läge
+// och uppdateringar (status.h).
+//
+// Huvudet (B10, B14, B15, servo och rorelse flyttade från firmware/rorelse-test
+// 2026-12-05): modulen huvud låter beteendet styra servona på GPIO12 (vrid)
+// och GPIO13 (lut). Blicken leder och huvudet följer, varje uttryck har en
+// hållning, och huvudet på sned görs på skärmen. Servona släpps när huvudet
+// står still. De startas först när skyddet tillåter dem och sensorn har lärt
+// sig upprätt läge, och i säkert läge rörs servostiften inte alls. När Lo
+// ligger tas pulsen bort direkt. Ordningen per bild står vid huvud::bild i
+// loop(). Inte provat på kortet.
 //
 // Tangenter i monitorn:
 //   1   klapp           4   lyft, eller ställ ner      f   lämna ifred: tiden går 30 gånger fortare
 //   2   petning         5   skakning                   o   börja om
 //   3   knuff           6   välter, eller res upp      l   loggen över sensorn av och på
 //   u   spara läget nu som upprätt                     h   visa den här texten
+//   r   räknarna för omstarter                         w   Wi-Fi och versionen
+//   n   nollställ räknarna                             s   starta om (anmäld, en vanlig omstart)
+//   S   starta om utan anmälan (räknas som onormal)
+//   p   huvudet: servonas läge, vinkel och puls
+//   V   häng slingan (vakthunden ska starta om kortet efter 5 s)
+//   K   krascha med flit
 //
 // Rör vid skärmen: ett kort tryck är en petning, ett drag över skärmen är en
 // klapp. Blicken följer fingret. Lyft, skaka, knacka i bordet eller lägg
@@ -29,6 +50,7 @@
 
 #include <Arduino.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <esp_heap_caps.h>
 #include "waveshare/I2C_Driver.h"
@@ -37,9 +59,21 @@
 #include "waveshare/Touch_SPD2010.h"
 #include "ansikte.h"
 #include "beteende.h"
+#include "huvud.h"
 #include "koppling.h"
+#include "lim-ledc.h"
+#include "nat.h"
+#include "rorelse.h"
 #include "rorelsesensor.h"
+#include "servo.h"
+#include "skydd.h"
+#include "skydd-kort.h"
+#include "status.h"
 #include "uppfattning.h"
+
+#ifndef TRASIG_MED_FLIT
+#define TRASIG_MED_FLIT 0   // miljöerna ota-trasig-*: 1 kraschar efter 20 s, 2 startar aldrig Wi-Fi (i nat.cpp)
+#endif
 
 namespace {
 
@@ -57,11 +91,29 @@ float tid = 0.0f;             // ansiktets klocka i sekunder, 0 till 1024 (ansik
 uint32_t forraBild = 0, nastaBild = 0, forraPek = 0, sekundStart = 0, forraLogg = 0;
 uint32_t bilder = 0, maxArbete = 0;   // under den pågående sekunden
 bool loggPa = false;                  // tangenten l
+bool skarm = false;                   // grafikminnet finns: annars står skärmen svart och resten går
 
-// B15: knuff och lyft läses bara när servona står still. Det finns inga
-// servon i programmet än, så svaret är alltid nej. När servomodulen kommer
-// svarar den här, till exempel return servo::ror(). Flaggan används bara här.
-bool servonRor() { return false; }
+// Skyddet: räknare, säkert läge och vakthund. Lagringen och vakthunden på kortet.
+LagringNvs lagring;
+VakthundTwdt vakthund;
+skydd::Skydd skyddet(lagring, vakthund);
+uint32_t senastKlart = 0, senastTotalt = 0, forraFramsteg = 0;   // uppdateringen via nätet, millisekunder
+
+// Säkert läge: servona får bara få puls när den här svarar ja. I säkert läge
+// svarar den nej under hela starten (granskningen del 5: servon aldrig på).
+// Den går till huvud::bild varje bild. Svarar den nej startas servona aldrig
+// (lim::start anropas inte och servostiften rörs inte), och svarar den nej
+// efter start tas pulsen bort direkt.
+bool servonFarRora() { return skyddet.servonTillatna(); }
+
+// Anmälan av avsiktliga omstarter (B33). nat anropar dem själv.
+bool anmal() { return skyddet.anmalOmstart(); }
+void angra() { skyddet.angraOmstart(); }
+
+// B15: knuff och lyft läses bara när servona står still. Sant medan någon axel
+// rör sig. sinnen väntar dessutom 0,3 s efter att servona stannat
+// (sinnen::Installningar::servoEfter). Flaggan används bara här.
+bool servonRor() { return huvud::ror(); }
 
 // Läser rörelsesensorn om det är dags. Anropas ofta: varje varv i loop(),
 // efter pekytan och mellan banden. En läsning tar drygt en millisekund.
@@ -86,6 +138,10 @@ void hjalp() {
   Serial.println("           f = lämna ifred (tiden går 30 gånger fortare tills Lo sover),");
   Serial.println("           o = börja om, l = loggen över sensorn av och på,");
   Serial.println("           u = spara läget nu som upprätt, h = hjälp.");
+  Serial.println("Skyddet:   r = räknarna, w = Wi-Fi och versionen, n = nollställ räknarna,");
+  Serial.println("           s = starta om (anmäld), S = starta om utan anmälan (onormal),");
+  Serial.println("           V = häng slingan (vakthunden), K = krascha.");
+  Serial.println("Huvudet:   p = servonas läge, vinkel och puls.");
   Serial.println("Skärmen: ett kort tryck är en petning, ett drag är en klapp.");
   Serial.println(uppfattning::sensorFinns() ? "Sensorn: lyft, skaka, knacka i bordet eller lägg kortet på sidan."
                                             : "Ingen rörelsesensor: knuff, lyft, skakning och vält bara med tangenter.");
@@ -148,8 +204,89 @@ void skrivRad(uint32_t nu) {
   Serial.println(koppling::fort() ? " | lämnas ifred" : "");
 }
 
+// Räknarna för omstarter och läget, som i firmware/skydd-test.
+void skrivRakning() {
+  const skydd::Rakning &r = skyddet.rakning();
+  Serial.printf("Den här starten: %s (ESP-IDF %d), %s. Raden före %u, nu %u, gräns %u.\n", skydd::namn(skyddet.orsak()),
+                orsakKodNu(), skydd::namn(skyddet.lage()), static_cast<unsigned>(skyddet.radForeStart()),
+                static_cast<unsigned>(skyddet.rad()), static_cast<unsigned>(skyddet.grans()));
+  Serial.printf("Anmälan av omstart: %s vid start, %s nu.\n", skyddet.anmaldVidStart() ? "fanns" : "fanns inte",
+                skyddet.anmald() ? "väntar" : "ingen");
+  Serial.printf("Starter genom tiderna: %u, varav %u onormala.\n", static_cast<unsigned>(skyddet.starter()),
+                static_cast<unsigned>(skyddet.onormala()));
+  for (int i = 0; i < skydd::ANTAL_ORSAKER; ++i) {
+    skydd::Orsak o = static_cast<skydd::Orsak>(i);
+    Serial.printf("  %-32s %6u  %s\n", skydd::namn(o), static_cast<unsigned>(r.perOrsak[i]),
+                  skydd::onormal(o) ? "onormal" : "vanlig");
+  }
+  Serial.printf("Minuten: %s. Lagringen: %d giltiga poster vid start, %u sparningar%s.\n",
+                skyddet.minutenKlar() ? "klar" : "inte än", skyddet.lastaPoster(),
+                static_cast<unsigned>(skyddet.lopnummer()), skyddet.lagringsfel() ? ", FEL vid sparning" : "");
+  Serial.printf("Servon: %s av skyddet, %s. Statusringen: %s.\n", servonFarRora() ? "tillåtna" : "spärrade",
+                huvud::namn(huvud::lage()), status::namn(status::ring()));
+}
+
+// Huvudet just nu: servonas läge, vinkel, mål och puls, och det som görs på skärmen.
+void skrivHuvud() {
+  Serial.printf("Huvudet: servona %s, rör sig %s.\n", huvud::namn(huvud::lage()), huvud::ror() ? "ja" : "nej");
+  for (int i = 0; i < servo::ANTAL_AXLAR; ++i) {
+    servo::Lage l = servo::lage(i);
+    Serial.printf("  %-4s ", servo::axelnamn(i));
+    skrivTal(l.vinkel);
+    Serial.print(" grader, mål ");
+    skrivTal(l.mal);
+    if (l.puls) Serial.printf(", puls %d steg (%u us).\n", l.steg, static_cast<unsigned>(l.us + 0.5f));
+    else Serial.println(", ingen puls.");
+  }
+  const rorelse::Ut &u = rorelse::ut();
+  Serial.print("  På skärmen: sned ");
+  skrivTal(ansikte::lutningNu());
+  Serial.print(" grader, blicken flyttad ");
+  skrivTal(u.flyttX);
+  Serial.print(" och ");
+  skrivTal(u.flyttY);
+  Serial.println(" bildpunkter för huvudets skull.");
+}
+
+// Skriver när servona startar, stoppas eller spärras.
+void skrivHuvudetsLage() {
+  static huvud::Lage forra = huvud::Lage::vantar;
+  huvud::Lage l = huvud::lage();
+  if (l == forra) return;
+  switch (l) {
+    case huvud::Lage::vantar: break;
+    case huvud::Lage::sparrat: Serial.println("Servona är spärrade av skyddet. Servostiften rörs inte."); break;
+    case huvud::Lage::gar:   // från vantar har starten redan skrivits i loop()
+      if (forra == huvud::Lage::stoppat) Serial.println("Lo står: servona får röra sig igen.");
+      if (forra == huvud::Lage::sparrat) Serial.println("Servona är tillåtna igen.");
+      break;
+    case huvud::Lage::stoppat: Serial.println("Lo ligger: servona har stannat, ingen puls."); break;
+  }
+  forra = l;
+}
+
+// Statusringen ur skyddet och nätet. Fyllnaden när en version väntar på
+// intyg går i steg om 4/1024, så att bara en kort båge ritas om åt gången.
+void sattStatus(uint32_t nuMs) {
+  status::Lage l;
+  l.sakert = skyddet.lage() == skydd::Lage::sakert;
+  l.vantar = nat::intygLage() == intyg::Lage::vantar;
+  l.backar = nat::intygLage() == intyg::Lage::backar;
+  l.tarEmot = nat::uppdaterar();
+  status::Ring r = status::valj(l);
+  uint16_t fylld = status::FULL;
+  if (r == status::TAR_EMOT) {
+    fylld = status::andel(senastKlart, senastTotalt);
+  } else if (r == status::VANTAR) {
+    uint32_t t = nat::intygGatt(nuMs);
+    fylld = t >= 60000 ? status::FULL - 4 : static_cast<uint16_t>((t * status::FULL / 60000) & ~3u);
+  }
+  status::satt(r, fylld);
+}
+
 // Skriver varje händelse och varifrån den kom.
 void vidHandelse(beteende::Handelse h, const beteende::Svar &svar) {
+  huvud::reaktion(svar.reaktion);   // huvudet får reaktionen i nästa bild
   Serial.printf("%s (%s). %s\n", beteende::namn(h), uppfattning::franSinnen() ? "sinnen" : "tangent", svar.text);
 }
 
@@ -172,6 +309,19 @@ void skrivLogg(uint32_t nu) {
     uppfattning::loggrad(rad, sizeof(rad));
     Serial.println(rad);
   }
+}
+
+[[noreturn]] void hangMedFlit() {
+  Serial.println("Hänger slingan med flit. Vakthunden ska starta om kortet om 5 s. Ansiktet står still.");
+  Serial.flush();
+  volatile uint32_t varv = 0;
+  while (true) varv = varv + 1;   // matar inte vakthunden. volatile: slingan får inte tas bort
+}
+
+[[noreturn]] void kraschaMedFlit() {
+  Serial.println("Kraschar med flit.");
+  Serial.flush();
+  abort();   // ger panik och omstart med orsaken PANIC
 }
 
 void lasTangenter() {
@@ -203,21 +353,61 @@ void lasTangenter() {
         Serial.println("Läget just nu är sparat som upprätt.");
         break;
       case 'h': hjalp(); break;
+      case 'r': skrivRakning(); break;
+      case 'p': skrivHuvud(); break;
+      case 'w': nat::skrivLage(millis()); break;
+      case 'n':
+        skyddet.nollstall();
+        Serial.println("Räknarna och raden är nollställda. Läget ändras vid nästa start: s startar om.");
+        break;
+      case 's': {
+        bool ok = skyddet.anmalOmstart();
+        Serial.println(ok ? "Startar om, anmält. Det är en vanlig omstart och bryter raden."
+                          : "Startar om. FEL: anmälan sparades inte, omstarten räknas som onormal.");
+        Serial.flush();
+        ESP.restart();
+        break;
+      }
+      case 'S':
+        Serial.println("Startar om utan anmälan, som en felväg i programmet. Räknas som onormal.");
+        Serial.flush();
+        ESP.restart();
+        break;
+      case 'V': hangMedFlit(); break;
+      case 'K': kraschaMedFlit(); break;
       default: break;   // Enter och annat hoppas över
     }
   }
 }
 
-// Ritar och skickar alla ändrade rader.
+// Ritar och skickar alla ändrade rader: ansiktets och statusens, i band om
+// högst BAND_HOJD. Varje rad ritas en gång: ansiktet, ringen och texten.
 void ritaOchSkicka() {
+  status::samla();
+  if (!skarm) return;   // inget grafikminne: rita inget
   int y0 = 0, rader = 0;
-  while (ansikte::nastaBand(BAND_HOJD, &y0, &rader)) {
+  while (status::nastaBand(BAND_HOJD, &y0, &rader)) {
     uint16_t *buf = band[nastaBuffert];
     nastaBuffert ^= 1;
-    ansikte::ritaRader(y0, rader, buf);
+    status::ritaRader(y0, rader, buf);
     LCD_addWindow(0, y0, BREDD - 1, y0 + rader - 1, buf);
     lasSensorOmDags();   // mellan banden, så att en hel omritning inte tappar en stöt
   }
+}
+
+// Anropas av nat medan en uppdatering tas emot. Huvudslingan står still
+// under tiden, upp till en halv minut, så vakthunden matas här. Ansiktet
+// står still. Bara ringen fylls, högst fyra gånger per sekund.
+void vidFramsteg(uint32_t klart, uint32_t totalt) {
+  skyddet.mata();
+  senastKlart = klart;
+  senastTotalt = totalt;
+  uint32_t nu = millis();
+  if (nu - forraFramsteg < 250 && klart != totalt) return;
+  forraFramsteg = nu;
+  sattStatus(nu);
+  ritaOchSkicka();
+  skyddet.mata();
 }
 
 }  // namespace
@@ -225,10 +415,24 @@ void ritaOchSkicka() {
 void setup() {
   Serial.setTxBufferSize(4096);   // som sensortestet: loggen ska inte få slingan att vänta på datorn
   Serial.begin(115200);
-  delay(400);
+  // Granskningen, Start utan ryck: vänta 1 sekund så att strömmen har
+  // stabiliserats, läs sedan varför kortet startade och bestäm läget.
+  delay(1000);
   Serial.println();
-  Serial.println("Lo startar: skärm, bakgrundsljus, pekyta och rörelsesensor...");
+  Serial.printf("Lo startar, byggd %s %s.%s\n", __DATE__, __TIME__, TRASIG_MED_FLIT ? " TRASIG MED FLIT." : "");
 
+  if (!lagring.borja()) Serial.println("FEL: NVS går inte att öppna. Räknarna sparas inte.");
+  skydd::Lage lage = skyddet.start(orsakNu(), millis());   // startar också vakthunden, 5 s
+  Serial.printf("Start: %s (ESP-IDF %d). Raden: %u onormala i följd. %s.\n", skydd::namn(skyddet.orsak()), orsakKodNu(),
+                static_cast<unsigned>(skyddet.rad()), skydd::namn(lage));
+  if (skyddet.orsak() == skydd::Orsak::oanmald)
+    Serial.println("Omstarten från programmet var inte anmäld och räknas som onormal.");
+  if (lage == skydd::Lage::sakert)
+    Serial.println("SÄKERT LÄGE: inga servon. Wi-Fi och uppdatering går. Ut: laddaren ur och i, en uppdatering, "
+                   "eller n och sedan s.");
+  if (skyddet.lagringsfel()) Serial.println("FEL: räknarna gick inte att spara.");
+
+  Serial.println("Skärm, bakgrundsljus, pekyta och rörelsesensor...");
   I2C_Init();
   // I/O-expandern: EXIO4 och EXIO5 (bit 3 och 4) är ingångar, övriga utgångar
   // som i Waveshares exempel. Där sitter rörelsesensorns INT2 och INT1, som
@@ -237,22 +441,27 @@ void setup() {
   TCA9554PWR_Init(0x18);
   Backlight_Init();
   Set_Backlight(70);
+  skyddet.mata();
   LCD_Init();
+  skyddet.mata();
 
   for (auto &b : band)
     b = static_cast<uint16_t *>(heap_caps_malloc(
         BREDD * BAND_HOJD * sizeof(uint16_t), MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL));
-  if (band[0] == nullptr || band[1] == nullptr) {
-    Serial.println("FEL: Kunde inte reservera grafikminne.");
-    while (true) delay(1000);
-  }
+  skarm = band[0] != nullptr && band[1] != nullptr;
+  // Utan grafikminne går resten ändå, så att en rättning kan komma via nätet.
+  if (!skarm) Serial.println("FEL: Kunde inte reservera grafikminne. Skärmen står svart, resten går.");
 
   // Hittas inte sensorn säger rorelsesensor::start det en gång, och Lo
   // fungerar som förut med bara pekytan.
   bool sensorOk = rorelsesensor::start();
+  skyddet.mata();
+
+  nat::start(millis(), vidFramsteg, anmal, angra);   // Wi-Fi bara om hemligt.ini fanns vid bygget
 
   uint32_t fro = micros() * 2654435761u + 1u;
   ansikte::start(fro);
+  huvud::start();   // servona startar senare, när huvud::bild säger till. Stiften rörs inte här
   koppling::start(fro ^ 0x5A5A5A5Au);
   koppling::vidHandelse(vidHandelse);
   uppfattning::start(micros(), sensorOk);
@@ -263,6 +472,8 @@ void setup() {
   Serial.println();
 
   ansikte::allaRader();   // första bilden ritar hela skärmen
+  status::start();
+  sattStatus(millis());
   uint32_t nu = micros();
   forraBild = nu;
   nastaBild = nu;
@@ -284,6 +495,21 @@ void loop() {
   nastaBild += PERIOD_US;
   if (static_cast<int32_t>(t0 - nastaBild) > 0) nastaBild = t0 + PERIOD_US;   // efter: börja om takten härifrån
 
+  // Skyddet och nätet, en gång per bild. tick matar vakthunden. nat::tick kan
+  // ta emot en hel uppdatering och står då still upp till en halv minut.
+  uint32_t nuMs = millis();
+  if (skyddet.tick(nuMs))
+    Serial.println(skyddet.lage() == skydd::Lage::vanligt ? "En minut utan omstart: raden är nollställd."
+                                                           : "En minut i säkert läge. Raden står kvar tills en vanlig start.");
+  nat::tick(nuMs);
+#if TRASIG_MED_FLIT == 1
+  if (nuMs > 20000) {
+    Serial.println("TRASIG MED FLIT (1): kraschar efter 20 s, före intyget. Startprogrammet ska ta den förra versionen.");
+    Serial.flush();
+    abort();
+  }
+#endif
+
   float dt = static_cast<float>(t0 - forraBild) * 0.000001f;
   forraBild = t0;
   if (dt > 0.2f) dt = 0.2f;
@@ -301,7 +527,25 @@ void loop() {
   }
 
   uppfattning::bild(tid);   // händelserna till beteendet och fingret till blicken, före ritningen
+
+  // Huvudet, före koppling::bild: rorelse och servo räknar med blicken,
+  // uttrycket och reaktionen, och ansiktet får lutningen och förskjutningen
+  // före sitt steg. Uttrycket och blicken är därför en bild gamla. Pulsen
+  // skickas direkt, före ritningen. Servona startas när huvud säger till.
+  huvud::Ut huvudet = huvud::bild(tid, dt, servonFarRora());
+  if (huvudet.kopplaIn) {
+    bool ok = lim::start();
+    Serial.println(ok ? "Servona startar: vridningen i mittläget, lutningen i viloläget. Ingen puls förrän huvudet ska röra sig."
+                      : "FEL: servona gick inte att koppla till LEDC. Ingen puls skickas.");
+  }
+  if (huvudet.skicka) {
+    lim::puls(servo::VRID, huvudet.steg[servo::VRID]);
+    lim::puls(servo::LUT, huvudet.steg[servo::LUT]);
+  }
+  skrivHuvudetsLage();
+
   koppling::bild(tid, dt);
+  sattStatus(millis());
   ritaOchSkicka();
   skrivLogg(micros());
 

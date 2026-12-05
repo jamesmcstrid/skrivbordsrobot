@@ -11,6 +11,8 @@ Testprogram för skärmkortet (Waveshare ESP32-S3-Touch-LCD-1.46). Det provar mo
 
 Det hänger ihop med fyra punkter i [checklistan](../../docs/fardig-v1.md): säkert läge, uppdatering via Wi-Fi, en trasig uppdatering backar, och Wi-Fi-uppgifterna i en gitignorerad fil. Kortet byggs in i huvudet, så uppdatering via nätet måste fungera innan dess.
 
+**Modulernas hem är `firmware/lo` sedan 2026-12-05.** `skydd`, `intyg`, `nat`, `skydd-kort`, `verktyg/hemligt.py` och `hemligt-mall.ini` är kopierade dit och kopplade in i [Lo](../lo/README.md#skyddet-och-nätet). Filerna här har samma kod, bara kommentaren överst om hemmet skiljer. Proven `skydd-prov.cpp`, `intyg-prov.cpp` och `hemligt-prov.py` finns i båda mapparna och är lika. Ändras något görs det i `firmware/lo` och kopieras hit. `ring` och `main.cpp` stannar här: Lo ritar statusringen ovanpå ansiktet med modulen `status` i stället. Det här testprogrammet är kvar som det var och provas på kortet först.
+
 ## Läget
 
 - **Kompilerat med PlatformIO 2026-12-05,** alla fyra miljöerna. Koden skrevs på en dator utan PlatformIO, och `main.cpp`, `nat.cpp` och `skydd-kort.cpp` var bara syntaxprovade mot egna stubbar. Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller med `-Wall -Wextra`, och inget behövde ändras.

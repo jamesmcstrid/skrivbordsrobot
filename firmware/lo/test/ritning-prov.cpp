@@ -8,6 +8,10 @@
 // fingrar, drag, Lämna ifred, blick utifrån och omstarter.
 // Del B: ansiktet styrs direkt, med alla elva uttryck (också Pratar och
 // Lyssnar), slumpad styrka, reaktioner, tårar och svett av och på.
+// Del C: som del A, och huvudets rörelse utifrån: lutningen och blickens
+// förskjutning glider mot nya mål, ibland med ett hopp, och lutningen slås
+// av och på. Samma förlopp körs också utan huvudets rörelse, för att se hur
+// många fler rader lutningen kostar.
 //
 // Skriver också hur många rader som ritas per bild, i snitt och som mest.
 
@@ -118,6 +122,55 @@ Rakning delA(int bilder) {
   return r;
 }
 
+// Del C: beteendet styr, och huvudet rör sig utifrån som rorelse skulle göra.
+// Huvudets rörelse har en egen slump, så att händelserna blir desamma med
+// och utan den.
+Rakning delC(int bilder, bool huvud) {
+  Rakning r;
+  ansikte::start(555u);
+  koppling::start(556u);
+  ansikte::allaRader();
+  fro = 2468u;
+  uint32_t froHuvud = 1357u;
+  auto slumpH = [&froHuvud]() {
+    froHuvud ^= froHuvud << 13;
+    froHuvud ^= froHuvud >> 17;
+    froHuvud ^= froHuvud << 5;
+    return (float)(froHuvud >> 8) * (1.0f / 16777216.0f);
+  };
+  float t = 0.0f, lut = 0.0f, lutMal = 0.0f, fx = 0.0f, fy = 0.0f, fxMal = 0.0f, fyMal = 0.0f;
+  bool lutPa = true;
+  for (int i = 0; i < bilder; ++i) {
+    float dt = slump() < 0.9f ? 1.0f / 30.0f : slump(0.0f, 0.25f);
+    t = ansikte::framat(t, dt);
+    float u = slump();
+    if (u < 0.006f) {
+      float v = slump();
+      if (v < 0.4f) koppling::handelse(beteende::KNUFF, t);
+      else if (v < 0.7f) koppling::handelse(beteende::PETA, t);
+      else koppling::handelse(beteende::KLAPP, t);
+    } else if (u < 0.007f) {
+      koppling::sattFort(true);
+    }
+    float h = slumpH();
+    if (h < 0.01f) lutMal = slumpH() * 28.0f - 14.0f;   // utanför ±12 ibland
+    else if (h < 0.02f) { fxMal = slumpH() * 30.0f - 15.0f; fyMal = slumpH() * 20.0f - 10.0f; }
+    else if (h < 0.022f) lutPa = !lutPa;
+    else if (h < 0.024f) { fx = fxMal; fy = fyMal; }   // ett hopp
+    float k = 1.0f - expf(-dt / 0.13f), kf = 1.0f - expf(-dt / 0.05f);
+    lut += (lutMal - lut) * k;
+    fx += (fxMal - fx) * kf;
+    fy += (fyMal - fy) * kf;
+    if (huvud) {
+      ansikte::lutning(lutPa, lut);
+      ansikte::blickForskjutning(fx, fy);
+    }
+    koppling::bild(t, dt);
+    ritaOchJamfor(r);
+  }
+  return r;
+}
+
 // Del B: ansiktet styrs direkt.
 Rakning delB(int bilder) {
   Rakning r;
@@ -164,9 +217,13 @@ int main(int argc, char **argv) {
   skriv("Del A, beteendet styr", a);
   Rakning b = delB(bilder);
   skriv("Del B, ansiktet styrs direkt", b);
-  long fel = a.fel + b.fel;
+  Rakning c = delC(bilder, true);
+  skriv("Del C, huvudets rörelse utifrån", c);
+  Rakning c0 = delC(bilder, false);
+  skriv("Del C utan huvudets rörelse", c0);
+  long fel = a.fel + b.fel + c.fel + c0.fel;
   printf(fel == 0 ? "Alla %ld bilder: de ändrade raderna gav exakt samma bild som en hel omritning.\n"
                   : "FEL i %ld bilder.\n",
-         fel == 0 ? a.bilder + b.bilder : fel);
+         fel == 0 ? a.bilder + b.bilder + c.bilder + c0.bilder : fel);
   return fel == 0 ? 0 : 1;
 }

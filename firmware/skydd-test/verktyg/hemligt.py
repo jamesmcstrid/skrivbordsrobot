@@ -21,6 +21,9 @@
 #
 #   python3 verktyg/hemligt.py            (läser hemligt.ini i mappen du står i)
 #   python3 verktyg/hemligt.py annan.ini
+#
+# Skriptets hem är firmware/lo sedan 2026-12-05. Den här filen är en kopia
+# därifrån med samma kod. Ändra i firmware/lo och kopiera hit.
 
 import os
 import re

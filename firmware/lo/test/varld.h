@@ -22,6 +22,12 @@
 //
 // Händelserna går genom uppfattning, koppling och beteende precis som på
 // kortet. Bara tangenterna, skärmen och I2C saknas.
+//
+// Med huvudPa går också huvudet som i main.cpp: huvud::bild före
+// koppling::bild, och sensorn får huvud::ror() som flaggan i B15. Servona är
+// tillåtna. Världen märker inte huvudets rörelse: sensorn ser bara det som
+// Rorelse säger. Det som provas är att B15 spärrar knuff och lyft medan
+// servona rör sig, och vad det gör med händelserna.
 #pragma once
 
 #include <cmath>
@@ -33,6 +39,7 @@
 
 #include "ansikte.h"
 #include "beteende.h"
+#include "huvud.h"
 #include "koppling.h"
 #include "sensorlasning.h"
 #include "sinnen.h"
@@ -116,7 +123,8 @@ class Sim {
   Kostnad kostnad;
   bool sensorFinns = true;
   bool sensorSvarar = true;   // false: varje läsning misslyckas
-  bool servo = false;
+  bool servo = false;          // B15-flaggan för hand
+  bool huvudPa = false;        // huvudet går som i main.cpp, se överst
   float brusA = 0.006f;   // g före filtret, cirka 0,0017 g efter. Ungefär dubbelt databladets brus
   float brusG = 0.3f;     // grader/s före filtret, cirka 0,085 efter
   V3 bias = {1.2f, -0.7f, 0.0f};
@@ -153,6 +161,7 @@ class Sim {
     for (int i = 0; i < 6; ++i) reg_[i] = kvant(i, filt_[i]);
     historik_.push_back({0.0, {reg_[0], reg_[1], reg_[2], reg_[3], reg_[4], reg_[5]}});
     ansikte::start(fro * 2654435761u + 7u);
+    huvud::start();
     koppling::start(fro ^ 0x5A5A5A5Au);
     koppling::vidHandelse(&Sim::lyssna);
     uppfattning::start(mikros(), true);
@@ -188,6 +197,21 @@ class Sim {
   // Står still så länge att nollpunkt och upprätt läge lärs in: tre sekunder
   // och en bit av en läsperiod som beror på fas.
   void borja() { vila(3.0f + (fas_ % 10007u) * 1e-6f); }
+
+  // Står still tills huvudet har stått still i sek sekunder, högst 20 s. Som
+  // någon som väntar tills Lo är stilla innan den knackar eller lyfter: medan
+  // servona rör sig, och 0,3 s efter, läses inte knuff och lyft (B15). Efter
+  // en rörelse som blicken bad om väntar huvudet minst 6 s innan nästa
+  // (rorelse::K.vilaMinst). Utan huvudPa görs inget.
+  void vantaPaStilla(float sek = 0.5f) {
+    if (!huvudPa) return;
+    float stilla = 0.0f, gatt = 0.0f;
+    while (stilla < sek && gatt < 20.0f) {
+      vila(0.02f);
+      gatt += 0.02f;
+      stilla = huvud::ror() ? 0.0f : stilla + 0.02f;
+    }
+  }
 
   // ---- Rörelser, samma former som i sinnen-prov.cpp ----
   void vila(float sek) {
@@ -380,7 +404,7 @@ class Sim {
     forraLasning_ = t0;
     ++lasningar;
     if (lasare) lasare(ra, mik);
-    else uppfattning::sensor(ra, omlast ? igen : nullptr, mik, servo);
+    else uppfattning::sensor(ra, omlast ? igen : nullptr, mik, servo || (huvudPa && huvud::ror()));
     nuUs_ = slut;
   }
 
@@ -435,6 +459,7 @@ class Sim {
     }
 
     uppfattning::bild(tid_);
+    if (huvudPa) huvud::bild(tid_, dt, true);   // som i main.cpp. Pulsen går ingenstans
     koppling::bild(tid_, dt);
     ga(kostnad.modellUs);
     int y0 = 0, rader = 0, summa = 0;
@@ -455,7 +480,8 @@ class Sim {
     if (vidBild) vidBild(*this, tid_);
   }
 
-  static void lyssna(beteende::Handelse h, const beteende::Svar &) {
+  static void lyssna(beteende::Handelse h, const beteende::Svar &svar) {
+    huvud::reaktion(svar.reaktion);   // som vidHandelse i main.cpp
     Sim *s = aktiv();
     if (s && uppfattning::franSinnen()) s->fick.push_back({beteende::namn(h), s->sek()});
   }

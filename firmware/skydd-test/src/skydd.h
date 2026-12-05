@@ -4,6 +4,9 @@
 // kommer utifrån som gränssnitt, och klockan som tiden i millisekunder i varje
 // anrop. Då går modulen att provköra på en dator (test/skydd-prov.cpp).
 //
+// Modulens hem är firmware/lo sedan 2026-12-05. Den här filen är en kopia
+// därifrån med samma kod. Ändra i firmware/lo och kopiera hit.
+//
 // Reglerna:
 //
 // 1. Varje start räknas en gång, på orsaken till att kortet startade.

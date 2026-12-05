@@ -5,6 +5,9 @@
 // ordning, och test/rorelse-prov.js jämför de två steg för steg. Skissens
 // rorelse-del är en funktion som ger samma namnrymd som här: K, HALLNING, s och u.
 //
+// Modulens hem är firmware/lo sedan 2026-12-05. Den här filen och rorelse.cpp är
+// kopior därifrån med samma kod. Ändra i firmware/lo och kopiera hit.
+//
 // In: dit blicken vill, uttrycket och reaktionen från beteendet.
 // Ut: blicken på skärmen, ansiktets lutning på skärmen, och mål till servona.
 // Modulen anropar servo direkt (servo::gaTill, hall, nodstopp, aterstall).
