@@ -1,0 +1,127 @@
+# Skalet
+
+build123d-skript, STL och bilder för Los skal. Skalets riktiga delar ritas när passningarna nedan är provade.
+
+| Fil | Innehåll |
+|---|---|
+| `testbit.py` | Testbit v2: servofack, M2-hål, insatshål och glasring. Provad 2026-12-03 |
+| `testbit_v1.stl`, `testbit_v1.png` | Testbit v1. Kabelskåran överlappade ett skruvhål |
+| `testbit_v2.stl`, `testbit_v2.png` | Testbit v2 |
+| `testbit_v3.py`, `testbit_v3.stl`, `testbit_v3.png` | Testbit v3: lutaxeln, tappen, presspassningar och kabelmått |
+
+Bygg och kontrollera:
+
+```bash
+cad server start
+cad run hardware/skal/testbit_v3.py
+cad model dfm <id> --process printing --technology fdm --build-volume 220x220x250
+cad model export <id> hardware/skal/testbit_v3.stl
+cad model snapshot <id> hardware/skal/testbit_v3.png --preview
+```
+
+## Testbit v3: provanvisning
+
+Skriv ut `testbit_v3.stl` i PLA med 0,2 mm lager och utan stöd, så som filen ligger. Grovt uppskattat 25 g och 2 till 3 timmar. Biten har 13 delar.
+
+**Så hittar du rätt hål.** Varje rad går från minst till störst, med början vid det fasade hörnet. Väggen bak och kammen fram har var sitt fasat hörn, båda till vänster. Provpoddarna har 1, 2 och 3 skåror på sidan. Axlarna märks med längden: kortast är axel 1. Locken och gallerskivorna är likadana. Ta ett nytt för varje hål, eftersom ett lock som har suttit hårt kan ha tryckts ihop.
+
+Ingen mätning behövs. Varje prov är passar eller passar inte.
+
+### 1. Lockets presspassning (B28): provpoddarna
+
+Fickan i poddens undersida är lockets plats. Undersidan är poddens utsida, som i den riktiga podden.
+
+| Podd | Spel per sida |
+|---|---|
+| 1 skåra | 0,06 |
+| 2 skåror | 0,13 |
+| 3 skåror | 0,20 |
+
+- Tryck i ett lock med fasen utåt tills det ligger jäms med undersidan. Tryck mot bordet.
+- Vänd podden och skaka. Locket ska sitta kvar.
+- Ta loss det med en nagel eller en liten skruvmejsel i kanten.
+- **Svaret:** den podd där locket sitter kvar men går att få loss. Lösast som håller är bäst, eftersom den riktiga podden inte går att trycka ut bakifrån.
+- Ser du att bron över fickan har hängt ned mycket: skriv det i kommentaren. Den riktiga podden får samma tak.
+- **Raden:** `matt.md`, Testbiten, "Poddlock: spel 0,06, 0,13 eller 0,20".
+
+### 2. Insatsen i podden (B11): provpoddarna
+
+Hålet uppifrån är 3,0 i podd 1, 3,2 i podd 2 och 3,4 i podd 3. Godset runt är lika stort som i den riktiga podden.
+
+- Smält in en M2-insats i varje podd med lödkolven, tills den ligger jäms med ytan.
+- Skruva i en M2. Titta från sidan om skruven står rakt.
+- Skruva vidare inifrån insatsen tills spetsen sticker igenom bron och ut i lockets ficka. Det är också så du trycker ut ett lock som sitter för hårt.
+- **Svaret:** den podd där insatsen sitter fast och står rakt.
+- **Raden:** `matt.md`, Testbiten, "Insatshål: 3,0, 3,2 eller 3,4 mm". Skriv att provet gjordes i provpodden.
+
+### 3. Tappens hål i huvudet (B11): de tre små hålen i väggen
+
+Hålen är Ø 2,2, 2,4 och 2,6, vågräta som i bakskalet och på samma höjd över bädden som lutaxeln. Väggen är 4 mm, som huvudets vägg vid tappen.
+
+- Skruva en M2 på 12 mm genom en provpodd från lockets sida, som i roboten, så att spetsen sticker ut 4 till 5 mm ovanför insatsen. Stick in spetsen i hålen ett i taget och vrid podden.
+- **Svaret:** det minsta hål där podden vrids fritt utan att skruven tar i.
+- **Raden:** `matt.md`, Testbiten, "Tappens hål i huvudet: 2,2, 2,4 eller 2,6 mm".
+
+### 4. Den håliga axeln (B11): axlarna
+
+Axlarna är printade liggande, som den riktiga axeln. Den plana ytan undertill är den som ska låsa axeln i podden. Fickan för hornet sitter i den ena änden.
+
+| Axel | Längd | Fickans spel per sida | Hålet genom axeln |
+|---|---|---|---|
+| 1 | 12 mm | 0 | 4,4 |
+| 2 | 14 mm | 0,1 | 4,6 |
+| 3 | 16 mm | 0,2 | 4,8 |
+
+Kapa ett enarmat horn (det finns reserver). Lägg hornet i fickan och använd fickans ände som mall: kapa armen där fickan slutar, cirka 5 mm från mitten.
+
+- **Fickan:** tryck in hornet med kuggarna utåt. **Svaret:** den axel där hornet går in hela vägen och sitter utan glapp när du vrider på det.
+- **Hålet:** stick centrumskruven genom axeln från den släta änden, och sedan krysspårmejseln. **Svaret:** det minsta hål där skruvens huvud går igenom utan att ta i.
+- Om hornet inte går in i någon ficka, eller är löst i alla: skriv det. Måtten för hornet är antagna (se nedan).
+- **Raderna:** `matt.md`, Testbiten, "Hornets ficka i axeln: spel 0, 0,1 eller 0,2" och "Hålet genom axeln: 4,4, 4,6 eller 4,8 mm".
+
+### 5. Lagret i huvudets vägg (B11): de fyra stora hålen i väggen
+
+Hålen är vågräta, som i bakskalet, och väggen är 4 mm. Tre är runda med 0,1, 0,2 och 0,3 mm spel per sida. Det fjärde, längst till höger, är droppformat med 0,2 mm spel. Droppen hänger inte ned i taket men har en spets där huvudet vilar på axeln.
+
+- Stick en axel genom varje hål och vrid den. Lyft och tryck axeln åt sidorna och känn efter glapp.
+- **Svaret:** det runda hål där axeln vrids fritt med minst glapp. Säg också om droppen kändes bättre eller sämre än det runda hålet med samma spel, och om taket i de runda hålen hade hängt ned.
+- **Raden:** `matt.md`, Testbiten, "Lagret i huvudets vägg: spel 0,1, 0,2 eller 0,3, och droppen".
+
+### 6. Nackgallrets presspassning (B29): de tre stora hålen i plattan
+
+Hålen har samma spel som lockens fickor: 0,06, 0,13 och 0,20 mm per sida, från vänster. Plattan är 2 mm, som bakskalets vägg. Plattans ovansida motsvarar bakskalets utsida.
+
+- Tryck i en gallerskiva underifrån med fasen först, tills den ligger jäms med ovansidan.
+- **Svaret:** det hål där skivan sitter kvar när plattan skakas, men går att trycka ut.
+- Titta också på gallrets små hål: är alla 19 öppna?
+- **Raden:** `matt.md`, Testbiten, "Nackgaller: spel 0,06, 0,13 eller 0,20".
+
+### 7. Kablarnas mått: kammen fram
+
+Kammen har tre grupper skåror, från vänster:
+
+| Grupp | Skåror | Ger |
+|---|---|---|
+| 1, raka och smala | 0,9, 1,1, 1,3, 1,5 | Servokabelns tjocklek |
+| 2, raka och breda | 2,8, 3,1, 3,4, 3,7, 4,0 | Servokabelns bredd |
+| 3, runda i botten | 3,0, 3,4, 3,8, 4,2, 4,6, 5,0 | Strömkabelns ytterdiameter |
+
+- Tryck ned kabeln uppifrån i skårorna. Servokabeln på högkant i grupp 1 och platt i grupp 2.
+- **Svaret:** den minsta skåra där kabeln går ned till botten utan att klämmas. Det är ritmåttet för skåran i bygeln och i plattan, med skrivarens avvikelse inräknad.
+- Förlängningskablarna är inte köpta. Prova dem i samma kam när de kommer.
+- **Raderna:** `matt.md`, Formen, "Servokabelns bredd och tjocklek" och Strömkabeln, "Ytterdiameter". Skriv att det är skårans ritmått.
+
+## Antaganden i testbit v3
+
+Inget av detta är mätt. Det står också överst i `testbit_v3.py`.
+
+| Antagande | Värde | Varifrån |
+|---|---|---|
+| Hornets nav, diameter | 7,0 | Hornets bredd vid axeln i `matt.md` |
+| Hornets arm smalnar till 4,0 | 16 mm från mitten | Yttersta hålet 14,0 plus cirka 2 |
+| Hornet kapas | 5 mm från mitten | Granskningen fråga 3 säger cirka 6. Kortare ger en smalare axel |
+| Axelns ytterdiameter | 14,8 | Följer av fickan och 1,2 mm gods |
+| Lockets tjocklek och fickans djup | 2,0 | Inte bestämt |
+| Insatsernas längd | högst 4 mm | Inte uppmätta. Hålet är 5 mm djupt, som i v2 |
+| Huvudets vägg vid axel och tapp | 4,0 | Granskningen fråga 3 |
+| Lutaxelns höjd i bakskalets utskrift | 12 mm | B29 |
