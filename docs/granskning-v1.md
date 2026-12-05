@@ -487,7 +487,7 @@ Omskriven 2026-12-04 efter B24. Förut printades skalet här och monterades öve
 
 ## Del 5: Firmware som tål vardag
 
-Ingen kod är skriven än. (Sedan 2026-12-04 finns en första del i `firmware/lo/`: `ansikte`, beteendemodellen `beteende` ur förslaget F3 och kopplingen mellan dem. Testprogrammen `firmware/sensor-test` (med `sinnen`), `firmware/text-test` och `firmware/ljud-test` finns också. Allt är kompilerat och provat på en dator, inget på kortet.) Dennis sa ja till planen 2026-12-03, och koden skrivs från etapp 2.
+Ingen kod är skriven än. (Sedan 2026-12-04 finns en första del i `firmware/lo/`: `ansikte`, beteendemodellen `beteende` ur förslaget F3 och kopplingen mellan dem. Testprogrammen `firmware/sensor-test` (med `sinnen`), `firmware/text-test` och `firmware/ljud-test` finns också. Allt är kompilerat och provat på en dator, inget på kortet. Sedan 2026-12-05 finns också `servo` och `rorelse` i `firmware/rorelse-test`, `skydd` och `nat` i `firmware/skydd-test` och `firmware/mikrofon-test`. De är provade på en dator men inte kompilerade för kortet.) Dennis sa ja till planen 2026-12-03, och koden skrivs från etapp 2.
 
 ### Struktur
 
@@ -544,15 +544,15 @@ Sover efter några minuter utan beröring eller knuff. Vaknar av beröring eller
 - **Vakthund (watchdog):** en timer som startar om kortet om huvudslingan hänger sig i mer än 5 sekunder.
 - **Spänningsfall (brownout):** processorn startar om sig själv om spänningen sjunker för lågt. Vid nästa start går det att läsa att det var orsaken.
 - **Räknare:** varje omstart sparas med orsak (strömfall, vakthund, krasch, vanlig start). Räknarna visas på en dold skärm, till exempel efter ett långt tryck, och i loggen.
-- **Säkert läge:** tre onormala omstarter inom en minut efter start ger en start utan servon, med Wi-Fi och uppdatering igång. Då går ett fel att rätta över nätet i stället för att Lo står och startar om.
+- **Säkert läge:** tre onormala omstarter inom en minut efter start ger en start utan servon, med Wi-Fi och uppdatering igång. Då går ett fel att rätta över nätet i stället för att Lo står och startar om. (B33: en omstart från programmet räknas som onormal om den inte är anmäld i förväg.)
 - **Vält:** se fråga 9.
 - **Blockerat huvud:** ingen rörelse får hålla på längre än ett par sekunder. Skiljer sig beordrad och mätt lutning mer än 5° efteråt släpps servot.
 
 ### Uppdatering och vägen tillbaka
 
-- **Wi-Fi-uppgifter** ligger i en fil som git inte ser, till exempel `firmware/lo/hemligt.ini`. Den läggs i `.gitignore` innan den skapas, och en mall utan uppgifter checkas in.
+- **Wi-Fi-uppgifter** ligger i en fil som git inte ser, till exempel `firmware/lo/hemligt.ini`. Den läggs i `.gitignore` innan den skapas, och en mall utan uppgifter checkas in. (B33: varje firmwareprojekt har en egen `hemligt.ini` och mallen `hemligt-mall.ini`.)
 - **OTA** (uppdatering via Wi-Fi) med lösenord. Kortet har två platser för program. En ny version skrivs till den lediga platsen.
-- **Vägen tillbaka:** den nya versionen måste själv intyga att den fungerar: Wi-Fi uppe och en minut utan omstart. Gör den inte det startar kortet den gamla versionen igen. Det bygger på en funktion i ESP32:s startprogram (rollback). Att den är påslagen i den Arduino-version vi använder kontrolleras när koden skrivs.
+- **Vägen tillbaka:** den nya versionen måste själv intyga att den fungerar: Wi-Fi uppe och en minut utan omstart. Gör den inte det startar kortet den gamla versionen igen. Det bygger på en funktion i ESP32:s startprogram (rollback). Att den är påslagen i den Arduino-version vi använder kontrolleras när koden skrivs. (B33: en version utan Wi-Fi på tre minuter backar själv. Rollback är påslaget i Arduino-ESP32 3.1.1, belagt i källorna 2026-12-05.)
 - **Sista utvägen:** bakskalet av (tre M2), väggen urdragen, USB-kabel i kortet.
 
 ### Ordning i koden

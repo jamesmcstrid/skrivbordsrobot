@@ -351,6 +351,15 @@ Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12
 - **Inte beslutat:** vad som räknas som hårdhänt. Beteendeskissen räknar skakning och flera knuffar tätt efter varandra (F3).
 - Vilka av de elva uttrycken v1 får är fortfarande öppet.
 
+## B33 Skydd och nät: tre regler (2026-12-05)
+
+Kompletterar B18 och granskningens del 5. Avgjort när `firmware/skydd-test` skrevs. Inget är provat på kortet.
+
+- **En ny version som inte har fått upp Wi-Fi på tre minuter backar själv** till den förra versionen. Dennis sa ja 2026-12-05.
+- **En omstart från programmet räknas som vanlig bara när programmet har anmält den i förväg,** till exempel efter en uppdatering. En oanmäld omstart räknas som onormal, tillsammans med strömfall, vakthund, krasch och okänd orsak. Annars kan en felväg i koden som slutar i en omstart gå runt utan att säkert läge slår till. Dennis lät AI:n bestämma 2026-12-05.
+- **Varje firmwareprojekt har en egen `hemligt.ini`,** med mallen `hemligt-mall.ini` bredvid. Git ignorerar filen i alla mappar.
+- **Rollback är påslaget** i de färdigbyggda biblioteken för Arduino-ESP32 3.1.1, och `default_16MB.csv` har två platser för program. Belagt i källorna 2026-12-05, se `firmware/skydd-test/README.md`.
+
 ## Öppna beslut
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Multimetern återstår.)
@@ -362,7 +371,7 @@ Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12
 - Kabelskåran i testbit v1 överlappade höger servoskruvhål och är borttagen i v2. Ny skåra ritas när kabeluttaget är mätt.
 - Väg den hopsatta roboten och prova tippning med snöre och muttrar (B16).
 - Bänkprov: vad håller hornet utan puls? Avgör om servona släpps i vila (B14).
-- Mät servots centrumskruv och hornets hål. Avgör hålet i den håliga axeln (B11). (Mätt 2026-12-03: skruvhuvudet Ø 4,0 mm, hornets hål 3,5 och 14,0 mm från mitten. Hålet i axeln är inte avgjort.)
+- Mät servots centrumskruv och hornets hål. Avgör hålet i den håliga axeln (B11). (Mätt 2026-12-03: skruvhuvudet Ø 4,0 mm, hornets hål 3,5 och 14,0 mm från mitten. Hålet i axeln är inte avgjort. Tre hål provas i testbit v3, ritad 2026-12-04 och inte printad.)
 - Kontrollera i CAD att lutningen kan gå till +25° (B10).
 - Mät var kabeln lämnar servohuset. Avgör kabelskåran och hur servot fästs med långsidan nedåt (B20). Mätt 2026-12-03: kortsidan närmast axeln, 2 mm över botten. Skåran och infästningen ritas härnäst.
 - Prova i etapp 3 att kopplingen i B21 håller, och i etapp 4 och 5 att två kablar genom lederna är mjuka nog. Annars gäller reserven i B21.
@@ -373,13 +382,13 @@ Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12
 - Rita fogen mellan podd och bygel så att formen tar lutservots vridkraft (B28).
 - Mät J9:s avstånd från kortets mitt och hålbildens läge mot glasets mitt. Avgör om bygelkablarna går fria från lutservot och var kortets bärare får plats (B20, B29).
 - Mät högtalaren och dess sladd. Avgör nackgallrets diameter och om högtalaren når dit (B29).
-- Prova mikrofonhålet när kortet sitter i skalet, med ett testprogram som visar ljudnivån (B29). Mikrofonen används inte i v1, men hålet är lättast att flytta före sista utskriften.
+- Prova mikrofonhålet när kortet sitter i skalet med `firmware/mikrofon-test` (B29). Testet sparar nivån med kortet löst och visar skillnaden i dB. Förslag på gränser: under 3 dB behålls hålet, vid minst 6 dB lägre flyttas eller förstoras det före sista utskriften. Mikrofonen används inte i v1. Testet är skrivet 2026-12-05, inte kompilerat och inte provat på kortet.
 - Välj filament mot färgprov: ljus grågrön och brun (B24).
-- Prova presspassningen för poddlock och nackgaller i en testbit, tillsammans med insatshålen (B23, B28).
+- Prova presspassningen för poddlock och nackgaller i en testbit, tillsammans med insatshålen (B23, B28). (Ritad i testbit v3 2026-12-04, inte printad.)
 - Kontrollera om M2-satsens skruvar är svarta eller blanka. Avgör hur mycket de tre skruvarna bak syns (B23).
 - Bestäm var transportlåsets hål i huvudet sitter (B17, B23).
 - Mät bildtakten på kortet med `firmware/ansikte-test` före etapp 2 (B30). Testet är kompilerat 2026-12-04 men inte provat på kortet. Resultatet fylls i tabellen i mappens `README.md`.
-- Prova `firmware/lo` på kortet: bildtakt, petning och klapp på pekytan och tangenterna. Avgör om F3 blir beslut och om `beteende` blir en modul i B18.
+- Prova `firmware/lo` på kortet: bildtakt, petning och klapp på pekytan och tangenterna. Avgör om F3 blir beslut och om `beteende` blir en modul i B18. (Sedan 2026-12-05 får programmet händelserna från `sinnen`, så lyft, skakning, knack och vält provas också. Stegen står i mappens README. Avgör om läsningen av sensorn mellan banden räcker eller om sensorns kö behövs, och om lagningen av halvlästa värden behövs: räknaren `lagade` när Lo står still.)
 - Spela in sensortestet `firmware/sensor-test` och sätt trösklarna i `sinnen` efter mätningen (B15, B16). Avgör om Lo räknas som vält vid 45 eller 60 grader: granskningen (fråga 9) säger 45, sensortestet använder 60. Gör om inspelningen när Lo är hopsatt.
 - Välj vilka uttryck v1 får, och när tårar och svett används (B30). (När tårar och svett används: B32. Vilka uttryck v1 får är kvar.)
 - Pröva beteendeskissen `docs/beteende-skiss.html`. Avgör om F3 blir beslut, vad som räknas som hårdhänt (B32) och om modellen blir en egen modul i B18.
@@ -387,6 +396,14 @@ Avgör en del av det öppna beslutet i B30. Dennis sa ja till förslaget 2026-12
 - Lyssna på lätena i [laten-skiss.html](laten-skiss.html) och på kortet med `firmware/ljud-test`. Avgör om Lo ska ha läten, vilka, klangfärg och styrka (F4).
 - Titta på kortet om en dubbel blinkning syns direkt efter att Lo hoppat till. En blinkning som börjar under hoppet döljs bara så länge hoppet pågår, och resten kan synas direkt efteråt. Skissen och `firmware/lo` gör likadant. Förslaget är att skjuta upp blinkningar som börjar under hoppet.
 - När säkert läge flyttas från texttestet till `firmware/lo` ska statusringens färg bli ett val i ansiktet. Rad två i säkert läge rymmer bara cirka 240 punkter, så texterna måste vara korta.
+- Prova testbit v3 (`hardware/skal/testbit_v3.stl`): lock, insats och tapp i provpodden, den håliga axeln och lagret, nackgallret och kablarnas mått. Provanvisning i `hardware/skal/README.md`.
+- Den håliga axeln blir cirka Ø 14,8 mm med hornet kapat 5 mm från mitten. Det är större än poddlocket (Ø 13), och podden (Ø 20) får 2,6 mm gods runt axeln (B11, B28). Avgör om podden växer, locket blir större eller hornet kapas kortare: 4,5 mm ger cirka Ø 13,8.
+- Bestäm var nackgallrets presspassning sitter. Testbit v3 provar den vid Ø 22 (B29).
+- Prova `firmware/skydd-test` på kortet: säkert läge, uppdatering via Wi-Fi tre gånger, de två versionerna som är trasiga med flit och att `hemligt.ini` inte syns i git (B33). Kontrollera vilken orsak kortet anger efter flashning via USB. Flytta sedan `skydd`, `intyg` och `nat` in i `firmware/lo`.
+- Prova `firmware/rorelse-test` på servobänken: mjuk rörelse, nytt mål mitt i en rörelse, om 10° per sekund syns som steg, och ryck när pulsen kommer tillbaka. Avgör accelerationen och lägsta farten (B10).
+- Pröva huvudets hållning per uttryck och vilan på 6 s mellan rörelser i beteendeskissen. Avgör också om Skeptisk ska vända bort huvudet. Startvärdena står i `firmware/rorelse-test/README.md`.
+- `ansikte` behöver en lutning av hela ansiktet och en förskjutning av blicken utifrån innan `rorelse` flyttas till `firmware/lo` (B10).
+- Kompilera `firmware/lo`, `firmware/sensor-test`, `firmware/rorelse-test`, `firmware/skydd-test` och `firmware/mikrofon-test` med PlatformIO. Ändringarna 2026-12-05 gjordes på en dator utan PlatformIO, och delarna mot korten har inte gått genom en kompilator sedan dess.
 
 ## Avklarade punkter ur Öppna beslut
 
@@ -431,9 +448,10 @@ Ansiktet kan rita elva uttryck, men inget bestämmer när de visas. `lagen` i B1
 - **Kräver i firmware:**
   - Händelser från pekytan (petning, klapp) och rörelsesensorn (knuff, lyft, skakning, vält). En drivrutin för QMI8658, Waveshares `Gyro_QMI8658`, finns sedan 2026-12-04 i `firmware/sensor-test`. Den är kompilerad men inte provad på kortet.
   - Fyra ändringar i ritkoden: styrka per uttryck, korta reaktioner ovanpå grunduttrycket, en blick som går att sätta utifrån (B10) och byte utan blinkning när Lo hoppar till.
-- **Inte med:** huvudets rörelse för varje uttryck. Pratar och Lyssnar väntar på rösten (F1).
+- **Inte med:** Pratar och Lyssnar väntar på rösten (F1). Huvudets rörelse per uttryck finns sedan 2026-12-05 i skissen och i `firmware/rorelse-test`, som startvärden.
 - Blir förslaget beslut får B18 en modul till, eller så växer `lagen`.
 - Ritkodens fyra ändringar, modellen (`beteende`) och kopplingen (`koppling`) finns i `firmware/lo/`. Kompilerat och provkört på en dator 2026-12-04, inte provat på kortet.
+- Sedan 2026-12-05 får `firmware/lo` händelserna från `sinnen` (pekyta och rörelsesensor). Provat på en dator, inte kompilerat och inte provat på kortet.
 
 ### F4 Korta läten utan röst (2026-12-04)
 

@@ -100,4 +100,15 @@ Varför varje mått behövs står i [formgivning.md](formgivning.md), avsnittet 
 | M2 fritt hål: 2,2 eller 2,4 mm | 2,4 | Bara 2,4 går fritt |
 | Insatshål: 3,0, 3,2 eller 3,4 mm | Inte provat | Vilket håller insatsen rakt |
 | Glaset i ringen (spel 0,15 mm per sida) | Passar perfekt | Provat 2026-12-03, testbit v2 |
+| Poddlock (v3): spel 0,06, 0,13 eller 0,20 mm per sida | Inte provat | Vilket lock sitter kvar men går att få loss (B28) |
+| Insatshål i provpodden (v3): 3,0, 3,2 eller 3,4 mm | Inte provat | Samma gods som den riktiga podden (B11) |
+| Tappens hål i huvudet (v3): 2,2, 2,4 eller 2,6 mm | Inte provat | M2-skruvens spets (B11) |
+| Hornets ficka i axeln (v3): spel 0, 0,1 eller 0,2 mm | Inte provat | Axeln printad liggande (B11) |
+| Hålet genom axeln (v3): 4,4, 4,6 eller 4,8 mm | Inte provat | Centrumskruvens huvud är Ø 4,0 |
+| Lagret i huvudets vägg (v3): spel 0,1, 0,2 eller 0,3 mm, och ett droppformat | Inte provat | Hålet i väggen är lagret (B11) |
+| Nackgaller (v3): spel 0,06, 0,13 eller 0,20 mm per sida | Inte provat | Provas vid Ø 22 (B29) |
+| Bron över lockets ficka (v3), 13 mm | Inte provat | Den riktiga podden får samma tak |
+| Mätkam (v3): servokabelns tjocklek och bredd, strömkabelns ytterdiameter | Inte provat | Skåran som passar ger ritmåttet. För in värdet under Formen och Strömkabeln |
+
+Testbit v3 är ritad 2026-12-04 och inte utskriven. Provanvisningen står i `hardware/skal/README.md`.
 

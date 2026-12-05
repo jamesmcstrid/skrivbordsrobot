@@ -38,10 +38,13 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 | `firmware/servo-test/` | Testprogram för servona |
 | `firmware/display-test/` | Testprogram för skärm och pekyta |
 | `firmware/ansikte-test/` | Testprogram för ansiktet i rörelse, mäter bilder per sekund |
-| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen |
+| `firmware/lo/` | Robotens firmware: ansiktet styrt av beteendemodellen, med händelser från pekytan och rörelsesensorn |
 | `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, och modulen `sinnen` |
 | `firmware/text-test/` | Testprogram för text på skärmen, tre typsnitt att välja mellan |
 | `firmware/ljud-test/` | Testprogram som spelar lätena |
+| `firmware/rorelse-test/` | Rörelsetest på servobänken: modulerna `servo` och `rorelse` |
+| `firmware/skydd-test/` | Testprogram för skydd och nät: omstarter, säkert läge, uppdatering via Wi-Fi |
+| `firmware/mikrofon-test/` | Testprogram som visar mikrofonens ljudnivå, för att prova mikrofonhålet |
 
 ## Testguider
 
@@ -51,9 +54,13 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 - [Sprängskiss över hela bygget](docs/sprangskiss.html). Visar formen efter B23 till B29
 - [Formskisser](docs/formskisser.html)
 - [Ansiktet i rörelse, skiss](docs/ansikte-skiss.html)
-- [Beteendet, skiss](docs/beteende-skiss.html)
+- [Beteendet och huvudets rörelse, skiss](docs/beteende-skiss.html)
 - [Lo, robotens firmware](firmware/lo/README.md)
 - [Sensortest för rörelse och beröring](firmware/sensor-test/README.md)
 - [Texttest med tre typsnitt](firmware/text-test/README.md)
 - [Ljudtest för lätena](firmware/ljud-test/README.md)
 - [Lätena, skiss](docs/laten-skiss.html)
+- [Rörelsetest på servobänken](firmware/rorelse-test/README.md)
+- [Skyddstest: säkert läge och uppdatering via nätet](firmware/skydd-test/README.md)
+- [Mikrofontest för mikrofonhålet](firmware/mikrofon-test/README.md)
+- [Testbit v3, provanvisning](hardware/skal/README.md)

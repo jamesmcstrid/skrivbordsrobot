@@ -85,4 +85,4 @@ Helt lediga: GPIO1, GPIO3, GPIO12 och GPIO13. Valt i B13: vridservot på GPIO12 
 
 **Stift 2 (BAT) sitter bredvid stift 1.** 5 V på stift 2 kan skada kortet. Tabellen är kontrollerad mot schemat igen 2026-12-03.
 
-Upptagna internt: skärm QSPI (GPIO21, 40, 41, 42, 45, 46, TE 18, bakgrundsljus 5), pekyta och I2C (GPIO4, 10, 11), SD-kort (GPIO14, 16, 17), mikrofon (GPIO2, 15, 39), högtalare (GPIO38, 47, 48), RTC-avbrott (GPIO9), batteri (GPIO6, 7, 8). Återställningar och IMU-avbrott går via I/O-expandern TCA9554.
+Upptagna internt: skärm QSPI (GPIO21, 40, 41, 42, 45, 46, TE 18, bakgrundsljus 5), pekyta och I2C (GPIO4, 10, 11), SD-kort (GPIO14, 16, 17), mikrofon med I2S (WS GPIO2, SCK GPIO15, SD GPIO39, höger kanal, troligen MSM261S4030H0R, se `firmware/mikrofon-test/README.md`), högtalare (GPIO38, 47, 48), RTC-avbrott (GPIO9), batteri (GPIO6, 7, 8). Återställningar och IMU-avbrott går via I/O-expandern TCA9554.
