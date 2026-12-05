@@ -9,6 +9,7 @@ Loggprogram för skärmkortet (Waveshare ESP32-S3-Touch-LCD-1.46). Det läser r�
 - **Kompilerat** med PlatformIO 6.2.0 och pioarduino 53.03.11 (2026-12-04): flash 413 712 byte (6,3 %), RAM 23 256 byte (7,1 %). Inga varningar.
 - **Avbrottsstiften rättade** 2026-12-04: expanderns EXIO4 och EXIO5 är ingångar, så att de inte driver mot sensorns INT2 och INT1. Se [Avbrottsstiften](#avbrottsstiften).
 - **Provkört på datorn:** `sinnen` i 20 prov med konstgjorda signaler, alla godkända, också med 50 olika brus. Skriptet som läser loggen är provat på en konstgjord logg.
+- **`sinnen` är en kopia från `firmware/lo`** sedan 2026-12-05. Modulens hem är `firmware/lo/src`, och `src/sinnen.h` och `src/sinnen.cpp` här är kopierade därifrån, så att inspelningen görs med samma regler som roboten använder. Kopian har en rättelse (`knuffUppgang`): en mjuk början på en stöt kunde göra att ett knack inte blev en knuff. Proven här går igenom med kopian. Programmet är inte kompilerat med PlatformIO efter bytet, så talen för flash och RAM ovan gäller versionen före.
 - **Inte provat på kortet.** Det är inte känt att sensorn svarar på 0x6B, att registren blir som de skrivs, eller att 100 prov per sekund hinns med medan pekytan läses.
 - **Alla trösklar är gissade.** De står i `src/sinnen.h` och är märkta GISSAT.
 - **Kortet sitter inte i Lo än.** En knuff fortplantar sig annorlunda i ett löst kort än i en robot med stålplatta. Inspelningen ger brusnivåer och storleksordningar. Den görs om när Lo är hopsatt (etapp 4 och 5).

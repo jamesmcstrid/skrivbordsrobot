@@ -16,6 +16,7 @@ constexpr float BIAS_SNABB_TID = 3.0f;       // s med snabb inlärning efter sta
 constexpr float BIAS_SNABB_TAU = 0.5f;
 constexpr float LUCKA = 0.2f;                // s. Längre glapp mellan proven: börja om filtren
 constexpr float VANDNING_COS = -0.3f;        // riktningen har bytt håll om cos(vinkel) är under det
+constexpr float GLOM = 60.0f;                // s. Äldre märken av finger och servo glöms, se sensor()
 
 // Sekunder från a till b. Tål att millisekunderna slår runt.
 inline float sek(uint32_t fran, uint32_t till) {
@@ -105,7 +106,26 @@ Lage Sinnen::lage() const {
   l.biasX = t_.bias[0];
   l.biasY = t_.bias[1];
   l.biasZ = t_.bias[2];
+  l.skurTid = t_.iSkur ? sek(t_.skurStart, t_.senast) : 0.0f;
+  l.skurTopp = t_.iSkur ? t_.skurTopp : 0.0f;
+  l.skurVrid = t_.iSkur ? t_.skurVrid : 0.0f;
+  int a = vandningarI(t_.vAcc, t_.senast), g = vandningarI(t_.vGyro, t_.senast);
+  l.vandningar = a > g ? a : g;
   return l;
+}
+
+bool Sinnen::senasteSkur(Skur *s) {
+  if (!t_.nySkur) return false;
+  t_.nySkur = false;
+  if (s) *s = t_.skur;
+  return true;
+}
+
+bool Sinnen::senasteBeroring(Beroring *b) {
+  if (!t_.nyBeroring) return false;
+  t_.nyBeroring = false;
+  if (b) *b = t_.beroring;
+  return true;
 }
 
 void Sinnen::sattUpprattNu() {
@@ -167,15 +187,26 @@ void Sinnen::pek(const Pekprov &p) {
     t.sedd = p.tidMs;
   } else if (t.nere && sek(t.sedd, p.tidMs) >= s_.slappTid) {   // fingret har lyft
     t.nere = false;
-    if (!t.klappad && t.maxAvst <= s_.petaMaxAvstand && sek(t.landMs, t.sedd) <= s_.petaMaxTid)
-      lagg(Handelse::peta, p.tidMs);
+    const float langd = sek(t.landMs, t.sedd);
+    Beroringsdom dom = Beroringsdom::peta;
+    if (t.klappad) dom = Beroringsdom::klapp;
+    else if (t.maxAvst > s_.petaMaxAvstand) dom = Beroringsdom::forLangt;
+    else if (langd > s_.petaMaxTid) dom = Beroringsdom::forLang;
+    if (dom == Beroringsdom::peta) lagg(Handelse::peta, p.tidMs);
+    t.beroring = {p.tidMs, langd, t.maxAvst, t.drag, dom};
+    t.nyBeroring = true;
   }
 }
 
 // ---------------------------------------------------------------- Skakning
 
 void Sinnen::vandning(Vandningar &v, const float vek[3], float storlek, float troskel, uint32_t nu) {
-  if (v.harRikt && sek(v.senastStark, nu) > s_.skakaFonster) v.harRikt = false;
+  if (v.harRikt && sek(v.senastStark, nu) > s_.skakaFonster) {
+    // Inget starkt på ett helt fönster: alla sparade vändningar är för gamla.
+    // De tas bort här, så att deras tider aldrig hinner slå runt.
+    v.harRikt = false;
+    v.antal = 0;
+  }
   if (storlek < troskel || storlek <= 0.0f) return;
   float n[3] = {vek[0] / storlek, vek[1] / storlek, vek[2] / storlek};
   if (v.harRikt) {
@@ -205,6 +236,14 @@ bool Sinnen::skakningI(const Vandningar &v, uint32_t nu) const {
     ++antal;
   }
   return antal >= s_.skakaVandningar && sek(forsta, sista) >= s_.skakaMinSpann;
+}
+
+// Hur många vändningar som ligger inom fönstret. För loggen.
+int Sinnen::vandningarI(const Vandningar &v, uint32_t nu) const {
+  int antal = 0;
+  for (int i = 0; i < v.antal; ++i)
+    if (sek(v.tider[i], nu) <= s_.skakaFonster) ++antal;
+  return antal;
 }
 
 // ---------------------------------------------------------------- Rörelsesensorn
@@ -253,13 +292,29 @@ void Sinnen::sensor(const Sensorprov &p, bool servonRor) {
     t.biasLart += dt;
   }
 
-  const float stillaFore = t.stilla;
-  t.stilla = (t.stot < s_.stillaAcc && t.vrid < s_.stillaGyro) ? t.stilla + dt : 0.0f;
+  float stillaFore = t.stilla;
+  const bool stillaNu = t.stot < s_.stillaAcc && t.vrid < s_.stillaGyro;
+  if (!stillaNu && t.stilla > 0.0f) {
+    t.stillaBrot = t.stilla;
+    t.stillaBrotMs = p.tidMs;
+  }
+  t.stilla = stillaNu ? t.stilla + dt : 0.0f;
+  // Sensorns lågpassfilter gör en stöt mjuk i början. Ett prov kan hamna
+  // mellan stilla och aktiv och bryta stillheten strax innan skuren börjar.
+  // Då räknas stillheten som var före det provet.
+  if (stillaFore == 0.0f && t.stillaBrot > 0.0f && sek(t.stillaBrotMs, p.tidMs) <= s_.knuffUppgang)
+    stillaFore = t.stillaBrot;
 
   if (servonRor) {
     t.servoNagonGang = true;
     t.servoSlut = p.tidMs;
   }
+  // Tiderna är millisekunder i 32 bitar och jämförs som int32. Ett märke som
+  // är äldre än 24 dygn skulle se nytt ut igen, och då spärras knuff och lyft.
+  // Därför glöms märkena av finger och servo när de är gamla.
+  if (t.fingerNagonGang && !t.nere && sek(t.fingerSenast, p.tidMs) > GLOM) t.fingerNagonGang = false;
+  if (t.servoNagonGang && sek(t.servoSlut, p.tidMs) > GLOM) t.servoNagonGang = false;
+  if (t.stillaBrot > 0.0f && sek(t.stillaBrotMs, p.tidMs) > GLOM) t.stillaBrot = 0.0f;
   const bool servoSparr = servonRor || (t.servoNagonGang && sek(t.servoSlut, p.tidMs) < s_.servoEfter);
 
   // Upprätt läge lärs in första gången Lo står still efter start.
@@ -367,9 +422,18 @@ void Sinnen::rorelse(uint32_t nu, float dt, const float h[3], const float w[3], 
     t.iSkur = false;
     // Ett finger nära skuren gör stöten till en beröring.
     if (t.fingerNagonGang && sek(t.fingerSenast, t.skurStart) <= s_.pekSparr) t.skurFinger = true;
-    if (!t.lyft && t.skurStillaFore && !t.skurFinger && sek(t.skurStart, t.skurSenast) <= s_.knuffMaxTid &&
-        t.skurTopp >= s_.knuffAcc && t.vinkelSnabb < s_.valtVinkel)
-      lagg(Handelse::knuff, nu);
+    // Knuff bara om inget av det här hindrar. Skälet sparas för loggen.
+    const float langd = sek(t.skurStart, t.skurSenast);
+    Skurdom dom = Skurdom::knuff;
+    if (t.lyft) dom = Skurdom::lyft;
+    else if (t.skurFinger) dom = Skurdom::finger;
+    else if (!t.skurStillaFore) dom = Skurdom::inteStilla;
+    else if (langd > s_.knuffMaxTid) dom = Skurdom::forLang;
+    else if (t.skurTopp < s_.knuffAcc) dom = Skurdom::forSvag;
+    else if (t.vinkelSnabb >= s_.valtVinkel) dom = Skurdom::lutar;
+    if (dom == Skurdom::knuff) lagg(Handelse::knuff, nu);
+    t.skur = {nu, langd, t.skurTopp, t.skurVrid, dom};
+    t.nySkur = true;
   }
 }
 

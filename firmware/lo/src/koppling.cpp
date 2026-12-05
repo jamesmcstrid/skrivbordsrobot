@@ -2,8 +2,6 @@
 
 #include "koppling.h"
 
-#include <math.h>
-
 #include "ansikte.h"
 
 namespace koppling {
@@ -20,13 +18,6 @@ beteende::Uttryck mood = beteende::VAKEN;   // samma namn som i skissen
 float styrkaNu = 1.0f;
 bool fortPa = false;
 void (*lyssnare)(beteende::Handelse, const beteende::Svar &) = nullptr;
-
-// Fingret: hur långt det har dragits, och om draget redan blivit en klapp.
-struct Drag {
-  bool nere;
-  float len, x, y, nasta;
-  bool klappad;
-} drag = {false, 0.0f, 0.0f, 0.0f, 90.0f, false};
 
 uint32_t fro = 0x9E3779B9u;
 
@@ -55,7 +46,6 @@ void start(uint32_t nyttFro) {
   mood = beteende::VAKEN;
   styrkaNu = 1.0f;
   fortPa = false;
-  drag = {false, 0.0f, 0.0f, 0.0f, 90.0f, false};
 }
 
 void bild(float t, float dt) {
@@ -92,28 +82,7 @@ beteende::Svar handelse(beteende::Handelse h, float t, bool franAnsiktet) {
   return r;
 }
 
-void pek(bool nere, float x, float y, float t) {
-  if (nere) {
-    if (!drag.nere) {
-      drag = {true, 0.0f, x, y, 90.0f, false};
-    } else {
-      float dx = x - drag.x, dy = y - drag.y;
-      drag.len += sqrtf(dx * dx + dy * dy);
-      drag.x = x;
-      drag.y = y;
-      if (drag.len > drag.nasta) {
-        drag.nasta += 220.0f;
-        drag.klappad = true;
-        handelse(beteende::KLAPP, t, true);
-      }
-    }
-    ansikte::pek(true, x, y, t);
-  } else if (drag.nere) {
-    drag.nere = false;
-    if (!drag.klappad) handelse(beteende::PETA, t, true);
-    ansikte::pek(false, 0.0f, 0.0f, t);
-  }
-}
+void pek(bool nere, float x, float y, float t) { ansikte::pek(nere, x, y, t); }
 
 void sattFort(bool pa) { fortPa = pa; }
 
