@@ -71,7 +71,7 @@ Ersatt av B25: plattjärn 30 × 6 mm köps, se Formen nedan. Raderna står kvar.
 
 | Mått | Värde | Kommentar |
 |---|---|---|
-| Ytterdiameter | | Avgör skåran i plattans sida och dragavlastningen (B27). Förut hålet i sockelns bakvägg |
+| Ytterdiameter | 3,4 | Skårans ritmått från mätkammen i testbit v3, 2026-12-05. Näst minsta skåran. Avgör skåran i plattans sida och dragavlastningen (B27). Förut hålet i sockelns bakvägg |
 | Färg på plusledaren och minusledaren | | Mätt med multimeter, 5 V mellan dem. Lita inte på färgerna |
 
 ### Formen (B23 till B29)
@@ -84,11 +84,21 @@ Varför varje mått behövs står i [formgivning.md](formgivning.md), avsnittet 
 | Tre stålbitar på 68 mm, vikt (g) | | Målet är cirka 290 |
 | Gummifötternas diameter och höjd | | Skisserna antar Ø 10 × 2,5 |
 | Kondensatorns diameter och längd | | Avgör om den ryms i kroppen (B26) |
-| Servokabelns bredd och tjocklek | | Avgör skåran i bygeln |
+| Servokabelns bredd och tjocklek | 3,1 × 0,9 | Skårans ritmått från mätkammen i testbit v3, 2026-12-05. Tjockleken osäker, skåran var skadad. Avgör skåran i bygeln |
 | J9:s avstånd från kortets mitt | | Avgör om bygelkablarna går fria från lutservot (B20, B29) |
 | Hålbildens läge mot glasets mitt | | Var kortets tre fästen hamnar bakom lutservot (B29) |
 | Högtalarens mått och sladdlängd | | Avgör nackgallret och om högtalaren når dit (B29) |
 | Mikrofonens läge från kortets mitt | | Avgör mikrofonhålet (B29) |
+
+### Insatserna
+
+Från Bolatus-askens etikett, 2026-12-05. Etiketten skriver gänga × längd × ytterdiameter. Inte uppmätta med skjutmått.
+
+| Insats | Längd | Ytterdiameter | Antal |
+|---|---|---|---|
+| M2 | 2,5 | 3,2 | 50 |
+| M2 | 3,0 | 3,2 | 40 |
+| M2 | 4,0 | 3,2 | 40 |
 
 ### Testbiten
 
@@ -98,17 +108,17 @@ Varför varje mått behövs står i [formgivning.md](formgivning.md), avsnittet 
 | Servots medföljande spetsiga skruvar i fackets hål (1,7) | Passar perfekt | Används för att fästa servona, inte M2-bultar |
 | M2 direkt i plast: 1,6, 1,7 eller 1,8 mm | 1,7 | M2-bult gängade bra i andra hålet. Gäller M2-bultar, inte servots egna skruvar |
 | M2 fritt hål: 2,2 eller 2,4 mm | 2,4 | Bara 2,4 går fritt |
-| Insatshål: 3,0, 3,2 eller 3,4 mm | Inte provat | Vilket håller insatsen rakt |
+| Insatshål: 3,0, 3,2 eller 3,4 mm | Se v3 | Provat i provpodden i testbit v3 i stället, raden nedan |
 | Glaset i ringen (spel 0,15 mm per sida) | Passar perfekt | Provat 2026-12-03, testbit v2 |
-| Poddlock (v3): spel 0,06, 0,13 eller 0,20 mm per sida | Inte provat | Vilket lock sitter kvar men går att få loss (B28) |
-| Insatshål i provpodden (v3): 3,0, 3,2 eller 3,4 mm | Inte provat | Samma gods som den riktiga podden (B11) |
-| Tappens hål i huvudet (v3): 2,2, 2,4 eller 2,6 mm | Inte provat | M2-skruvens spets (B11) |
-| Hornets ficka i axeln (v3): spel 0, 0,1 eller 0,2 mm | Inte provat | Axeln printad liggande (B11) |
-| Hålet genom axeln (v3): 4,4, 4,6 eller 4,8 mm | Inte provat | Centrumskruvens huvud är Ø 4,0 |
-| Lagret i huvudets vägg (v3): spel 0,1, 0,2 eller 0,3 mm, och ett droppformat | Inte provat | Hålet i väggen är lagret (B11) |
-| Nackgaller (v3): spel 0,06, 0,13 eller 0,20 mm per sida | Inte provat | Provas vid Ø 22 (B29) |
-| Bron över lockets ficka (v3), 13 mm | Inte provat | Den riktiga podden får samma tak |
-| Mätkam (v3): servokabelns tjocklek och bredd, strömkabelns ytterdiameter | Inte provat | Skåran som passar ger ritmåttet. För in värdet under Formen och Strömkabeln |
+| Poddlock (v3): spel 0,06, 0,13 eller 0,20 mm per sida | 0,06 | Provat 2026-12-05 med alla tre locken. Sitter kvar i podd 1 och 2, inte i 3. Podd 2 har lite glapp, podd 1 inget. Locket går att vrida i fickan (B28) |
+| Insatshål i provpodden (v3): 3,0, 3,2 eller 3,4 mm | 3,0 | Provat 2026-12-05 med M2×4×3,2. Podd 1 bäst: insatsen sitter fast och skruven står rakt. Minsta hålet i raden. Samma gods som den riktiga podden (B11) |
+| Tappens hål i huvudet (v3): 2,2, 2,4 eller 2,6 mm | 2,6 | Provat 2026-12-05. Största hålet i raden. Vågrätt hål, M2-spetsen (B11) |
+| Hornets ficka i axeln (v3): spel 0, 0,1 eller 0,2 mm | 0 (axel 1) | Provat 2026-12-05 med okapat horn, så bara navet satt i fickan. Dennis bedömer att ett kapat horn passar, så armens del provas inte separat. Axeln printad liggande (B11) |
+| Hålet genom axeln (v3): 4,4, 4,6 eller 4,8 mm | 4,4 | Provat 2026-12-05. Skruven faller igenom alla tre, 4,4 är minsta i raden. Centrumskruvens huvud är Ø 4,0 |
+| Lagret i huvudets vägg (v3): spel 0,1, 0,2 eller 0,3 mm, och ett droppformat | Spel 0,1, runt | Provat 2026-12-05. Minsta spelet i raden. Trådhärva i hål 2 och 3 vid utskriften, droppen ren. Droppen (spel 0,2) är för trång, jämfört med det runda hålet med spel 0,3. Droppen mot det runda med samma spel är inte provat (B11) |
+| Nackgaller (v3): spel 0,06, 0,13 eller 0,20 mm per sida | 0,06 | Provat 2026-12-05. Minsta spelet, samma som poddlocket. Alla 19 hål öppna. Provas vid Ø 22 (B29) |
+| Bron över lockets ficka (v3), 13 mm | Plan | Provat 2026-12-05. Den riktiga podden får samma tak |
+| Mätkam (v3): servokabelns tjocklek och bredd, strömkabelns ytterdiameter | Klart | Provat 2026-12-05. Platt i skåra 3,1, på högkant i skåra 0,9, strömkabeln i skåra 3,4. Skårorna för tjockleken var skadade och 0,9 är minsta i raden. Skåran som passar ger ritmåttet, infört under Formen och Strömkabeln |
 
-Testbit v3 är ritad 2026-12-04 och inte utskriven. Provanvisningen står i `hardware/skal/README.md`.
+Testbit v3 är ritad 2026-12-04 och utskriven och provad 2026-12-05. Allt är provat. Vid utskriften blev det trådhärva vid lagerhål 2 och 3 och tänderna i mätkammen gick sönder. Provanvisningen står i `hardware/skal/README.md`.
 
