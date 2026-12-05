@@ -1,0 +1,4 @@
+.pio/
+# Byggs av proven på datorn
+test/build/
+__pycache__/
