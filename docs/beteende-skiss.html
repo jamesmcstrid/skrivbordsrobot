@@ -14,6 +14,8 @@
   .note { font-size: 13px; color: var(--muted-foreground, GrayText); }
   .stage { background: #E9E6DF; border-radius: var(--radius, 8px); padding: 16px; display: flex; justify-content: center; }
   canvas { width: 100%; max-width: 330px; aspect-ratio: 1; border-radius: 50%; touch-action: none; cursor: pointer; display: block; }
+  .kropp { margin-top: 8px; padding: 8px; }
+  .kropp canvas { max-width: 560px; aspect-ratio: 560 / 300; border-radius: 0; cursor: default; }
   .now { margin-top: 12px; font-variant-numeric: tabular-nums; min-height: 66px; }
   .now .ut { font-size: 16px; }
   .now .ut b { font-weight: 600; }
@@ -41,9 +43,12 @@
 <div class="wrap">
   <h1>Beteendet, skiss</h1>
   <p>Lo väljer uttryck själv. Händelser knuffar på några värden, tiden drar dem tillbaka, och det starkaste uttrycket visas. Tryck på knapparna eller rör vid ansiktet: ett kort tryck är en petning och ett drag över skärmen är en klapp.</p>
-  <p class="note">Utkast från 2026-12-04, inte firmware. Värdena, trösklarna och alla siffror är förslag att pröva och ändra (F3). Beslutat är bara när tårar och svett används (B32). Pratar och Lyssnar är inte med, de väntar på rösten. Huvudets rörelser är inte heller med.</p>
+  <p class="note">Utkast från 2026-12-04, inte firmware. Värdena, trösklarna och alla siffror är förslag att pröva och ändra (F3). Beslutat är bara när tårar och svett används (B32). Pratar och Lyssnar är inte med, de väntar på rösten.</p>
+  <p class="note">Nytt 2026-12-05: huvudet rör sig. Under ansiktet syns Lo uppifrån och från sidan, och när servona har puls. Blicken leder och huvudet följer, varje uttryck har en hållning, och servona släpps när Lo står still (B10, B14). Alla tal för huvudet är startvärden, inte beslut.</p>
   <div class="stage"><canvas id="c" width="560" height="560" role="img" aria-label="Los ansikte i frontringen. Det väljer uttryck efter händelserna"></canvas></div>
+  <div class="stage kropp"><canvas id="k" width="560" height="300" role="img" aria-label="Lo uppifrån och från sidan: huvudets vridning och lutning, och när servona har puls"></canvas></div>
   <div class="now">
+    <div class="sm" id="huvud"></div>
     <div class="ut">Uttryck: <b id="ut">Vaken</b> <span id="st"></span></div>
     <div class="sm" id="sen"></div>
     <div class="sm" id="tid"></div>
@@ -80,6 +85,12 @@
     <tr><th>Välter<small>Rörelsesensorn</small></th><td>Förvånad så länge Lo ligger (B18). Tårar när den står igen.</td></tr>
     <tr><th>Lämna ifred<small>Ingen beröring eller knuff</small></th><td>Piggheten sjunker. Lo blir trött och somnar efter knappt tre minuter. I skissen går tiden 30 gånger fortare tills Lo sover.</td></tr>
   </table>
+
+  <h2>Huvudet</h2>
+  <p>Ögonen flyttar sig direkt. Huvudet startar cirka 0,2 sekunder senare och tar 60 procent av blickens vinkel, och ögonen glider tillbaka medan huvudet vrider (B10). Små rörelser, under 4 grader i vridning och 3 i lutning, görs bara med ögonen. Att lägga huvudet på sned görs på skärmen, högst 12 grader.</p>
+  <p>Varje uttryck har en hållning: Nyfiken sträcker sig upp och lägger huvudet på sned, Skeptisk vänder bort huvudet, Trött och Gråter sjunker, Sover hänger med huvudet. Hoppar till lyfter huvudet direkt, och efter en petning tittar Lo upp mot den som petar.</p>
+  <p>Servona släpps när huvudet har stått still i 0,3 sekunder, och huvudet vilar minst 6 sekunder mellan rörelser som blicken ber om. En reaktion får röra huvudet direkt. Ett finger på skärmen kopplar in servona så att de håller emot (B14). Vält stoppar allt. Strecket längst ner visar när servona har haft puls den senaste minuten.</p>
+  <p class="note">Rörelsen räknas i blocket RORELSE i sidans kod, och samma tal kommer ur C++-koden i <code>firmware/rorelse-test</code>. Alla tal är startvärden.</p>
 </div>
 <script>
 (function () {
@@ -216,6 +227,350 @@
   }
   S = nytt();
   // MODELL-SLUT
+
+  // RORELSE-START. Ingen ritning här. Blocket blir två moduler i firmware: servo och rorelse
+  // (firmware/rorelse-test/src). C++-koden är en rak översättning, rad för rad i samma ordning.
+  // Alla tal är startvärden. Vinklar i grader: vrid plus är åt skärmens högra sida, lut plus är uppåt.
+  var servo = (function () {
+    var VRID = 0, LUT = 1;
+    var OK = 0, BEGRANSAT = 1, FOR_LITEN = 2, FOR_LANGSAM = 3, STOPPAT = 4, OGILTIGT = 5;
+    var K = {
+      omradeMin: [-40, -5], omradeMax: [40, 18],     // det programmet använder (B10)
+      mjukMin: [-45, -8], mjukMax: [45, 20],         // mjukvarugränsen: inget kommando kommer utanför (B12)
+      pulsMin: 500, pulsMax: 2400,                   // mikrosekunder: det servot tål, som i servotestet
+      maxFart: [60, 40],                             // grader per sekund (B10)
+      acc: [200, 150],                               // grader per sekund i kvadrat
+      vila: [0, 10],                                 // viloläget (B10)
+      mittUs: [1566, 1545],                          // pulsen vid 0 grader: testbänkens 101 (V) och 99 (L)
+      usPerGrad: [1900 / 180, 1900 / 180],           // servotestets skala: 500 till 2400 över 180 grader
+      usPerGradMin: 6, usPerGradMax: 15,
+      periodUs: 20000, stegPerPeriod: 16384,         // 50 Hz och 14 bitar
+      slappVanta: 0.3,                               // sekunder stilla innan pulsen tas bort (B14)
+      maxDt: 0.1,
+      minFart: 10, minFartLagst: 1,                  // under minFart rör sig servot i synliga steg (B10)
+      slappIVila: true
+    };
+    var axlar = [{}, {}], gemensamt = {};
+
+    function minst(a, b) { return a < b ? a : b; }
+    function storst(a, b) { return a > b ? a : b; }
+    function klamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function belopp(v) { return v < 0 ? -v : v; }
+    function andligt(v) { return typeof v === 'number' && v - v === 0; }
+
+    function nyAxel(i) {
+      var x = axlar[i];
+      x.vinkel = K.vila[i]; x.fart = 0; x.mal = K.vila[i];
+      x.puls = false; x.ror = false; x.forsta = false; x.hall = false; x.slapp = false;
+      x.stilla = 0; x.us = 0; x.steg = 0;
+      x.mittUs = K.mittUs[i]; x.usPerGrad = K.usPerGrad[i]; x.riktning = 1;
+      x.p0 = 0; x.s = 1; x.u0 = 0; x.a1 = 0; x.vp = 0;
+      x.t1 = 0; x.t2 = 0; x.t3 = 0; x.d1 = 0; x.d2 = 0; x.tid = 0;
+    }
+    function axelFinns(i) { return i === VRID || i === LUT; }
+
+    // Pulsen för en vinkel, i steg av stegPerPeriod, inom mjukvarugränsen och det servot tål.
+    function stegForAxel(i, grader) {
+      var x = axlar[i];
+      var k = K.stegPerPeriod / K.periodUs, lutning = x.riktning * x.usPerGrad;
+      var a = x.mittUs + lutning * K.mjukMin[i], b = x.mittUs + lutning * K.mjukMax[i];
+      var lag = storst(K.pulsMin, minst(a, b)), hog = minst(K.pulsMax, storst(a, b));
+      var us = x.mittUs + lutning * klamp(grader, K.mjukMin[i], K.mjukMax[i]);
+      if (!andligt(us)) return 0;
+      var steg = Math.floor(us * k + 0.5);
+      var stegMin = Math.ceil(lag * k), stegMax = Math.floor(hog * k);
+      return steg < stegMin ? stegMin : steg > stegMax ? stegMax : steg;
+    }
+    function puls(i) {
+      var x = axlar[i];
+      var steg = x.puls ? stegForAxel(i, x.vinkel) : 0;
+      if (x.puls && steg === 0) { x.puls = false; x.ror = false; x.fart = 0; }
+      x.steg = steg;
+      x.us = steg * K.periodUs / K.stegPerPeriod;
+    }
+    // Läget och farten när planens tid är x.tid: fart upp eller ner, jämn fart, broms till stillastående.
+    function folj(i) {
+      var x = axlar[i], acc = K.acc[i], t = x.tid, u, d;
+      if (t < x.t1) {
+        u = x.u0 + x.a1 * t;
+        d = x.u0 * t + x.a1 * t * t / 2;
+      } else if (t < x.t1 + x.t2) {
+        u = x.vp;
+        d = x.d1 + x.vp * (t - x.t1);
+      } else if (t < x.t1 + x.t2 + x.t3) {
+        t = t - x.t1 - x.t2;
+        u = x.vp - acc * t;
+        d = x.d1 + x.d2 + x.vp * t - acc * t * t / 2;
+      } else {
+        x.vinkel = x.mal; x.fart = 0; x.ror = false; x.stilla = 0;
+        return;
+      }
+      x.vinkel = klamp(x.p0 + x.s * d, K.mjukMin[i], K.mjukMax[i]);
+      x.fart = x.s * u;
+    }
+
+    function nollstall() {
+      gemensamt.stoppad = false; gemensamt.minFart = K.minFart; gemensamt.slappIVila = K.slappIVila;
+      nyAxel(VRID); nyAxel(LUT);
+    }
+    // Mittläget, skalan och riktningen för ett servo (B18). Nekas om värdena är orimliga, om
+    // mjukvaruområdet inte ryms i det servot tål, eller mitt i en rörelse.
+    function kalibrera(i, mittUs, usPerGrad, riktning) {
+      if (!axelFinns(i)) return false;
+      if (!andligt(mittUs) || !andligt(usPerGrad)) return false;
+      if (riktning !== 1 && riktning !== -1) return false;
+      if (usPerGrad < K.usPerGradMin || usPerGrad > K.usPerGradMax) return false;
+      var a = mittUs + riktning * usPerGrad * K.mjukMin[i], b = mittUs + riktning * usPerGrad * K.mjukMax[i];
+      if (minst(a, b) < K.pulsMin || storst(a, b) > K.pulsMax) return false;
+      var x = axlar[i];
+      if (x.ror) return false;
+      x.mittUs = mittUs; x.usPerGrad = usPerGrad; x.riktning = riktning;
+      return true;
+    }
+    function sattMinFart(fart) {
+      if (!andligt(fart)) return;
+      gemensamt.minFart = klamp(fart, K.minFartLagst, minst(K.maxFart[VRID], K.maxFart[LUT]));
+    }
+    function minFart() { return gemensamt.minFart; }
+    function sattSlappIVila(pa) { gemensamt.slappIVila = pa; }
+    function stegFor(i, grader) { return axelFinns(i) ? stegForAxel(i, grader) : 0; }
+
+    // Går mjukt till vinkeln. Ett nytt mål mitt i en rörelse planeras från läget och farten just nu.
+    function gaTill(i, grader, fart) {
+      if (!axelFinns(i)) return OGILTIGT;
+      if (gemensamt.stoppad) return STOPPAT;
+      if (grader !== grader || !(fart > 0)) return OGILTIGT;
+      var x = axlar[i], acc = K.acc[i], mal = grader, svar = OK;
+      if (mal > K.mjukMax[i]) { mal = K.mjukMax[i]; svar = BEGRANSAT; }
+      if (mal < K.mjukMin[i]) { mal = K.mjukMin[i]; svar = BEGRANSAT; }
+      if (fart > K.maxFart[i]) fart = K.maxFart[i];
+      if (fart < gemensamt.minFart) return FOR_LANGSAM;
+      var stopp = x.vinkel + x.fart * belopp(x.fart) / (2 * acc);
+      var s = mal > stopp ? 1 : mal < stopp ? -1 : x.fart > 0 ? 1 : x.fart < 0 ? -1 : 0;
+      if (s === 0) return svar;
+      var u0 = s * x.fart, lang = s * (mal - x.vinkel);
+      var vp = Math.sqrt(storst(0, acc * lang + u0 * u0 / 2));
+      if (vp > fart) vp = fart;
+      if (storst(belopp(u0), vp) < gemensamt.minFart) return FOR_LITEN;   // görs på skärmen (B10)
+      var a1 = vp >= u0 ? acc : -acc, t1 = (vp - u0) / a1;
+      var d1 = u0 * t1 + a1 * t1 * t1 / 2, d3 = vp * vp / (2 * acc), d2 = storst(0, lang - d1 - d3);
+      x.p0 = x.vinkel; x.s = s; x.u0 = u0; x.a1 = a1; x.vp = vp;
+      x.t1 = t1; x.t2 = vp > 0 ? d2 / vp : 0; x.t3 = vp / acc; x.d1 = d1; x.d2 = d2; x.tid = 0;
+      x.mal = mal; x.ror = true; x.slapp = false; x.stilla = 0;
+      if (!x.puls) { x.puls = true; x.forsta = true; }   // ta tillbaka: första pulsen där huvudet står
+      return svar;
+    }
+    // Håll emot (B14, vid beröring): puls där huvudet står, inget släpp förrän pa är falskt.
+    function hall(i, pa) {
+      if (!axelFinns(i) || gemensamt.stoppad) return;
+      var x = axlar[i];
+      x.hall = pa;
+      if (!pa) return;
+      x.slapp = false;
+      if (!x.puls) { x.puls = true; x.forsta = true; x.stilla = 0; }
+    }
+    function slapp(i) {
+      if (!axelFinns(i)) return;
+      axlar[i].hall = false; axlar[i].slapp = true;
+    }
+    // Var huvudet står utan puls, mätt med rörelsesensorn (bara lutningen går att mäta).
+    function matt(i, grader) {
+      if (!axelFinns(i) || !andligt(grader)) return;
+      var x = axlar[i];
+      if (x.puls) return;
+      x.vinkel = klamp(grader, K.mjukMin[i], K.mjukMax[i]);
+      x.mal = x.vinkel;
+    }
+    // Vält: pulsen bort direkt och inga kommandon förrän aterstall.
+    function nodstopp() {
+      gemensamt.stoppad = true;
+      for (var i = 0; i < 2; i++) {
+        var x = axlar[i];
+        x.puls = false; x.ror = false; x.forsta = false; x.hall = false; x.slapp = false;
+        x.fart = 0; x.mal = x.vinkel;
+      }
+    }
+    function aterstall() { gemensamt.stoppad = false; }
+    function stoppad() { return gemensamt.stoppad; }
+
+    // Ett steg i tiden, dt sekunder, en gång per puls.
+    function steg(dt) {
+      if (!(dt > 0)) dt = 0;
+      if (dt > K.maxDt) dt = K.maxDt;
+      for (var i = 0; i < 2; i++) {
+        var x = axlar[i];
+        if (x.puls) {
+          if (x.forsta) {
+            x.forsta = false;
+          } else if (x.ror) {
+            x.tid += dt;
+            folj(i);
+          } else {
+            x.stilla += dt;
+            if (!x.hall && (gemensamt.slappIVila || x.slapp) && x.stilla >= K.slappVanta) {
+              x.puls = false; x.slapp = false;
+            }
+          }
+        }
+        puls(i);
+      }
+    }
+    function lage(i) {
+      var x = axlar[axelFinns(i) ? i : VRID];
+      return { vinkel: x.vinkel, fart: x.fart, mal: x.mal, puls: x.puls, ror: x.ror, hall: x.hall, steg: x.steg, us: x.us };
+    }
+    function ror() { return axlar[VRID].ror || axlar[LUT].ror; }
+    function harPuls() { return axlar[VRID].puls || axlar[LUT].puls; }
+
+    nollstall();
+    return { VRID: VRID, LUT: LUT, K: K, nollstall: nollstall, gaTill: gaTill, hall: hall, slapp: slapp, matt: matt,
+      nodstopp: nodstopp, aterstall: aterstall, stoppad: stoppad, kalibrera: kalibrera, sattMinFart: sattMinFart, minFart: minFart,
+      sattSlappIVila: sattSlappIVila, stegFor: stegFor, steg: steg, lage: lage, ror: ror, harPuls: harPuls };
+  })();
+
+  var rorelse = (function () {
+    var VRID = servo.VRID, LUT = servo.LUT;
+    var UTTRYCK = ['vaken', 'nyfiken', 'glad', 'forvanad', 'skeptisk', 'trott', 'grater', 'svettas', 'pratar', 'lyssnar', 'sover'];
+    var VAKEN = 0, FORVANAD = 3;
+    var REAKTION = ['', 'kisar', 'tittar', 'hoppar'];
+    var KISAR = 1, TITTAR = 2, HOPPAR = 3;
+    var K = {
+      andel: 0.6,                          // så stor del av blickens vinkel tar huvudet (B10)
+      gradPerPx: 0.625,                    // blickens 24 bildpunkter motsvarar cirka 15 grader (granskningen, fråga 1)
+      ogaMaxX: 24, ogaMaxY: 15,            // blickens gränser på skärmen, bildpunkter
+      snedMax: 12, snedTau: 0.13,          // huvudet på sned görs på skärmen (B10)
+      blickTau: 0.05,                      // så fort ögonen visar en ny hållning
+      ledSnabb: 0.11, ledLugn: 0.17,       // väntan efter blicken (B10): efter en reaktion, annars. Huvudet syns röra sig
+                                           // två steg senare (första pulsen, sedan rörelsen): 0,16 och 0,22 s vid 50 Hz
+      troskelVrid: 4, troskelLut: 3,       // grader. Mindre än så görs på skärmen
+      troskelBratt: 1.5,                   // grader. Efter en reaktion räcker det här
+      vilaMinst: 6,                        // sekunder vila mellan rörelser som blicken eller hållningen ber om (B14)
+      tittarTid: 3, tittarLut: 4,          // efter en petning: huvudet upp mot den som petar och följer blicken helt
+      kisarTid: 1.5, kisarSned: 4          // efter en klapp: lite mer på sned, på skärmen
+    };
+    // Hållning per uttryck: vrid, lut och sned i grader, fart som andel av axelns högsta, folj 0 till 1.
+    var HALLNING = [
+      { vrid: 0, lut: 10, sned: 0, fart: 0.5, folj: 1 },       // Vaken: viloläget, ser upp mot den som sitter vid bordet
+      { vrid: 0, lut: 16, sned: 9, fart: 0.7, folj: 1 },       // Nyfiken: sträcker sig upp, huvudet på sned
+      { vrid: 0, lut: 14, sned: 0, fart: 0.6, folj: 0.7 },     // Glad: lyfter ansiktet mot dig
+      { vrid: 0, lut: 17, sned: 0, fart: 1, folj: 0.5 },       // Förvånad: rycker upp huvudet. Också när Lo hoppar till
+      { vrid: -12, lut: 6, sned: -5, fart: 0.4, folj: 0.3 },   // Skeptisk: vänder bort huvudet och sänker det lite
+      { vrid: 0, lut: 3, sned: -3, fart: 0.3, folj: 0.5 },     // Trött: huvudet sjunker
+      { vrid: 0, lut: -3, sned: 0, fart: 0.3, folj: 0.3 },     // Gråter: hänger med huvudet
+      { vrid: 0, lut: 13, sned: 0, fart: 0.6, folj: 0 },       // Svettas: spänd, upp och stilla. Darrningen görs på skärmen
+      { vrid: 0, lut: 14, sned: 0, fart: 0.5, folj: 0.5 },     // Pratar: vänd mot dig
+      { vrid: 0, lut: 16, sned: 6, fart: 0.5, folj: 0 },       // Lyssnar: på sned och stilla, servona tysta (B8)
+      { vrid: 0, lut: -4, sned: -4, fart: 0.3, folj: 0 }       // Sover: nedsjunket, vridningen i mitten
+    ];
+    var s = {}, u = {};
+
+    function storst(a, b) { return a > b ? a : b; }
+    function klamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function belopp(v) { return v < 0 ? -v : v; }
+    function andligt(v) { return typeof v === 'number' && v - v === 0; }
+    function narma(v, mal, dt, tau) { return mal + (v - mal) * Math.exp(-dt / tau); }
+
+    function nollstall() {
+      s.sned = 0; s.hallVrid = HALLNING[VAKEN].vrid; s.hallLut = HALLNING[VAKEN].lut;
+      s.vantar = false; s.fordrojning = 0; s.bratt = false; s.vilat = K.vilaMinst;
+      s.tittar = 0; s.kisar = 0; s.valt = false; s.beroring = false;
+      u.ogaX = 0; u.ogaY = 0; u.flyttX = 0; u.flyttY = 0; u.sned = 0;
+      u.vridVill = servo.K.vila[VRID]; u.lutVill = servo.K.vila[LUT];
+      u.vridMal = servo.K.vila[VRID]; u.lutMal = servo.K.vila[LUT]; u.nyttMal = false;
+    }
+
+    // Ett steg, före servo.steg. inn: blickX, blickY (bildpunkter, y plus nedåt), uttryck (tal), styrka,
+    // reaktion (tal, bara i det steg den händer), hoppar, beroring, valt.
+    function steg(dt, inn) {
+      var SK = servo.K;
+      if (!(dt > 0)) dt = 0;
+      if (dt > SK.maxDt) dt = SK.maxDt;
+      var bx = andligt(inn.blickX) ? klamp(inn.blickX, -K.ogaMaxX, K.ogaMaxX) : 0;
+      var by = andligt(inn.blickY) ? klamp(inn.blickY, -K.ogaMaxY, K.ogaMaxY) : 0;
+      var st = inn.hoppar ? 1 : andligt(inn.styrka) ? klamp(inn.styrka, 0, 1) : 1;
+      var id = inn.hoppar ? FORVANAD : inn.uttryck;
+      if (!(id >= 0 && id < UTTRYCK.length)) id = VAKEN;
+      var v = HALLNING[VAKEN], h = HALLNING[id];
+
+      // Reaktionerna. Efter Hoppar och Tittar väntar huvudet inte på att ha vilat.
+      s.tittar = storst(0, s.tittar - dt);
+      s.kisar = storst(0, s.kisar - dt);
+      if (inn.reaktion === HOPPAR) {
+        s.bratt = true;
+      } else if (inn.reaktion === TITTAR) {
+        s.bratt = true; s.tittar = K.tittarTid;
+      } else if (inn.reaktion === KISAR) {
+        s.kisar = K.kisarTid;
+      }
+
+      // Hållningen blandas mellan Vaken och uttrycket efter styrkan, som ansiktets form.
+      var vrid = v.vrid + st * (h.vrid - v.vrid), lut = v.lut + st * (h.lut - v.lut), sned = v.sned + st * (h.sned - v.sned);
+      var fart = v.fart + st * (h.fart - v.fart), folj = v.folj + st * (h.folj - v.folj);
+      if (s.tittar > 0) { lut += K.tittarLut; folj = 1; }
+      if (s.kisar > 0) sned += K.kisarSned;
+
+      // Dit huvudet vill: hållningen och sin del av blicken, inom det område programmet använder.
+      var villVrid = klamp(vrid + folj * K.andel * bx * K.gradPerPx, SK.omradeMin[VRID], SK.omradeMax[VRID]);
+      var villLut = klamp(lut - folj * K.andel * by * K.gradPerPx, SK.omradeMin[LUT], SK.omradeMax[LUT]);
+
+      // Huvudet på sned görs på skärmen.
+      s.sned = narma(s.sned, klamp(sned, -K.snedMax, K.snedMax), dt, K.snedTau);
+
+      u.nyttMal = false;
+      if (inn.valt) {   // vält: allt stannar tills Lo står igen
+        if (!s.valt) { s.valt = true; servo.nodstopp(); }
+        s.vantar = false;
+      } else {
+        if (s.valt) { s.valt = false; servo.aterstall(); s.vilat = K.vilaMinst; }
+        if (inn.beroring) {   // finger på skärmen: servona håller emot. En pågående rörelse går klart
+          if (!s.beroring) { s.beroring = true; servo.hall(VRID, true); servo.hall(LUT, true); }
+          s.vantar = false;
+        } else {
+          if (s.beroring) { s.beroring = false; servo.hall(VRID, false); servo.hall(LUT, false); }
+          var ror = servo.ror();
+          s.vilat = ror ? 0 : s.vilat + dt;
+          var dv = belopp(villVrid - servo.lage(VRID).mal), dl = belopp(villLut - servo.lage(LUT).mal);
+          var stor = dv >= K.troskelVrid || dl >= K.troskelLut, liten = dv >= K.troskelBratt || dl >= K.troskelBratt;
+          if (s.vantar) {   // blicken har gått före, huvudet väntar på sin tur
+            s.fordrojning -= dt;
+            if (s.fordrojning <= 0) {
+              s.vantar = false;
+              if (liten) {   // båda axlarna får målet. Den som har för kort väg står kvar utan puls
+                servo.gaTill(VRID, villVrid, storst(servo.minFart(), fart * SK.maxFart[VRID]));
+                servo.gaTill(LUT, villLut, storst(servo.minFart(), fart * SK.maxFart[LUT]));
+                u.nyttMal = true;
+                s.vilat = 0;
+              }
+            }
+          } else if (s.bratt && liten) {
+            s.vantar = true; s.fordrojning = K.ledSnabb;
+          } else if (stor && (ror || s.vilat >= K.vilaMinst)) {
+            s.vantar = true; s.fordrojning = K.ledLugn;
+          }
+        }
+      }
+      s.bratt = false;
+
+      // Ögonen visar det huvudet inte har hunnit med eller inte gör: blicken leder, och små rörelser görs här.
+      // Hållningen når ögonen mjukt men fort, huvudets egen rörelse dras ifrån. Vid vält följer de huvudet.
+      var vinkelVrid = servo.lage(VRID).vinkel, vinkelLut = servo.lage(LUT).vinkel;
+      s.hallVrid = narma(s.hallVrid, s.valt ? vinkelVrid : vrid, dt, K.blickTau);
+      s.hallLut = narma(s.hallLut, s.valt ? vinkelLut : lut, dt, K.blickTau);
+      var fx = (s.hallVrid - vinkelVrid) / K.gradPerPx, fy = -(s.hallLut - vinkelLut) / K.gradPerPx;
+      u.flyttX = fx; u.flyttY = fy;
+      u.ogaX = klamp(bx + fx, -K.ogaMaxX, K.ogaMaxX);
+      u.ogaY = klamp(by + fy, -K.ogaMaxY, K.ogaMaxY);
+      u.sned = s.sned;
+      u.vridVill = villVrid; u.lutVill = villLut;
+      u.vridMal = servo.lage(VRID).mal; u.lutMal = servo.lage(LUT).mal;
+      return u;
+    }
+
+    nollstall();
+    return { K: K, HALLNING: HALLNING, UTTRYCK: UTTRYCK, REAKTION: REAKTION, nollstall: nollstall, steg: steg,
+      ut: function () { return u; } };
+  })();
+  // RORELSE-SLUT
 
   var KEYS = Object.keys(BASE), W = 17, Z = 0.5, FPS = 30;
   var mood = 'vaken', styrka = 1, cur = {}, vel = { w: 0, h: 0, open: 0 };
@@ -356,15 +711,16 @@
     g.save(); g.beginPath(); g.arc(C, C, RIMG, 0, TAU); g.clip();
     g.fillStyle = BG; g.fillRect(OFF, OFF, 412, 412);
     g.strokeStyle = '#2B2E2C'; g.lineWidth = 1.5; g.beginPath(); g.arc(C, C, 204.5, 0, TAU); g.stroke();   // bildens kant, ritad
-    g.translate(C, C); g.rotate(cur.roll * Math.PI / 180); g.translate(-C, -C);
+    var ru = rorelse.ut(), ex = ru.ogaX, ey = ru.ogaY;   // blicken på skärmen och huvudet på sned kommer ur rorelse
+    g.translate(C, C); g.rotate(ru.sned * Math.PI / 180); g.translate(-C, -C);
     var br = Math.sin(ph), bl = (sover || hoppar(t)) ? 1 : blinkAt(t);   // ingen blinkning när Lo hoppar till
     var a = t - kis0, kis = sm(a / 0.2) * (1 - sm((a - 1.0) / 0.5));       // kisar nöjt efter en klapp
-    var wide = touch.down ? 0.07 : 0, par = gz.x / 22 * 0.06, xl = dozeAt(t - doze0);
+    var wide = touch.down ? 0.07 : 0, par = ex / 22 * 0.06, xl = dozeAt(t - doze0);
     var jx = trem * (Math.sin(TAU * 11 * t) * 1.3 + Math.sin(TAU * 17.3 * t) * 0.7), jy = trem * Math.sin(TAU * 13.1 * t) * 0.8;
-    var qv = 1 + quiv * 0.014 * Math.sin(TAU * 6.3 * t), cy = EY + cur.y - (m.bob || 1.6) * br + gz.y + jy;
+    var qv = 1 + quiv * 0.014 * Math.sin(TAU * 6.3 * t), cy = EY + cur.y - (m.bob || 1.6) * br + ey + jy;
     [-1, 1].forEach(function (s) {
       var sc = 1 + s * par + (s > 0 ? cur.asym : -cur.asym * 0.4), e = geo[s < 0 ? 0 : 1];
-      e.cx = C + s * EX + gz.x + jx; e.cy = cy;
+      e.cx = C + s * EX + ex + jx; e.cy = cy;
       e.ww = EW * cur.w * sc; e.hh = EH * cur.h * sc * (1 + 0.02 * br) * qv;
       eye(e, {
         open: Math.max(0, cur.open + wide) * bl, lid: cur.lid + xl + (s < 0 ? cur.lidA : 0), slope: cur.slope,
@@ -383,6 +739,83 @@
     doze0 = -99; nextDoze = t + 2.2; nextTear = t + 0.3; nextSweat = t + 0.3;
   }
 
+  // Huvudet: rorelse och servo räknar i steg om högst 20 ms, som i firmware.
+  var reaktionNu = '', pulsHist = [], PULS_N = 60 * FPS;
+  function huvudSteg(t, dt) {
+    var n = Math.max(1, Math.ceil(dt / 0.02 - 1e-9)), h = dt / n, i, id = rorelse.UTTRYCK.indexOf(mood);
+    for (i = 0; i < n; i++) {
+      rorelse.steg(h, { blickX: gz.x, blickY: gz.y, uttryck: id, styrka: styrka, reaktion: i === 0 ? rorelse.REAKTION.indexOf(reaktionNu) : 0,
+        hoppar: hoppar(t), beroring: touch.down, valt: S.valt });
+      servo.steg(h);
+    }
+    reaktionNu = '';
+    pulsHist.push((servo.lage(servo.VRID).puls ? 1 : 0) + (servo.lage(servo.LUT).puls ? 2 : 0));
+    if (pulsHist.length > PULS_N) pulsHist.shift();
+  }
+
+  var kv = document.getElementById('k'), kg = kv.getContext('2d');
+  var HUV = '#D3D8D2', HUVK = '#8E958F', BRUN = '#6B5444', GLAS = '#101112', OMR = 'rgba(91,74,59,0.12)', TXT = '#4A4540';
+  function rad(gr) { return gr * Math.PI / 180; }
+  function markor(x, y, v, namn) {   // puls: fylld prick, släppt: ring
+    var l = servo.lage(v), stopp = servo.stoppad();
+    kg.beginPath(); kg.arc(x, y, 6, 0, TAU);
+    if (l.puls) { kg.fillStyle = '#B5482E'; kg.fill(); } else { kg.strokeStyle = TXT; kg.lineWidth = 1.5; kg.stroke(); }
+    kg.fillStyle = TXT; kg.font = '13px system-ui, sans-serif'; kg.textAlign = 'left';
+    kg.fillText(namn + ' ' + l.vinkel.toFixed(1).replace('.', ',').replace('-', '−') + '°  ' + (stopp ? 'stoppad' : l.puls ? (l.hall ? 'håller emot' : 'puls') : 'släppt'), x + 12, y + 4);
+  }
+  function drawKropp() {
+    var vr = servo.lage(servo.VRID), lu = servo.lage(servo.LUT), ru = rorelse.ut(), SKk = servo.K;
+    kg.clearRect(0, 0, 560, 300);
+    kg.fillStyle = TXT; kg.font = '12px system-ui, sans-serif'; kg.textAlign = 'center';
+    kg.fillText('Uppifrån, du sitter nedanför', 135, 16); kg.fillText('Från sidan, Lo tittar åt vänster', 420, 16);
+
+    // Uppifrån: plattan, området för vridningen, klotet och skärmen.
+    var cx = 135, cy = 110, a, b;
+    kg.fillStyle = BRUN; kg.globalAlpha = 0.25; rr2(cx - 42, cy - 70, 84, 132, 10); kg.fill(); kg.globalAlpha = 1;
+    a = Math.PI / 2 - rad(SKk.omradeMax[0]); b = Math.PI / 2 - rad(SKk.omradeMin[0]);
+    kg.fillStyle = OMR; kg.beginPath(); kg.moveTo(cx, cy); kg.arc(cx, cy, 92, a, b); kg.closePath(); kg.fill();
+    kg.strokeStyle = 'rgba(91,74,59,0.35)'; kg.lineWidth = 1; kg.setLineDash([3, 3]);
+    kg.beginPath(); kg.moveTo(cx, cy); kg.lineTo(cx + 92 * Math.sin(rad(vr.mal)), cy + 92 * Math.cos(rad(vr.mal))); kg.stroke(); kg.setLineDash([]);
+    kg.fillStyle = BRUN; kg.fillRect(cx - 34, cy - 6, 68, 12);   // bygeln
+    kg.fillStyle = HUV; kg.strokeStyle = HUVK; kg.lineWidth = 1.5; kg.beginPath(); kg.arc(cx, cy, 36, 0, TAU); kg.fill(); kg.stroke();
+    a = Math.PI / 2 - rad(vr.vinkel);
+    kg.strokeStyle = GLAS; kg.lineWidth = 8; kg.lineCap = 'butt'; kg.beginPath(); kg.arc(cx, cy, 33, a - 0.75, a + 0.75); kg.stroke();
+    markor(40, 236, servo.VRID, 'Vrid');
+
+    // Från sidan: plattan, kroppen, området för lutningen, klotet och skärmen.
+    var px = 440, py = 100, l = rad(lu.vinkel), nx = -Math.cos(l), ny = -Math.sin(l);
+    kg.fillStyle = BRUN; rr2(370, 200, 150, 10, 3); kg.fill();
+    kg.fillRect(px - 9, py + 30, 18, 172 - py);
+    a = Math.PI + rad(SKk.omradeMin[1]); b = Math.PI + rad(SKk.omradeMax[1]);   // lut plus är uppåt: vinkeln pi + lut på duken
+    kg.fillStyle = OMR; kg.beginPath(); kg.moveTo(px, py); kg.arc(px, py, 100, a, b); kg.closePath(); kg.fill();
+    kg.strokeStyle = 'rgba(91,74,59,0.35)'; kg.lineWidth = 1; kg.setLineDash([3, 3]);
+    kg.beginPath(); kg.moveTo(px, py); kg.lineTo(px - 100 * Math.cos(rad(lu.mal)), py - 100 * Math.sin(rad(lu.mal))); kg.stroke(); kg.setLineDash([]);
+    kg.fillStyle = HUV; kg.strokeStyle = HUVK; kg.lineWidth = 1.5; kg.beginPath(); kg.arc(px, py, 38, 0, TAU); kg.fill(); kg.stroke();
+    kg.strokeStyle = GLAS; kg.lineWidth = 7; kg.beginPath();
+    kg.moveTo(px + 33 * nx + 24 * ny, py + 33 * ny - 24 * nx); kg.lineTo(px + 33 * nx - 24 * ny, py + 33 * ny + 24 * nx); kg.stroke();
+    kg.fillStyle = HUVK; kg.beginPath(); kg.arc(px, py, 3, 0, TAU); kg.fill();   // lutaxeln
+    markor(300, 236, servo.LUT, 'Lut');
+
+    // Puls den senaste minuten: övre raden vrid, undre lut.
+    var x0 = 40, w = 480, n = pulsHist.length, i, j, bit;
+    kg.fillStyle = TXT; kg.font = '11px system-ui, sans-serif'; kg.textAlign = 'left';
+    kg.fillText('Puls, senaste minuten', x0, 264);
+    for (bit = 1; bit <= 2; bit *= 2) {
+      var y = bit === 1 ? 270 : 281;
+      kg.fillStyle = 'rgba(91,74,59,0.12)'; kg.fillRect(x0, y, w, 8);
+      kg.fillStyle = '#B5482E';
+      for (i = 0; i < n; i = j) {
+        for (j = i + 1; j < n && ((pulsHist[j] & bit) !== 0) === ((pulsHist[i] & bit) !== 0); j++);
+        if (pulsHist[i] & bit) kg.fillRect(x0 + w * (PULS_N - n + i) / PULS_N, y, Math.max(1, w * (j - i) / PULS_N), 8);
+      }
+    }
+    kg.fillStyle = TXT; kg.textAlign = 'right'; kg.fillText('vrid', x0 - 4, 277); kg.fillText('lut', x0 - 4, 288);
+  }
+  function rr2(x, y, w, h, r) {
+    kg.beginPath(); kg.moveTo(x + r, y); kg.arcTo(x + w, y, x + w, y + h, r); kg.arcTo(x + w, y + h, x, y + h, r);
+    kg.arcTo(x, y + h, x, y, r); kg.arcTo(x, y, x + w, y, r); kg.closePath();
+  }
+
   function tick(now) {
     requestAnimationFrame(tick);
     var real = (now - t0) / 1000, idx = Math.floor(real * FPS);
@@ -394,14 +827,14 @@
     var v = valj(mood);
     if (v.id !== mood) byt(v.id, t);
     styrka = v.styrka;
-    step(t, dt); draw(t); visa(t);
+    step(t, dt); huvudSteg(t, dt); draw(t); drawKropp(); visa(t);
   }
 
   // En händelse: modellen räknar, ansiktet får reaktionen.
   var ETIKETT = { klapp: 'Klapp', peta: 'Peta', knuff: 'Knuff', lyft: 'Lyft', ner: 'Ställ ner', skaka: 'Skaka', valt: 'Välter', upp: 'Res upp' };
   function hand(namn, franAnsiktet) {
     var r = HANDELSER[namn](), t = simT;
-    S.tid = 0; fort = false; senast = ETIKETT[namn] + '. ' + r.text;
+    S.tid = 0; fort = false; senast = ETIKETT[namn] + '. ' + r.text; reaktionNu = r.reaktion;
     if (r.reaktion === 'hoppar') {
       hopp0 = t; blink.t0 = -9; nextSac = t + 0.9;
       if (!franAnsiktet) look(t, (Math.random() < 0.5 ? -1 : 1) * rnd(12, 20), rnd(-4, 4), 0.07);
@@ -436,7 +869,14 @@
   var bLyft = document.getElementById('b-lyft'), bValt = document.getElementById('b-valt'), bFort = document.getElementById('b-fort');
   function satt(el, s) { if (el.textContent !== s) el.textContent = s; }
   function tidText(s) { s = Math.floor(s); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
+  var elHuvud = document.getElementById('huvud');
+  function grad(v) { return v.toFixed(1).replace('.', ',').replace('-', '−') + '°'; }
   function visa(t) {
+    var ru = rorelse.ut(), p = 0, i;
+    for (i = 0; i < pulsHist.length; i++) if (pulsHist[i]) p++;
+    satt(elHuvud, 'Huvudet: vrid ' + grad(servo.lage(servo.VRID).vinkel) + ', lut ' + grad(servo.lage(servo.LUT).vinkel) + ', på sned ' + grad(ru.sned) +
+      ' på skärmen. Servona har haft puls ' + (pulsHist.length ? Math.round(p / pulsHist.length * 100) : 0) + ' % av ' +
+      (pulsHist.length >= PULS_N ? 'den senaste minuten.' : 'tiden.'));
     var hp = hoppar(t);
     satt(elUt, hp ? MOODS.forvanad.namn : visatNamn(mood));
     satt(elSt, hp ? 'hoppar till' : (mood === 'vaken' || mood === 'sover' || S.valt) ? '' : Math.round(styrka * 100) + ' %');
@@ -464,7 +904,8 @@
   bValt.addEventListener('click', function () { hand(S.valt ? 'upp' : 'valt'); });
   bFort.addEventListener('click', function () { fort = !fort; sync(); });
   document.getElementById('b-om').addEventListener('click', function () {
-    S = nytt(); drops = []; fort = false; hopp0 = -9; kis0 = -9; senast = 'Inget har hänt än.'; sync();
+    S = nytt(); drops = []; fort = false; hopp0 = -9; kis0 = -9; senast = 'Inget har hänt än.';
+    servo.nollstall(); rorelse.nollstall(); pulsHist = []; sync();
   });
 
   // Ansiktet: ett kort tryck petar, ett drag klappar. Blicken följer fingret.
