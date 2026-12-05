@@ -90,6 +90,7 @@ Svar skaka() {
 Svar valt() {
   vack(K.valtVack);
   s.valt = true;
+  s.lyft = false;   // den som ligger är inte i luften. Sinnena skickar ingen Ställ ner efter ett vält
   s.nyfiken = 0;
   return {HOPPAR, "Lo ligger ner och ser förvånad ut."};
 }

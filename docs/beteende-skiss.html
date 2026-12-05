@@ -188,7 +188,7 @@
       return { reaktion: 'hoppar', text: 'Lo blir rädd. Svett först, tårar när oron har lagt sig.' };
     },
     valt: function () {
-      vack(0.7); S.valt = true; S.nyfiken = 0;
+      vack(0.7); S.valt = true; S.lyft = false; S.nyfiken = 0;   // den som ligger är inte i luften
       return { reaktion: 'hoppar', text: 'Lo ligger ner och ser förvånad ut.' };
     },
     upp: function () {

@@ -99,6 +99,13 @@ vanta(1);
 h('valt'); vanta(5); h('upp');
 vanta(60);
 
+// Lo välter mitt i ett lyft. Sinnena skickar ingen Ställ ner då (provat på
+// kortet 2026-12-05), så vältet ska avsluta lyftet.
+nytt('lyft-valt');
+vanta(1);
+h('lyft'); vanta(2); h('valt'); vanta(5); h('upp');
+vanta(30);
+
 nytt('sover-klapp');
 vanta(180, 1);     // som Lämna ifred i skissen: 30 gånger fortare, steg om en sekund
 vanta(2);
@@ -214,7 +221,8 @@ function forloppet(namn) {
   for (let r = prov[i].rad + 1; r < slut; r++) {
     if (forlopp[r][0] === 't') t += Number(forlopp[r].slice(2));
     const d = delar(js[r]);
-    ut.push({ t: t, in: forlopp[r], uttryck: d.f[10], styrka: Number(d.f[11]), visat: d.namn, tarar: d.f[12] === '1' });
+    ut.push({ t: t, in: forlopp[r], uttryck: d.f[10], styrka: Number(d.f[11]), visat: d.namn, tarar: d.f[12] === '1',
+      oro: Number(d.f[3]), lyft: d.f[7] === '1' });
   }
   return ut;
 }
@@ -248,6 +256,15 @@ const iV = forst(s, function (x) { return x.visat === 'Vaken'; }, iL);
 kolla('Skakning: Svettas, Gråter efter ' + sek(s[iG].t - t0) + ' (5,6), Ledsen efter ' + sek(s[iL].t - t0) +
   ' (18), Vaken efter ' + sek(s[iV].t - t0) + ' (43).',
   iS >= 0 && Math.abs(s[iG].t - t0 - 5.6) < 0.3 && Math.abs(s[iL].t - t0 - 18) < 1 && Math.abs(s[iV].t - t0 - 43) < 1.5);
+
+s = forloppet('lyft-valt');
+const tU = s[forst(s, function (x) { return x.in === 'h upp'; })].t;
+const iGU = forst(s, function (x) { return x.t > tU && x.visat === 'Gråter'; });
+const sen = s[forst(s, function (x) { return x.t >= tU + 15; })];
+kolla('Vält mitt i ett lyft: lyftet slutar vid vältet, Gråter efter ' + (iGU < 0 ? 'aldrig' : sek(s[iGU].t - tU)) +
+  ' från res upp, oron ' + sen.oro.toFixed(2).replace('.', ',') + ' efter 15 s (under 0,3).',
+  !s.some(function (x) { return x.t > tU && x.lyft; }) && iGU >= 0 && s[iGU].t - tU < 1 &&
+  !s.some(function (x) { return x.t > tU && x.t < s[iGU].t && x.visat === 'Svettas'; }) && sen.oro < 0.3);
 
 function foljd(namn) {
   const st = forloppet(namn), ut = [];

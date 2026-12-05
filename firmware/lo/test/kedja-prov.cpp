@@ -119,6 +119,28 @@ std::vector<Prov> allaProv() {
                  if (l.liggande < 30 || l.pulsLiggande != 0) fel.push_back("servona hade puls eller rörde sig medan Lo låg");
                }});
 
+  // Provat på kortet 2026-12-05: Lo lyfts och läggs på sidan. Sinnena skickar
+  // ingen Ställ ner när Lo välter i luften, så vältet ska avsluta lyftet.
+  p.push_back({"lyft och vält i luften: ledsen efter upp, oron lägger sig", {"Lyft", "Välter", "Res upp"},
+               [](Sim &s, Logg &l, std::vector<std::string> &fel) {
+                 s.borja();
+                 s.vantaPaStilla();
+                 s.hissa(0.25f, 0.3f);
+                 s.baras(1.5f);
+                 s.vrida(SIDAXEL, 90.0f, 0.6f, 0.02f);
+                 s.stot(UPP, 0.3f, 25.0f, 0.03f, 0.2f, 10.0f);
+                 s.vila(3.0f);
+                 s.vrida(SIDAXEL, -90.0f, 1.0f, 0.02f);
+                 s.stot(UPP, 0.1f, 25.0f, 0.03f, 0.15f);
+                 s.vila(15.0f);
+                 double upp = tidFor(s, "Res upp");
+                 if (upp < 0 || !(l.sag("Ledsen", upp, upp + 2.0) || l.sag("Gråter", upp, upp + 2.0)))
+                   fel.push_back("Lo blev inte ledsen inom 2 s efter att den rests upp");
+                 if (upp >= 0 && l.sag("Svettas", upp + 1.0)) fel.push_back("Lo svettades efter att den rests upp");
+                 if (beteende::tillstand().lyft) fel.push_back("beteendet räknar fortfarande Lo som lyft");
+                 if (beteende::tillstand().oro > 0.3f) fel.push_back("oron hade inte lagt sig 15 s efter att Lo rests upp");
+               }});
+
   p.push_back({"lyft och ner: orolig i luften, lugn efteråt", {"Lyft", "Ställ ner"}, [](Sim &s, Logg &l, std::vector<std::string> &fel) {
                  s.borja();
                  s.vantaPaStilla();
