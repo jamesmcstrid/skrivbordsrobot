@@ -13,7 +13,7 @@ Testet svarar på tre frågor:
 ## Läget
 
 - Inte provat på kortet. Ingen har lyssnat på lätena än, varken på kortet eller i en dator.
-- Kompilerat med PlatformIO 2026-12-04, utan varningar i projektets egna filer. Flash 6,4 % (420 884 byte), RAM 7,3 % (24 072 byte).
+- Kompilerat med PlatformIO 2026-12-04, utan varningar i projektets egna filer. Kompilerat igen 2026-12-05 utan ändringar: flash 6,4 % (421 364 byte), RAM 7,3 % (24 072 byte).
 - Expandern startas med EXIO4 och EXIO5 som ingångar, `TCA9554PWR_Init(0x18)`, eftersom rörelsesensorns avbrottsstift sitter där. Förklaringen står i [sensortestets README](../sensor-test/README.md#avbrottsstiften). Inte provat på kortet.
 - Ljudkoden (`src/laten.cpp`) är provkörd på en dator: 567 kontroller utan fel, och sidan ger exakt samma prov som C++-koden (1 079 568 prov jämförda, största skillnad 0).
 - Sidan är öppnad i en webbläsare utan skärm: inga fel, och alla knappar går att klicka.

@@ -382,7 +382,7 @@ Kompletterar B18 och granskningens del 5. Avgjort när `firmware/skydd-test` skr
 - Rita fogen mellan podd och bygel så att formen tar lutservots vridkraft (B28).
 - Mät J9:s avstånd från kortets mitt och hålbildens läge mot glasets mitt. Avgör om bygelkablarna går fria från lutservot och var kortets bärare får plats (B20, B29).
 - Mät högtalaren och dess sladd. Avgör nackgallrets diameter och om högtalaren når dit (B29).
-- Prova mikrofonhålet när kortet sitter i skalet med `firmware/mikrofon-test` (B29). Testet sparar nivån med kortet löst och visar skillnaden i dB. Förslag på gränser: under 3 dB behålls hålet, vid minst 6 dB lägre flyttas eller förstoras det före sista utskriften. Mikrofonen används inte i v1. Testet är skrivet 2026-12-05, inte kompilerat och inte provat på kortet.
+- Prova mikrofonhålet när kortet sitter i skalet med `firmware/mikrofon-test` (B29). Testet sparar nivån med kortet löst och visar skillnaden i dB. Förslag på gränser: under 3 dB behålls hålet, vid minst 6 dB lägre flyttas eller förstoras det före sista utskriften. Mikrofonen används inte i v1. Testet är skrivet och kompilerat 2026-12-05, inte provat på kortet.
 - Välj filament mot färgprov: ljus grågrön och brun (B24).
 - Prova presspassningen för poddlock och nackgaller i en testbit, tillsammans med insatshålen (B23, B28). (Ritad i testbit v3 2026-12-04, inte printad.)
 - Kontrollera om M2-satsens skruvar är svarta eller blanka. Avgör hur mycket de tre skruvarna bak syns (B23).
@@ -403,7 +403,6 @@ Kompletterar B18 och granskningens del 5. Avgjort när `firmware/skydd-test` skr
 - Prova `firmware/rorelse-test` på servobänken: mjuk rörelse, nytt mål mitt i en rörelse, om 10° per sekund syns som steg, och ryck när pulsen kommer tillbaka. Avgör accelerationen och lägsta farten (B10).
 - Pröva huvudets hållning per uttryck och vilan på 6 s mellan rörelser i beteendeskissen. Avgör också om Skeptisk ska vända bort huvudet. Startvärdena står i `firmware/rorelse-test/README.md`.
 - `ansikte` behöver en lutning av hela ansiktet och en förskjutning av blicken utifrån innan `rorelse` flyttas till `firmware/lo` (B10).
-- Kompilera `firmware/lo`, `firmware/sensor-test`, `firmware/rorelse-test`, `firmware/skydd-test` och `firmware/mikrofon-test` med PlatformIO. Ändringarna 2026-12-05 gjordes på en dator utan PlatformIO, och delarna mot korten har inte gått genom en kompilator sedan dess.
 
 ## Avklarade punkter ur Öppna beslut
 
@@ -417,6 +416,7 @@ Flyttade hit 2026-12-04. Punkten står som den stod i listan, följd av när och
 - Skriv om etapp 4 till 6 i granskningen: delarna printas i slutform och slutfärg från början (B24). Avklarad 2026-12-04: etapp 4 till 6 i [granskning-v1.md](granskning-v1.md) är omskrivna efter B24, och meningen om skelettet i början av del 4 har fått en parentes.
 - Uppdatera sprängskissen efter B23 till B29. Den visar fortfarande sockeln i B19 och Wago-klämmorna. Avklarad 2026-12-04: [sprangskiss.html](sprangskiss.html) visar platta, kropp, krage, bygel, poddar och klot efter B23 till B29, med lödda skarvar och färgerna i B24. Mått som är antagna står på sidan.
 - Uppdatera ansiktena i `utseende-forhandsvisning.html` efter B30. Avklarad 2026-12-04: ansiktena följer B30. Resten av sidan visar läget före granskningen och säger det.
+- Kompilera `firmware/lo`, `firmware/sensor-test`, `firmware/rorelse-test`, `firmware/skydd-test` och `firmware/mikrofon-test` med PlatformIO. Ändringarna 2026-12-05 gjordes på en dator utan PlatformIO, och delarna mot korten har inte gått genom en kompilator sedan dess. Avklarad 2026-12-05: alla fem kompilerade med PlatformIO 6.2.0 utan fel och utan varningar i projektets egna filer, och inget behövde ändras. Talen står i [build-log.md](build-log.md) och i varje mapps `README.md`.
 
 ## Förslag
 
@@ -446,12 +446,12 @@ Ansiktet kan rita elva uttryck, men inget bestämmer när de visas. `lagen` i B1
 - **Uttrycket väljs ur värdena och får en styrka,** så att Lo kan vara lite eller mycket trött. Korta reaktioner läggs ovanpå: hoppa till, kisa nöjt.
 - **Alla tal i skissen är startvärden.** De är inte beslutade.
 - **Kräver i firmware:**
-  - Händelser från pekytan (petning, klapp) och rörelsesensorn (knuff, lyft, skakning, vält). En drivrutin för QMI8658, Waveshares `Gyro_QMI8658`, finns sedan 2026-12-04 i `firmware/sensor-test`. Den är kompilerad men inte provad på kortet.
+  - Händelser från pekytan (petning, klapp) och rörelsesensorn (knuff, lyft, skakning, vält). En drivrutin för QMI8658, Waveshares `Gyro_QMI8658`, finns sedan 2026-12-04 i `firmware/sensor-test` och sedan 2026-12-05 i `firmware/lo`. Den är kompilerad men inte provad på kortet.
   - Fyra ändringar i ritkoden: styrka per uttryck, korta reaktioner ovanpå grunduttrycket, en blick som går att sätta utifrån (B10) och byte utan blinkning när Lo hoppar till.
 - **Inte med:** Pratar och Lyssnar väntar på rösten (F1). Huvudets rörelse per uttryck finns sedan 2026-12-05 i skissen och i `firmware/rorelse-test`, som startvärden.
 - Blir förslaget beslut får B18 en modul till, eller så växer `lagen`.
 - Ritkodens fyra ändringar, modellen (`beteende`) och kopplingen (`koppling`) finns i `firmware/lo/`. Kompilerat och provkört på en dator 2026-12-04, inte provat på kortet.
-- Sedan 2026-12-05 får `firmware/lo` händelserna från `sinnen` (pekyta och rörelsesensor). Provat på en dator, inte kompilerat och inte provat på kortet.
+- Sedan 2026-12-05 får `firmware/lo` händelserna från `sinnen` (pekyta och rörelsesensor). Provat på en dator och kompilerat 2026-12-05, inte provat på kortet.
 
 ### F4 Korta läten utan röst (2026-12-04)
 

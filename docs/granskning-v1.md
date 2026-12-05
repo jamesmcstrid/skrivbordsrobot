@@ -487,7 +487,7 @@ Omskriven 2026-12-04 efter B24. Förut printades skalet här och monterades öve
 
 ## Del 5: Firmware som tål vardag
 
-Ingen kod är skriven än. (Sedan 2026-12-04 finns en första del i `firmware/lo/`: `ansikte`, beteendemodellen `beteende` ur förslaget F3 och kopplingen mellan dem. Testprogrammen `firmware/sensor-test` (med `sinnen`), `firmware/text-test` och `firmware/ljud-test` finns också. Allt är kompilerat och provat på en dator, inget på kortet. Sedan 2026-12-05 finns också `servo` och `rorelse` i `firmware/rorelse-test`, `skydd` och `nat` i `firmware/skydd-test` och `firmware/mikrofon-test`. De är provade på en dator men inte kompilerade för kortet.) Dennis sa ja till planen 2026-12-03, och koden skrivs från etapp 2.
+Ingen kod är skriven än. (Sedan 2026-12-04 finns en första del i `firmware/lo/`: `ansikte`, beteendemodellen `beteende` ur förslaget F3 och kopplingen mellan dem. Testprogrammen `firmware/sensor-test` (med `sinnen`), `firmware/text-test` och `firmware/ljud-test` finns också. Allt är kompilerat och provat på en dator, inget på kortet. Sedan 2026-12-05 finns också `servo` och `rorelse` i `firmware/rorelse-test`, `skydd` och `nat` i `firmware/skydd-test` och `firmware/mikrofon-test`. De är provade på en dator och kompilerade 2026-12-05, `rorelse-test` för WROOM-kortet och de andra för skärmkortet, men inte provade på kortet eller bänken.) Dennis sa ja till planen 2026-12-03, och koden skrivs från etapp 2.
 
 ### Struktur
 

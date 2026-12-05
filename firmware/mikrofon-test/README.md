@@ -8,7 +8,7 @@ Inget ljud sparas eller skickas någonstans. Programmet räknar bara nivåer. De
 
 ## Läget
 
-- **Aldrig kompilerat.** PlatformIO finns inte på datorn där programmet skrevs. `src/main.cpp` är skrivet mot mönstren i `firmware/ljud-test` (I2S) och `firmware/lo` (skärm och pekyta). Funktionerna för I2S och `Preferences` är kontrollerade mot ESP-IDF 5.3 och Arduino-ESP32 3.1.1. Inte provat på kortet.
+- **Kompilerat med PlatformIO 2026-12-05:** flash 6,7 % (437 652 byte), RAM 9,7 % (31 912 byte). Programmet skrevs på en dator utan PlatformIO, mot mönstren i `firmware/ljud-test` (I2S) och `firmware/lo` (skärm och pekyta). Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller med `-Wall -Wextra`, och inget behövde ändras. Inte provat på kortet.
 - Nivån (`src/ljudniva.cpp`) och skärmbilden (`src/visare.cpp`) har ingen Arduino-kod och är provkörda på en dator: 601 och 55 kontroller utan fel (63 med `make bilder`) (se Proven nedan).
 - Expandern startas med `TCA9554PWR_Init(0x18)`, eftersom rörelsesensorns avbrottsstift sitter på EXIO4 och EXIO5. Förklaringen står i [sensortestets README](../sensor-test/README.md#avbrottsstiften).
 
@@ -25,7 +25,7 @@ Bara USB-C till datorn. Inget i J9, ingen extern matning och inga servon.
 7. Gör mätningen av hålet nedan.
 8. Kopiera texten ur monitorn och klistra in den i chatten, tillsammans med tabellen under Resultat.
 
-Kompileringen misslyckas: klistra in felet i chatten. Programmet är inte kompilerat förut, så det är inte otänkbart.
+Kompileringen misslyckas: klistra in felet i chatten. Programmet är kompilerat på en annan dator 2026-12-05, så felet ligger troligen i installationen.
 
 Från terminalen går det också: `pio run -t upload` och sedan `pio device monitor`, i den här mappen.
 

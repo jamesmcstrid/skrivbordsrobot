@@ -37,7 +37,7 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, med en kopia av `sinnen` från `firmware/lo` och Waveshares drivrutin för QMI8658. Prov på datorn i `test/` |
 | `firmware/text-test/` | Testprogram för text utan LVGL: tre typsnitt, textritning rad för rad och prov på datorn |
 | `firmware/ljud-test/` | Testprogram som spelar lätena (F4). Prov på datorn: `sh firmware/ljud-test/test/kor-prov.sh` |
-| `firmware/rorelse-test/` | Bänkprogram för WROOM med modulerna `servo` och `rorelse` (B10, B14). Prov på datorn: `make` i `test/`. `skarmkort/` är aldrig kompilerat |
+| `firmware/rorelse-test/` | Bänkprogram för WROOM med modulerna `servo` och `rorelse` (B10, B14). Prov på datorn: `make` i `test/`. `skarmkort/` byggs inte här, men kompilerade för skärmkortet i ett tillfälligt projekt 2026-12-05. Inte provat |
 | `firmware/skydd-test/` | Testprogram för `skydd`, `intyg` och `nat` (B18, B33). Wi-Fi-uppgifterna i `hemligt.ini` (gitignorerad), mallen `hemligt-mall.ini`. Prov på datorn: `make` i `test/` |
 | `firmware/mikrofon-test/` | Testprogram som visar mikrofonens ljudnivå och skillnaden mot en referens, för mikrofonhålet (B29). Prov på datorn: `make` i `test/` |
 | `hardware/skal/` | Skalet. `README.md` i mappen har provanvisningen för testbit v3 |

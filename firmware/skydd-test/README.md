@@ -13,7 +13,16 @@ Det hänger ihop med fyra punkter i [checklistan](../../docs/fardig-v1.md): säk
 
 ## Läget
 
-- **Aldrig kompilerat för kortet.** PlatformIO fanns inte på datorn där koden skrevs. `main.cpp`, `nat.cpp` och `skydd-kort.cpp` är bara syntaxprovade mot egna stubbar av ramverkets huvudfiler, med signaturer lästa ur källorna för Arduino-ESP32 3.1.1 och ESP-IDF 5.3.2. Första bygget kan alltså ge fel som behöver rättas.
+- **Kompilerat med PlatformIO 2026-12-05,** alla fyra miljöerna. Koden skrevs på en dator utan PlatformIO, och `main.cpp`, `nat.cpp` och `skydd-kort.cpp` var bara syntaxprovade mot egna stubbar. Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller med `-Wall -Wextra`, och inget behövde ändras.
+
+  | Miljö | Utan `hemligt.ini` | Med påhittade uppgifter |
+  |---|---|---|
+  | `esp32-s3-devkitc-1` | flash 6,5 % (423 604 byte), RAM 6,9 % (22 624 byte) | flash 15,8 % (1 038 280 byte), RAM 15,6 % (51 260 byte) |
+  | `ota` | som ovan | som ovan |
+  | `ota-trasig-krasch` | flash 6,5 % (423 748 byte), RAM 6,9 % | flash 15,8 % (1 038 408 byte), RAM 15,6 % |
+  | `ota-trasig-utan-nat` | flash 6,5 % (423 656 byte), RAM 6,9 % | flash 7,9 % (517 400 byte), RAM 8,3 % (27 136 byte) |
+
+  Utan `hemligt.ini` är Wi-Fi-namnet tomt, och kompilatorn tar bort koden för Wi-Fi och uppdatering. Därför är bygget med uppgifter mer än dubbelt så stort, utom `ota-trasig-utan-nat`, som aldrig startar Wi-Fi. Uppgifterna i provbygget var påhittade, och filen togs bort direkt efteråt. Byggs en `ota`-miljö utan `hemligt.ini` skriver plattformen "Error: Please specify IP address or host name of ESP device ...", eftersom ingen adress finns. Bygget går ändå igenom. Det är bara uppladdningen som behöver adressen.
 - Inte provat på kortet.
 - `skydd`, `intyg`, `ring` och `verktyg/hemligt.py` är provkörda på en dator (se Prov på datorn).
 
@@ -92,12 +101,20 @@ Arduino-ESP32 intygar annars varje ny version direkt vid start. `nat.cpp` stäng
 
 ### Kontrollera på datorn med PlatformIO
 
-Samma sak i de filer som faktiskt används, efter första bygget:
+Samma sak i de filer som faktiskt används, efter första bygget. Punkt 1 till 3 är kontrollerade 2026-12-05 med pioarduino 53.03.11, se resultatet under listan.
 
 1. `grep -n "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE" ~/.platformio/packages/framework-arduinoespressif32-libs/esp32s3/qio_opi/include/sdkconfig.h` ska visa `#define CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE 1`.
 2. `grep -n "verifyRollbackLater" ~/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-misc.c` ska visa raderna där funktionen är svag och används i `initArduino()`.
 3. `cat ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/default_16MB.csv` ska visa `app0` och `app1`.
 4. På kortet, efter en uppdatering via nätet: `w` ska visa "startprogrammet: väntar på intyg" och sedan "intygad". Visar den "inget läge" efter en uppdatering via nätet är rollback inte igång i startprogrammet.
+
+Resultat 2026-12-05, på datorn:
+
+- `sdkconfig.h` (`esp32s3/qio_opi`) har `#define CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE 1` och `esp32s3/sdkconfig` har `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y`. Vakthunden: `CONFIG_ESP_TASK_WDT_INIT 1`, `CONFIG_ESP_TASK_WDT_PANIC 1` och `CONFIG_ESP_TASK_WDT_TIMEOUT_S 5`.
+- `esp32-hal-misc.c` (Arduino-ESP32 3.1.1) har `verifyRollbackLater()` som svag funktion och anropar den i `initArduino()` inom `#ifdef CONFIG_APP_ROLLBACK_ENABLE`. I det byggda programmet finns en enda `verifyRollbackLater`, som stark symbol, alltså den i `nat.cpp`.
+- Startprogrammet byggs ur `bootloader_qio_80m.elf`. Den innehåller `ESP_OTA_IMG_PENDING_VERIFY` och `write_otadata`, och den byggda `bootloader.bin` innehåller texten `Error in write_otadata operation`.
+- `default_16MB.csv` och den byggda `partitions.bin`: `nvs` 0x9000, `otadata` 0xe000 (8 kB), `app0` ota_0 0x10000 och `app1` ota_1 0x650000 (6 400 kB var), `spiffs` 0xc90000 och `coredump` 0xff0000.
+- Punkt 4 återstår, eftersom den kräver kortet.
 
 ## Så kör du
 

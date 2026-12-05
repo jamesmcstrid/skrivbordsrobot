@@ -13,7 +13,7 @@ Två skärmar behöver text (B18): säkert läge, med ansiktet, en gul statusrin
 ## Läget
 
 - Inte provat på kortet.
-- Kompilerat med PlatformIO 2026-12-04, utan varningar i projektets egna filer. Med alla tre typsnitten: flash 8,9 % (584 908 byte), RAM 10,6 % (34 792 byte). Med ett typsnitt: cirka 478 000 byte flash. Buffertarna för banden reserveras när programmet startar och räknas inte in i RAM-siffran.
+- Kompilerat med PlatformIO 2026-12-04, utan varningar i projektets egna filer. Kompilerat igen 2026-12-05 utan ändringar. Med alla tre typsnitten: flash 8,9 % (585 388 byte), RAM 10,6 % (34 792 byte). Med ett typsnitt: cirka 478 000 byte flash. Buffertarna för banden reserveras när programmet startar och räknas inte in i RAM-siffran.
 - Expandern startas med EXIO4 och EXIO5 som ingångar, `TCA9554PWR_Init(0x18)`, eftersom rörelsesensorns avbrottsstift sitter där. Förklaringen står i [sensortestets README](../sensor-test/README.md#avbrottsstiften). Inte provat på kortet.
 - Textritningen (`src/text.cpp`) är provkörd på en dator: alla tecken finns, all text ryms innanför cirkeln, och ritat i band om 20 rader, bara där något ändrats, blev bilden exakt samma som en hel omritning. Se Prov på datorn längre ned.
 

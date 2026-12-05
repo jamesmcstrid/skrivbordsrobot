@@ -10,10 +10,10 @@ Alla tal är startvärden. De sätts när huvudet rör sig på riktigt.
 
 ## Läget
 
-- **Inte kompilerat med PlatformIO och inte provat på bänken.** PlatformIO finns inte på datorn där koden skrevs.
+- **Kompilerat med PlatformIO 2026-12-05** för WROOM-kortet (espressif32 6.9.0, ESP32Servo 3.0.6): flash 22,9 % (299 941 byte av 1 310 720), RAM 6,8 % (22 324 byte). Koden skrevs på en dator utan PlatformIO. Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller med `-Wall -Wextra`, och inget behövde ändras. **Inte provat på bänken.**
 - Modulerna (`servo`, `rorelse`, `bank`) är provkörda på en dator, med double och med float. Se Prov på datorn nedan.
-- `main.cpp` och `lim-esp32servo.cpp` är bara provade mot påhittade Arduino-filer (`test/pahitt/`). Det fångar stavfel och fel typer, men det är ingen riktig kompilering.
-- `skarmkort/lim-ledc.*` är limmet för skärmkortet (LEDC på GPIO12 och GPIO13, B13). Det har aldrig kompilerats och används inte av bänkprogrammet.
+- `main.cpp` och `lim-esp32servo.cpp` provas också på datorn mot påhittade Arduino-filer (`test/pahitt/`), som ett komplement till kompileringen.
+- `skarmkort/lim-ledc.*` är limmet för skärmkortet (LEDC på GPIO12 och GPIO13, B13). Det används inte av bänkprogrammet. Kompilerat för skärmkortet 2026-12-05 i ett tillfälligt projekt utanför repot (`firmware/lo/platformio.ini`, limfilen, `servo.*` och en kort `main.cpp`), utan fel och utan varningar. Inte provat på kortet. **Öppet:** `ledcAttach` tar lägsta lediga kanal, och kanal 0 och 1 delar timer. Startas bakgrundsljuset först (kanal 0, 20 kHz) får vridservot kanal 1 och ställer om samma timer till 50 Hz och 14 bitar. Se kommentaren i `lim-ledc.cpp`.
 
 ## Filer
 
@@ -24,7 +24,7 @@ Alla tal är startvärden. De sätts när huvudet rör sig på riktigt.
 | `src/bank.*` | Bänkprogrammets kommandon och logg. Ingen Arduino-kod |
 | `src/lim-esp32servo.*` | Limmet mot biblioteket ESP32Servo 3.0.6 |
 | `src/main.cpp` | Seriell monitor, takten 50 gånger per sekund |
-| `skarmkort/lim-ledc.*` | Limmet för skärmkortet. Aldrig kompilerat |
+| `skarmkort/lim-ledc.*` | Limmet för skärmkortet. Kompilerat i ett tillfälligt projekt, inte provat |
 | `test/` | Prov på datorn (`make`) |
 
 ## Så kör du

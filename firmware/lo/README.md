@@ -8,8 +8,8 @@ Inga servon, inget Wi-Fi, ingen OTA och inget skydd än. Alla händelser går oc
 
 ## Läget
 
-- **Sinnena inkopplade 2026-12-05. Inte kompilerat med PlatformIO.** Datorn där det skrevs saknar PlatformIO. Delarna utan Arduino-kod (`sinnen`, `sensorlasning`, `uppfattning`, `koppling`, `beteende`, `ansikte`) är byggda och provade på datorn med clang, `-Wall -Wextra`, utan varningar. `main.cpp` och `rorelsesensor.cpp` har aldrig kompilerats i den här formen. De använder bara anrop som finns i repots kompilerade program eller i källan till Arduino-ESP32 3.1.1 (`Wire.requestFrom(uint8_t, size_t)`, standardfrekvensen 100 kHz i `i2cInit`).
-- Versionen före sinnena, committad 2026-12-04, var **kompilerad** med PlatformIO, utan varningar i projektets egna filer. Flash 6,5 % (426 596 byte), RAM 9,2 % (30 296 byte).
+- **Kompilerat med PlatformIO 2026-12-05,** med sinnena inkopplade: flash 6,7 % (438 480 byte), RAM 9,5 % (31 096 byte). Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller med `-Wall -Wextra`. Koden skrevs på en dator utan PlatformIO och behövde inga ändringar. Inte provat på kortet.
+- Versionen före sinnena, committad 2026-12-04, var flash 6,5 % (426 596 byte), RAM 9,2 % (30 296 byte).
 - Expandern startas med EXIO4 och EXIO5 som ingångar, `TCA9554PWR_Init(0x18)`, eftersom rörelsesensorns avbrottsstift sitter där. Förklaringen står i [sensortestets README](../sensor-test/README.md#avbrottsstiften). Inte provat på kortet.
 - **Provkört på en dator:**
   - Sinnena i firmware/lo: 23 prov av `sinnen` med konstgjorda signaler, alla godkända med 50 olika brus. Se [Prov på datorn](#prov-på-datorn).

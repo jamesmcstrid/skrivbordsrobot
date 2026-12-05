@@ -124,4 +124,17 @@ Fem saker till, skrivna av subagenter 2026-12-04 och 2026-12-05. Fyra kördes p�
 - Rörelsetest (`firmware/rorelse-test`): modulerna `servo` och `rorelse` och ett bänkprogram för WROOM-kortet. Huvudet rör sig nu i `docs/beteende-skiss.html`, med ett förslag på hållning per uttryck. Skissen och C++-koden ger samma tal i 136 675 rader. Servona har puls 9 % av tiden i ett vanligt förlopp och 0 % när Lo sover. `ansikte` kan ännu inte luta hela ansiktet, så huvudet på sned finns bara i skissen.
 - Sinnena in i `firmware/lo`: `sinnen` och `rorelsesensor` flyttade dit och kopplade till beteendet, så att lyft, skakning, knack och vält ger händelser utan tangenter. Sensorn läses cirka 100 gånger per sekund, också mellan banden när en bild ritas. Läst bara en gång per bild blev ett knack en knuff i 6 av 20 körningar, mot 20 av 20 nu. Ett fel i `sinnen` rättat: en mjuk början på en stöt kunde göra att knacket inte blev en knuff. Samma version av `sinnen` är kopierad till `firmware/sensor-test`, där proven också går igenom. Alla trösklar är fortfarande gissade.
 
-Att göra härnäst: kompilera `firmware/lo`, `firmware/sensor-test`, `firmware/rorelse-test`, `firmware/skydd-test` och `firmware/mikrofon-test` med PlatformIO, och rätta det kompilatorn hittar.
+Kompilerat med PlatformIO (2026-12-05). Arbetet gjordes av en agent på en server med PlatformIO 6.2.0. Inget är provat på kortet eller på bänken.
+
+- De fem programmen från Dennis dator kompilerade utan ändringar. Kompilatorn hittade inga fel och inga varningar i projektets egna filer, inte heller i ett extra bygge med `-Wall -Wextra`. De enda varningarna med `-Wall -Wextra` är sex stycken i Waveshares oförändrade filer, som inte rördes.
+- `firmware/lo`: flash 6,7 % (438 480 byte), RAM 9,5 % (31 096 byte).
+- `firmware/sensor-test`: flash 6,3 % (414 688 byte), RAM 7,1 % (23 312 byte).
+- `firmware/mikrofon-test`: flash 6,7 % (437 652 byte), RAM 9,7 % (31 912 byte).
+- `firmware/skydd-test`, alla fyra miljöerna: utan `hemligt.ini` flash 6,5 % (423 604 till 423 748 byte), RAM 6,9 %. Med påhittade uppgifter i en tillfällig `hemligt.ini`, som togs bort direkt: flash 15,8 % (1 038 280 byte), RAM 15,6 %. Utan uppgifter tar kompilatorn bort koden för Wi-Fi och uppdatering.
+- `firmware/rorelse-test` för WROOM-kortet: flash 22,9 % (299 941 byte av 1,25 MB), RAM 6,8 % (22 324 byte). Plattformen espressif32 6.9.0 med verktyg och ramverk och biblioteket ESP32Servo 3.0.6 hämtades för det, cirka 1,2 GB.
+- `firmware/rorelse-test/skarmkort/lim-ledc.*` kompilerade för skärmkortet i ett tillfälligt projekt utanför repot. Läst i ramverkets källa: `ledcAttach` tar lägsta lediga kanal, och kanal 0 och 1 delar timer. Startas bakgrundsljuset först får vridservot samma timer och ställer om den till 50 Hz. Står som öppen fråga i filen, inte rättat.
+- `firmware/ansikte-test`, `firmware/text-test` och `firmware/ljud-test` byggda igen utan ändringar. Cirka 480 byte mer flash än 2026-12-04, vilket är sökvägen till ramverket på servern.
+- Rollback och partitionstabellen kontrollerade i de filer som bygget använder: `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` är på, `verifyRollbackLater()` i `nat.cpp` ersätter den svaga i kärnan, och `partitions.bin` har `app0` och `app1` på 6 400 kB var. Resultatet står i `firmware/skydd-test/README.md`.
+- Alla prov på datorn går igenom med g++ 12 på Linux, utan ändringar: `make` i `test/` för `lo`, `sensor-test`, `rorelse-test`, `skydd-test` och `mikrofon-test`, och proven för `text-test` och `ljud-test`.
+
+Att göra härnäst: prova programmen på kortet och på bänken, i den ordning som Öppna beslut i `decisions.md` anger.
