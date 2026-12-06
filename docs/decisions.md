@@ -321,7 +321,7 @@ Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 - **Antennen sitter överst på kortet.** Skruvar och annat stål hålls borta från den.
 - **J9 sitter på samma sida som lutservots kropp.** Med bygelkablar når J9 cirka 22 mm bakom glaset, och servot ligger mellan 14 och 26 mm. Krockar de vänds servot, och då byter poddar och kablar sida. Avgörs i skelettet (B20).
 - **Kortet väger 14 g med glas,** mot antagna 25 g i B20. Huvudet blir mindre framtungt: cirka 80 gram-millimeter i stället för 240. Frontringen lägger cirka 20 till.
-- **Inte mätt:** J9:s avstånd från kortets mitt, hålbildens läge mot glasets mitt, högtalarens mått och sladdlängd, och mikrofonens exakta läge.
+- **Inte mätt:** J9:s avstånd från kortets mitt, hålbildens läge mot glasets mitt, högtalarens mått och sladdlängd, och mikrofonens exakta läge. (J9, hålbilden och mikrofonen lästa ur Waveshares STEP-modell 2026-12-06, se [matt.md](matt.md).)
 
 ## B30 Ansiktet: ögonen bär uttrycket, munnen bara när Lo pratar (2026-12-04)
 
@@ -384,7 +384,7 @@ Följer av B34. Dennis sa ja 2026-12-06. Ändrar lockets mått i B28.
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Multimetern återstår.)
 - Kontrollera om högtalaren följer med i paketet och mät exakt placering av mikrofon, högtalare och Wi-Fi-antenn på kortet. (Högtalaren följde med. Lägena är lästa ur foto och inte mätta, se B29.)
-- Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen. (Glas, djup och de nedre hålen stämmer 2026-12-03, och lutservot får cirka 2,9 mm luft. Antennens läge är bara läst ur foto, och hålbildens läge mot glasets mitt är inte mätt.)
+- Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen. (Glas, djup och de nedre hålen stämmer 2026-12-03, och lutservot får cirka 2,9 mm luft. Antennens läge är bara läst ur foto, och hålbildens läge mot glasets mitt är inte mätt.) (Hålbilden läst ur Waveshares STEP-modell 2026-12-06, se [matt.md](matt.md).)
 - Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln. (Kortet vägt 2026-12-03: 14 g. Skalet är inte printat.)
 - Lås kroppens mått (cirka 38 × 38 mm) och poddarnas storlek (för den håliga axeln och M2-tappen, B11) när servon och kort är uppmätta. (Formen: B23 och B28.)
 - Prova testbiten (`hardware/skal/testbit_v2.stl`): servofack, M2-hål, insatshål och glasets fördjupning. Välj håldiametrar efter resultatet. (Provat 2026-12-03: servofack, M2-hål och glaset. Insatshålen är inte provade.)
@@ -400,7 +400,7 @@ Följer av B34. Dennis sa ja 2026-12-06. Ändrar lockets mått i B28.
 - Mät gummifötterna. Avgör försänkningarna och skuggfogen under plattan (B25).
 - Rita in skarvar, diod, kondensator och vridservots kabel i kroppen. Mät kondensatorn. Ryms de inte gäller reserven i B26.
 - Rita fogen mellan podd och bygel så att formen tar lutservots vridkraft (B28).
-- Mät J9:s avstånd från kortets mitt och hålbildens läge mot glasets mitt. Avgör om bygelkablarna går fria från lutservot och var kortets bärare får plats (B20, B29).
+- Mät J9:s avstånd från kortets mitt och hålbildens läge mot glasets mitt. Avgör om bygelkablarna går fria från lutservot och var kortets bärare får plats (B20, B29). (Båda lästa ur Waveshares STEP-modell 2026-12-06, se [matt.md](matt.md) och `hardware/skarmkort/`. Kvar: avgörs när huvudet ritas.)
 - Mät högtalaren och dess sladd. Avgör nackgallrets diameter och om högtalaren når dit (B29).
 - Prova mikrofonhålet när kortet sitter i skalet med `firmware/mikrofon-test` (B29). Testet sparar nivån med kortet löst och visar skillnaden i dB. Förslag på gränser: under 3 dB behålls hålet, vid minst 6 dB lägre flyttas eller förstoras det före sista utskriften. Mikrofonen används inte i v1. Testet är skrivet och kompilerat 2026-12-05, inte provat på kortet.
 - Välj filament mot färgprov: ljus grågrön och brun (B24).

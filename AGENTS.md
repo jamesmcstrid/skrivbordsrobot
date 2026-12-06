@@ -40,5 +40,6 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `firmware/rorelse-test/` | Bänkprogram för WROOM med modulerna `servo` och `rorelse` (B10, B14). Modulernas hem är `firmware/lo` sedan 2026-12-05, kopiorna här har samma kod. Prov på datorn: `make` i `test/`. Inte provat på bänken |
 | `firmware/skydd-test/` | Testprogram för `skydd`, `intyg` och `nat` (B18, B33). Modulernas hem är `firmware/lo` sedan 2026-12-05, kopiorna här har samma kod. Wi-Fi-uppgifterna i `hemligt.ini` (gitignorerad), mallen `hemligt-mall.ini`. Prov på datorn: `make` i `test/` |
 | `firmware/mikrofon-test/` | Testprogram som visar mikrofonens ljudnivå och skillnaden mot en referens, för mikrofonhålet (B29). Prov på datorn: `make` i `test/` |
+| `hardware/skarmkort/` | Waveshares STEP-modell och måttritning för skärmkortet med glas, och lägen ur modellen. Nollpunkten är glasets mitt |
 | `hardware/skal/` | Skalet. `README.md` i mappen har provanvisningen för testbit v3 |
 | `firmware/` | PlatformIO-projekten, ett per mapp. Robotens firmware är `firmware/lo/`, de andra är testprogram |

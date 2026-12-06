@@ -235,8 +235,8 @@ Uppskattat, med snöret i skärmhöjd som i tipprovet och runt fötternas kant. 
 | Kondensatorns diameter och längd | Om den ryms i kroppen | B26 |
 | Skarvarnas och diodens mått | Om de ryms i kroppen eller läggs i plattan | B26 |
 | Servokablarnas bredd och tjocklek | Skåran i bygeln | B21 |
-| J9:s avstånd från kortets mitt | Om bygelkablarna går fria från lutservot. Vilken podd som får axeln och vilken sida kablarna går på | B20, B29 |
-| Hålbildens läge mot glasets mitt | Var kortets tre fästen hamnar bakom lutservot | B29 |
+| J9:s avstånd från kortets mitt | Om bygelkablarna går fria från lutservot. Vilken podd som får axeln och vilken sida kablarna går på. (Ur Waveshares modell 2026-12-06: 14,3 mm åt Los högra sida, se [matt.md](matt.md).) | B20, B29 |
+| Hålbildens läge mot glasets mitt | Var kortets tre fästen hamnar bakom lutservot. (Ur Waveshares modell 2026-12-06, se [matt.md](matt.md).) | B29 |
 | Högtalarens mått och sladdlängd | Nackgallrets diameter, och om högtalaren når dit | B29 |
 | Mikrofonens läge från kortets mitt | Var hålet hamnar | B29 |
 | Den håliga axelns diameter | Poddens minsta diameter | B11, B28 |

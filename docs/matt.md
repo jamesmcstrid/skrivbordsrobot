@@ -36,9 +36,9 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 | Synlig skärm, diameter | 36,96 | 36,96 | Stämmer med ritningen, 2026-12-03 |
 | Djup från glasets framsida till högsta komponenten | 12,3 | 12,3 | Stämmer med ritningen, 2026-12-03 |
 | Djup bakom kortets mitt och nedre halva, en yta på cirka 24 × 32 mm | 11 | högst 13 | Högsta punkten, 2026-12-03. Lutservot får cirka 2,9 mm luft (B20 räknade med 1,65) |
-| J9: var på kortet, och hur långt bakom glaset stiften når | 12,1 till stiftens spetsar | | Från glasets framsida, 2026-12-03. Läge ur foto: höger sida sett bakifrån med USB-C nedåt. Med bygelkabel cirka 22 mm |
+| J9: var på kortet, och hur långt bakom glaset stiften når | 12,1 till stiftens spetsar | 12,95 i modellen | Från glasets framsida, 2026-12-03. Läge ur foto: höger sida sett bakifrån med USB-C nedåt. Med bygelkabel cirka 22 mm. Mätningen gäller |
 | Avstånd mellan de två nedre M2-hålen | 23,54 | 23,54 | Stämmer med ritningen, 2026-12-03 |
-| Läge för tredje M2-hålet | 35 från vart och ett av de nedre | | 2026-12-03. Ger cirka 33,0 mm vinkelrätt från linjen mellan de nedre hålen |
+| Läge för tredje M2-hålet | 35 från vart och ett av de nedre | 34,8 och 35,2 | 2026-12-03. Ger cirka 33,0 mm vinkelrätt från linjen mellan de nedre hålen. I modellen 32,7 och 33,2, eftersom de nedre hålen inte ligger i samma höjd |
 | Djup till M2-distansernas ovansida | 10,9 | | Från glasets framsida, 2026-12-03. Kortet skruvas bakifrån i distanserna |
 | Var högtalarkontakt, mikrofon och antenn sitter | | | Ur foto 2026-12-03, USB-C nedåt, sett bakifrån: högtalaren till vänster om mitten, antennen överst, mikrofonen nere till höger. Inte mätt |
 | Stift 1 på J9: läge och märkning | | | Märkt 5V, bredvid BAT (stift 2). Alla 20 märkningar stämmer med stiftlistan (foto 2026-12-03). Multimeter inte gjord |
@@ -85,8 +85,8 @@ Varför varje mått behövs står i [formgivning.md](formgivning.md), avsnittet 
 | Gummifötternas diameter och höjd | | Skisserna antar Ø 10 × 2,5 |
 | Kondensatorns diameter och längd | | Avgör om den ryms i kroppen (B26) |
 | Servokabelns bredd och tjocklek | 3,1 × 0,9 | Skårans ritmått från mätkammen i testbit v3, 2026-12-05. Tjockleken osäker, skåran var skadad. Avgör skåran i bygeln |
-| J9:s avstånd från kortets mitt | | Avgör om bygelkablarna går fria från lutservot (B20, B29) |
-| Hålbildens läge mot glasets mitt | | Var kortets tre fästen hamnar bakom lutservot (B29) |
+| J9:s avstånd från kortets mitt | 14,3 åt Los högra sida, i höjd med glasets mitt. Inre kanten 11,5, yttre 17,0 | Waveshares modell 2026-12-06, se `hardware/skarmkort/README.md`. Avgör om bygelkablarna går fria från lutservot (B20, B29) |
+| Hålbildens läge mot glasets mitt | Övre: mitt i sidled, 17,75 ovanför. Nedre: 12,00 åt Los vänstra och 14,95 under, 11,54 åt Los högra och 15,45 under | Waveshares modell 2026-12-06, se `hardware/skarmkort/README.md`. Var kortets tre fästen hamnar bakom lutservot (B29) |
 | Högtalarens mått och sladdlängd | | Avgör nackgallret och om högtalaren når dit (B29) |
 | Mikrofonens läge från kortets mitt | | Avgör mikrofonhålet (B29) |
 
