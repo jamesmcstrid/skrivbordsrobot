@@ -230,7 +230,7 @@ Dennis valde det 2026-12-03. Ersätter USB-C-uttaget med skruvplint i B8 och B19
 Dennis valde riktningen 2026-12-03, bland tre. Ersätter silhuettens detaljer och skalets utförande i B7. Skisser: [formskisser.html](formskisser.html). Varje del beskrivs i [formgivning.md](formgivning.md).
 
 - **Idén:** ett ljust klot i en mörk bygel. Det som rör sig är mörkt, det som bärs och det som står still är ljust. Kanterna är fasade, eftersom skrivaren gör en fas ren och en rundning till trappsteg.
-- **Armar och ben utgår.** Bygeln är det som håller huvudet. Kroppen blir 38 mm bred, 43,5 mm djup och 28 mm hög, med rak mage och rund rygg kring vridaxeln.
+- **Armar och ben utgår.** Bygeln är det som håller huvudet. Kroppen blir 38 mm bred, 43,5 mm djup och 28 mm hög, med rak mage och rund rygg kring vridaxeln. (Kroppens form ersatt av B36: ett ägg.)
 - **Huvudet är ett klot,** Ø 62 mm, runt lutaxeln. Fram sitter en plan ring, Ø 50 och 3,5 mm bred, med en läpp på 0,8 mm över glasets kant. Öppningen är Ø 43, så 3 mm av glasets svarta kant syns som kanten på en urtavla.
 - **Bygeln är ett plant band,** 6 × 12 mm, och poddarna är runda nav (B28).
 - **Öron är tillåtna igen** (Dennis 2026-12-03). De förbjöds för att Lo inte skulle bli ett lodjur. Poddarna förblir ändå runda nav.
@@ -239,7 +239,7 @@ Dennis valde riktningen 2026-12-03, bland tre. Ersätter silhuettens detaljer oc
 - **Signalfärgen** sitter bara på transportlåsets knopp (B17), Ø 5 mm.
 - **Lagerlinjerna får synas** och ska följa formen. "Släta ytor" i B7 gäller inte längre. Inget efterarbete krävs.
 - **Inget namn syns** på Lo.
-- **Höjd 125,5 mm,** bredd cirka 90 mm över poddarna.
+- **Höjd 125,5 mm,** bredd cirka 90 mm över poddarna. (Ändras av B36.)
 - **Valt bort:** riktning B (Sten) och C (Visir), glas i liv, mörk palett, höga poddar och riktiga öron. Skälen står i [formgivning.md](formgivning.md), avsnittet Prövat och valt bort.
 - Inget är ritat i build123d eller printat.
 
@@ -255,7 +255,7 @@ Ersätter "grå PLA" i B7. Matt PLA står kvar.
 - **Filament:** två spolar matt PLA och en rest rött. Kandidaterna står i [formgivning.md](formgivning.md). Tonerna jämförs mot färgprov innan köp. Är brunt för varmt mot det svarta glaset är svart reserven.
 - **Följd för bygget:** delarna i etapp 4 och 5 printas i slutform och slutfärg. En del som ritas om printas om i samma färg. Etapp 4 till 6 i granskningen bygger på skelett först och skal sist, och skrivs om när delarna ritas. (Omskrivna 2026-12-04.)
 
-## B25 Plattan: 76 × 120 × 9 mm med plattjärn (2026-12-03)
+## B25 Plattan: 76 × 120 × 9 mm med plattjärn (2026-12-03, formen och måtten ersatta av B36)
 
 Ersätter sockelns mått, viktfacket och tippgränsen i B19 och stålets placering i B16. Kravet på 250 g i snöret står kvar.
 
@@ -380,6 +380,19 @@ Följer av B34. Dennis sa ja 2026-12-06. Ändrar lockets mått i B28.
 - **Presspassningen behåller spelet 0,06 mm per sida** från testbit v3. Den provades vid Ø 13, inte vid Ø 15.
 - **Bron över lockets ficka blir 15 mm** i stället för 13. Den var plan vid 13 mm i testbit v3. 15 mm är inte provat.
 
+## B36 Kroppen blir ett ägg (2026-12-06)
+
+Dennis och barnen valde ägget 2026-12-06, efter skissen Ägg med bygel i [formskisser.html](formskisser.html). Ersätter kroppens form i B23 och plattans form och mått i B25. Allt ovanför kroppen står kvar.
+
+- **Kroppen är ett ägg** under kragen och bygeln. Nedtill går kurvan över i en 45-graders kon och en plan botten, så att kroppen printas stående utan stöd. Upptill är ägget plant där kragen står.
+- **Står kvar:** huvudet, kragen, bygeln och poddarna (B23, B28, B29, B34, B35), färgerna (B24) och att lagerlinjerna får synas. Huvudet som ritas nu påverkas inte.
+- **Plattan blir rund** och ljus, med lock och fötter som förut.
+- **Inte låst:** äggets mått. Skissen visar Ø 54 × 50 mm, som gör Lo cirka 145 mm hög och smalare än huvudet. En bredare och lägre kropp prövas, till exempel Ø 62 × 44.
+- **Tippningen räcker inte med skissens platta.** Grovt räknat som i B25, med fötterna 6 mm innanför kanten och snöret i skärmhöjd (cirka 11,5 cm): en platta på Ø 104 kräver cirka 480 g stål för kravet 2,45 N bakåt, och Ø 130 cirka 330 g. Varje centimeter lägre lutaxel sänker behovet med cirka 9 %. Räknas om när äggets mått är valda.
+- **Vikten** blir plattjärn eller en rund stålbricka, i plattan eller i äggets botten. Plattjärnet sågas inte till 68 mm förrän plattan är ritad.
+- **Powerbankens celler används inte,** varken som vikt eller ström. Litiumceller väger en tredjedel av stål för samma volym, och cellerna i en powerbank som inte fungerar är i okänt skick. Batteri kan bli aktuellt i en senare version, med en ny cell med skydd.
+- **Plats för mer:** ägget rymmer vridservot, skarvarna, dioden och kondensatorn (B26), och kanske servon till armar i en senare version.
+
 ## Öppna beslut
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Multimetern återstår.)
@@ -424,6 +437,8 @@ Följer av B34. Dennis sa ja 2026-12-06. Ändrar lockets mått i B28.
 - Pröva huvudets hållning per uttryck och vilan på 6 s mellan rörelser i beteendeskissen. Avgör också om Skeptisk ska vända bort huvudet. Startvärdena står i `firmware/rorelse-test/README.md`.
 - `ansikte` i `firmware/lo` har sedan 2026-12-05 en lutning av hela ansiktet och en förskjutning av blicken utifrån (`lutning` och `blickForskjutning`, B10), så att `rorelse` kan flyttas dit. Provat på datorn, inte på kortet. Titta på kortet att lutningen ser ut som ett lutat huvud och att ritningen hinner med: med 12 graders lutning ritas cirka 30 % fler rader per bild. (Sedan 2026-12-05 är `rorelse` flyttad dit och ger lutningen och förskjutningen varje bild, genom modulen `huvud`. Provat på datorn och kompilerat med PlatformIO, inte provat på kortet.)
 - Prova huvudet i `firmware/lo`: först utan servon med tangenterna, sedan med servona på bordet i etapp 3. Stegen står i mappens README under Huvudet och servona. Titta efter ryck när strömmen kommer och när pulsen tas tillbaka, om rörelsen är jämn när pulsen ändras 30 gånger per sekund, att servona inte startar i säkert läge och att de stannar när kortet läggs på sidan. Kvar att skriva: lutningen från rörelsesensorn före första pulsen (B14), när sensorns axlar i huvudet är kända i etapp 5, mittlägen som mäts om och sparas (B18) och blockerat huvud (granskningen del 5). Kopplingen är skriven och provad på datorn 2026-12-05 och kompilerad med PlatformIO samma dag, inte provad på kortet.
+- Välj äggets mått (B36). Skissen är Ø 54 × 50. Pröva en bredare och lägre kropp i formskisserna, till exempel Ø 62 × 44, och räkna tippningen för båda.
+- Välj den runda plattans diameter och var vikten ligger: i plattan eller i äggets botten, plattjärn eller rund stålbricka (B36).
 
 ## Avklarade punkter ur Öppna beslut
 

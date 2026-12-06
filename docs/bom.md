@@ -35,7 +35,7 @@ Köps inte i samma beställning som raderna ovan. Stålet finns i byggvaruhus.
 
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
-| Plattjärn stål 30 × 6 mm | 1 m | att köpa | Sågas till tre bitar på 68 mm, cirka 290 g. Vikten i plattan (B25). Mät stången innan fickorna ritas |
+| Plattjärn stål 30 × 6 mm | 1 m | att köpa | Sågas till tre bitar på 68 mm, cirka 290 g. Vikten i plattan (B25). Mät stången innan fickorna ritas. (B36: kroppen blir ett ägg på rund platta, och vikten kan bli 330 till 480 g eller en rund stålbricka. Vänta med köpet tills plattan är vald) |
 | Krympslang, blandade diametrar 2 till 6 mm | 1 sats | att köpa | Över de lödda skarvarna (B26). Köps bara om det saknas hemma |
 | Lödtenn | 1 | att köpa | Köps bara om det saknas hemma. Lödkolven finns |
 | Filament matt PLA, ljus grågrön nära `#D3D8D2` | 1 kg | att köpa | Frontring, bakskal, kropp, platta och lock (B24). Kandidater: Polymaker Panchroma Matte Muted White eller Askgrå. Jämför mot färgprov först |

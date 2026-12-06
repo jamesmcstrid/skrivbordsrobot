@@ -17,6 +17,8 @@ Ett ljust klot i en mörk bygel, på en kropp utan armar och ben, på en tunn pl
 
 ## Hela Lo
 
+(Ändras av B36: med skissens ägg, Ø 54 × 50 på en platta på 7 mm, blir Lo cirka 145 mm hög och lutaxeln 114,5 mm över bordet. Tabellen gäller den förra kroppen.)
+
 | Mått | Värde | Kommentar |
 |---|---|---|
 | Höjd över bordet | 125,5 mm | Fötter 2,5, platta 9, kropp 28, hals 14, bygel och glapp 10, huvud 62 |
@@ -135,6 +137,8 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 
 ### Kropp
 
+(Ersatt av B36 2026-12-06: kroppen blir ett ägg. Måtten är inte låsta. Skissen står i [formskisser.html](formskisser.html). Texten nedan gäller den förra kroppen.)
+
 - **Form:** rak mage, rund rygg kring vridaxeln, lodräta väggar. Inga armar eller ben.
 - **Mått:** 38 mm bred, 43,5 mm djup, 28 mm hög. Främre hörnen har 6 mm radie. Ryggen är en halvcirkel med 19 mm radie. 1,5 mm fas upptill och 0,5 mm nertill.
 - **Färg:** ljus.
@@ -146,6 +150,8 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 - **Plats på plattan:** magen står 31,5 mm innanför plattans framkant, ryggen 45 mm innanför bakkanten.
 
 ### Platta och lock
+
+(Ersatt av B36 2026-12-06: plattan blir rund. Diametern och var vikten ligger är inte avgjort. Texten nedan gäller den förra plattan.)
 
 - **Form:** tunn avlång platta med rundade hörn. Beslut B25.
 - **Mått:** 76 × 120 × 9 mm, hörnradie 8 mm, 1,5 mm fas runt ovansidan. Framkanten ligger 56 mm framför vridaxeln och bakkanten 64 mm bakom.

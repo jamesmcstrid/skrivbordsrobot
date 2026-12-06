@@ -435,7 +435,7 @@ Omskrivet 2026-12-04 efter B26: skarvarna löds, och Wago-klämmorna köps inte.
 Omskriven 2026-12-04 efter B24. Delarna printas i slutform och slutfärg från början. Det finns alltså inget skelett som sedan får ett skal: skelettet är fästena, facken och fogarna inuti delarna. En del som ritas om printas om i samma färg. Formen står i [formgivning.md](formgivning.md).
 
 - **Görs:**
-  - Plattjärnet mäts och sågas till tre bitar på 68 mm (B25).
+  - Plattjärnet mäts och sågas till tre bitar på 68 mm (B25). (B36: vänta tills den runda plattan är ritad.)
   - I ljust printas platta, lock, kropp, frontring och bakskal. I brunt printas krage, bygel, poddar, poddlock, hålig axel och nackgaller. Transportlåsets knopp printas i rött (B24). Styrringen printas också (B12).
   - Skarvarna löds när kablarnas längder är kända med delarna på plats: S1, S2 och S3, dioden och kondensatorn i kroppen, H1 i huvudet och strömkabeln (B26). Polariteten mäts innan något löds (B22).
   - Allt monteras med båda servona. Fötterna sätts i locket.
