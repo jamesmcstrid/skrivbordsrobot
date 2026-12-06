@@ -24,7 +24,7 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `docs/fardig-v1.md` | Checklista för när v1 är färdig |
 | `docs/sprangskiss.html` | Sprängskiss i 3D över alla delar. Utkast, inte ritning. Visar formen efter B23 till B29. Antagna mått står på sidan |
 | `docs/formgivning.md` | Formbeskrivning: varje del med form, mått, färg, skarvar, skruvar och lagerriktning. Även det som valdes bort |
-| `docs/formskisser.html` | Skisser över formen: vald riktning (B23) överst, de tre riktningar som valet gjordes från under den |
+| `docs/formskisser.html` | Skisser över formen: förslaget Ägg med bygel (2026-12-06) överst, sedan vald riktning (B23) och de tre riktningar som valet gjordes från |
 | `docs/ansikte-skiss.html` | Rörlig skiss av ansiktet: elva uttryck, tårar, svett och munnen när Lo pratar (B30). Utkast, inte firmware |
 | `docs/beteende-skiss.html` | Skiss av beteendet: händelser knuffar pigghet, humör och oro, och uttrycket väljs ur värdena (B32, F3). Visar också huvudets rörelse, blocket RORELSE, som `servo` och `rorelse` i `firmware/lo` och `firmware/rorelse-test` jämförs mot. Utkast, inte firmware |
 | `docs/laten-skiss.html` | Skiss av lätena: sju korta läten i tre klangfärger, samma räknesätt som `firmware/ljud-test` (F4). Utkast, inte firmware |

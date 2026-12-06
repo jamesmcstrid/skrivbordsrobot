@@ -88,6 +88,32 @@ hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
   <p class="note"><b>Utkast, inte ritning.</b> Måtten kommer från sprängskissen och <code>matt.md</code>. Provat på riktigt är servofacket, skruvhålen och glasets passning i testbiten. Kortet är mätt och vägt. Insatserna och resten av huvudets form är inte provade. Mått som formen hänger på står i slutet av varje omgång. Varje del beskrivs i <code>formgivning.md</code>, där också det som valdes bort står.</p>
 
 
+  <h2>Förslag: Ägg med bygel (2026-12-06)</h2>
+  <p class="idea">Samma klot och samma bygel, men kroppen är ett ägg på en rund platta.</p>
+  <p>Dennis tyckte att en större och mjukare kropp, som på skrivbordsroboten Eilik, är mer tilltalande, och att bygeln kan ge Lo ett eget utseende. Skissen visar det. Huvudet, kragen, bygeln och poddarna är exakt som i den valda riktningen nedan. Inget är beslutat.</p>
+  <ul>
+    <li><b>Kroppen är ett ägg,</b> Ø 54 mm och 50 mm hög, bredast 20 mm över plattan. Nedtill går kurvan över i en 45-graders kon, så att kroppen bär sig själv när den printas stående. Botten är plan, Ø 30. Upptill är ägget plant, Ø 33, där kragen står.</li>
+    <li><b>Plattan är rund,</b> Ø 104 × 7 mm, i stället för 76 × 120 × 9. De tre stålbitarna på 68 mm ryms inte i den. Vikten får ligga i ägget eller bli en rund stålbricka. Tippningen är inte räknad.</li>
+    <li><b>Lo blir cirka 20 mm högre:</b> 145 mm i stället för 125. Lutaxeln hamnar 112 mm över plattans undersida. Det går att sänka med en lägre kropp.</li>
+    <li><b>Kroppen rymmer mer:</b> vridservot, skarvarna, dioden och kondensatorn, och senare kanske servon till armar.</li>
+    <li><b>Lagerlinjerna</b> blir ringar runt ägget. Där kurvan planar ut upptill blir trappstegen tydligast, samma sak som på bakskalet.</li>
+  </ul>
+  <div class="tools" data-tools></div>
+  <div class="stage hero"><canvas data-m="E" data-v="hero" role="img" aria-label="Ägg med bygel snett framifrån bredvid en mugg"></canvas><span class="tag">Dra för att vrida</span></div>
+  <div class="grid4">
+    <figure><div class="stage"><canvas data-m="E" data-v="front" role="img" aria-label="Ägg med bygel framifrån"></canvas></div><figcaption>Framifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="E" data-v="side" role="img" aria-label="Ägg med bygel från sidan"></canvas></div><figcaption>Från sidan, skärmen åt vänster</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="E" data-v="back" role="img" aria-label="Ägg med bygel bakifrån"></canvas></div><figcaption>Bakifrån</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="E" data-v="rear" role="img" aria-label="Ägg med bygel snett bakifrån"></canvas></div><figcaption>Snett bakifrån</figcaption></figure>
+  </div>
+  <div class="grid4">
+    <figure><div class="stage"><canvas data-m="E" data-v="ov" data-az="14" data-el="14" data-p="vridupp" role="img" aria-label="Ägg med bygel, huvudet vridet 40 grader och lutat upp 18 grader"></canvas></div><figcaption>Vridet +40°, lutat +18°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="E" data-v="ov" data-az="90" data-el="8" data-p="ner" role="img" aria-label="Ägg med bygel, huvudet lutat ner 5 grader, från sidan"></canvas></div><figcaption>Lutat ner -5°</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" role="img" aria-label="Den valda riktningen, för jämförelse"></canvas></div><figcaption>Jämför: vald riktning med platta</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="E" data-v="ov" role="img" aria-label="Ägg med bygel, snett framifrån"></canvas></div><figcaption>Ägg med bygel</figcaption></figure>
+  </div>
+  <div class="stage"><canvas data-m="E" data-v="desk" role="img" aria-label="Ägg med bygel bredvid en kaffekopp, en mus och en skärmfot"></canvas></div>
+
   <h2>Vald riktning: A. Bygel, omgång 2</h2>
   <p class="idea">Ett ljust klot i en mörk bygel, på en kropp utan armar och ben, på en tunn platta.</p>
   <p>Dennis valde A den 3 december 2026 och ändrade sju saker. Skisserna här visar A efter de svaren. Besluten står som B23 till B29 i <code>decisions.md</code>.</p>
@@ -1019,21 +1045,44 @@ function buildC(q) {
 
 /* ---------- Bygel, omgång 2: tunn platta, inga armar eller ben. Plattans mitt ligger 4 mm bakom vridaxeln (B25) ---------- */
 var PLATE = { w: 76, l: 120, t: 9, r: 8, cy: 4 };
-function sideCable(y, z) {   // strömkabeln går ut på Los högra sida. Ø 3,8 är antaget
+function sideCable(y, z, x0) {   // strömkabeln går ut på Los högra sida. Ø 3,8 är antaget
   prop();
-  var x = -PLATE.w / 2;
+  var x = x0 === undefined ? -PLATE.w / 2 : x0;
   tube([[x + 3, y, z], [x - 5, y, z], [x - 10, y + 1.5, z - 2.6], [x - 15, y + 5, TABLE + 1.9], [x - 19, y + 13, TABLE + 1.9], [x - 21, y + 26, TABLE + 1.9], [x - 20, y + 46, TABLE + 1.9], [x - 16, y + 62, TABLE + 1.9]], 1.9, K.usb);
 }
+/* ---------- Ägg med bygel (förslag 2026-12-06). Samma huvud, krage och bygel som A2. Bara kroppen och plattan byts ----------
+   Ägget: två halva ellipser som möts där kroppen är bredast. Nedtill ersätts kurvan av en 45-graders kon från den punkt där
+   lutningen blir 45 grader, så att kroppen bär sig själv när den printas stående. Upptill kapas ägget plant där kragen står.
+   Plattan är rund. Inga mått är provade, och tippningen är inte räknad. */
+var EGG = { t: 7, h: 50, r: 27, hc: 20, aLow: 22, aUp: 38, d: 104 };
+function eggProfile(zb) {
+  var R = EGG.r, hc = EGG.hc, a = EGG.aLow, u45 = a / Math.hypot(R, a), h45 = hc - a * u45, r45 = R * Math.sqrt(1 - u45 * u45);
+  var pts = [[0, zb], [r45 - h45, zb]], k, h, u;
+  for (k = 0; k <= 8; k++) { h = h45 + (hc - h45) * k / 8; u = (h - hc) / a; pts.push([R * Math.sqrt(1 - u * u), zb + h]); }
+  for (k = 1; k <= 14; k++) { h = hc + (EGG.h - hc) * k / 14; u = (h - hc) / EGG.aUp; pts.push([R * Math.sqrt(1 - u * u), zb + h]); }
+  pts.push([0, zb + EGG.h]);
+  return pts;
+}
+function buildE(q) { return buildA2(q, { glass: 'ring', col: 'ljus', body: 'agg' }); }
 function buildA2(q, o) {
-  ZC = PLATE.t + 28 + 14 + 41;
-  var c = DIR.A2[o.col] || DIR.A2.ljus, PP = panPose(q.pan), HP = headPose(q.pan, q.tilt), zb = PLATE.t, zk = zb + 28, i;
-  var out = rrect(0, PLATE.cy, PLATE.w, PLATE.l, PLATE.r);
+  var agg = o.body === 'agg';
+  ZC = agg ? EGG.t + EGG.h + 14 + 41 : PLATE.t + 28 + 14 + 41;
+  var c = DIR.A2[o.col] || DIR.A2.ljus, PP = panPose(q.pan), HP = headPose(q.pan, q.tilt), zb = agg ? EGG.t : PLATE.t, zk = zb + (agg ? EGG.h : 28), i;
   POSE = null;
-  shadow(out); feet(PLATE.w / 2 - 8, PLATE.cy - PLATE.l / 2 + 8, PLATE.cy + PLATE.l / 2 - 8);
-  part(); prism(rrect(0, PLATE.cy, PLATE.w - 3, PLATE.l - 3, PLATE.r - 1.5), 0, 1.4, c.light, { cb: 0.6 });   // lock, indraget 1,5 mm
-  part([0, 0, -1]); prism(out, 1.4, zb, c.light, { ct: 1.5 });                                         // platta med fas
-  box(-PLATE.w / 2 - 0.08, 20, 3.9, 0.3, 5, 5, K.hole);                                              // skåra för strömkabeln
-  part(); prism(dPlan(19, -24.5, 6), zb, zk, c.light, { ct: 1.5 });                                     // kropp: rak mage, rund rygg
+  if (agg) {
+    var disc0 = circle(0, 0, EGG.d / 2, 72);
+    shadow(disc0); feet(28, -28, 28);
+    part(); prism(circle(0, 0, EGG.d / 2 - 1.5, 72), 0, 1.4, c.light, { cb: 0.6 });                    // lock, indraget 1,5 mm
+    part([0, 0, -1]); prism(disc0, 1.4, zb, c.light, { ct: 1.5 });                                    // rund platta med fas
+    part(); lathe('z', [0, 0, 0], eggProfile(zb), c.light, { smooth: true, segs: 64 });                // kropp: ägg
+  } else {
+    var out = rrect(0, PLATE.cy, PLATE.w, PLATE.l, PLATE.r);
+    shadow(out); feet(PLATE.w / 2 - 8, PLATE.cy - PLATE.l / 2 + 8, PLATE.cy + PLATE.l / 2 - 8);
+    part(); prism(rrect(0, PLATE.cy, PLATE.w - 3, PLATE.l - 3, PLATE.r - 1.5), 0, 1.4, c.light, { cb: 0.6 });   // lock, indraget 1,5 mm
+    part([0, 0, -1]); prism(out, 1.4, zb, c.light, { ct: 1.5 });                                         // platta med fas
+    box(-PLATE.w / 2 - 0.08, 20, 3.9, 0.3, 5, 5, K.hole);                                              // skåra för strömkabeln
+    part(); prism(dPlan(19, -24.5, 6), zb, zk, c.light, { ct: 1.5 });                                     // kropp: rak mage, rund rygg
+  }
   POSE = PP;
   part(); lathe('z', [0, 0, 0], [[14.6, zk + 0.6], [16, zk + 2], [16, zk + 8.5], [10.5, zk + 14], [0, zk + 14]], c.dark, { segs: 48 });
   part([0, 1, 0]);
@@ -1076,7 +1125,7 @@ function buildA2(q, o) {
   return function () {
     POSE = null; prop();
     hop(ap(PP, [38 * Math.cos(rad(197)), 6.7, ZC + 38 * Math.sin(rad(197))]), ap(HP, [-27.6, 9, -10.6]), rot(PP, [-1.5, 6, -1]), WIRES);
-    sideCable(20, 4.4);
+    if (agg) sideCable(0, 3.5, -EGG.d / 2); else sideCable(20, 4.4);
   };
 }
 
@@ -1101,7 +1150,7 @@ function monitor(cx, cy) {   // fotplatta 220 × 180, pelare och en skärm med u
 }
 
 /* ---------- Scener ---------- */
-var BUILD = { T: buildT, A: buildA, B: buildB, C: buildC, A2: buildA2 }, cache = {};
+var BUILD = { T: buildT, A: buildA, B: buildB, C: buildC, A2: buildA2, E: buildE }, cache = {};
 function scene(dir, kind, q) {
   var key = [dir, kind, q.pan, q.tilt, q.st].join('|');
   if (cache[key]) return cache[key];
