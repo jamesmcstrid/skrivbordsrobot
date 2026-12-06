@@ -62,7 +62,7 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 ### Frontring
 
 - **Form:** plan ring runt skärmen med skarp ytterkant. Bakom ringen fortsätter delen som en bit av klotet fram till skarven.
-- **Mått:** ytterdiameter 50 mm, öppning Ø 43 mm, plan bredd cirka 3,5 mm. En läpp på 0,8 mm går över glasets kant. Delen är 8,8 mm djup. Glasets ficka har 0,15 mm spel per sida, provat i testbiten.
+- **Mått:** ytterdiameter 50 mm, öppning Ø 43 mm, plan bredd cirka 3,5 mm. En läpp på 0,8 mm går över glasets kant. Delen är 8,8 mm djup. (Ritat 2026-12-06: läppen är 1,0 mm tjock och står 1,1 mm framför glaset, så delen blir cirka 9,1 mm djup. Ringen hålls av tre pelare som går bakåt längs bakskalets insida.) Glasets ficka har 0,15 mm spel per sida, provat i testbiten.
 - **Färg:** ljus.
 - **Skarv:** mot bakskalet, 8 mm bakom glasets framsida och 12 mm framför lutaxeln. Ritas som en skuggfog på 0,6 mm.
 - **Skruvar:** inga synliga. Ringen bär inte kortet (B29). Hur ringen hålls avgörs i skelettet.
@@ -82,9 +82,9 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 ### Bakskal
 
 - **Form:** klot runt lutaxeln. Bakhuvudet är nästan ett halvt klot.
-- **Mått:** Ø 62 mm, 2 mm vägg. Öppning Ø 22 mm mitt i nacken för nackgallret.
+- **Mått:** Ø 62 mm, 2 mm vägg. Öppning Ø 22 mm mitt i nacken för nackgallret. (Ritat 2026-12-06: gallret trycks in inifrån mot en kant, så den synliga öppningen blir Ø 20.)
 - **Färg:** ljus.
-- **Skruvar:** tre M2 i försänkningar, i en triangel på en cirkel Ø 47 mm. En sitter rakt upp, två snett nedåt. Framifrån syns ingen, rakt från sidan skymtar en. Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm.
+- **Skruvar:** tre M2 i försänkningar, i en triangel på en cirkel Ø 47 mm. En sitter rakt upp, två snett nedåt. (Ritat 2026-12-06: M2x8 i runda försänkningar Ø 4,4 på en cirkel Ø 45,6, de nedre 25° under vågrätt. De gängar i frontringens pelare.) Framifrån syns ingen, rakt från sidan skymtar en. Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm.
 - **Hål:** lagret för den håliga axeln på vänster sida och hålet för tappen på höger (B11). Mikrofonhålet, se nedan.
 - **Ligger:** öppningen mot bädden. Lagerlinjerna går som ringar runt nacken.
 - **Varför öppningen i nacken:** närmast mitten kliver varje lager ut mer än 0,5 mm, och där blir ytan som sämst. Öppningen tar bort just den biten och ger den till gallret.

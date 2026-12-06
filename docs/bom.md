@@ -36,6 +36,7 @@ Köps inte i samma beställning som raderna ovan. Stålet finns i byggvaruhus.
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
 | Plattjärn stål 30 × 6 mm | 1 m | att köpa | Sågas till tre bitar på 68 mm, cirka 290 g. Vikten i plattan (B25). Mät stången innan fickorna ritas. (B37: tre bitar på 85 mm i stället, cirka 360 g, i en rund platta Ø 130) |
+| Skumtejp, enkelhäftande, cirka 1 mm tjock | en bit 5 × 5 mm | att köpa | Under kortets nedre hörn på Los vänstra sida, som inte skruvas. Ska vara cirka 0,5 mm hoptryckt. Köps bara om det saknas hemma |
 | Gummilist, självhäftande, cirka 4 mm bred | cirka 45 cm | att köpa | Runt kanten under den runda plattan i stället för fötter (B37). Omkretsen är cirka 40 cm. Mät den innan locket ritas |
 | Krympslang, blandade diametrar 2 till 6 mm | 1 sats | att köpa | Över de lödda skarvarna (B26). Köps bara om det saknas hemma |
 | Lödtenn | 1 | att köpa | Köps bara om det saknas hemma. Lödkolven finns |

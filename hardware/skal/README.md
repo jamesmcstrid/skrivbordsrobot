@@ -8,6 +8,10 @@ build123d-skript, STL och bilder för Los skal. Skalets riktiga delar ritas när
 | `testbit_v1.stl`, `testbit_v1.png` | Testbit v1. Kabelskåran överlappade ett skruvhål |
 | `testbit_v2.stl`, `testbit_v2.png` | Testbit v2 |
 | `testbit_v3.py`, `testbit_v3.stl`, `testbit_v3.png` | Testbit v3: lutaxeln, tappen, presspassningar och kabelmått |
+| `huvud.py` | Huvudet: frontring, bakskal med servofästen och kortets bärare, hålig axel och nackgaller, i build123d. Utkast, inte printat. Konstruktionsvalen och det som är kvar står överst i filen |
+| `huvud-frontring.stl`, `huvud-bakskal.stl`, `huvud-axel.stl`, `huvud-nackgaller.stl` | Delarna i utskriftsriktning: frontringen med framsidan ned, bakskalet med öppningen ned, axeln liggande, gallret med utsidan ned |
+| `huvud.png`, `huvud-snitt.png` | Huvudet sammansatt med kortet och servot, och i genomskärning genom lutaxeln |
+| `kontroll_huvud.py` | Kontroller för `huvud.py`: snittvolymer mot kortet och servot, luft, innanför klotet, vikter och tyngdpunkt. `cad run hardware/skal/kontroll_huvud.py` |
 
 Bygg och kontrollera:
 

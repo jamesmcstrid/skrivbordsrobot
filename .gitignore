@@ -6,3 +6,4 @@
 # Wi-Fi-uppgifter och lösenord för uppdatering via nätet (B18).
 # Gäller i alla mappar. Mallen utan uppgifter heter hemligt-mall.ini.
 hemligt.ini
+__pycache__/

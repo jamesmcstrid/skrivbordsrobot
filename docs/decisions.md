@@ -312,10 +312,10 @@ Dennis sa ja 2026-12-03. Kompletterar B9 och B11. Lutaxelns funktion i B11 står
 
 Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 
-- **Kortet skruvas bakifrån i sina tre distanser,** 10,9 mm bakom glasets framsida. Det som kortet skruvas i ritas i skelettet. Mellan distanserna och lutservots framsida finns cirka 3 mm.
+- **Kortet skruvas bakifrån i sina tre distanser,** 10,9 mm bakom glasets framsida. Det som kortet skruvas i ritas i skelettet. Mellan distanserna och lutservots framsida finns cirka 3 mm. (Ritat 2026-12-06: armar ur bakskalets vägg. Den nedre distansen på Los vänstra sida ligger framför servot och skruvas inte. Där bär armens platta kortet, med en bit enkelhäftande skumtejp, och läppen hindrar kortet från att gå framåt. Dennis sa ja.)
 - **Frontringen är en täckring** och bär inte kortet. Den är 8,8 mm djup. Skarven mot bakskalet ligger 8 mm bakom glasets framsida och 12 mm framför lutaxeln.
 - **Glasets ficka** har 0,15 mm spel per sida, som i testbiten.
-- **Bakskalet hålls med tre M2** på en cirkel Ø 47 mm (B9). Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm.
+- **Bakskalet hålls med tre M2** på en cirkel Ø 47 mm (B9). Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm. (Ritat 2026-12-06 i `hardware/skal/huvud.py`: tre M2x8 från bakhuvudet i pelare på frontringen, på en cirkel Ø 45,6.)
 - **Mikrofonhålet,** Ø 2 mm, sitter på klotets undersida på Los högra sida, där mikrofonen sitter på kortet. Ringen får ingen öppning. Hör Lo dåligt flyttas hålet fram mot skarven.
 - **Förslag: högtalaren flyttas till nackgallret,** bakom lutaxeln. Där den ligger nu är den i vägen för lutservot, och bakom axeln hjälper den balansen (B14). Det förutsätter att sladden räcker.
 - **Antennen sitter överst på kortet.** Skruvar och annat stål hålls borta från den.
