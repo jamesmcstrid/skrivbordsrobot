@@ -167,7 +167,7 @@ hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
     <li><b>Bakskal:</b> klot med skarven 8 mm bakom glaset. Ett nackgaller Ø 22 i brunt med 19 hål sitter där trappstegen annars blir grövst, och bakom det får högtalaren plats. Tre svarta M2 i en triangel håller skalet.</li>
     <li><b>Mikrofonhål:</b> Ø 2 på klotets undersida, på Los högra sida, ovanför bygeln. I viloläget syns det inte framifrån. Läget väntar på mätning och på ett ljudprov.</li>
     <li><b>Bygel:</b> plant band, 6 × 12 mm, med 0,8 mm fas. Servokablarna ligger synliga i en skåra på baksidan.</li>
-    <li><b>Poddar:</b> runda nav, Ø 20 × 10 mm, egna delar. Ett infällt lock Ø 13 täcker centrumskruven på ena sidan och tappen på den andra.</li>
+    <li><b>Poddar:</b> runda nav, Ø 20 × 10 mm, egna delar. Ett infällt lock Ø 15 (B35) täcker centrumskruven på ena sidan och tappen på den andra.</li>
     <li><b>Krage:</b> Ø 32, fasad upptill, i samma bruna som bygeln. Det bruna är det som rör sig.</li>
     <li><b>Kropp:</b> 38 mm bred, 43,5 mm djup och 28 mm hög. Rak mage, rund rygg kring vridaxeln och 1,5 mm fas upptill. En 0,5 mm fas nertill ger en skuggfog mot plattan. Inuti sitter vridservot i mitten, med skarvar, diod och kondensator i facken bredvid och bakom.</li>
     <li><b>Platta:</b> 76 × 120 × 9 mm, hörnradie 8 mm och 1,5 mm fas runt ovansidan. Framkanten ligger 56 mm framför vridaxeln och bakkanten 64 mm bakom. Locket är indraget 1,5 mm, så plattan ser ut att sväva 2 mm över bordet.</li>
@@ -337,7 +337,7 @@ hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
     <li><b>Ringen</b> är plan, cirka 3,5 mm bred och Ø 50, med skarp ytterkant. Den printas mot bädden och får därför skrivarens jämnaste yta precis runt skärmen.</li>
     <li><b>Skärmen:</b> en 0,8 mm läpp täcker glasets kant (öppning Ø 43), och 3 mm av den svarta kanten syns. Den blir urtavlans kant. I firmware ritas en tunn linje längst ut i bilden, så att bildens slut ser ritat ut i stället för att bara ta slut. Statusringens färger kommer ur samma palett som skalet.</li>
     <li><b>Bygeln</b> är ett plant band, 6 × 12 mm, med 0,8 mm fas. Lagerlinjerna följer bågen, och den mörka färgen visar vilka delar som rör sig när huvudet vrids.</li>
-    <li><b>Poddarna</b> är runda nav, Ø 20 × 10 mm, mitt på lutaxeln. Ett infällt lock Ø 13 är pluggen i B11: bakom det sitter centrumskruven på ena sidan och tappen på den andra. Runt nav säger axel, hög kapsel säger öra.</li>
+    <li><b>Poddarna</b> är runda nav, Ø 20 × 10 mm, mitt på lutaxeln. Ett infällt lock Ø 15 (B35) är pluggen i B11: bakom det sitter centrumskruven på ena sidan och tappen på den andra. Runt nav säger axel, hög kapsel säger öra.</li>
     <li><b>Kroppen</b> är 38 mm bred med rak mage och rund rygg. Armarna är två 2,5 mm höga skenor. Benen är två block, 14 × 11 mm, som når 11 mm framför magen och slutar i en 4 mm fas. Allt har lodräta väggar, så lagerlinjerna blir jämna varv.</li>
     <li><b>Sockeln</b> är en platta med 2 mm fas runt ovansidan och locket indraget 1,5 mm. Fasen och skuggfogen gör att 16 mm ser ut som cirka 12.</li>
     <li><b>Skruvar</b> visas ärligt men i ordning: tre svarta M2 i försänkningar på bakhuvudet, i en triangel. Framifrån syns ingen, rakt från sidan skymtar en. Resten sitter under locket.</li>
@@ -895,9 +895,9 @@ function buildA(q) {
   disc([kx, 9.86, kz], [0, 1, 0], 0.9, K.hole, { segs: 6 });
   [-1, 1].forEach(function (s) {
     part([1, 0, 0]);                                                               // podd: runt nav Ø 20 × 10
-    lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [7, s * 44.5], [7, s * 44.1], [6.6, s * 44.1]], c.dark, { segs: 40 });
-    part([1, 0, 0]);                                                               // lock Ø 13
-    lathe('x', [0, 0, ZC], [[6.6, s * 44.1], [6.6, s * 44.6], [6.2, s * 45], [0, s * 45]], c.dark, { segs: 32 });
+    lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [8, s * 44.5], [8, s * 44.1], [7.5, s * 44.1]], c.dark, { segs: 40 });
+    part([1, 0, 0]);                                                               // lock Ø 15
+    lathe('x', [0, 0, ZC], [[7.5, s * 44.1], [7.5, s * 44.6], [7.1, s * 45], [0, s * 45]], c.dark, { segs: 32 });
   });
   POSE = HP;
   part([0, 1, 0]);                                                                 // frontring: läpp, plan ring, skarp kant
@@ -1045,9 +1045,9 @@ function buildA2(q, o) {
   disc([kx, 9.86, kz], [0, 1, 0], 0.9, K.hole, { segs: 6 });
   [-1, 1].forEach(function (s) {
     part([1, 0, 0]);
-    lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [7, s * 44.5], [7, s * 44.1], [6.6, s * 44.1]], c.dark, { segs: 40 });
+    lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [8, s * 44.5], [8, s * 44.1], [7.5, s * 44.1]], c.dark, { segs: 40 });
     part([1, 0, 0]);
-    lathe('x', [0, 0, ZC], [[6.6, s * 44.1], [6.6, s * 44.6], [6.2, s * 45], [0, s * 45]], c.dark, { segs: 32 });
+    lathe('x', [0, 0, ZC], [[7.5, s * 44.1], [7.5, s * 44.6], [7.1, s * 45], [0, s * 45]], c.dark, { segs: 32 });
   });
   POSE = HP;
   part([0, 1, 0]);
