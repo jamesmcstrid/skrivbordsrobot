@@ -46,7 +46,7 @@ Provet visar om delarna i `huvud.py` passar ihop med kortet och servot innan nå
 4. **Kortet på armarna:** lägg skumtejpen på armen nere på Los vänstra sida. Lägg kortet på armarna och skruva två M2x4 genom nackhålet i den övre och den högra distansen. **Svaret:** når mejseln båda skruvarna, och ligger kortet stilla när du trycker på glaset i alla tre hörnen?
 5. **Ringen:** lägg ringen över glaset och skruva tre M2x8 från bakhuvudet. **Svaret:** ligger läppen an mot glaset runt hela kanten, är skarven mot bakskalet jämn, och syns det att ringen trycker på flexkabeln nertill?
 6. **Axeln och hornet:** tryck in det kapade hornet i axelns ficka. Skjut in axeln utifrån tills hornet glider på servoaxeln och dra centrumskruven genom axeln. **Svaret:** går hornet på utan att något måste tvingas?
-7. **Nackgallret:** tryck in det inifrån mot kanten. Det går före steg 4 om nackhålet behövs fritt. **Svaret:** sitter kvar, glappar eller går inte i.
+7. **Nackgallret:** tryck in det utifrån, sist, eftersom mejseln går genom nackhålet i steg 4. Bänd ut det med en liten mejsel i skåran nedtill. **Svaret:** sitter kvar, glappar, går inte i eller går inte att bända ut.
 8. **Väg huvudet** med kort, servo, skruvar och axel. Ritningen säger cirka 62 g utan skruvar.
 
 **Raderna:** `docs/matt.md`, Huvudet, provutskrift. Skriv också där om något annat inte passade.

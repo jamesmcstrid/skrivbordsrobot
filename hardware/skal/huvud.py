@@ -40,14 +40,18 @@ KONSTRUKTIONSVAL (de öppna frågorna)
    nackhålet med en skruvmejsel Ø 3,0, snett 25 till 30 grader (kontrollerat i volym, kontroll_huvud.py).
    Kortet limmas inte. (d) Ringen trycks på kortets glas och skruvas från bakhuvudet med tre M2x8.
    (e) Axeln trycks utifrån genom lagret tills hornet glider på servoaxeln, centrumskruven genom
-   axeln. (f) Nackgallret trycks in inifrån mot kanten.
+   axeln. (f) Nackgallret sist, utifrån, när skruvarna är dragna (huvudet är då stängt framtill).
 4. VÄNSTRA DISTANSEN (+12,00 / -14,95) HAR INGEN SKRUV. Den ligger rakt framför servot med 3,05 mm
    luft (servots framsida z -13,95, distansens ovansida z -10,90). Armens platta ligger där 0,5 mm
    djupare (z -11,40 till -13,00) för skumtejpen, 0,95 mm från servot. Plattan bär hörnet när man
    trycker på skärmen, och ringens läpp (0,1 mm luft mot glaset) hindrar kortet från att gå framåt.
    Skumtejpen tar upp de 0,1 mm så att hörnet inte skallrar.
-5. Nackgallret: sätet Ø 21,52 (Ø 21,4 plus 0,06 per sida) har en kant Ø 20,0 mot utsidan. Det
-   synliga hålet blir Ø 20, inte Ø 22. Gallret trycks in inifrån mot kanten.
+5. Nackgallret trycks in UTIFRÅN i ett säte Ø 21,52 (Ø 21,4 plus 0,06 per sida) som öppnar bakåt.
+   Det vilar mot en kant Ø 20 på insidan, 1,2 mm tjock (z -47,1 till -45,9), buren av en kon på
+   insidan så att den går att printa utan stöd (ändytan är en 1,2 mm bred ring, en varning).
+   Gallrets utsida ligger i z -49,1, ungefär i klotets yta vid sätets kant. Nackhålet är Ø 20 genom
+   kanten. En skåra 1,5 mm bred och 1 mm djup i sätets kant, nedtill mot halsen, ger plats för en
+   liten mejsel att bända ut gallret.
 6. Frontringens läpp är 1,0 mm tjock (z 0,1 till 1,1, alltså 0,1 mm luft mot glaset) och 0,8 mm i
    kanten efter fasen 0,2. Urtagen nedtill ger minst 0,3 mm luft till flexfliken, kretskortets
    hörn och USB-C-kontakten. Glasets ficka har 0,15 mm spel, som provades. Vid flexfliken är
@@ -132,8 +136,10 @@ GALLER_D = 21.4
 GALLER_T = 2.0
 GALLER_HAL = 2.0
 GALLER_DELNING = 3.6
-GALLER_SITS_Z = -47.8   # gallrets utsida, mot kanten
-KRAGE_BAK_Z = -45.1
+GALLER_SITS_Z = -49.1   # gallrets utsida, ungefär i klotets yta vid sätets kant (R 31 vid r 10,7 ger z -49,1)
+KANT_TOPP_Z = GALLER_SITS_Z + GALLER_T   # -47,1: kantens ovansida, där gallret vilar
+KRAGE_BAK_Z = KANT_TOPP_Z + 1.2          # -45,9: kantens undersida, 1,2 mm tjock
+SKARA_B, SKARA_DJUP = 1.5, 1.0           # bänd-skåra i sätets kant, nedtill (mot halsen)
 SKUM_T = 0.5            # enkelhäftande skumtejp på vänstra armens platta, hoptryckt. Antaget, inte mätt
 PELARE_D = 4.2
 PELARE_R = 22.8
@@ -233,7 +239,7 @@ def galler_print():
 
 
 def galler_v():
-    # utsidan (bädden) vänd bakåt, mot -z: z = GALLER_SITS_Z + z_tryck
+    # utsidan (bädden) vänd bakåt, mot -z: z = GALLER_SITS_Z + z_tryck. Gallret ligger på kanten i z -47,1
     return galler_print().moved(bd.Pos(0, 0, GALLER_SITS_Z))
 
 
@@ -381,7 +387,8 @@ def bakskal_v():
         plus.append(zcyl(x, y, 3.4, -46.0, PELARE_SLUT_Z))
 
     # --- krage runt nackhålet (hålls av 45 graders kon)
-    plus.append(bd.Pos(0, 0, KRAGE_BAK_Z - 1.5) * bd.Cone(15.2, 12.2, 3.0))
+    # kragen bär kanten: 45 graders kon som vidgas bakåt, ändytan (r 10 till 11,2) är kantens undersida
+    plus.append(bd.Pos(0, 0, KRAGE_BAK_Z - 2.0) * bd.Cone(15.2, 11.2, 4.0))
 
     for p in plus:
         skal += p & ut
@@ -398,8 +405,10 @@ def bakskal_v():
     for x, y in pelare_lagen():           # ringens skruv från bakhuvudet
         skal -= zcyl(x, y, M2_FRI / 2, -50.0, PELARE_SLUT_Z)
         skal -= zcyl(x, y, 2.2, -50.0, SKRUV_FLOOR_Z)      # rund försänkning Ø 4,4 med plan botten för huvudet Ø 3,8
-    skal -= zcyl(0, 0, NACKE_D / 2, -55.0, -44.0)                                  # kanten
-    skal -= zcyl(0, 0, GALLER_D / 2 + PRESS_SPEL, GALLER_SITS_Z, KRAGE_BAK_Z + 2)  # sätet för gallret
+    # nackhålet: kanten Ø 20 sitter på insidan (z -47,1 till -45,9), sätet Ø 21,52 öppnar bakåt och gallret trycks in utifrån
+    skal -= zcyl(0, 0, NACKE_D / 2, KANT_TOPP_Z - 0.1, KRAGE_BAK_Z + 3.0)
+    skal -= zcyl(0, 0, GALLER_D / 2 + PRESS_SPEL, -55.0, KANT_TOPP_Z)
+    skal -= box_xyz(-SKARA_B / 2, SKARA_B / 2, -(GALLER_D / 2 + PRESS_SPEL + SKARA_DJUP), -5.0, -55.0, KANT_TOPP_Z)   # bänd-skåra nedtill
     skal -= bd.Pos(MIC_X, -30, MIC_Z) * bd.Rot(X=90) * bd.Cylinder(1.0, 20)        # mikrofonhål Ø 2
     skal.label = "huvud_bakskal"
     skal.color = "#D3D8D2"
