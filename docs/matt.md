@@ -131,7 +131,7 @@ Provanvisningen står i `hardware/skal/README.md`, Huvudet: provutskrift. Delarn
 | Utskriften: kupolens topp, armarnas undersidor, lagerhålets tak | | |
 | Axeln i lagret utan horn | | Spel 0,1 per sida, som i testbit v3 |
 | Servot i fästena | | |
-| Kortet på armarna: mejseln når två skruvar, kortet stilla med skumtejp | | |
+| Kortet på armarna: mejseln når två skruvar, kortet stilla med skumtejp | Ligger fint på armarna | 2026-12-06, bakskalet printat i vitt PLA med målat stöd under pelarnas säten. Kortet är inte skruvat än |
 | Ringen: läppen, skarven, flexkabeln | | 0,3 mm luft till kortet i ritningen |
 | Axeln och det kapade hornet på servoaxeln | | Hornet kapat 4,5 mm från mitten (B34) |
 | Nackgallret | | Presspassning 0,06 per sida |
