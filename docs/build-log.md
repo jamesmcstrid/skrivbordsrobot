@@ -174,3 +174,4 @@ Att göra härnäst: fortsätt i den ordning som Öppna beslut i `decisions.md` 
 ## 2026-12-06
 
 - B34: hornet kapas 4,5 mm från mitten. Med fickans spel 0 från testbit v3 blir den håliga axeln cirka Ø 13,4 mm, och podden på Ø 20 får 3,3 mm gods. Locket på Ø 13 räcker fortfarande inte och står som öppet beslut.
+- B35: poddlocket blir Ø 15 mm och podden står kvar på Ø 20, med 2,5 mm kant. Lockets passning och bron över fickan är provade vid Ø 13, inte vid Ø 15. Formbeskrivningen, sprängskissen och formskisserna är ändrade.

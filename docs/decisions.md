@@ -303,7 +303,7 @@ Dennis sa ja 2026-12-03. Kompletterar B9 och B11. Lutaxelns funktion i B11 står
 
 - **Två runda nav, Ø 20 × 10 mm,** som skruvas på bygelns ändar. Runda nav går inte att printa i ett stycke med en liggande bygel utan stöd.
 - **Poddarna printas stående,** med utsidan mot bädden.
-- **Ett infällt lock, Ø 13 mm,** på varje podd är pluggen i B11. Bakom det sitter centrumskruven på vänster sida och tappen på höger.
+- **Ett infällt lock, Ø 13 mm,** på varje podd är pluggen i B11. Bakom det sitter centrumskruven på vänster sida och tappen på höger. (Ändrat av B35: Ø 15 mm.)
 - **Fogen mot bygeln** ska ta lutservots vridkraft med formen: bygelns ände går in i ett spår i podden, och en M2 håller ihop. Den ritas i skelettet.
 - **Det kostar** två delar och två M2 till.
 - Formen är lika på båda sidor, så poddarna kan byta roll om lutservot vänds (B29).
@@ -368,8 +368,17 @@ Avgör en del av det öppna beslutet om den håliga axeln (B11, B28). Dennis sa 
 - **Hornets ficka får spel 0,** som vann i testbit v3 ([matt.md](matt.md), Testbiten).
 - **Axeln blir cirka Ø 13,4 mm,** räknat på samma sätt som i `testbit_v3.py`: 1,2 mm gods runt fickan och en plan yta på 1 mm undertill. Med spel 0,2 hade den blivit Ø 13,8.
 - **Podden behåller Ø 20 mm** och får cirka 3,3 mm gods runt axeln, mot 2,6 mm förut.
-- **Locket på Ø 13 mm räcker fortfarande inte** för att täcka hålet som axeln skjuts in genom. Står kvar som öppet beslut.
+- **Locket på Ø 13 mm räcker fortfarande inte** för att täcka hålet som axeln skjuts in genom. Står kvar som öppet beslut. (Avgjort i B35: locket blir Ø 15.)
 - **Antaget, inte mätt:** hornets nav Ø 7,0 och hur armen smalnar. Axelns mått kontrolleras när den ritas.
+
+## B35 Poddlocket blir Ø 15 mm (2026-12-06)
+
+Följer av B34. Dennis sa ja 2026-12-06. Ändrar lockets mått i B28.
+
+- **Locket på varje podd blir Ø 15 mm** i stället för Ø 13. Det täcker hålet som den håliga axeln (cirka Ø 13,4) skjuts in genom.
+- **Podden står kvar på Ø 20 mm.** Kanten runt locket blir 2,5 mm.
+- **Presspassningen behåller spelet 0,06 mm per sida** från testbit v3. Den provades vid Ø 13, inte vid Ø 15.
+- **Bron över lockets ficka blir 15 mm** i stället för 13. Den var plan vid 13 mm i testbit v3. 15 mm är inte provat.
 
 ## Öppna beslut
 
@@ -408,7 +417,7 @@ Avgör en del av det öppna beslutet om den håliga axeln (B11, B28). Dennis sa 
 - Titta på kortet hur blinkningarna ser ut kring ett hopp. Sedan 2026-12-05 skjuts en blinkning som skulle ha börjat under hoppet upp till första bilden efter det, i skissen och i `firmware/lo`, så att ingen halv blinkning syns efteråt. Provat på datorn, inte på kortet. Avgör om en blinkning direkt efter hoppet ser rätt ut, eller om den ska vänta lite till.
 - När säkert läge flyttas från texttestet till `firmware/lo` ska statusringens färg bli ett val i ansiktet. Rad två i säkert läge rymmer bara cirka 240 punkter, så texterna måste vara korta. (Gjort 2026-12-05, inte provat på kortet: modulen `status` i `firmware/lo` ritar ringen och två rader text ovanpå ansiktet, och `main.cpp` väljer färgen med `status::satt`. Det ligger i en egen modul och inte i `ansikte`, som ändrades samtidigt. Ringen kan flyttas in i ansiktet senare. Fyra val utöver av: gul säkert läge, grön ny version som väntar på intyg, ljus grågrön uppdatering tas emot, röd backar, alla ur DR10. Räknat på typsnittets hela höjd rymmer rad två 216 till 227 punkter, och de längsta texterna är 205 till 218. Provet kontrollerar alla tre typsnitten. Kvar: titta på kortet att texten går fri från ögonen och går att läsa, också när ansiktet lutas. (Provat 2026-12-05 i säkert läge: gul ring jämn runt kanten, texten går att läsa men står mycket nära ögonen. Om den krockar när Lo tittar nedåt eller ansiktet lutas är inte bedömt.))
 - Prova testbit v3 (`hardware/skal/testbit_v3.stl`): lock, insats och tapp i provpodden, den håliga axeln och lagret, nackgallret och kablarnas mått. Provanvisning i `hardware/skal/README.md`. (Provat 2026-12-05, svaren i [matt.md](matt.md), Testbiten.)
-- Den håliga axeln blir cirka Ø 14,8 mm med hornet kapat 5 mm från mitten. Det är större än poddlocket (Ø 13), och podden (Ø 20) får 2,6 mm gods runt axeln (B11, B28). Avgör om podden växer, locket blir större eller hornet kapas kortare: 4,5 mm ger cirka Ø 13,8. (Hornet kapas 4,5 mm från mitten, B34. Axeln blir cirka Ø 13,4 och podden får 3,3 mm gods. Kvar: locket på Ø 13 är fortfarande mindre än axeln. Förslag: locket växer till Ø 15 och podden står kvar på Ø 20.)
+- Den håliga axeln blir cirka Ø 14,8 mm med hornet kapat 5 mm från mitten. Det är större än poddlocket (Ø 13), och podden (Ø 20) får 2,6 mm gods runt axeln (B11, B28). Avgör om podden växer, locket blir större eller hornet kapas kortare: 4,5 mm ger cirka Ø 13,8. (Hornet kapas 4,5 mm från mitten, B34. Axeln blir cirka Ø 13,4 och podden får 3,3 mm gods. Kvar: locket på Ø 13 är fortfarande mindre än axeln. Förslag: locket växer till Ø 15 och podden står kvar på Ø 20.) (Avgjort 2026-12-06 i B35: locket blir Ø 15.)
 - Bestäm var nackgallrets presspassning sitter. Testbit v3 provar den vid Ø 22 (B29).
 - Prova `firmware/skydd-test` på kortet: säkert läge, uppdatering via Wi-Fi tre gånger, de två versionerna som är trasiga med flit och att `hemligt.ini` inte syns i git (B33). Kontrollera vilken orsak kortet anger efter flashning via USB. Flytta sedan `skydd`, `intyg` och `nat` in i `firmware/lo`. (Flyttade 2026-12-05 innan provet, så att Lo får skyddet och nätet direkt: `firmware/lo` är modulernas hem, kopiorna i skyddstestet har samma kod, och proven går igenom i båda mapparna. Lo har samma fyra miljöer för uppladdning och en egen `hemligt.ini`. Lo med skyddet är kompilerat med PlatformIO, inte provat på kortet. Provet med skyddstestet först står kvar, och sedan samma sak med Lo, se `firmware/lo/README.md`.) (Provat på Lo 2026-12-05, utan skyddstestet först: säkert läge efter tre krascher, vakthunden och vägen ut med `n` och `s` fungerar. Efter flashning via USB anger kortet `ström på` eller `omstart via USB`. Kvar: Wi-Fi, uppdatering via nätet, de trasiga versionerna och `hemligt.ini`.) (Provat natten till 2026-12-06: Wi-Fi, uppdatering via nätet, intyg och väg tillbaka med `ota-trasig-krasch` fungerar. `hemligt.ini` syns inte i git. Kvar: `ota-trasig-utan-nat`, och att uppladdningen från Windows krockar med Tailscale.)
 - Prova `firmware/rorelse-test` på servobänken: mjuk rörelse, nytt mål mitt i en rörelse, om 10° per sekund syns som steg, och ryck när pulsen kommer tillbaka. Avgör accelerationen och lägsta farten (B10). (Sedan 2026-12-05 är `firmware/lo` hemmet för `servo` och `rorelse`. Kopiorna i rörelsetestet har samma kod, så bänkprovet gäller också Lo.)

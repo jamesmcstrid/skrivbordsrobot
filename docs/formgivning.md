@@ -117,7 +117,7 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 ### Poddar och lock
 
 - **Form:** två runda nav mitt på lutaxeln, ett på varje sida.
-- **Mått:** Ø 20 mm och 10 mm breda. Ett infällt lock Ø 13 mm på utsidan.
+- **Mått:** Ø 20 mm och 10 mm breda. Ett infällt lock Ø 15 mm på utsidan (B35).
 - **Färg:** brun, även locken.
 - **Egna delar** (B28). Bygelns ände går in i ett spår i podden, så att formen tar lutservots vridkraft. En M2 håller ihop fogen. Fogen är inte ritad.
 - **Bakom locken:** centrumskruven genom den håliga axeln på vänster sida, tappen på höger (B11). Locken trycks i. Passningen är inte provad.

@@ -150,7 +150,7 @@ var ITEMS = [null,
   { n: 'Krage', st: 'print', note: 'Brun. Ø 32, 14 mm hals med fasad topp, 0,6 mm glapp mot kroppen. Slits för kablarna bredvid axeln', shell: 1 },
   { n: 'Bygel', st: 'print', note: 'Brun. Plant band 6 × 12 mm, insidan 4 mm från klotet. Kablarna i en skåra på baksidan. Printas platt (B23)' },
   { n: 'Poddar', st: 'print', note: 'Bruna, runda nav Ø 20 × 10, egna delar. Bygelns ände går in i ett spår och en M2 håller. Fogen är inte ritad (B28)', shell: 1 },
-  { n: 'Poddlock', st: 'print', note: 'Bruna, infällda, Ø 13. Trycks i. Passningen är inte provad (B28)' },
+  { n: 'Poddlock', st: 'print', note: 'Bruna, infällda, Ø 15. Trycks i med spel 0,06 per sida, provat vid Ø 13 i testbit v3 (B28, B35)' },
   { n: 'Transportlås', st: 'print', note: 'Röd knopp Ø 5 på en M2 genom bygeln. Låser lutningen till etapp 5. Låshålets läge är inte bestämt (B17, B23)' },
   { n: 'M2-tapp med insats', st: 'finns', note: 'Höger podd. Insatsen sitter i podden, skruvens spets är tapp i huvudets vägg (B11)' },
   { n: 'Hålig axel', st: 'print', note: 'Brun. Vänster podd. Printas liggande och skjuts in utifrån (B11)' },
@@ -470,9 +470,9 @@ lathe('y', [0, 0, ZC], [[35, -5.2], [35.8, -6], [40.2, -6], [41, -5.2], [41, 5.2
 
 [-1, 1].forEach(function (s) {
   inst(16, [s * 14, 0, EXB]);
-  lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [7, s * 44.5], [7, s * 44.1], [0, s * 44.1]], C.brown, { segs: 40 });
+  lathe('x', [0, 0, ZC], [[0, s * 34.5], [10, s * 34.5], [10, s * 43.7], [9.2, s * 44.5], [8, s * 44.5], [8, s * 44.1], [0, s * 44.1]], C.brown, { segs: 40 });
   inst(17, [s * 30, 0, EXB]);
-  lathe('x', [0, 0, ZC], [[0, s * 44.1], [6.6, s * 44.1], [6.6, s * 44.6], [6.2, s * 45], [0, s * 45]], C.brown, { segs: 32 });
+  lathe('x', [0, 0, ZC], [[0, s * 44.1], [7.5, s * 44.1], [7.5, s * 44.6], [7.1, s * 45], [0, s * 45]], C.brown, { segs: 32 });
 });
 
 (function () { // transportlåset i låst läge: röd knopp på bygelns undersida, M2 radiellt in i huvudet
