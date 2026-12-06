@@ -17,7 +17,7 @@ Ett ljust klot i en mörk bygel, på en kropp utan armar och ben, på en tunn pl
 
 ## Hela Lo
 
-(Ändras av B36: med skissens ägg, Ø 82 × 50 på en platta på 7 mm, blir Lo cirka 145 mm hög och lutaxeln 114,5 mm över bordet. Tabellen gäller den förra kroppen.)
+(Ändras av B36 och B37: med ägget Ø 82 × 50 på plattan Ø 130 × 9 blir Lo cirka 147 mm hög och lutaxeln cirka 116 mm över bordet. Tabellen gäller den förra kroppen.)
 
 | Mått | Värde | Kommentar |
 |---|---|---|
@@ -151,7 +151,7 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 
 ### Platta och lock
 
-(Ersatt av B36 2026-12-06: plattan blir rund. Diametern och var vikten ligger är inte avgjort. Texten nedan gäller den förra plattan.)
+(Ersatt av B36 och B37 2026-12-06: plattan blir rund, Ø 130 × 9 mm, med gummilist runt kanten och tre bitar plattjärn 30 × 6 × 85 mm. Texten nedan gäller den förra plattan.)
 
 - **Form:** tunn avlång platta med rundade hörn. Beslut B25.
 - **Mått:** 76 × 120 × 9 mm, hörnradie 8 mm, 1,5 mm fas runt ovansidan. Framkanten ligger 56 mm framför vridaxeln och bakkanten 64 mm bakom.
@@ -163,6 +163,8 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 - **Det här blev inte löst:** bakom kroppen finns 45 mm tom platta. Den behövs mot tippning, och den samlar damm.
 
 ### Fötter
+
+(Ersatt av B37: en gummilist runt plattans kant.)
 
 - Fyra självhäftande gummifötter i 0,5 mm djupa försänkningar i locket.
 - De sitter 3 mm innanför plattans kant. Varför: Lo tippar runt fötterna, inte runt plattans kant. Varje millimeter inåt kostar cirka 0,05 N.

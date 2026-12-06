@@ -388,10 +388,23 @@ Dennis och barnen valde ägget 2026-12-06, efter skissen Ägg med bygel i [forms
 - **Står kvar:** huvudet, kragen, bygeln och poddarna (B23, B28, B29, B34, B35), färgerna (B24) och att lagerlinjerna får synas. Huvudet som ritas nu påverkas inte.
 - **Plattan blir rund** och ljus, med lock och fötter som förut.
 - **Inte låst:** äggets mått. Första skissen visade Ø 54 × 50 mm, smalare än huvudet. Dennis bad samma dag om ett ägg lika brett som bygelns ytterkant i samma höjd: Ø 82 × 50, med plan botten Ø 53 och plan topp Ø 34 under kragen. Lo blir fortfarande cirka 145 mm hög.
-- **Tippningen räcker inte med skissens platta.** Grovt räknat som i B25, med fötterna 6 mm innanför kanten och snöret i skärmhöjd (cirka 11,5 cm): en platta på Ø 104 kräver cirka 480 g stål för kravet 2,45 N bakåt, och Ø 130 cirka 330 g. Varje centimeter lägre lutaxel sänker behovet med cirka 9 %. Räknas om när äggets mått är valda.
+- **Tippningen räcker inte med skissens platta.** (Avgjort i B37: Ø 130 med gummilist.) Grovt räknat som i B25, med fötterna 6 mm innanför kanten och snöret i skärmhöjd (cirka 11,5 cm): en platta på Ø 104 kräver cirka 480 g stål för kravet 2,45 N bakåt, och Ø 130 cirka 330 g. Varje centimeter lägre lutaxel sänker behovet med cirka 9 %. Räknas om när äggets mått är valda.
 - **Vikten** blir plattjärn eller en rund stålbricka, i plattan eller i äggets botten. Plattjärnet sågas inte till 68 mm förrän plattan är ritad.
 - **Powerbankens celler används inte,** varken som vikt eller ström. Litiumceller väger en tredjedel av stål för samma volym, och cellerna i en powerbank som inte fungerar är i okänt skick. Batteri kan bli aktuellt i en senare version, med en ny cell med skydd.
 - **Plats för mer:** ägget rymmer vridservot, skarvarna, dioden och kondensatorn (B26), och kanske servon till armar i en senare version.
+
+## B37 Rund platta Ø 130 mm med gummilist (2026-12-06)
+
+Dennis valde det 2026-12-06. Kompletterar B36 och ersätter fötterna och stålets mått i B25. Kravet på 250 g i snöret står kvar.
+
+- **Plattan är rund, Ø 130 × 9 mm,** med ägget i mitten. Uppbyggnaden är som i B25: 1,4 mm ovansida, 6 mm stål, 0,2 mm spel och 1,4 mm lock.
+- **En självhäftande gummilist runt hela kanten** i stället för fyra fötter. Lo tippar då runt kanten. Med sex fötter tippar Lo runt linjen mellan två fötter, som ligger 13 % närmare mitten.
+- **Vikten är tre bitar plattjärn 30 × 6 × 85 mm,** sida vid sida under ägget, cirka 360 g. Samma stång som i B25, en meter räcker.
+- **Uppskattad tippgräns:** cirka 2,9 N bakåt, 17 % över kravet 2,45 N. Lika mycket med huvudet vridet, eftersom plattan är rund. Räknat med snöret 11,7 cm över bordet, gummilisten 4 mm innanför kanten och cirka 145 g för allt utom plattan och stålet. Bara kortet och servona är vägda.
+- **Lo blir cirka 147 mm hög.** Lutaxeln hamnar 114 mm över plattans undersida.
+- **Utan platta går det inte.** Även med ägget avskuret där konen börjar blir foten Ø 72, och då krävs över 1 kg.
+- **Inte valt:** gummilistens mått och sort, var strömkabeln går ut och dragavlastningen (B27), och hur ägget skruvas i plattan.
+- Tippgränsen provas i etapp 4.
 
 ## Öppna beslut
 
@@ -437,8 +450,9 @@ Dennis och barnen valde ägget 2026-12-06, efter skissen Ägg med bygel i [forms
 - Pröva huvudets hållning per uttryck och vilan på 6 s mellan rörelser i beteendeskissen. Avgör också om Skeptisk ska vända bort huvudet. Startvärdena står i `firmware/rorelse-test/README.md`.
 - `ansikte` i `firmware/lo` har sedan 2026-12-05 en lutning av hela ansiktet och en förskjutning av blicken utifrån (`lutning` och `blickForskjutning`, B10), så att `rorelse` kan flyttas dit. Provat på datorn, inte på kortet. Titta på kortet att lutningen ser ut som ett lutat huvud och att ritningen hinner med: med 12 graders lutning ritas cirka 30 % fler rader per bild. (Sedan 2026-12-05 är `rorelse` flyttad dit och ger lutningen och förskjutningen varje bild, genom modulen `huvud`. Provat på datorn och kompilerat med PlatformIO, inte provat på kortet.)
 - Prova huvudet i `firmware/lo`: först utan servon med tangenterna, sedan med servona på bordet i etapp 3. Stegen står i mappens README under Huvudet och servona. Titta efter ryck när strömmen kommer och när pulsen tas tillbaka, om rörelsen är jämn när pulsen ändras 30 gånger per sekund, att servona inte startar i säkert läge och att de stannar när kortet läggs på sidan. Kvar att skriva: lutningen från rörelsesensorn före första pulsen (B14), när sensorns axlar i huvudet är kända i etapp 5, mittlägen som mäts om och sparas (B18) och blockerat huvud (granskningen del 5). Kopplingen är skriven och provad på datorn 2026-12-05 och kompilerad med PlatformIO samma dag, inte provad på kortet.
-- Välj äggets mått (B36). Skissen är Ø 82 × 50 sedan 2026-12-06, lika bred som bygelns ytterkant. Räkna tippningen med den.
-- Välj den runda plattans diameter och var vikten ligger: i plattan eller i äggets botten, plattjärn eller rund stålbricka (B36).
+- Välj äggets mått (B36). Skissen är Ø 82 × 50 sedan 2026-12-06, lika bred som bygelns ytterkant. Tippningen är räknad med den (B37).
+- Välj den runda plattans diameter och var vikten ligger: i plattan eller i äggets botten, plattjärn eller rund stålbricka (B36). (Avgjort 2026-12-06 i B37: Ø 130, gummilist och tre bitar plattjärn 30 × 6 × 85 i plattan.)
+- Välj gummilist: bredd, höjd och sort. Mät den innan spåret eller ytan i locket ritas (B37).
 
 ## Avklarade punkter ur Öppna beslut
 

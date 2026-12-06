@@ -90,11 +90,11 @@ hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
 
   <h2>Vald riktning: Ägg med bygel (B36, 2026-12-06)</h2>
   <p class="idea">Samma klot och samma bygel, men kroppen är ett ägg på en rund platta.</p>
-  <p>Dennis tyckte att en större och mjukare kropp, som på skrivbordsroboten Eilik, är mer tilltalande, och att bygeln kan ge Lo ett eget utseende. Dennis och barnen valde ägget samma dag (B36). Huvudet, kragen, bygeln och poddarna är exakt som i riktningen A nedan. Äggets mått och plattans diameter är inte låsta.</p>
+  <p>Dennis tyckte att en större och mjukare kropp, som på skrivbordsroboten Eilik, är mer tilltalande, och att bygeln kan ge Lo ett eget utseende. Dennis och barnen valde ägget samma dag (B36). Huvudet, kragen, bygeln och poddarna är exakt som i riktningen A nedan. Plattan är vald i B37. Äggets mått är inte låsta.</p>
   <ul>
     <li><b>Kroppen är ett ägg,</b> Ø 82 mm och 50 mm hög, lika bred som bygelns ytterkant. Den är bredast 20 mm över plattan. Nedtill går kurvan över i en 45-graders kon, så att kroppen bär sig själv när den printas stående. Botten är plan, Ø 53. Upptill är ägget plant, Ø 34, där kragen står. Första skissen var Ø 54 och finns kvar för jämförelse.</li>
-    <li><b>Plattan är rund,</b> Ø 104 × 7 mm, i stället för 76 × 120 × 9. De tre stålbitarna på 68 mm ryms inte i den. Vikten får ligga i ägget eller bli en rund stålbricka. Tippningen är inte räknad.</li>
-    <li><b>Lo blir cirka 20 mm högre:</b> 145 mm i stället för 125. Lutaxeln hamnar 112 mm över plattans undersida. Det går att sänka med en lägre kropp.</li>
+    <li><b>Plattan är rund,</b> Ø 130 × 9 mm, med en gummilist runt kanten i stället för fötter (B37). Inuti ligger tre bitar plattjärn 30 × 6 × 85 mm, cirka 360 g. Grovt räknat tål Lo då cirka 2,9 N bakåt i skärmhöjd, också med vridet huvud. Kravet är 2,45 N.</li>
+    <li><b>Lo blir cirka 22 mm högre:</b> 147 mm i stället för 125. Lutaxeln hamnar 114 mm över plattans undersida.</li>
     <li><b>Kroppen rymmer mer:</b> vridservot, skarvarna, dioden och kondensatorn, och senare kanske servon till armar.</li>
     <li><b>Lagerlinjerna</b> blir ringar runt ägget. Där kurvan planar ut upptill blir trappstegen tydligast, samma sak som på bakskalet.</li>
   </ul>
@@ -1055,7 +1055,7 @@ function sideCable(y, z, x0) {   // strömkabeln går ut på Los högra sida. Ø
    lutningen blir 45 grader, så att kroppen bär sig själv när den printas stående. Upptill kapas ägget plant där kragen står.
    Plattan är rund. Inga mått är provade, och tippningen är inte räknad. */
 var EGGS = {
-  E: { t: 7, h: 50, r: 41, hc: 20, aLow: 22, aUp: 33, d: 104 },     // lika bred som bygelns ytterkant, Ø 82 (2026-12-06)
+  E: { t: 9, h: 50, r: 41, hc: 20, aLow: 22, aUp: 33, d: 130, list: true },   // lika bred som bygelns ytterkant, Ø 82. Platta Ø 130 med gummilist (B37)
   E54: { t: 7, h: 50, r: 27, hc: 20, aLow: 22, aUp: 38, d: 104 }    // första skissen, Ø 54
 };
 var EGG = EGGS.E;
@@ -1076,7 +1076,9 @@ function buildA2(q, o) {
   POSE = null;
   if (agg) {
     var disc0 = circle(0, 0, EGG.d / 2, 72);
-    shadow(disc0); feet(28, -28, 28);
+    shadow(disc0);
+    if (EGG.list) { prop(); lathe('z', [0, 0, 0], [[EGG.d / 2 - 6, -2.5], [EGG.d / 2 - 2, -2.5], [EGG.d / 2 - 2, 0], [EGG.d / 2 - 6, 0]], K.rubber, { segs: 72 }); }   // gummilist runt kanten, måtten antagna
+    else feet(28, -28, 28);
     part(); prism(circle(0, 0, EGG.d / 2 - 1.5, 72), 0, 1.4, c.light, { cb: 0.6 });                    // lock, indraget 1,5 mm
     part([0, 0, -1]); prism(disc0, 1.4, zb, c.light, { ct: 1.5 });                                    // rund platta med fas
     part(); lathe('z', [0, 0, 0], eggProfile(zb), c.light, { smooth: true, segs: 64 });                // kropp: ägg

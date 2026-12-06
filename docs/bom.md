@@ -35,7 +35,8 @@ Köps inte i samma beställning som raderna ovan. Stålet finns i byggvaruhus.
 
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
-| Plattjärn stål 30 × 6 mm | 1 m | att köpa | Sågas till tre bitar på 68 mm, cirka 290 g. Vikten i plattan (B25). Mät stången innan fickorna ritas. (B36: kroppen blir ett ägg på rund platta, och vikten kan bli 330 till 480 g eller en rund stålbricka. Vänta med köpet tills plattan är vald) |
+| Plattjärn stål 30 × 6 mm | 1 m | att köpa | Sågas till tre bitar på 68 mm, cirka 290 g. Vikten i plattan (B25). Mät stången innan fickorna ritas. (B37: tre bitar på 85 mm i stället, cirka 360 g, i en rund platta Ø 130) |
+| Gummilist, självhäftande, cirka 4 mm bred | cirka 45 cm | att köpa | Runt kanten under den runda plattan i stället för fötter (B37). Omkretsen är cirka 40 cm. Mät den innan locket ritas |
 | Krympslang, blandade diametrar 2 till 6 mm | 1 sats | att köpa | Över de lödda skarvarna (B26). Köps bara om det saknas hemma |
 | Lödtenn | 1 | att köpa | Köps bara om det saknas hemma. Lödkolven finns |
 | Filament matt PLA, ljus grågrön nära `#D3D8D2` | 1 kg | att köpa | Frontring, bakskal, kropp, platta och lock (B24). Kandidater: Polymaker Panchroma Matte Muted White eller Askgrå. Jämför mot färgprov först |
@@ -48,7 +49,7 @@ Köps inte i samma beställning som raderna ovan. Stålet finns i byggvaruhus.
 |---|---|---|---|
 | USB-laddare 5 V med USB-A-port, minst 2 A, och en kort tjock USB-A-kabel som får klippas | 1 | finns | Kabeln klipps (B22), går in i plattans sida (B27) och löds (B26). 3 A behövs inte. Två servon och kortet drar högst cirka 2 A i toppar. Kabeln högst 1 m |
 | Stålvikt cirka 250 g (muttrar, brickor, skruv) | 1 sats | ersatt | Ersatt av plattjärn 30 × 6 mm (B25). Löst stål är till hälften luft och ryms inte i en 9 mm platta |
-| Gummifötter, självhäftande | 4 st | finns | Under plattans lock, i försänkningar (B25). Möbeltassar går bra. Mät diameter och höjd |
+| Gummifötter, självhäftande | 4 st | ersatt | Ersatt av gummilist runt kanten (B37). Stod som fötter under plattans lock (B25) |
 | Multimeter | 1 | finns | Verktyg, inte en del av roboten. Gör det säkert att hitta stift 1 på J9 |
 | Superlim | 1 | finns | En droppe i axelns ficka om hornet glappar (B11) |
 | Elektrolytkondensator 470–1000 µF, minst 10 V | 1 | finns | Över servomatningen, i kroppen (B26). Mät diameter och längd. Den i huvudet utgår (B13). Utan den kan kortet starta om när båda servona startar. Finns hemma enligt Dennis 2026-12-03 |
