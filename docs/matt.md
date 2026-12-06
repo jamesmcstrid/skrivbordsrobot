@@ -122,3 +122,18 @@ Från Bolatus-askens etikett, 2026-12-05. Etiketten skriver gänga × längd × 
 
 Testbit v3 är ritad 2026-12-04 och utskriven och provad 2026-12-05. Allt är provat. Vid utskriften blev det trådhärva vid lagerhål 2 och 3 och tänderna i mätkammen gick sönder. Provanvisningen står i `hardware/skal/README.md`.
 
+### Huvudet, provutskrift
+
+Provanvisningen står i `hardware/skal/README.md`, Huvudet: provutskrift. Delarna är ritade 2026-12-06 i `hardware/skal/huvud.py`.
+
+| Prov | Resultat | Kommentar |
+|---|---|---|
+| Utskriften: kupolens topp, armarnas undersidor, lagerhålets tak | | |
+| Axeln i lagret utan horn | | Spel 0,1 per sida, som i testbit v3 |
+| Servot i fästena | | |
+| Kortet på armarna: mejseln når två skruvar, kortet stilla med skumtejp | | |
+| Ringen: läppen, skarven, flexkabeln | | 0,3 mm luft till kortet i ritningen |
+| Axeln och det kapade hornet på servoaxeln | | Hornet kapat 4,5 mm från mitten (B34) |
+| Nackgallret | | Presspassning 0,06 per sida |
+| Huvudets vikt med kort, servo, skruvar och axel (g) | | Ritningen: cirka 62 g utan skruvar |
+

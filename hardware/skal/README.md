@@ -23,6 +23,34 @@ cad model export <id> hardware/skal/testbit_v3.stl
 cad model snapshot <id> hardware/skal/testbit_v3.png --preview
 ```
 
+## Huvudet: provutskrift
+
+Provet visar om delarna i `huvud.py` passar ihop med kortet och servot innan något printas i slutfärg. Provutskriften görs i den färg som finns hemma, som ett undantag från B24. Delarna printas om i slutfärg när de passar.
+
+**Skriv ut** de fyra STL-filerna i PLA med 0,2 mm lager och utan stöd, så som filerna ligger. Alla ryms på bädden samtidigt. Grovt uppskattat 33 g och 4 till 5 timmar.
+
+| Fil | Ligger | Vikt |
+|---|---|---|
+| `huvud-bakskal.stl` | Öppningen ned | 22 g |
+| `huvud-frontring.stl` | Framsidan ned | 8 g |
+| `huvud-axel.stl` | Liggande | 3 g |
+| `huvud-nackgaller.stl` | Utsidan ned | 1 g |
+
+**Det behövs:** kortet, ett servo med medföljande skruvar och ett enarmat horn, två M2x4 och tre M2x8 ur satsen, centrumskruven, en bit skumtejp på cirka 5 × 5 mm och en krysspårmejsel. Kapa hornet 4,5 mm från mitten (B34). Använd axelns ficka som mall.
+
+**Gör så här och svara på varje fråga:**
+
+1. **Titta på utskriften innan något monteras:** kupolens topp runt nackhålet, armarnas undersidor och lagerhålets tak. **Svaret:** rent, trådigt eller nedhängande.
+2. **Axeln i lagret, utan horn:** stick axeln genom lagerhålet och vrid. **Svaret:** vrider mjukt, glappar eller kärvar.
+3. **Servot i fästena:** sänk ned servot framifrån och skruva fast det med sina egna skruvar. **Svaret:** sitter stilla, glappar eller går inte i.
+4. **Kortet på armarna:** lägg skumtejpen på armen nere på Los vänstra sida. Lägg kortet på armarna och skruva två M2x4 genom nackhålet i den övre och den högra distansen. **Svaret:** når mejseln båda skruvarna, och ligger kortet stilla när du trycker på glaset i alla tre hörnen?
+5. **Ringen:** lägg ringen över glaset och skruva tre M2x8 från bakhuvudet. **Svaret:** ligger läppen an mot glaset runt hela kanten, är skarven mot bakskalet jämn, och syns det att ringen trycker på flexkabeln nertill?
+6. **Axeln och hornet:** tryck in det kapade hornet i axelns ficka. Skjut in axeln utifrån tills hornet glider på servoaxeln och dra centrumskruven genom axeln. **Svaret:** går hornet på utan att något måste tvingas?
+7. **Nackgallret:** tryck in det inifrån mot kanten. Det går före steg 4 om nackhålet behövs fritt. **Svaret:** sitter kvar, glappar eller går inte i.
+8. **Väg huvudet** med kort, servo, skruvar och axel. Ritningen säger cirka 62 g utan skruvar.
+
+**Raderna:** `docs/matt.md`, Huvudet, provutskrift. Skriv också där om något annat inte passade.
+
 ## Testbit v3: provanvisning
 
 Skriv ut `testbit_v3.stl` i PLA med 0,2 mm lager och utan stöd, så som filen ligger. Grovt uppskattat 25 g och 2 till 3 timmar. Biten har 13 delar.
