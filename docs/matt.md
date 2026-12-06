@@ -36,7 +36,7 @@ Fyll i värdena. Tomma rader är inte mätta än. Varför varje mått behövs st
 | Synlig skärm, diameter | 36,96 | 36,96 | Stämmer med ritningen, 2026-12-03 |
 | Djup från glasets framsida till högsta komponenten | 12,3 | 12,3 | Stämmer med ritningen, 2026-12-03 |
 | Djup bakom kortets mitt och nedre halva, en yta på cirka 24 × 32 mm | 11 | högst 13 | Högsta punkten, 2026-12-03. Lutservot får cirka 2,9 mm luft (B20 räknade med 1,65) |
-| J9: var på kortet, och hur långt bakom glaset stiften når | 12,1 till stiftens spetsar | 12,95 i modellen | Från glasets framsida, 2026-12-03. Läge ur foto: höger sida sett bakifrån med USB-C nedåt. Med bygelkabel cirka 22 mm. Mätningen gäller |
+| J9: var på kortet, och hur långt bakom glaset stiften når | 12,95 till stiftens spetsar | 12,95 i modellen | Från glasets framsida. Skjutmåttet gav 12,1 (2026-12-03), men modellens värde gäller sedan 2026-12-06: stiftspetsar är svåra att mäta, och det djupare värdet är det säkra. Med bygelkabel cirka 23 mm |
 | Avstånd mellan de två nedre M2-hålen | 23,54 | 23,54 | Stämmer med ritningen, 2026-12-03 |
 | Läge för tredje M2-hålet | 35 från vart och ett av de nedre | 34,8 och 35,2 | 2026-12-03. Ger cirka 33,0 mm vinkelrätt från linjen mellan de nedre hålen. I modellen 32,7 och 33,2, eftersom de nedre hålen inte ligger i samma höjd |
 | Djup till M2-distansernas ovansida | 10,9 | | Från glasets framsida, 2026-12-03. Kortet skruvas bakifrån i distanserna |

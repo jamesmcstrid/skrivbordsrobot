@@ -25,7 +25,7 @@ Sett framifrån. Los högra sida är till vänster i bilden.
 | Distansernas ovansida | z −10,90 | Mätt 10,9 med skjutmått |
 | Distansernas ytterdiameter | 3,5 | Waveshares namn: SMTSO-M2-3.5 |
 | J9 | x −17,02 till −11,52, y −6,10 till +6,33 | Mitten 14,3 mm åt Los högra sida, i höjd med glasets mitt |
-| J9:s stiftspetsar | z −12,95 | Mätt 12,1 med skjutmått. Mätningen gäller |
+| J9:s stiftspetsar | z −12,95 | Skjutmåttet gav 12,1. Modellens värde gäller (2026-12-06) |
 | Mikrofonen | x −16,6 till −11,8, y −14,5 till −9,6 | Los högra sida, nedtill |
 | Högtalaren | x +3,9 till +18,5, y −5 till +5, z −6,9 till −10,1 | Los vänstra sida. Så ligger den i modellen. Den riktiga är lödd på en sladd |
 | USB-C | x ±4,47, y −23,00 till −15,40 | |
