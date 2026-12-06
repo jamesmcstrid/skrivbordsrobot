@@ -170,3 +170,7 @@ Lo provat på kortet (2026-12-05, kväll). Första gången robotens firmware kö
 - Inte provat: `ota-trasig-utan-nat` och servona på bänken.
 
 Att göra härnäst: fortsätt i den ordning som Öppna beslut i `decisions.md` anger.
+
+## 2026-12-06
+
+- B34: hornet kapas 4,5 mm från mitten. Med fickans spel 0 från testbit v3 blir den håliga axeln cirka Ø 13,4 mm, och podden på Ø 20 får 3,3 mm gods. Locket på Ø 13 räcker fortfarande inte och står som öppet beslut.
