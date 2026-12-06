@@ -17,7 +17,7 @@ Ett ljust klot i en mörk bygel, på en kropp utan armar och ben, på en tunn pl
 
 ## Hela Lo
 
-(Ändras av B36: med skissens ägg, Ø 54 × 50 på en platta på 7 mm, blir Lo cirka 145 mm hög och lutaxeln 114,5 mm över bordet. Tabellen gäller den förra kroppen.)
+(Ändras av B36: med skissens ägg, Ø 82 × 50 på en platta på 7 mm, blir Lo cirka 145 mm hög och lutaxeln 114,5 mm över bordet. Tabellen gäller den förra kroppen.)
 
 | Mått | Värde | Kommentar |
 |---|---|---|

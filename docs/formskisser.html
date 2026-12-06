@@ -92,7 +92,7 @@ hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
   <p class="idea">Samma klot och samma bygel, men kroppen är ett ägg på en rund platta.</p>
   <p>Dennis tyckte att en större och mjukare kropp, som på skrivbordsroboten Eilik, är mer tilltalande, och att bygeln kan ge Lo ett eget utseende. Dennis och barnen valde ägget samma dag (B36). Huvudet, kragen, bygeln och poddarna är exakt som i riktningen A nedan. Äggets mått och plattans diameter är inte låsta.</p>
   <ul>
-    <li><b>Kroppen är ett ägg,</b> Ø 54 mm och 50 mm hög, bredast 20 mm över plattan. Nedtill går kurvan över i en 45-graders kon, så att kroppen bär sig själv när den printas stående. Botten är plan, Ø 30. Upptill är ägget plant, Ø 33, där kragen står.</li>
+    <li><b>Kroppen är ett ägg,</b> Ø 82 mm och 50 mm hög, lika bred som bygelns ytterkant. Den är bredast 20 mm över plattan. Nedtill går kurvan över i en 45-graders kon, så att kroppen bär sig själv när den printas stående. Botten är plan, Ø 53. Upptill är ägget plant, Ø 34, där kragen står. Första skissen var Ø 54 och finns kvar för jämförelse.</li>
     <li><b>Plattan är rund,</b> Ø 104 × 7 mm, i stället för 76 × 120 × 9. De tre stålbitarna på 68 mm ryms inte i den. Vikten får ligga i ägget eller bli en rund stålbricka. Tippningen är inte räknad.</li>
     <li><b>Lo blir cirka 20 mm högre:</b> 145 mm i stället för 125. Lutaxeln hamnar 112 mm över plattans undersida. Det går att sänka med en lägre kropp.</li>
     <li><b>Kroppen rymmer mer:</b> vridservot, skarvarna, dioden och kondensatorn, och senare kanske servon till armar.</li>
@@ -109,8 +109,8 @@ hr { border: 0; border-top: 1px solid var(--bd); margin: 44px 0 0; }
   <div class="grid4">
     <figure><div class="stage"><canvas data-m="E" data-v="ov" data-az="14" data-el="14" data-p="vridupp" role="img" aria-label="Ägg med bygel, huvudet vridet 40 grader och lutat upp 18 grader"></canvas></div><figcaption>Vridet +40°, lutat +18°</figcaption></figure>
     <figure><div class="stage"><canvas data-m="E" data-v="ov" data-az="90" data-el="8" data-p="ner" role="img" aria-label="Ägg med bygel, huvudet lutat ner 5 grader, från sidan"></canvas></div><figcaption>Lutat ner -5°</figcaption></figure>
-    <figure><div class="stage"><canvas data-m="A2" data-v="ov" role="img" aria-label="Den valda riktningen, för jämförelse"></canvas></div><figcaption>Jämför: vald riktning med platta</figcaption></figure>
-    <figure><div class="stage"><canvas data-m="E" data-v="ov" role="img" aria-label="Ägg med bygel, snett framifrån"></canvas></div><figcaption>Ägg med bygel</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="E54" data-v="ov" role="img" aria-label="Första skissen med ägget Ø 54, för jämförelse"></canvas></div><figcaption>Jämför: första ägget, Ø 54</figcaption></figure>
+    <figure><div class="stage"><canvas data-m="A2" data-v="ov" role="img" aria-label="Riktning A med den förra kroppen, för jämförelse"></canvas></div><figcaption>Jämför: riktning A med platta</figcaption></figure>
   </div>
   <div class="stage"><canvas data-m="E" data-v="desk" role="img" aria-label="Ägg med bygel bredvid en kaffekopp, en mus och en skärmfot"></canvas></div>
 
@@ -1054,7 +1054,11 @@ function sideCable(y, z, x0) {   // strömkabeln går ut på Los högra sida. Ø
    Ägget: två halva ellipser som möts där kroppen är bredast. Nedtill ersätts kurvan av en 45-graders kon från den punkt där
    lutningen blir 45 grader, så att kroppen bär sig själv när den printas stående. Upptill kapas ägget plant där kragen står.
    Plattan är rund. Inga mått är provade, och tippningen är inte räknad. */
-var EGG = { t: 7, h: 50, r: 27, hc: 20, aLow: 22, aUp: 38, d: 104 };
+var EGGS = {
+  E: { t: 7, h: 50, r: 41, hc: 20, aLow: 22, aUp: 33, d: 104 },     // lika bred som bygelns ytterkant, Ø 82 (2026-12-06)
+  E54: { t: 7, h: 50, r: 27, hc: 20, aLow: 22, aUp: 38, d: 104 }    // första skissen, Ø 54
+};
+var EGG = EGGS.E;
 function eggProfile(zb) {
   var R = EGG.r, hc = EGG.hc, a = EGG.aLow, u45 = a / Math.hypot(R, a), h45 = hc - a * u45, r45 = R * Math.sqrt(1 - u45 * u45);
   var pts = [[0, zb], [r45 - h45, zb]], k, h, u;
@@ -1063,7 +1067,8 @@ function eggProfile(zb) {
   pts.push([0, zb + EGG.h]);
   return pts;
 }
-function buildE(q) { return buildA2(q, { glass: 'ring', col: 'ljus', body: 'agg' }); }
+function buildE(q) { EGG = EGGS.E; return buildA2(q, { glass: 'ring', col: 'ljus', body: 'agg' }); }
+function buildE54(q) { EGG = EGGS.E54; return buildA2(q, { glass: 'ring', col: 'ljus', body: 'agg' }); }
 function buildA2(q, o) {
   var agg = o.body === 'agg';
   ZC = agg ? EGG.t + EGG.h + 14 + 41 : PLATE.t + 28 + 14 + 41;
@@ -1150,7 +1155,7 @@ function monitor(cx, cy) {   // fotplatta 220 × 180, pelare och en skärm med u
 }
 
 /* ---------- Scener ---------- */
-var BUILD = { T: buildT, A: buildA, B: buildB, C: buildC, A2: buildA2, E: buildE }, cache = {};
+var BUILD = { T: buildT, A: buildA, B: buildB, C: buildC, A2: buildA2, E: buildE, E54: buildE54 }, cache = {};
 function scene(dir, kind, q) {
   var key = [dir, kind, q.pan, q.tilt, q.st].join('|');
   if (cache[key]) return cache[key];
