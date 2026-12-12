@@ -45,7 +45,9 @@ KONSTRUKTIONSVAL (de öppna frågorna)
    pilligt. Vänstra distansen ligger 3,05 mm framför servot och kunde aldrig skruvas.
 5. Nackgallret trycks in UTIFRÅN i ett säte Ø 21,52 (Ø 21,4 plus 0,06 per sida) som öppnar bakåt.
    Det vilar mot en kant Ø 20 på insidan, 1,2 mm tjock (z -47,1 till -45,9), buren av en kon på
-   insidan så att den går att printa utan stöd (ändytan är en 1,2 mm bred ring, en varning).
+   insidan. Konens ände, kantens undersida, går ut till klotets insida (r 13,05), så att den sitter i
+   väggen från första lagret. Förut började den som en ö i luften (2026-12-12). Undersidan är en plan
+   ring 3 mm bred som hänger ut från väggen: en varning, inget fel.
    Gallrets utsida ligger i z -49,1, ungefär i klotets yta vid sätets kant. Nackhålet är Ø 20 genom
    kanten. En skåra 1,5 mm bred och 1 mm djup i sätets kant, nedtill mot halsen, ger plats för en
    liten mejsel att bända ut gallret. Nackhålet behövs inte längre för mejseln (B38), bara för högtalaren.
@@ -399,8 +401,11 @@ def bakskal_v():
                                           PLATTA_SLUT_Z, SKARV_Z))
 
     # --- krage runt nackhålet (hålls av 45 graders kon)
-    # kragen bär kanten: 45 graders kon som vidgas bakåt, ändytan (r 10 till 11,2) är kantens undersida
-    plus.append(bd.Pos(0, 0, KRAGE_BAK_Z - 2.0) * bd.Cone(15.2, 11.2, 4.0))
+    # kragen bär kanten: 45 graders kon som vidgas bakåt. Kantens undersida (z -45,9) går ut till klotets
+    # insida (r 13,05 där), så att den sitter i väggen redan i första lagret. Förut var den r 10 till 11,2
+    # och började som en ö i luften (slicern varnade, 2026-12-12). Nu är undersidan en plan ring, 3 mm bred
+    r_kant = r_klot(KRAGE_BAK_Z, R_IN) + 0.25
+    plus.append(bd.Pos(0, 0, KRAGE_BAK_Z - 2.0) * bd.Cone(r_kant + 4.0, r_kant, 4.0))
 
     for p in plus:
         skal += p & ut

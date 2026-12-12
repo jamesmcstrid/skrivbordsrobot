@@ -27,7 +27,7 @@ cad model snapshot <id> hardware/skal/testbit_v3.png --preview
 
 Provet visar om delarna i `huvud.py` passar ihop med kortet och servot innan något printas i slutfärg. Provutskriften görs i den färg som finns hemma, som ett undantag från B24. Delarna printas om i slutfärg när de passar.
 
-**Skriv ut** STL-filerna i PLA med 0,2 mm lager och utan stöd, så som filerna ligger. Alla ryms på bädden samtidigt. Grovt uppskattat 33 g och 4 till 5 timmar för alla fyra. Bakskalet behöver inte längre målat stöd: sätena som började i luften är borttagna (B38).
+**Skriv ut** STL-filerna i PLA med 0,2 mm lager och utan stöd, så som filerna ligger. Alla ryms på bädden samtidigt. Grovt uppskattat 33 g och 4 till 5 timmar för alla fyra. Bakskalet behöver inte längre målat stöd: sätena som började i luften är borttagna (B38), och kanten för nackgallret växer nu ur väggen (2026-12-12).
 
 | Fil | Ligger | Vikt |
 |---|---|---|
