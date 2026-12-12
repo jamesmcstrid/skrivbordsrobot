@@ -84,7 +84,7 @@ Palett DR10, samma som statusringen på skärmen och väggpanelen. Beslut B24.
 - **Form:** klot runt lutaxeln. Bakhuvudet är nästan ett halvt klot.
 - **Mått:** Ø 62 mm, 2 mm vägg. Öppning Ø 22 mm mitt i nacken för nackgallret. (Ritat 2026-12-06: gallret trycks in inifrån mot en kant, så den synliga öppningen blir Ø 20.)
 - **Färg:** ljus.
-- **Skruvar:** tre M2 i försänkningar, i en triangel på en cirkel Ø 47 mm. En sitter rakt upp, två snett nedåt. (Ritat 2026-12-06: M2x8 i runda försänkningar Ø 4,4 på en cirkel Ø 45,6, de nedre 25° under vågrätt. De gängar i frontringens pelare.) Framifrån syns ingen, rakt från sidan skymtar en. Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm.
+- **Skruvar:** tre M2 i försänkningar, i en triangel på en cirkel Ø 47 mm. En sitter rakt upp, två snett nedåt. (Ritat 2026-12-06: M2x8 i runda försänkningar Ø 4,4 på en cirkel Ø 45,6, de nedre 25° under vågrätt. De gängar i frontringens pelare.) (Ersatt av B38 2026-12-12: tre M2x6 från sidan, strax bakom skarven, rakt upp och 20° under vågrätt. De gängar i korta klackar på ringen. Bakhuvudet har inga skruvar.) Framifrån syns ingen, rakt från sidan skymtar en. Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm.
 - **Hål:** lagret för den håliga axeln på vänster sida och hålet för tappen på höger (B11). Mikrofonhålet, se nedan.
 - **Ligger:** öppningen mot bädden. Lagerlinjerna går som ringar runt nacken.
 - **Varför öppningen i nacken:** närmast mitten kliver varje lager ut mer än 0,5 mm, och där blir ytan som sämst. Öppningen tar bort just den biten och ger den till gallret.

@@ -8,7 +8,7 @@ build123d-skript, STL och bilder för Los skal. Skalets riktiga delar ritas när
 | `testbit_v1.stl`, `testbit_v1.png` | Testbit v1. Kabelskåran överlappade ett skruvhål |
 | `testbit_v2.stl`, `testbit_v2.png` | Testbit v2 |
 | `testbit_v3.py`, `testbit_v3.stl`, `testbit_v3.png` | Testbit v3: lutaxeln, tappen, presspassningar och kabelmått |
-| `huvud.py` | Huvudet: frontring, bakskal med servofästen och kortets bärare, hålig axel och nackgaller, i build123d. Utkast, inte printat. Konstruktionsvalen och det som är kvar står överst i filen |
+| `huvud.py` | Huvudet: frontring med tre klackar för skruvar från sidan (B38), bakskal med servofästen och kortets bärare, hålig axel och nackgaller, i build123d. Utkast, inte printat i den här versionen. Konstruktionsvalen och det som är kvar står överst i filen |
 | `huvud-frontring.stl`, `huvud-bakskal.stl`, `huvud-axel.stl`, `huvud-nackgaller.stl` | Delarna i utskriftsriktning: frontringen med framsidan ned, bakskalet med öppningen ned, axeln liggande, gallret med utsidan ned |
 | `huvud.png`, `huvud-snitt.png` | Huvudet sammansatt med kortet och servot, och i genomskärning genom lutaxeln |
 | `kontroll_huvud.py` | Kontroller för `huvud.py`: snittvolymer mot kortet och servot, luft, innanför klotet, vikter och tyngdpunkt. `cad run hardware/skal/kontroll_huvud.py` |
@@ -27,7 +27,7 @@ cad model snapshot <id> hardware/skal/testbit_v3.png --preview
 
 Provet visar om delarna i `huvud.py` passar ihop med kortet och servot innan något printas i slutfärg. Provutskriften görs i den färg som finns hemma, som ett undantag från B24. Delarna printas om i slutfärg när de passar.
 
-**Skriv ut** de fyra STL-filerna i PLA med 0,2 mm lager och utan stöd, så som filerna ligger. Alla ryms på bädden samtidigt. Grovt uppskattat 33 g och 4 till 5 timmar.
+**Skriv ut** STL-filerna i PLA med 0,2 mm lager och utan stöd, så som filerna ligger. Alla ryms på bädden samtidigt. Grovt uppskattat 33 g och 4 till 5 timmar för alla fyra. Bakskalet behöver inte längre målat stöd: sätena som började i luften är borttagna (B38).
 
 | Fil | Ligger | Vikt |
 |---|---|---|
@@ -36,18 +36,21 @@ Provet visar om delarna i `huvud.py` passar ihop med kortet och servot innan nå
 | `huvud-axel.stl` | Liggande | 3 g |
 | `huvud-nackgaller.stl` | Utsidan ned | 1 g |
 
-**Det behövs:** kortet, ett servo med medföljande skruvar och ett enarmat horn, två M2x4 och tre M2x8 ur satsen, centrumskruven, en bit skumtejp på cirka 5 × 5 mm och en krysspårmejsel. Kapa hornet 4,5 mm från mitten (B34). Använd axelns ficka som mall.
+Sedan B38 (2026-12-12) har ringen inga pelare. Den skruvas från sidan, och kortet kläms på skumtejp i stället för att skruvas. Skriv bara ut **ringen och bakskalet** igen. Axeln och gallret är oförändrade.
+
+**Det behövs:** kortet, ett servo med medföljande skruvar och ett enarmat horn, tre M2x6 ur satsen, centrumskruven, tre bitar skumtejp på cirka 5 × 5 mm, en insexnyckel 1,5 mm och en krysspårmejsel. Kapa hornet 4,5 mm från mitten (B34). Använd axelns ficka som mall.
 
 **Gör så här och svara på varje fråga:**
 
-1. **Titta på utskriften innan något monteras:** kupolens topp runt nackhålet, armarnas undersidor och lagerhålets tak. **Svaret:** rent, trådigt eller nedhängande.
+1. **Titta på utskriften innan något monteras:** kupolens topp runt nackhålet, armarnas undersidor, lagerhålets tak och ringens klackar. **Svaret:** rent, trådigt eller nedhängande.
 2. **Axeln i lagret, utan horn:** stick axeln genom lagerhålet och vrid. **Svaret:** vrider mjukt, glappar eller kärvar.
 3. **Servot i fästena:** sänk ned servot framifrån och skruva fast det med sina egna skruvar. **Svaret:** sitter stilla, glappar eller går inte i.
-4. **Kortet på armarna:** lägg skumtejpen på armen nere på Los vänstra sida. Lägg kortet på armarna och skruva två M2x4 genom nackhålet i den övre och den högra distansen. **Svaret:** når mejseln båda skruvarna, och ligger kortet stilla när du trycker på glaset i alla tre hörnen?
-5. **Ringen:** lägg ringen över glaset och skruva tre M2x8 från bakhuvudet. **Svaret:** ligger läppen an mot glaset runt hela kanten, är skarven mot bakskalet jämn, och syns det att ringen trycker på flexkabeln nertill?
-6. **Axeln och hornet:** tryck in det kapade hornet i axelns ficka. Skjut in axeln utifrån tills hornet glider på servoaxeln och dra centrumskruven genom axeln. **Svaret:** går hornet på utan att något måste tvingas?
-7. **Nackgallret:** tryck in det utifrån, sist, eftersom mejseln går genom nackhålet i steg 4. Bänd ut det med en liten mejsel i skåran nedtill. **Svaret:** sitter kvar, glappar, går inte i eller går inte att bända ut.
-8. **Väg huvudet** med kort, servo, skruvar och axel. Ritningen säger cirka 62 g utan skruvar.
+4. **Skumtejpen och kortet:** lägg en bit skumtejp på var och en av de tre armarnas plattor. Lägg kortet på armarna. Skruva inte i distanserna.
+5. **Ringen:** lägg ringen över glaset. Klackarna går bara i på ett sätt: en rakt upp och två strax under vågrätt. Tryck ned ringen tills den vilar på bakskalets kant och håll den där. Skruva en M2x6 från sidan genom varje hål i bakskalet. **Svaret:** går klackarna i utan att något tar i, tar skruvarna, ligger läppen an mot glaset runt hela kanten, är skarven jämn, och syns det att ringen trycker på flexkabeln nertill?
+6. **Kortet stilla:** tryck på glaset i kanterna och mitt på, och skaka huvudet. **Svaret:** ligger stilla, rör sig eller skallrar.
+7. **Axeln och hornet:** tryck in det kapade hornet i axelns ficka. Skjut in axeln utifrån tills hornet glider på servoaxeln och dra centrumskruven genom axeln. **Svaret:** går hornet på utan att något måste tvingas?
+8. **Nackgallret:** tryck in det utifrån. Bänd ut det med en liten mejsel i skåran nedtill. **Svaret:** sitter kvar, glappar, går inte i eller går inte att bända ut.
+9. **Väg huvudet** med kort, servo, skruvar och axel. Ritningen säger cirka 61 g utan skruvar.
 
 **Raderna:** `docs/matt.md`, Huvudet, provutskrift. Skriv också där om något annat inte passade.
 

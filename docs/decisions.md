@@ -234,7 +234,7 @@ Dennis valde riktningen 2026-12-03, bland tre. Ersätter silhuettens detaljer oc
 - **Huvudet är ett klot,** Ø 62 mm, runt lutaxeln. Fram sitter en plan ring, Ø 50 och 3,5 mm bred, med en läpp på 0,8 mm över glasets kant. Öppningen är Ø 43, så 3 mm av glasets svarta kant syns som kanten på en urtavla.
 - **Bygeln är ett plant band,** 6 × 12 mm, och poddarna är runda nav (B28).
 - **Öron är tillåtna igen** (Dennis 2026-12-03). De förbjöds för att Lo inte skulle bli ett lodjur. Poddarna förblir ändå runda nav.
-- **Skruvarna visas:** tre M2 i en triangel på bakhuvudet. Framifrån syns ingen.
+- **Skruvarna visas:** tre M2 i en triangel på bakhuvudet. Framifrån syns ingen. (Ersatt av B38: tre M2 från sidan, strax bakom skarven.)
 - **Baksidan har ett nackgaller,** Ø 22 med 19 hål, där utskriften annars blir som grövst.
 - **Signalfärgen** sitter bara på transportlåsets knopp (B17), Ø 5 mm.
 - **Lagerlinjerna får synas** och ska följa formen. "Släta ytor" i B7 gäller inte längre. Inget efterarbete krävs.
@@ -312,10 +312,10 @@ Dennis sa ja 2026-12-03. Kompletterar B9 och B11. Lutaxelns funktion i B11 står
 
 Följer av mätningen i [matt.md](matt.md). Ersätter kortets fäste i B9.
 
-- **Kortet skruvas bakifrån i sina tre distanser,** 10,9 mm bakom glasets framsida. Det som kortet skruvas i ritas i skelettet. Mellan distanserna och lutservots framsida finns cirka 3 mm. (Ritat 2026-12-06: armar ur bakskalets vägg. Den nedre distansen på Los vänstra sida ligger framför servot och skruvas inte. Där bär armens platta kortet, med en bit enkelhäftande skumtejp, och läppen hindrar kortet från att gå framåt. Dennis sa ja.)
+- **Kortet skruvas bakifrån i sina tre distanser,** 10,9 mm bakom glasets framsida. Det som kortet skruvas i ritas i skelettet. Mellan distanserna och lutservots framsida finns cirka 3 mm. (Ritat 2026-12-06: armar ur bakskalets vägg. Den nedre distansen på Los vänstra sida ligger framför servot och skruvas inte. Där bär armens platta kortet, med en bit enkelhäftande skumtejp, och läppen hindrar kortet från att gå framåt. Dennis sa ja.) (Ersatt av B38: inget skruvas, kortet kläms på skumtejp på alla tre armarna.)
 - **Frontringen är en täckring** och bär inte kortet. Den är 8,8 mm djup. Skarven mot bakskalet ligger 8 mm bakom glasets framsida och 12 mm framför lutaxeln.
 - **Glasets ficka** har 0,15 mm spel per sida, som i testbiten.
-- **Bakskalet hålls med tre M2** på en cirkel Ø 47 mm (B9). Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm. (Ritat 2026-12-06 i `hardware/skal/huvud.py`: tre M2x8 från bakhuvudet i pelare på frontringen, på en cirkel Ø 45,6.)
+- **Bakskalet hålls med tre M2** på en cirkel Ø 47 mm (B9). Vad de skruvas i avgörs i skelettet. Satsens längsta skruv är 20 mm. (Ritat 2026-12-06 i `hardware/skal/huvud.py`: tre M2x8 från bakhuvudet i pelare på frontringen, på en cirkel Ø 45,6.) (Ersatt av B38: tre M2x6 från sidan i klackar på ringen.)
 - **Mikrofonhålet,** Ø 2 mm, sitter på klotets undersida på Los högra sida, där mikrofonen sitter på kortet. Ringen får ingen öppning. Hör Lo dåligt flyttas hålet fram mot skarven.
 - **Förslag: högtalaren flyttas till nackgallret,** bakom lutaxeln. Där den ligger nu är den i vägen för lutservot, och bakom axeln hjälper den balansen (B14). Det förutsätter att sladden räcker.
 - **Antennen sitter överst på kortet.** Skruvar och annat stål hålls borta från den.
@@ -405,6 +405,18 @@ Dennis valde det 2026-12-06. Kompletterar B36 och ersätter fötterna och ståle
 - **Utan platta går det inte.** Även med ägget avskuret där konen börjar blir foten Ø 72, och då krävs över 1 kg.
 - **Inte valt:** gummilistens mått och sort, var strömkabeln går ut och dragavlastningen (B27), och hur ägget skruvas i plattan.
 - Tippgränsen provas i etapp 4.
+
+## B38 Ringen skruvas från sidan och kortet kläms (2026-12-12)
+
+Dennis valde det 2026-12-12, efter att frontringens pelare gått av två gånger när skärmen sattes i, och efter bilder på roboten Joy (chotdiy), där en platta bakom skärmen klämmer kortet och skruvarna sitter i kanten. Ersätter pelarna och skruvarna från bakhuvudet (ritade 2026-12-06), och skruvarna i kortets distanser.
+
+- **Varför:** pelarna var Ø 4,2 och 27 mm långa och printades stående, så lagren låg tvärs över dem. De gick bara tiondelar förbi kortets kant. Att skruva kortet genom nackhålet, snett med mejsel, var pilligt. Dennis: "bättre praktisk och färdig än stora ambitioner men bara på Github".
+- **Ringen får tre korta klackar** som går in i bakskalet, 6 mm breda, 4,4 mm tjocka och 6 mm långa. En M2x6 går från sidan genom bakskalets vägg och gängar i varje klack. Skruvhuvudet ligger i en rund försänkning. Inget syns rakt framifrån.
+- **Vinklarna** är rakt upp och 20 grader under vågrätt på båda sidor. Det är de enda lediga platserna: nedtill sitter armarna, servots fästen och kortets USB-C, och rakt åt sidan sitter poddarna.
+- **Kortet skruvas inte.** Skumtejp på alla tre armarna, och kortet kläms mellan ringens läpp och tejpen när ringen är på plats.
+- **Inte valt:** skruvar framifrån. De gick att rita, men glaset tar nästan hela ringens bredd, så varje försänkning blev ett spår ned i klotet.
+- **Inte valt nu:** Joys upplägg, där lutservot sitter på ett fäste på vridservot och skalet hänger på servots horn, med en öppning i nacken för halsen. Det är lättare att montera men ändrar bygeln och formen.
+- Sätena som började i luften försvinner med pelarna. Provas med nästa utskrift.
 
 ## Öppna beslut
 
