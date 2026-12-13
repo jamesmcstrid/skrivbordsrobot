@@ -26,7 +26,7 @@ Status här: `att köpa`, `ersatt`, `uppskjuten`, `finns`.
 | Del | Antal | Status | Kommentar |
 |---|---|---|---|
 | Servoförlängningskabel 3-polig, 45–50 cm | 3 | att köpa | Två genom lederna (B21), en i reserv. 30 cm är för snålt (granskningen, fråga 5) |
-| Bygelkablar 1,27 mm hona till 2,54 mm hane | sats om cirka 10 | att köpa | Till J9 stift 1, 3, 18 och 20. Utan dem nås inte J9 |
+| Bygelkablar 1,27 mm hona till 2,54 mm hane | sats om cirka 10 | att köpa | Till J9 stift 1, 3, 18 och 20. Utan dem nås inte J9. Vanliga dupontkablar (2,54 mm) passar inte: J9 har 1,27 mm delning, så en vanlig hona ligger över två stift och kortsluter dem. Sök på "1.27mm to 2.54mm jumper wire female to male" |
 | Schottky-diod med ben, 1N5819 eller 1N5822 | 2 | att köpa | I kroppen, lödd mellan 5 V och kabeln till kortet (B21, B26). En i reserv. Inte SS34, som är ytmonterad. Utan den driver datorn servona genom kortet |
 
 ### Att köpa för formen (B24 till B26)

@@ -420,7 +420,7 @@ Dennis valde det 2026-12-12, efter att frontringens pelare gått av två gånger
 
 ## Öppna beslut
 
-- Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Multimetern återstår.)
+- Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Mätt 2026-12-13 med USB från datorn: 5,16 V mellan 5V och G längst till höger i övre raden, och cirka 46 mV på BAT. Stift 1 är bekräftat.)
 - Kontrollera om högtalaren följer med i paketet och mät exakt placering av mikrofon, högtalare och Wi-Fi-antenn på kortet. (Högtalaren följde med. Lägena är lästa ur foto och inte mätta, se B29.)
 - Bekräfta Waveshares mått med skjutmått (glas 44,77 mm, djup 12,3 mm, hålbilden) och att lutservot ryms i mitten bakom kortet med luft till antennen. (Glas, djup och de nedre hålen stämmer 2026-12-03, och lutservot får cirka 2,9 mm luft. Antennens läge är bara läst ur foto, och hålbildens läge mot glasets mitt är inte mätt.) (Hålbilden läst ur Waveshares STEP-modell 2026-12-06, se [matt.md](matt.md).)
 - Väg kortet och en provprintad skalhalva för att bekräfta att MG90S klarar huvudets vikt och att tyngdpunkten hamnar nära lutaxeln. (Kortet vägt 2026-12-03: 14 g. Skalet är inte printat.)
