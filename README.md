@@ -49,6 +49,7 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 ## Testguider
 
 - [Testbänk för servon](docs/testbank.html)
+- [Kopplingsschema för bordet, etapp 3](docs/kopplingsschema.html)
 - [Testbänk för displayen](docs/display-test.html)
 - [Animeringstest för ansiktet](firmware/ansikte-test/README.md)
 - [Sprängskiss över hela bygget](docs/sprangskiss.html). Visar formen efter B23 till B29

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopplingsschema för bordet</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 4px 16px; font-size: 14px; line-height: 1.5; color: #1c1c1c; background: #fff; max-width: 720px; font-family: system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 8px 0 6px; }
+  h2 { font-size: 16px; margin: 28px 0 6px; }
+  p { margin: 0 0 10px; }
+  .note, .small { color: #5b5b5b; }
+  .small { font-size: 12px; margin: 4px 0 12px; }
+  ol.steps { padding-left: 24px; margin: 0 0 12px; }
+  ol.steps > li { margin-bottom: 12px; padding-left: 4px; }
+  ul.list { padding-left: 22px; margin: 0 0 12px; }
+  ul.list li { margin-bottom: 5px; }
+  .figwrap { overflow-x: auto; margin: 8px 0 4px; }
+  .figwrap svg { display: block; width: 100%; min-width: 620px; height: auto; }
+  svg text { font-family: system-ui, sans-serif; }
+  svg .t { fill: #1c1c1c; }
+  svg .m { fill: #5b5b5b; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; border: 1px solid #bdbdbd; border-radius: 4px; padding: 0 4px; }
+  .box { border: 1px solid #bdbdbd; border-left: 5px solid #c62828; border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
+  .box.info { border-left-color: #1565c0; }
+  .box b.h { display: block; margin-bottom: 4px; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 4px; }
+  .tablewrap { overflow-x: auto; margin: 6px 0 12px; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  th, td { border: 1px solid #bdbdbd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  i.c { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<h1>Kopplingsschema för bordet</h1>
+<p class="note">Etapp 3: hela kopplingen på kopplingsplattan, med huvudet hopsatt och vridservot löst på bordet. Inget löds. I den färdiga Lo blir S1, S2 och S3 lödda skarvar i kroppen (B26). Det schemat står i <code>granskning-v1.md</code>, i tillägget om B21.</p>
+
+<div class="box">
+<b class="h">Läs det här först</b>
+<ul>
+<li><b>BAT</b> sitter rakt under <b>5V</b> på J9. Den får aldrig få 5 V.</li>
+<li>J9 har 1,27 mm mellan stiften. Använd bygelkablar med 1,27 mm hona. En vanlig dupont ligger över två stift.</li>
+<li>Mät strömkabelns plus och minus innan den kopplas in.</li>
+<li>Laddaren och datorn får aldrig sitta i samtidigt. Dra alltid ur laddaren först.</li>
+<li>Koppla om bara när laddaren är urdragen.</li>
+</ul>
+</div>
+
+<h2>Bilden</h2>
+<div class="figwrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" role="img" aria-label="Kopplingsschema för bordet"><title>Kopplingsschema för bordet</title>
+<rect x="286" y="6" width="340" height="140" rx="10" fill="#1d4f91"/>
+<text x="296" y="22" font-size="10" fill="#cfe0f5">Skärmkortets baksida, J9 förstorad</text>
+<rect x="302" y="48" width="306" height="60" rx="3" fill="#1f1f1f"/>
+<rect x="315" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="320" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">17</text>
+<rect x="315" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="320" y="136" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">13</text>
+<rect x="345" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="350" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">16</text>
+<rect x="345" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="350" y="136" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">12</text>
+<rect x="375" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="380" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">14</text>
+<rect x="375" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="380" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">RXD</text>
+<rect x="405" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="410" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">3</text>
+<rect x="405" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="410" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">TXD</text>
+<rect x="435" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="440" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">1</text>
+<rect x="435" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="440" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">G</text>
+<rect x="465" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="470" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">0</text>
+<rect x="465" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="470" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">3V3</text>
+<rect x="495" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="500" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">DP</text>
+<rect x="495" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="500" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">SDA</text>
+<rect x="525" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="530" y="40" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">DN</text>
+<rect x="525" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="530" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">SCL</text>
+<rect x="555" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="560" y="40" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">G</text>
+<rect x="555" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="560" y="136" font-size="11" font-weight="400" text-anchor="middle" fill="#fff">G</text>
+<rect x="585" y="57" width="10" height="10" fill="#d4af37"/>
+<text x="590" y="40" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">5V</text>
+<rect x="585" y="89" width="10" height="10" fill="#d4af37"/>
+<text x="590" y="136" font-size="11" font-weight="700" text-anchor="middle" fill="#ff8a80">BAT</text>
+<circle cx="614" cy="74" r="3" fill="#fff"/>
+<circle cx="590" cy="94" r="9" fill="none" stroke="#ff8a80" stroke-width="2"/>
+<rect x="280" y="200" width="384" height="256" rx="6" fill="#f4f2ec" stroke="#bdbdbd"/>
+<rect x="280" y="320" width="384" height="16" fill="#e4e1d8"/>
+<rect x="349" y="213" width="18" height="106" rx="4" fill="#9e9e9e" fill-opacity="0.18" stroke="#9e9e9e" stroke-dasharray="3 2"/>
+<text x="370" y="332" font-size="11" font-weight="700" class="t">S2</text>
+<rect x="393" y="213" width="18" height="106" rx="4" fill="#c62828" fill-opacity="0.18" stroke="#c62828" stroke-dasharray="3 2"/>
+<text x="414" y="332" font-size="11" font-weight="700" class="t">S1</text>
+<rect x="481" y="213" width="18" height="106" rx="4" fill="#e57373" fill-opacity="0.18" stroke="#e57373" stroke-dasharray="3 2"/>
+<text x="502" y="332" font-size="11" font-weight="700" class="t">S3</text>
+<rect x="290" y="220" width="4" height="4" fill="#777"/>
+<rect x="290" y="242" width="4" height="4" fill="#777"/>
+<rect x="290" y="264" width="4" height="4" fill="#777"/>
+<rect x="290" y="286" width="4" height="4" fill="#777"/>
+<rect x="290" y="308" width="4" height="4" fill="#777"/>
+<rect x="290" y="348" width="4" height="4" fill="#777"/>
+<rect x="290" y="370" width="4" height="4" fill="#777"/>
+<rect x="290" y="392" width="4" height="4" fill="#777"/>
+<rect x="290" y="414" width="4" height="4" fill="#777"/>
+<rect x="290" y="436" width="4" height="4" fill="#777"/>
+<rect x="312" y="220" width="4" height="4" fill="#777"/>
+<rect x="312" y="242" width="4" height="4" fill="#777"/>
+<rect x="312" y="264" width="4" height="4" fill="#777"/>
+<rect x="312" y="286" width="4" height="4" fill="#777"/>
+<rect x="312" y="308" width="4" height="4" fill="#777"/>
+<rect x="312" y="348" width="4" height="4" fill="#777"/>
+<rect x="312" y="370" width="4" height="4" fill="#777"/>
+<rect x="312" y="392" width="4" height="4" fill="#777"/>
+<rect x="312" y="414" width="4" height="4" fill="#777"/>
+<rect x="312" y="436" width="4" height="4" fill="#777"/>
+<rect x="334" y="220" width="4" height="4" fill="#777"/>
+<rect x="334" y="242" width="4" height="4" fill="#777"/>
+<rect x="334" y="264" width="4" height="4" fill="#777"/>
+<rect x="334" y="286" width="4" height="4" fill="#777"/>
+<rect x="334" y="308" width="4" height="4" fill="#777"/>
+<rect x="334" y="348" width="4" height="4" fill="#777"/>
+<rect x="334" y="370" width="4" height="4" fill="#777"/>
+<rect x="334" y="392" width="4" height="4" fill="#777"/>
+<rect x="334" y="414" width="4" height="4" fill="#777"/>
+<rect x="334" y="436" width="4" height="4" fill="#777"/>
+<rect x="356" y="220" width="4" height="4" fill="#777"/>
+<rect x="356" y="242" width="4" height="4" fill="#777"/>
+<rect x="356" y="264" width="4" height="4" fill="#777"/>
+<rect x="356" y="286" width="4" height="4" fill="#777"/>
+<rect x="356" y="308" width="4" height="4" fill="#777"/>
+<rect x="356" y="348" width="4" height="4" fill="#777"/>
+<rect x="356" y="370" width="4" height="4" fill="#777"/>
+<rect x="356" y="392" width="4" height="4" fill="#777"/>
+<rect x="356" y="414" width="4" height="4" fill="#777"/>
+<rect x="356" y="436" width="4" height="4" fill="#777"/>
+<rect x="378" y="220" width="4" height="4" fill="#777"/>
+<rect x="378" y="242" width="4" height="4" fill="#777"/>
+<rect x="378" y="264" width="4" height="4" fill="#777"/>
+<rect x="378" y="286" width="4" height="4" fill="#777"/>
+<rect x="378" y="308" width="4" height="4" fill="#777"/>
+<rect x="378" y="348" width="4" height="4" fill="#777"/>
+<rect x="378" y="370" width="4" height="4" fill="#777"/>
+<rect x="378" y="392" width="4" height="4" fill="#777"/>
+<rect x="378" y="414" width="4" height="4" fill="#777"/>
+<rect x="378" y="436" width="4" height="4" fill="#777"/>
+<rect x="400" y="220" width="4" height="4" fill="#777"/>
+<rect x="400" y="242" width="4" height="4" fill="#777"/>
+<rect x="400" y="264" width="4" height="4" fill="#777"/>
+<rect x="400" y="286" width="4" height="4" fill="#777"/>
+<rect x="400" y="308" width="4" height="4" fill="#777"/>
+<rect x="400" y="348" width="4" height="4" fill="#777"/>
+<rect x="400" y="370" width="4" height="4" fill="#777"/>
+<rect x="400" y="392" width="4" height="4" fill="#777"/>
+<rect x="400" y="414" width="4" height="4" fill="#777"/>
+<rect x="400" y="436" width="4" height="4" fill="#777"/>
+<rect x="422" y="220" width="4" height="4" fill="#777"/>
+<rect x="422" y="242" width="4" height="4" fill="#777"/>
+<rect x="422" y="264" width="4" height="4" fill="#777"/>
+<rect x="422" y="286" width="4" height="4" fill="#777"/>
+<rect x="422" y="308" width="4" height="4" fill="#777"/>
+<rect x="422" y="348" width="4" height="4" fill="#777"/>
+<rect x="422" y="370" width="4" height="4" fill="#777"/>
+<rect x="422" y="392" width="4" height="4" fill="#777"/>
+<rect x="422" y="414" width="4" height="4" fill="#777"/>
+<rect x="422" y="436" width="4" height="4" fill="#777"/>
+<rect x="444" y="220" width="4" height="4" fill="#777"/>
+<rect x="444" y="242" width="4" height="4" fill="#777"/>
+<rect x="444" y="264" width="4" height="4" fill="#777"/>
+<rect x="444" y="286" width="4" height="4" fill="#777"/>
+<rect x="444" y="308" width="4" height="4" fill="#777"/>
+<rect x="444" y="348" width="4" height="4" fill="#777"/>
+<rect x="444" y="370" width="4" height="4" fill="#777"/>
+<rect x="444" y="392" width="4" height="4" fill="#777"/>
+<rect x="444" y="414" width="4" height="4" fill="#777"/>
+<rect x="444" y="436" width="4" height="4" fill="#777"/>
+<rect x="466" y="220" width="4" height="4" fill="#777"/>
+<rect x="466" y="242" width="4" height="4" fill="#777"/>
+<rect x="466" y="264" width="4" height="4" fill="#777"/>
+<rect x="466" y="286" width="4" height="4" fill="#777"/>
+<rect x="466" y="308" width="4" height="4" fill="#777"/>
+<rect x="466" y="348" width="4" height="4" fill="#777"/>
+<rect x="466" y="370" width="4" height="4" fill="#777"/>
+<rect x="466" y="392" width="4" height="4" fill="#777"/>
+<rect x="466" y="414" width="4" height="4" fill="#777"/>
+<rect x="466" y="436" width="4" height="4" fill="#777"/>
+<rect x="488" y="220" width="4" height="4" fill="#777"/>
+<rect x="488" y="242" width="4" height="4" fill="#777"/>
+<rect x="488" y="264" width="4" height="4" fill="#777"/>
+<rect x="488" y="286" width="4" height="4" fill="#777"/>
+<rect x="488" y="308" width="4" height="4" fill="#777"/>
+<rect x="488" y="348" width="4" height="4" fill="#777"/>
+<rect x="488" y="370" width="4" height="4" fill="#777"/>
+<rect x="488" y="392" width="4" height="4" fill="#777"/>
+<rect x="488" y="414" width="4" height="4" fill="#777"/>
+<rect x="488" y="436" width="4" height="4" fill="#777"/>
+<rect x="510" y="220" width="4" height="4" fill="#777"/>
+<rect x="510" y="242" width="4" height="4" fill="#777"/>
+<rect x="510" y="264" width="4" height="4" fill="#777"/>
+<rect x="510" y="286" width="4" height="4" fill="#777"/>
+<rect x="510" y="308" width="4" height="4" fill="#777"/>
+<rect x="510" y="348" width="4" height="4" fill="#777"/>
+<rect x="510" y="370" width="4" height="4" fill="#777"/>
+<rect x="510" y="392" width="4" height="4" fill="#777"/>
+<rect x="510" y="414" width="4" height="4" fill="#777"/>
+<rect x="510" y="436" width="4" height="4" fill="#777"/>
+<rect x="532" y="220" width="4" height="4" fill="#777"/>
+<rect x="532" y="242" width="4" height="4" fill="#777"/>
+<rect x="532" y="264" width="4" height="4" fill="#777"/>
+<rect x="532" y="286" width="4" height="4" fill="#777"/>
+<rect x="532" y="308" width="4" height="4" fill="#777"/>
+<rect x="532" y="348" width="4" height="4" fill="#777"/>
+<rect x="532" y="370" width="4" height="4" fill="#777"/>
+<rect x="532" y="392" width="4" height="4" fill="#777"/>
+<rect x="532" y="414" width="4" height="4" fill="#777"/>
+<rect x="532" y="436" width="4" height="4" fill="#777"/>
+<rect x="554" y="220" width="4" height="4" fill="#777"/>
+<rect x="554" y="242" width="4" height="4" fill="#777"/>
+<rect x="554" y="264" width="4" height="4" fill="#777"/>
+<rect x="554" y="286" width="4" height="4" fill="#777"/>
+<rect x="554" y="308" width="4" height="4" fill="#777"/>
+<rect x="554" y="348" width="4" height="4" fill="#777"/>
+<rect x="554" y="370" width="4" height="4" fill="#777"/>
+<rect x="554" y="392" width="4" height="4" fill="#777"/>
+<rect x="554" y="414" width="4" height="4" fill="#777"/>
+<rect x="554" y="436" width="4" height="4" fill="#777"/>
+<rect x="576" y="220" width="4" height="4" fill="#777"/>
+<rect x="576" y="242" width="4" height="4" fill="#777"/>
+<rect x="576" y="264" width="4" height="4" fill="#777"/>
+<rect x="576" y="286" width="4" height="4" fill="#777"/>
+<rect x="576" y="308" width="4" height="4" fill="#777"/>
+<rect x="576" y="348" width="4" height="4" fill="#777"/>
+<rect x="576" y="370" width="4" height="4" fill="#777"/>
+<rect x="576" y="392" width="4" height="4" fill="#777"/>
+<rect x="576" y="414" width="4" height="4" fill="#777"/>
+<rect x="576" y="436" width="4" height="4" fill="#777"/>
+<rect x="598" y="220" width="4" height="4" fill="#777"/>
+<rect x="598" y="242" width="4" height="4" fill="#777"/>
+<rect x="598" y="264" width="4" height="4" fill="#777"/>
+<rect x="598" y="286" width="4" height="4" fill="#777"/>
+<rect x="598" y="308" width="4" height="4" fill="#777"/>
+<rect x="598" y="348" width="4" height="4" fill="#777"/>
+<rect x="598" y="370" width="4" height="4" fill="#777"/>
+<rect x="598" y="392" width="4" height="4" fill="#777"/>
+<rect x="598" y="414" width="4" height="4" fill="#777"/>
+<rect x="598" y="436" width="4" height="4" fill="#777"/>
+<rect x="620" y="220" width="4" height="4" fill="#777"/>
+<rect x="620" y="242" width="4" height="4" fill="#777"/>
+<rect x="620" y="264" width="4" height="4" fill="#777"/>
+<rect x="620" y="286" width="4" height="4" fill="#777"/>
+<rect x="620" y="308" width="4" height="4" fill="#777"/>
+<rect x="620" y="348" width="4" height="4" fill="#777"/>
+<rect x="620" y="370" width="4" height="4" fill="#777"/>
+<rect x="620" y="392" width="4" height="4" fill="#777"/>
+<rect x="620" y="414" width="4" height="4" fill="#777"/>
+<rect x="620" y="436" width="4" height="4" fill="#777"/>
+<rect x="642" y="220" width="4" height="4" fill="#777"/>
+<rect x="642" y="242" width="4" height="4" fill="#777"/>
+<rect x="642" y="264" width="4" height="4" fill="#777"/>
+<rect x="642" y="286" width="4" height="4" fill="#777"/>
+<rect x="642" y="308" width="4" height="4" fill="#777"/>
+<rect x="642" y="348" width="4" height="4" fill="#777"/>
+<rect x="642" y="370" width="4" height="4" fill="#777"/>
+<rect x="642" y="392" width="4" height="4" fill="#777"/>
+<rect x="642" y="414" width="4" height="4" fill="#777"/>
+<rect x="642" y="436" width="4" height="4" fill="#777"/>
+<text x="286" y="225" font-size="8" class="m">a</text>
+<text x="286" y="247" font-size="8" class="m">b</text>
+<text x="286" y="269" font-size="8" class="m">c</text>
+<text x="286" y="291" font-size="8" class="m">d</text>
+<text x="286" y="313" font-size="8" class="m">e</text>
+<text x="292" y="452" font-size="8" text-anchor="middle" class="m">1</text>
+<text x="358" y="452" font-size="8" text-anchor="middle" class="m">4</text>
+<text x="402" y="452" font-size="8" text-anchor="middle" class="m">6</text>
+<text x="490" y="452" font-size="8" text-anchor="middle" class="m">10</text>
+<text x="644" y="452" font-size="8" text-anchor="middle" class="m">17</text>
+<path d="M560 62 L560 44 L655 44 L655 165 L358 165 L358 222" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M560 62 L560 44 L655 44 L655 165 L358 165 L358 222" fill="none" stroke="#333" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="354" y="218" width="8" height="8" fill="#333" stroke="#fff" stroke-width="1.5"/>
+<path d="M590 62 L640 62 L640 180 L490 180 L490 222" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M590 62 L640 62 L640 180 L490 180 L490 222" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="486" y="218" width="8" height="8" fill="#c62828" stroke="#fff" stroke-width="1.5"/>
+<path d="M320 94 L320 108 L236 108 L236 242 L214 242" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M320 94 L320 108 L236 108 L236 242 L214 242" fill="none" stroke="#ef6c00" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="210" y="238" width="8" height="8" fill="#ef6c00" stroke="#fff" stroke-width="1.5"/>
+<path d="M350 94 L350 116 L250 116 L250 328 L214 328" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M350 94 L350 116 L250 116 L250 328 L214 328" fill="none" stroke="#ef6c00" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="210" y="324" width="8" height="8" fill="#ef6c00" stroke="#fff" stroke-width="1.5"/>
+<path d="M214 266 L358 266" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M214 266 L358 266" fill="none" stroke="#6d4c41" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="354" y="262" width="8" height="8" fill="#6d4c41" stroke="#fff" stroke-width="1.5"/>
+<path d="M214 254 L402 254 L402 266" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M214 254 L402 254 L402 266" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="398" y="262" width="8" height="8" fill="#c62828" stroke="#fff" stroke-width="1.5"/>
+<path d="M214 352 L347 352 L347 288 L358 288" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M214 352 L347 352 L347 288 L358 288" fill="none" stroke="#6d4c41" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="354" y="284" width="8" height="8" fill="#6d4c41" stroke="#fff" stroke-width="1.5"/>
+<path d="M214 340 L325 340 L325 277 L402 277 L402 288" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M214 340 L325 340 L325 277 L402 277 L402 288" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="398" y="284" width="8" height="8" fill="#c62828" stroke="#fff" stroke-width="1.5"/>
+<path d="M380 505 L380 478 L358 478 L358 310" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M380 505 L380 478 L358 478 L358 310" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="354" y="306" width="8" height="8" fill="#222" stroke="#fff" stroke-width="1.5"/>
+<path d="M380 505 L380 478 L402 478 L402 310" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M380 505 L380 478 L402 478 L402 310" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="398" y="306" width="8" height="8" fill="#c62828" stroke="#fff" stroke-width="1.5"/>
+<rect x="553" y="55" width="14" height="14" rx="2" fill="none" stroke="#333" stroke-width="3"/>
+<rect x="583" y="55" width="14" height="14" rx="2" fill="none" stroke="#c62828" stroke-width="3"/>
+<rect x="313" y="87" width="14" height="14" rx="2" fill="none" stroke="#ef6c00" stroke-width="3"/>
+<rect x="343" y="87" width="14" height="14" rx="2" fill="none" stroke="#ef6c00" stroke-width="3"/>
+<rect x="372" y="490" width="16" height="30" rx="4" fill="#555"/>
+<text x="396" y="500" font-size="10" class="t">Strömkabel från laddaren</text>
+<text x="396" y="513" font-size="10" class="m">röd plus till S1, svart minus till S2</text>
+<path d="M358 244 L375.0 234 M402 244 L385.0 234" stroke="#999" stroke-width="2" fill="none"/>
+<circle cx="380.0" cy="230" r="10" fill="#263238"/>
+<path d="M370.0 230 A10 10 0 0 1 376.0 221 L376.0 239 A10 10 0 0 1 370.0 230 Z" fill="#b0bec5"/>
+<line x1="402" y1="222" x2="490" y2="266" stroke="#999" stroke-width="2"/>
+<g transform="translate(446.0 244.0) rotate(26.6)"><rect x="-18" y="-6" width="36" height="12" rx="3" fill="#212121"/><rect x="10" y="-6" width="5" height="12" fill="#cfd8dc"/></g>
+<rect x="399" y="219" width="6" height="6" fill="#999" stroke="#fff"/>
+<rect x="487" y="263" width="6" height="6" fill="#999" stroke="#fff"/>
+<rect x="20" y="236" width="96" height="36" rx="4" fill="#2b5fa8"/>
+<circle cx="40" cy="254" r="9" fill="#fff" fill-opacity="0.9"/>
+<text x="20" y="230" font-size="11" font-weight="700" class="t">Lutservot (i huvudet)</text>
+<rect x="20" y="322" width="96" height="36" rx="4" fill="#2b5fa8"/>
+<circle cx="40" cy="340" r="9" fill="#fff" fill-opacity="0.9"/>
+<text x="20" y="374" font-size="11" font-weight="700" class="t">Vridservot</text>
+<path d="M116 250 C150 250 160 242 196 242" fill="none" stroke="#ef6c00" stroke-width="2.5"/>
+<path d="M116 254 C150 254 160 254 196 254" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<path d="M116 258 C150 258 160 266 196 266" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+<rect x="196" y="233" width="18" height="42" rx="2" fill="#111"/>
+<rect x="202" y="239" width="6" height="6" fill="#555"/>
+<rect x="202" y="251" width="6" height="6" fill="#555"/>
+<rect x="202" y="263" width="6" height="6" fill="#555"/>
+<path d="M116 336 C150 336 160 328 196 328" fill="none" stroke="#ef6c00" stroke-width="2.5"/>
+<path d="M116 340 C150 340 160 340 196 340" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<path d="M116 344 C150 344 160 352 196 352" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+<rect x="196" y="319" width="18" height="42" rx="2" fill="#111"/>
+<rect x="202" y="325" width="6" height="6" fill="#555"/>
+<rect x="202" y="337" width="6" height="6" fill="#555"/>
+<rect x="202" y="349" width="6" height="6" fill="#555"/>
+<text x="230" y="150" font-size="10" text-anchor="end" class="t">J9 "13"</text>
+<text x="244" y="196" font-size="10" text-anchor="start" class="t">"12"</text>
+</svg>
+
+</div>
+<p class="small">Fem hål i samma kolumn, a till e, hänger ihop. Nedre halvan används inte. Kontrollera med multimeterns pip att din platta är kopplad så. Färgerna gör bilden lättare att läsa. Dina kablar kan ha andra färger, men servonas egna är oftast brun, röd och orange.</p>
+<p class="small"><i class="c" style="background:#c62828"></i>5 V <i class="c" style="background:#333"></i>GND <i class="c" style="background:#6d4c41"></i>GND från servot <i class="c" style="background:#ef6c00"></i>signal</p>
+
+<h2>Hål för hål</h2>
+<div class="tablewrap"><table>
+<tr><th>Kolumn</th><th>Hål</th><th>Det här sticks i</th></tr>
+<tr><td rowspan="5"><b>S2, GND</b><br>kolumn 4</td><td>a</td><td>J9 <b>G</b> (stift 3, bredvid 5V)</td></tr>
+<tr><td>b</td><td>Kondensatorns ben vid randen (minus)</td></tr>
+<tr><td>c</td><td>Lutservots bruna</td></tr>
+<tr><td>d</td><td>Vridservots bruna</td></tr>
+<tr><td>e</td><td>Strömkabelns minus</td></tr>
+<tr><td rowspan="5"><b>S1, 5 V</b><br>kolumn 6</td><td>a</td><td>Diodens ände <b>utan</b> ring</td></tr>
+<tr><td>b</td><td>Kondensatorns långa ben (plus)</td></tr>
+<tr><td>c</td><td>Lutservots röda</td></tr>
+<tr><td>d</td><td>Vridservots röda</td></tr>
+<tr><td>e</td><td>Strömkabelns plus</td></tr>
+<tr><td rowspan="2"><b>S3, 5 V till kortet</b><br>kolumn 10</td><td>a</td><td>J9 <b>5V</b> (stift 1). Sätts i sist</td></tr>
+<tr><td>c</td><td>Diodens ände <b>med</b> ring</td></tr>
+<tr><td rowspan="2"><b>Signalerna</b><br>utan platta</td><td></td><td>J9 <b>12</b> (stift 18) i vridservots orange hål</td></tr>
+<tr><td></td><td>J9 <b>13</b> (stift 20) i lutservots orange hål</td></tr>
+</table></div>
+<p class="small">Servonas röda och bruna går till plattan med vanliga dupontkablar hane-hane. Bygelkablarnas hanände från J9 passar direkt i servokontakten och i plattan.</p>
+
+<h2>Ordningen</h2>
+<ol class="steps">
+<li><b>Mät strömkabeln.</b> Sätt den avklippta USB-A-kabeln i laddaren och leta upp de två ledare som ger 5 V. Märk plus. Dra ur laddaren. Klipp de andra ledarna olika långa och tejpa dem.</li>
+<li><b>Diod och kondensator.</b> Dioden från S1 a till S3 c, med ringen mot S3. Kondensatorn med långa benet i S1 b och benet vid randen i S2 b. En felvänd kondensator kan spricka.</li>
+<li><b>Prova utan kortet och servona.</b> Strömkabeln i S1 e och S2 e. Laddaren i. Mellan S1 och S2 ska du mäta cirka 5 V, och mellan S3 och S2 cirka 4,6 V. Dra ur laddaren.</li>
+<li><b>Servona.</b> Röd och brun från varje servokontakt till plattan, som i tabellen.</li>
+<li><b>Bygelkablarna på J9:</b> G och 5V i övre raden längst till höger, 12 och 13 i nedre raden längst till vänster. Märk dem. Sätt 12 och 13 i servonas orange hål.</li>
+<li>J9 <b>G</b> i S2 a. <b>Sist</b> J9 <b>5V</b> i S3 a.</li>
+<li><b>Laddaren i.</b> Ansiktet kommer upp. Servona startar när rörelsesensorn har lärt sig upprätt läge, högst 10 s. Ställ huvudet stadigt medan det startar.</li>
+</ol>
+
+<div class="box info">
+<b class="h">Prov på 15 minuter</b>
+<ul>
+<li>Dra lätt i varje ledare. Ingen ska lossna.</li>
+<li>Slå av och på strömmen tio gånger och se hur mycket hornen rycker.</li>
+<li>Låt servona röra sig i 5 minuter. Räknaren för omstarter ska stå på noll.</li>
+<li>Utan bygel vrider lutservot bara axeln, inte huvudet. Det räcker för det här provet.</li>
+</ul>
+</div>
+
+<h2>Om något går fel</h2>
+<ul class="list">
+<li><b>Inget händer:</b> mät S3 mot S2. Är det 0 V sitter dioden fel väg eller inte i rätt kolumn.</li>
+<li><b>Kortet startar om när servona rör sig:</b> kortare och tjockare laddkabel, sedan en större kondensator.</li>
+<li><b>Servona rycker vid start:</b> ett motstånd på 10 kΩ mellan signal och GND.</li>
+<li><b>En ledare glappar:</b> byt till en bygelkabel med fast stift. Det gäller bara provet, eftersom skarvarna sedan löds.</li>
+</ul>
+
+</body>
+</html>

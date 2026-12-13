@@ -28,6 +28,7 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 | `docs/ansikte-skiss.html` | Rörlig skiss av ansiktet: elva uttryck, tårar, svett och munnen när Lo pratar (B30). Utkast, inte firmware |
 | `docs/beteende-skiss.html` | Skiss av beteendet: händelser knuffar pigghet, humör och oro, och uttrycket väljs ur värdena (B32, F3). Visar också huvudets rörelse, blocket RORELSE, som `servo` och `rorelse` i `firmware/lo` och `firmware/rorelse-test` jämförs mot. Utkast, inte firmware |
 | `docs/laten-skiss.html` | Skiss av lätena: sju korta läten i tre klangfärger, samma räknesätt som `firmware/ljud-test` (F4). Utkast, inte firmware |
+| `docs/kopplingsschema.html` | Kopplingsschemat för bordet i etapp 3: J9 som på kortet, kopplingsplattan med S1, S2 och S3, servona och strömkabeln. Bild, hål för hål och ordningen |
 | `docs/testbank.html` | Bildguide för servotestbänken (WROOM, kopplingsplatta, mittläge) |
 | `firmware/servo-test/` | PlatformIO-testprogram för servon på WROOM-32 |
 | `firmware/display-test/` | PlatformIO-testprogram för skärmkortet: färger, ansikte och pektest. Provat på kortet |
