@@ -1,7 +1,9 @@
 // Kopplar ihop beteendet med ansiktet, på samma sätt som tick, byt och hand
 // i docs/beteende-skiss.html: modellen väljer uttryck och styrka varje bild,
 // och händelser ger korta reaktioner i ansiktet. Händelserna kommer från
-// sinnen (genom uppfattning) och från tangenterna i main.cpp.
+// sinnen (genom uppfattning), från tangenterna i main.cpp, utifrån över
+// Wi-Fi (bud, B40) och från dygnet (dygn, B41). Medan någon väntar på dig
+// ser Lo på dig då och då.
 //
 // Ingen Arduino-kod, så kopplingen går att provköra på en dator.
 #pragma once

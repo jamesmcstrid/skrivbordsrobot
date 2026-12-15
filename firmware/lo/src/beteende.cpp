@@ -32,8 +32,9 @@ void vack(Tal pigg) {
 Svar klapp() {
   bool sov = s.sover, ledsen = s.humor < K.ledsenFran;
   vack(K.klappVack);
+  s.vantar = false;
   s.pigg = minT(1, s.pigg + K.klappPigg);
-  s.humor = minT(1, s.humor + K.klappHumor);
+  s.humor = minT(1, s.humor + K.klappHumor * (1 + K.tryggKlapp * s.trygg));
   s.oro = maxT(0, s.oro - K.klappOro);
   s.talamod = minT(1, s.talamod + K.klappTalamod);
   return {KISAR, sov ? "Lo vaknar långsamt." : ledsen ? "Lo blir tröstad." : "Lo kisar nöjt."};
@@ -43,8 +44,9 @@ Svar peta() {
   bool sov = s.sover;
   Tal fore = s.talamod;
   vack(K.petaVack);
+  s.vantar = false;
   s.pigg = minT(1, s.pigg + K.petaPigg);
-  s.talamod = maxT(0, fore - K.petaTalamod);
+  s.talamod = maxT(0, fore - K.petaTalamod * (1 - K.tryggPeta * s.trygg));
   s.nyfiken = fore;   // ju mer tålamod, desto mer nyfiken
   if (s.talamod < K.petaSlut && s.humor > K.ledsenFran) s.humor = maxT(K.ledsenFran, s.humor - K.petaHumor);
   return {TITTAR, sov ? "Lo vaknar och undrar vad det var."
@@ -101,11 +103,55 @@ Svar upp() {
   return {INGEN, "Lo står igen och gråter en stund."};
 }
 
+// Utifrån, över Wi-Fi (B40). Lo vet inte vad som hände, bara vad det betyder.
+Svar fraga() {
+  bool sov = s.sover;
+  vack(K.fragaVack);
+  s.vantar = true;
+  s.vantat = 0;
+  s.nyfiken = maxT(s.nyfiken, K.fragaNyfiken);
+  return {TITTAR, sov ? "Lo vaknar: någon väntar på dig." : "Någon väntar på dig. Lo ser på dig."};
+}
+
+Svar svar() {
+  s.vantar = false;
+  return {INGEN, "Ingen väntar längre."};
+}
+
+Svar klart() {
+  vack(K.klartVack);
+  s.humor = minT(1, s.humor + K.klartHumor);
+  return {KISAR, "Något blev klart. Lo kisar nöjt."};
+}
+
+Svar bra() {
+  vack(K.braVack);
+  s.pigg = minT(1, s.pigg + K.braPigg);
+  s.humor = minT(1, s.humor + K.braHumor);
+  s.oro = maxT(0, s.oro - K.braOro);
+  return {KISAR, "Något gick bra. Lo blir glad."};
+}
+
+Svar illa() {
+  vack(K.illaVack);
+  s.humor = maxT(-1, s.humor - K.illaHumor);
+  s.oro = minT(1, s.oro + K.illaOro);
+  s.nyfiken = 0;
+  return {TITTAR, s.humor < K.tarar ? "Det gick fel igen. Lo gråter." : "Något gick fel. Lo blir ledsen."};
+}
+
+// Inifrån: dygnet väcker Lo en stund (B41).
+Svar vakna() {
+  vack(K.vaknaPigg);
+  return {INGEN, "Lo vaknar till av sig själv."};
+}
+
 const char *const NAMN[ANTAL_UTTRYCK] = {
     "Vaken", "Nyfiken", "Glad", "Förvånad", "Skeptisk", "Trött", "Gråter", "Svettas", "Sover"};
 
 const char *const HANDELSER[ANTAL_HANDELSER] = {
-    "Klapp", "Peta", "Knuff", "Lyft", "Ställ ner", "Skaka", "Välter", "Res upp"};
+    "Klapp", "Peta", "Knuff", "Lyft", "Ställ ner", "Skaka", "Välter", "Res upp",
+    "Någon väntar", "Svarat", "Klart", "Gick bra", "Gick fel", "Vaknar till"};
 
 }  // namespace
 
@@ -119,20 +165,33 @@ void nollstall() {
   s.lyft = false;
   s.valt = false;
   s.tid = 0;
+  s.vantar = false;
+  s.vantat = 0;
+  s.natt = 0;
+  s.trygg = 0;
 }
+
+void sattNatt(Tal natt) { s.natt = maxT(0, minT(1, natt)); }
+
+void sattTrygg(Tal trygg) { s.trygg = maxT(-1, minT(1, trygg)); }
 
 const Tillstand &tillstand() { return s; }
 
 void tiden(Tal dt) {
   s.tid += dt;
   s.humor = mot(s.humor, 0, dt, K.humorTau);
-  s.oro = s.lyft ? mot(s.oro, K.oroLyft, dt, K.oroTauLuft)
+  // Trygg: mindre oro i luften, och oron lägger sig fortare. Skygg: oron sitter i längre.
+  s.oro = s.lyft ? mot(s.oro, K.oroLyft - K.tryggLyft * maxT(0, s.trygg), dt, K.oroTauLuft)
         : s.valt ? mot(s.oro, K.oroValt, dt, K.oroTauLuft)
-        : mot(s.oro, 0, dt, K.oroTau);
-  s.nyfiken = mot(s.nyfiken, 0, dt, K.nyfikenTau);
+        : mot(s.oro, 0, dt, K.oroTau * (1 - K.tryggOro * s.trygg));
+  s.nyfiken = mot(s.nyfiken, s.vantar ? K.vantarNyfiken : 0, dt, K.nyfikenTau);   // nyfiken så länge någon väntar
   s.talamod = mot(s.talamod, 1, dt, K.talamodTau);
-  if (!s.sover && !s.lyft && !s.valt && s.oro < K.oroFran) {
-    s.pigg = maxT(0, s.pigg - dt / K.somnTid);
+  if (s.vantar) {
+    s.vantat += dt;
+    if (s.vantat >= K.vantaMax) s.vantar = false;
+  }
+  if (!s.sover && !s.lyft && !s.valt && !s.vantar && s.oro < K.oroFran) {
+    s.pigg = maxT(0, s.pigg - dt / K.somnTid * (1 + K.nattFort * s.natt));
     if (s.pigg <= K.somnar) s.sover = true;
   }
 }
@@ -148,6 +207,12 @@ Svar handelse(Handelse h) {
     case SKAKA: r = skaka(); break;
     case VALT: r = valt(); break;
     case UPP: r = upp(); break;
+    case FRAGA: r = fraga(); break;
+    case SVAR: r = svar(); break;
+    case KLART: r = klart(); break;
+    case BRA: r = bra(); break;
+    case ILLA: r = illa(); break;
+    case VAKNA: r = vakna(); break;
     default: return r;
   }
   s.tid = 0;

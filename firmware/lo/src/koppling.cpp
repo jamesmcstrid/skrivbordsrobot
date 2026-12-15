@@ -17,6 +17,7 @@ const ansikte::Uttryck TILL_ANSIKTE[beteende::ANTAL_UTTRYCK] = {
 beteende::Uttryck mood = beteende::VAKEN;   // samma namn som i skissen
 float styrkaNu = 1.0f;
 bool fortPa = false;
+float vantaBlick = 0.0f;   // sekunder tills Lo ser på dig igen medan någon väntar (B40)
 void (*lyssnare)(beteende::Handelse, const beteende::Svar &) = nullptr;
 
 uint32_t fro = 0x9E3779B9u;
@@ -46,6 +47,7 @@ void start(uint32_t nyttFro) {
   mood = beteende::VAKEN;
   styrkaNu = 1.0f;
   fortPa = false;
+  vantaBlick = 0.0f;
 }
 
 void bild(float t, float dt) {
@@ -53,6 +55,15 @@ void bild(float t, float dt) {
   if (dt > 0.2f) dt = 0.2f;
   beteende::tiden((beteende::Tal)dt * (fortPa ? K.fort : 1));
   if (fortPa && beteende::tillstand().sover) fortPa = false;
+  // Medan någon väntar på dig ser Lo på dig då och då, som i skissens tick.
+  // Nedräkningen går i dt, inte i t, så att den håller när klockan går ett varv.
+  if (beteende::tillstand().vantar) {
+    vantaBlick -= dt;
+    if (vantaBlick <= 0.0f) {
+      ansikte::tittaDit(t, 0.0f, -3.0f, 0.12f, 2.0f);
+      vantaBlick = slump(6.0f, 10.0f);
+    }
+  }
   beteende::Val v = beteende::valj(mood);
   if (v.id != mood) byt(v.id, t);
   styrkaNu = (float)v.styrka;
@@ -75,8 +86,13 @@ beteende::Svar handelse(beteende::Handelse h, float t, bool franAnsiktet) {
   } else if (r.reaktion == beteende::KISAR) {
     ansikte::kisaNojt(t);
   } else if (r.reaktion == beteende::TITTAR && !franAnsiktet) {
-    float x = slump(-18.0f, 18.0f), y = slump(-8.0f, 10.0f);
-    ansikte::tittaDit(t, x, y, 0.08f, 1.2f);
+    if (h == beteende::FRAGA) {   // någon väntar på dig: Lo ser på dig, inte åt sidan
+      ansikte::tittaDit(t, 0.0f, -3.0f, 0.10f, 2.5f);
+      vantaBlick = slump(6.0f, 10.0f);
+    } else {
+      float x = slump(-18.0f, 18.0f), y = slump(-8.0f, 10.0f);
+      ansikte::tittaDit(t, x, y, 0.08f, 1.2f);
+    }
   }
   if (lyssnare != nullptr) lyssnare(h, r);
   return r;
@@ -92,6 +108,7 @@ void borjaOm() {
   beteende::nollstall();
   ansikte::lugna();
   fortPa = false;
+  vantaBlick = 0.0f;
 }
 
 beteende::Uttryck uttryck() { return mood; }

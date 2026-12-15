@@ -418,6 +418,44 @@ Dennis valde det 2026-12-12, efter att frontringens pelare gått av två gånger
 - **Inte valt nu:** Joys upplägg, där lutservot sitter på ett fäste på vridservot och skalet hänger på servots horn, med en öppning i nacken för halsen. Det är lättare att montera men ändrar bygeln och formen.
 - Sätena som började i luften försvinner med pelarna. Provas med nästa utskrift.
 
+## B39 Trippeltryck släcker Lo (2026-12-14)
+
+B39, B40 och B41 skrevs 2026-12-14 på en kopia av repot som låg 24 commits efter, och hette då B34, B35 och B36. Numren byttes 2026-12-15 när ändringarna lades ovanpå B34 till B38.
+
+Dennis krav 2026-12-14: tre tryck på skärmen ska göra den svart, och Lo ska då inte låta och inte lysa. Skrivet i `firmware/lo` samma dag, i modulen `slackt`. Provat på datorn. Inte kompilerat med PlatformIO efter ändringen och inte provat på kortet.
+
+- **Tre snabba tryck släcker Lo:** bakgrundsljuset av och ingen puls till servona. Servona är det enda i Lo som låter i dag. Kommer läten (F4) eller röst (F1) ska de vara tysta medan Lo är släckt.
+- **Tre snabba tryck till tänder Lo.** Inget annat gör det: inte ett enstaka tryck, inte ett drag, inte ett knack i bordet och inte ett lyft. AI:ns val.
+- **Resten går som vanligt medan Lo är släckt:** Wi-Fi, uppdatering via nätet, skyddet, vakthunden, sensorn och beteendet. Lo går därför att uppdatera släckt. AI:ns val.
+- **Efter en omstart är Lo tänd.** Läget sparas inte. AI:ns val, se Öppna beslut.
+- **Trycken räknas på pekytans råa prov, före `sinnen`,** som slår ihop tre snabba tryck till en beröring. Gränserna är gissade: högst 0,3 s per tryck, högst 0,4 s mellan två landningar, högst 60 bildpunkters rörelse och en sekunds spärr efter ett byte.
+
+## B40 Bud utifrån över Wi-Fi (2026-12-14)
+
+Dennis fråga 2026-12-14 var vad som kan få Lo att sticka ut bland skrivbordsrobotar. AI:n pekade på fem luckor, och Dennis valde de två första och bad AI:n titta på den tredje: att Lo inte vet något om din dag (B40), att Lo inte minns något längre än minuter (B41), och att Lo gör för lite när ingen rör den (scenerna i B41). Skrivet i `firmware/lo` samma dag. Provat på datorn. Inte kompilerat med PlatformIO och inte provat på kortet.
+
+- **Lo tar emot korta bud över Wi-Fi.** Ett bud är ett UDP-datagram till port 4210 med en rad text, `lo1 <ord>` eller `lo1 <ord> <nummer>`. Sju ord: `fraga` (någon väntar på dig), `svar`, `klart`, `bra`, `illa`, `slack` och `tand`. AI:ns val av form och ord.
+- **Lo vet inte vad som hände, bara vad det betyder.** Avsändaren översätter sin värld till de sju orden. Lo behöver därför inte ändras när en ny avsändare kommer till. AI:ns val.
+- **Buden blir händelser i beteendet,** bredvid klapp, petning och de andra. Modellen i beteendeskissen (F3) har fått fem nya händelser och ett läge, väntar, där Lo ser på dig då och då och inte somnar. Väntan slutar av `svar`, en klapp, en petning eller efter tio minuter.
+- **`slack` och `tand` släcker och tänder Lo som trippeltrycket (B39),** men den som har släckt själv bestämmer: ett bud tänder aldrig en Lo som är släckt för hand. AI:ns val.
+- **Buden är inte skyddade.** Vem som helst på samma nät kan skicka dem. Ett bud kan bara ändra Los min och släcka skärmen. En spärr håller antalet nere: åtta i följd, sedan ett var fjärde sekund. AI:ns val, se Öppna beslut.
+- **UDP utan svar,** så att avsändaren aldrig väntar på Lo. Varje bud skickas två gånger med samma nummer, och Lo räknar det en gång. AI:ns val.
+- **`verktyg/bud.py` skickar buden från datorn.** Det är tyst, tar högst två sekunder och slutar alltid med 0, så att det kan köras som hook i Claude Code: `fraga` när Claude väntar på ett godkännande, `svar` och `klart` när turen är slut. Stegen står i `firmware/lo/README.md`.
+
+## B41 Dygn och minne (2026-12-14)
+
+Samma dag och samma läge som B40: provat på datorn, inte kompilerat med PlatformIO och inte provat på kortet. Alla tal är gissade.
+
+- **Lo har en dygnsrytm.** Klockan hämtas från nätet med SNTP. Mellan 23.00 och 06.30 är det natt: piggheten sjunker fyra gånger fortare, så att en Lo som väcks somnar om inom en halv minut. Utan klocka är det alltid dag.
+- **En sovande Lo vaknar till av sig själv på dagen,** i medel var 30:e minut, en gång i timmen på kvällen och aldrig på natten. Efter 84 s somnar den om. Förut sov Lo tills någon rörde vid den. På natten rör sig huvudet alltså bara om någon rör vid Lo, i linje med B14. AI:ns val av tider.
+- **När Lo vaknar till spelas en liten scen:** Lo ser sig om, eller ser på dig och kisar. Dagens första väckning är längre. Det är svaret på den tredje luckan, med det ansiktet redan kan. En gäspning eller dröm kräver ny ritkod och är inte gjord.
+- **Lo minns hur den har blivit behandlad.** Ett värde, tryggheten, från -1 till 1. Den växer av klappar (högst en räknas per fem minuter), sjunker av skakningar, vält, hårdhänta knuffar och tjat, och glider mot noll på ett par månader. Åtta klappar om dagen ger ungefär 0,5 efter en månad. AI:ns val av takt.
+- **Tryggheten ändrar hur Lo svarar:** en trygg Lo blir gladare av en klapp, tål fler petningar, lugnar sig fortare och svettas inte av ett lyft. En skygg Lo tvärtom, och den ser inte på dig när den vaknar till utan spanar åt sidorna.
+- **Bara det Lo känner genom sinnen räknas i minnet.** Tangenter och bud gör det inte. AI:ns val.
+- **Minnet sparas i kortets NVS-minne,** en post på 16 byte med kontrollsumma, högst en skrivning per tio minuter. Det överlever omstarter och uppdateringar via nätet.
+- **Modellen räknar som förut med natt 0 och trygghet 0.** Tilläggen är gjorda lika i beteendeskissen och i `firmware/lo`, och jämförs steg för steg (105 601 steg i 23 förlopp, med rättningen från 2026-12-05 av vält mitt i ett lyft).
+- **I säkert läge står buden, klockan och minnet av** (tillagt 2026-12-15). Inget uttag öppnas, klockan hämtas inte och minnet varken läses eller sparas. Skälet är att kortets USB-port sitter dold bakom ringen sedan huvudet sattes ihop: inget i den nya koden, och ingen sparad post, ska kunna hindra en uppdatering via nätet. AI:ns val.
+
 ## Öppna beslut
 
 - Bekräfta stift 1 på J9 mot märkningen på kortet, helst med multimeter. Stift 2 bredvid är batteriledningen (B13). (Märkningen stämmer på foto 2026-12-03. Mätt 2026-12-13 med USB från datorn: 5,16 V mellan 5V och G längst till höger i övre raden, och cirka 46 mV på BAT. Stift 1 är bekräftat.)
@@ -465,6 +503,18 @@ Dennis valde det 2026-12-12, efter att frontringens pelare gått av två gånger
 - Välj äggets mått (B36). Skissen är Ø 82 × 50 sedan 2026-12-06, lika bred som bygelns ytterkant. Tippningen är räknad med den (B37).
 - Välj den runda plattans diameter och var vikten ligger: i plattan eller i äggets botten, plattjärn eller rund stålbricka (B36). (Avgjort 2026-12-06 i B37: Ø 130, gummilist och tre bitar plattjärn 30 × 6 × 85 i plattan.)
 - Välj gummilist: bredd, höjd och sort. Mät den innan spåret eller ytan i locket ritas (B37).
+- Prova släckt läge på kortet (B39): tio trippeltryck i naturlig takt, att Lo inte slocknar av petningar, drag eller ett långt tryck, och att skärmen är helt svart. Sätt gränserna i `slackt::Installningar` efter provet. Tappar pekytan enstaka prov medan fingret ligger kvar höjs `glappMin` från 0,05 till 0,09, annars kan ett långt tryck räknas som tre. Stegen står i `firmware/lo/README.md` under Släckt läge. Skrivet och provat på datorn 2026-12-14, inte kompilerat med PlatformIO och inte provat på kortet.
+- Avgör om Lo ska vara släckt också efter en omstart (B39). I dag tänds Lo av varje omstart, också efter en uppdatering via nätet och om vakthunden startar om kortet på natten. Att spara läget kräver minne som överlever omstarten. Espressifs dokumentation säger att `__NOINIT_ATTR` behåller värdet efter en omstart från programmet, och säger inget om krasch, vakthund eller strömfall (läst 2026-12-14). Sparat i NVS håller läget alltid, men då är Lo släckt också efter att strömmen dragits ur.
+- Avgör om Lo ska vakna när den tänds (B39). Beteendet går medan Lo är släckt, så efter cirka tre minuter sover Lo när den tänds, tills något händer.
+- Lyssna efter sus i högtalaren och titta efter lampor på kortet medan Lo är släckt (B39, F4). Programmet styr varken förstärkaren eller lampor som kortet tänder själv.
+- Prova livet på kortet (B40, B41): buden med `verktyg/bud.py`, släck och tänd med bud, klockan, en väckning på dagen, morgonen, och att tryggheten finns kvar efter en omstart. Stegen står i `firmware/lo/README.md` under Prova livet. Koden är inte kompilerad med PlatformIO.
+- Avgör om buden ska skyddas (B40). I dag kan vem som helst på samma nät ändra Los min och släcka skärmen. En delad hemlighet i `hemligt.ini` skulle stänga det, till priset av att varje avsändare behöver den.
+- Avgör hur ofta Lo ska vakna till av sig själv, och när natten börjar och slutar (B41). I dag var 30:e minut på dagen och en gång i timmen på kvällen, natt 23.00 till 06.30. Varje väckning rör huvudet en stund. Lyssna om servona stör (B14).
+- Avgör takten i minnet (B41): hur fort tryggheten växer och sjunker, och hur mycket den ändrar svaren. Det går bara att känna efter några veckor med Lo på bordet. Tangenterna `+` och `-` flyttar tryggheten för att pröva.
+- Titta på scenerna på kortet (B41): ser sig om, ser på dig, spanar och morgon. Måtten är gissade. Avgör om Lo ska få fler egna stunder, till exempel en gäspning, som kräver ny ritkod i ansiktet.
+- Klockan (B41): Lo frågar `pool.ntp.org` och `time.cloudflare.com` om tiden, cirka en gång i timmen. Det är den enda trafik Lo själv startar ut från nätet. Avgör om det är i sin ordning, eller om routern ska vara tidsserver. Tidszonen står i koden som svensk tid. Kortets egen klockkrets läses inte: avgör om den ska läsas, så att klockan finns direkt efter en omstart och utan nät.
+- Prova hookarna i Claude Code (B40). Formatet är läst i dokumentationen, inte kört. En lucka: inget händer i Claude Code när ett godkännande ges, så Lo väntar kvar tills turen är slut. Avgör om `klart` också ska avsluta väntan i modellen, och om fler program ska skicka bud, till exempel kalendern med `slack` under möten.
+- Halvlästa sensorvärden ger en knuff av sig själv ungefär en gång per tio timmar i den konstgjorda världens värsta läge, trots lagningen i `sensorlasning` (mätt 2026-12-14, `firmware/lo/README.md` under Halvlästa värden). Felet är äldre än B40 och B41 och inte rättat. På kortet lagades 1 till 5 värden per sekund när Lo stod still (provat 2026-12-05), ungefär som i modellens värsta läge (3,8 per sekund), så felet kan finnas på kortet också. Se i loggen om Lo får en knuff medan den står orörd. Avgör sedan om lagningen ska göras om eller om sensorns låsning (syncSmpl) ska användas.
 
 ## Avklarade punkter ur Öppna beslut
 
@@ -524,3 +574,14 @@ Ett mellansteg före rösten (F1). Lo gör korta, mjuka läten vid tydliga reakt
 - **Sällsynta:** minst 8 s mellan två läten, samma läte högst en gång per minut, och inga i vila (B14).
 - **Inte beslutat:** om Lo ska ha läten, vilka, klangfärg och styrka. Ingen har lyssnat än.
 - **Förstärkaren (NS8002) är alltid på.** Om den susar i vila går det inte att stänga av i programvaran. Avstängningsstiftet SD (stift 1) stänger av förstärkaren vid hög nivå. Det står i ett allmänt datablad för 8002-kretsar ("8002 DataSheet V1.0", samma stiftordning), inte i Nsiways eget datablad för NS8002, som inte gick att hämta. I texten ur Waveshares schema ligger SD i samma nät som förstärkarens GND (stift 7). Inte kontrollerat på kortet eller i en läsbar bild av schemat.
+
+### F5 Lo på telefonens rygg (2026-12-14)
+
+En andra kropp för Lo: skärmkortet på baksidan av en MagSafe-powerbank (Linocell, 5000 mAh), så att Lo sitter på telefonens rygg. Idén kommer från produkten Tony (myfriendtony.com). Den var inte släppt 2026-12-14 och har ingen app att undersöka, så förslaget bygger samma slags funktion med öppna standarder i stället för att efterlikna den. Skiss: [ryggskarm-skiss.html](ryggskarm-skiss.html). Dennis valde 2026-12-14 att börja med steg 1, som är gemensamt med skrivbordsroboten.
+
+- **Ansiktet, beteendet och sinnena tas ur `firmware/lo`.** Servona utgår.
+- **Notiser, samtal och klocka** kommer över Bluetooth med Apples tjänst för notiser (ANCS), som finns i iPhone och inte kräver någon app. Bluetooth i Arduino-ramverket är inte provat.
+- **Fråga och svar** går över Wi-Fi till en tjänst hemma (F1) eller i molnet. En egen app behövs först när frågan ska gå via telefonen utan Wi-Fi.
+- **Stegen:** 0 kolla powerbanken utan att öppna den, 1 Lo på kortet, 2 notiser till ansiktet, 3 telefonens rörelse, 4 hållare utanpå powerbanken, 5 fråga och svar, 6 allt i ett skal, 7 egen app. Till och med steg 5 går det utan att öppna powerbanken och utan egen app.
+- **Antaget, inte mätt:** powerbankens mått ur Kjells annons, 103 × 67 × 13 mm och 128 g. Skärmkortets djup, 12,3 mm, gör bygget tjockt.
+- **Inte beslutat:** om bygget görs, och om det i så fall kommer före eller efter skrivbordsroboten.

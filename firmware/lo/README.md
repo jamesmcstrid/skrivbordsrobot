@@ -6,6 +6,10 @@ Sedan 2026-12-05 har Lo också skyddet och nätet från [skyddstestet](../skydd-
 
 Sedan 2026-12-05 styr beteendet också huvudet: modulerna `servo` och `rorelse` från [rörelsetestet](../rorelse-test/README.md) ger puls till vridservot på GPIO12 och lutservot på GPIO13 (B10, B13, B14). Blicken leder och huvudet följer, varje uttryck har en hållning, och huvudet på sned görs på skärmen. Se [Huvudet och servona](#huvudet-och-servona). Kompilerat med PlatformIO, inte provat på kortet.
 
+Sedan 2026-12-14 går Lo att släcka: tre snabba tryck på skärmen gör skärmen svart och tar bort pulsen från servona, och tre snabba tryck till tänder Lo igen (B39). Se [Släckt läge](#släckt-läge). Provat på datorn. Inte kompilerat med PlatformIO efter ändringen och inte provat på kortet.
+
+Sedan 2026-12-14 händer det också saker utan att någon rör vid Lo (B40, B41). Korta bud över Wi-Fi säger till när någon väntar på dig, när något blev klart och när något gick bra eller fel. Klockan från nätet ger Lo en dygnsrytm: på natten somnar Lo om fort, och på dagen vaknar en sovande Lo till en stund då och då och ser sig om. Och Lo minns hur den har blivit behandlad: tryggheten växer av klappar, sjunker av skakningar, sparas på kortet och ändrar hur Lo svarar. Se [Livet: bud, dygn och minne](#livet-bud-dygn-och-minne). Provat på datorn. Inte kompilerat med PlatformIO och inte provat på kortet.
+
 Alla händelser går också att ge med tangenter i seriell monitor, utan att röra kortet.
 
 `firmware/lo` är sedan 2026-12-05 hemmet för `sinnen`. Kopian i [sensortestet](../sensor-test/README.md) är kvar som den var och används för inspelningen. Samma dag blev `firmware/lo` hemmet för `skydd`, `intyg`, `nat`, `skydd-kort` och `verktyg/hemligt.py`, och för `servo` och `rorelse`. Kopiorna i skyddstestet och rörelsetestet har samma kod. Limmet `lim-ledc` flyttades hit från rörelsetestet.
@@ -19,8 +23,8 @@ Alla händelser går också att ge med tangenter i seriell monitor, utan att rö
 - **Provkört på en dator:**
   - Sinnena i firmware/lo: 23 prov av `sinnen` med konstgjorda signaler, alla godkända med 50 olika brus. Se [Prov på datorn](#prov-på-datorn).
   - Takten: knuff, skakning, lyft och vält hittas i 20 av 20 körningar när sensorn läses som `main.cpp` gör, med uppskattade tider för varje del av slingan. Se [Takten](#takten).
-  - Kedjan: tretton förlopp från konstgjorda sensor- och pekvärden till uttrycket på skärmen, med huvudet igång, alla godkända med tio olika grunder. Fem minuters stillhet ger inga händelser.
-  - Beteendemodellen mot skissens JavaScript: 56 539 steg i tio förlopp. Med double blir talen desamma som skissens (största avvikelse 6e-16 i körningen 2026-12-05 kväll). Med float, som på kortet, är största avvikelsen 1e-4, och två gånger passeras en tröskel en bild senare. Det väntade ur skissen stämmer: trött efter 84,6 s, sover efter 168 s, den fjärde petningen ger Skeptisk, den fjärde knuffen ger Gråter. Välter Lo mitt i ett lyft gråter den efter res upp, och oron har lagt sig efter 15 s (ny 2026-12-05).
+  - Kedjan: nitton förlopp från konstgjorda sensor- och pekvärden till uttrycket på skärmen, med huvudet igång, alla godkända med tio olika grunder. Fem minuters stillhet ger inga händelser. Sex av förloppen är nya 2026-12-14: ett gäller släckt läge och fem gäller bud, dygn och minne.
+  - Beteendemodellen mot skissens JavaScript: 105 601 steg i 23 förlopp sedan 2026-12-15 (56 539 steg i tio förlopp före B40 och B41). Med double blir talen desamma som skissens (största avvikelse 9e-14). Med float, som på kortet, är största avvikelsen 5e-4, och fem gånger passeras en tröskel en bild senare. Det väntade ur skissen stämmer: trött efter 84,6 s, sover efter 168 s, den fjärde petningen ger Skeptisk, den fjärde knuffen ger Gråter. Välter Lo mitt i ett lyft gråter den efter res upp, och oron har lagt sig efter 15 s (ny 2026-12-05). Med natt 0 och trygghet 0 räknar modellen exakt som före B40 och B41.
   - Ritningen: 120 000 bilder med slumpade händelser, styrkor och reaktioner, varav 30 000 med huvudets rörelse utifrån. De ändrade raderna gav exakt samma bild som en hel omritning.
   - Huvudets rörelse utifrån (B10, ny 2026-12-05): hela ansiktet kan lutas och blicken förskjutas, så som `rorelse` räknar ut dem. Utan anrop ritas ansiktet exakt som förut. Se [Ansiktet utifrån](#ansiktet-utifrån). Inte provat på kortet. `rorelse` är inkopplad sedan samma dag, genom `huvud`.
   - Blinkningar som skulle ha börjat under ett hopp skjuts upp till första bilden efter hoppet (ny 2026-12-05). Förut kunde resten av en blinkning, till exempel andra halvan av en dubbel, synas direkt efter hoppet. Beteendeskissen gör likadant. Inte provat på kortet.
@@ -30,9 +34,13 @@ Alla händelser går också att ge med tangenter i seriell monitor, utan att rö
 - **Skyddet, nätet och statusringen (2026-12-05) är kompilerade med PlatformIO samma dag,** utan ändringar. `skydd`, `intyg`, `nat`, `skydd-kort` och `verktyg/hemligt.py` har samma kod som i skyddstestet. Nytt här är kopplingen i `main.cpp` och modulen `status`, med texten från texttestet (`text`, `typsnitt`). `status`, `skydd`, `intyg` och `hemligt.py` är också provkörda på datorn. Typsnitten, skyddet och huvudet gjorde programmet cirka 191 kB större än versionen med sinnena, och Wi-Fi med uppgifter cirka 614 kB till.
 - **Huvudet (2026-12-05) är kompilerat med PlatformIO samma dag,** utan ändringar. `servo` och `rorelse` har samma kod som i rörelsetestet. `lim-ledc` kompilerade med `ledcAttachChannel` på kanal 2 och 3 mot Arduino-ESP32 3.1.1. Nytt är modulen `huvud` och kopplingen i `main.cpp`. `huvud`, `servo` och `rorelse` är också provkörda på datorn.
 - **Provat på kortet 2026-12-05:** bildtakten (30 bilder per sekund), ansiktet på skärmen, sensorn, sinnena (petning, klapp, knuff, lyft, ställ ner, skakning, vält, res upp), skyddets räknare, säkert läge, vakthunden, statusringen, Wi-Fi, uppdatering via nätet med intyg och väg tillbaka (`ota-trasig-krasch`), tangenterna och huvudet utan servon. Kortet måste stå stadigt vid start, annars blir sensorn aldrig redo. Ett fel hittades: välter Lo mitt i ett lyft stod oron kvar efter res upp. Rättat samma kväll i `beteende` och i beteendeskissen, med prov i `modell-prov.js` och `kedja-prov.cpp`. Rättningen är provad på kortet. Se [build-loggen](../../docs/build-log.md).
-- **Inte provat på kortet:** `ota-trasig-utan-nat`, den röda ringen, om texten krockar med ögonen när Lo tittar nedåt, och servona och huvudets rörelse på bänken.
+- **Släckt läge (2026-12-14) är skrivet på en dator utan PlatformIO.** Modulen `slackt` och kopplingen till servona och `sinnen` är provkörda med `clang++`, se [Prov på datorn](#prov-på-datorn). `main.cpp` är bara syntaxprovad mot stubbar. Inte kompilerat med PlatformIO efter ändringen, så storlekarna ovan gäller versionen före. Inte provat på kortet.
+- **Livet (2026-12-14, B40 och B41) är skrivet på en dator utan PlatformIO.** Modulerna `bud`, `dygn`, `minne` och `liv`, tilläggen i modellen och `verktyg/bud.py` är provkörda med `clang++` och `python3`, se [Prov på datorn](#prov-på-datorn). `main.cpp`, `bud-kort.cpp`, `dygn-kort.cpp` och `minne-kort.cpp` är bara syntaxprovade mot stubbar. Anropen till ramverket (UDP, SNTP och Preferences) är lästa i källkoden för Arduino-ESP32 3.1.1, inte körda. Inte kompilerat med PlatformIO och inte provat på kortet. Storlekarna ovan gäller versionen före. `bud-kort.cpp` och `dygn-kort.cpp` följer med även i bygget utan `hemligt.ini`, där de aldrig öppnar något eftersom Wi-Fi står av. Det bygget blir alltså större än 9,6 %, hur mycket är inte mätt.
+- **Inte provat på kortet:** `ota-trasig-utan-nat`, den röda ringen, om texten krockar med ögonen när Lo tittar nedåt, servona och huvudets rörelse på bänken, och allt som är nytt 2026-12-14: trippeltrycket och släckt läge, buden, klockan, väckningarna och minnet.
 - **Uppladdning via nätet från Windows:** Wi-Fi-nätet måste vara privat, brandväggen måste släppa in TCP 31501 från det lokala nätet, och Tailscale får inte ha en väg till hemnätet medan uppladdningen pågår. Se [build-loggen](../../docs/build-log.md).
 - **Alla trösklar i `sinnen` är gissade.** De står i `src/sinnen.h` och är märkta GISSAT. De sätts efter inspelningen med sensortestet.
+- **Gränserna för trippeltrycket är gissade.** De står i `src/slackt.h` och är märkta GISSAT.
+- **Alla tal för dygnet, minnet och scenerna är gissade.** De står i `src/dygn.h`, `src/minne.h`, `src/liv.cpp` och sist i `Konstanter` i `src/beteende.h`.
 
 ## Så kör du
 
@@ -58,6 +66,8 @@ Bara USB-C till datorn. Inget i J9, ingen extern matning och inga servon.
 18. Kopiera texten ur monitorn och klistra in den i chatten, med det du såg på skärmen.
 
 Från terminalen går det också: `pio run -t upload` och sedan `pio device monitor`, i den här mappen.
+
+Har kortet redan ett program med Wi-Fi och uppdatering via nätet går det utan USB: `pio run -e ota -t upload`, se [Miljöerna](#miljöerna). Då behövs `hemligt.ini` i den här mappen, med samma namn på kortet och samma lösenord för uppdatering som programmet på kortet byggdes med. Stegen 10 till 15 går att göra utan monitorn.
 
 Står det `Connecting...` länge: håll inne **BOOT**, dra ur och sätt tillbaka USB-kabeln, släpp BOOT och ladda upp igen.
 
@@ -183,6 +193,7 @@ Sedan med servona på bordet, i etapp 3 i [granskningen](../../docs/granskning-v
 - **Ett kort tryck** är en petning. Den räknas när fingret släpps, och fingret räknas som släppt efter 0,12 sekunder utan tryck. Fingret får inte ha flyttat sig mer än 25 bildpunkter och inte legat kvar mer än 1 sekund.
 - **Ett drag** över skärmen är en klapp, första gången efter 90 bildpunkter och sedan var 220:e. Draget räknas först när fingret lämnat en cirkel på 15 bildpunkter runt landningen, och sedan i steg om minst 6.
 - Blicken följer fingret så länge det ligger på skärmen.
+- **Tre snabba tryck** släcker eller tänder Lo. De räknas i `slackt`, inte i `sinnen`. Se [Släckt läge](#släckt-läge).
 
 Skillnader mot hur `main.cpp` och `koppling` räknade före 2026-12-05:
 
@@ -197,6 +208,222 @@ Skillnader mot hur `main.cpp` och `koppling` räknade före 2026-12-05:
 | Stöt i kortet av fingret | märktes inte | ingen knuff inom 0,3 s från en beröring |
 
 Petning och klapp ger samma händelser i beteendet som förut, och Lo tittar inte bort efter dem, eftersom blicken redan följer fingret.
+
+## Släckt läge
+
+Tre snabba tryck på skärmen släcker Lo, och tre snabba tryck till tänder Lo igen (B39). Modulen `slackt` räknar trycken, och `main.cpp` släcker och tänder.
+
+| | Tänd | Släckt |
+|---|---|---|
+| Skärmen | Lyser, 70 % | Svart: bakgrundsljuset är av |
+| Servona | Rör sig som vanligt | Ingen puls, från samma bild |
+| Pekytan | Petning, klapp och blick | Bara trippeltrycket räknas. `sinnen` får "inget finger" |
+| Rörelsesensorn och beteendet | Går | Går, men syns inte |
+| Wi-Fi, uppdatering via nätet, skyddet och vakthunden | Går | Går |
+| Läten | Finns inte i Lo än | Ska vara tysta när de kommer: fråga `slackt::ar()` |
+
+- **Ett tryck** räknas när fingret legat på skärmen i högst 0,3 s och inte flyttat sig mer än 60 bildpunkter.
+- **Tre tryck i följd** byter läget, när det går högst 0,4 s från att ett tryck landar till att nästa landar. Lo byter läge inom cirka 0,07 s efter att det tredje trycket släppts.
+- **Efter ett byte** räknas inga tryck på en sekund. Fyra, fem eller sex tryck i rad byter därför bara en gång.
+- **Trycken räknas på pekytans råa prov,** före `sinnen`. `sinnen` räknar fingret som släppt först efter 0,12 s utan tryck, så där blir tre snabba tryck en enda beröring.
+- **Trycken som släcker Lo känns också som petningar,** en till tre beroende på takten. De går inte att skilja från vanliga petningar förrän det tredje har kommit. Trycken som tänder Lo känns inte.
+- **Inget du gör med Lo tänder den utom trippeltrycket:** inte ett enstaka tryck, inte ett drag, inte ett knack i bordet och inte ett lyft.
+- **Bilden ritas som vanligt medan Lo är släckt.** Bara bakgrundsljuset är av, så att rätt ansikte syns direkt när Lo tänds. Beteendet går också. Har Lo varit släckt i mer än cirka tre minuter sover Lo när den tänds, tills något händer.
+- **Efter en omstart är Lo alltid tänd.** Läget ligger bara i minnet. Det gäller också omstarten efter en uppdatering via nätet, och när vakthunden startar om kortet.
+- **Tangenten `t`** gör samma sak som trippeltrycket.
+- **Buden `slack` och `tand`** (B40) släcker och tänder Lo över Wi-Fi. `tand` tänder bara en Lo som ett bud har släckt. Har du släckt med trippeltryck eller `t` är det bara du som tänder. Se [Bud utifrån](#bud-utifrån).
+
+Talen står i `slackt::Installningar` i `src/slackt.h`. Alla är gissade.
+
+Programmet styr inte förstärkaren, som alltid är på (F4), och inte lampor som kortet tänder själv, om det finns några. Lo skickar inget ljud, så högtalaren ska vara tyst.
+
+### Prova släckt läge
+
+Går utan seriell monitor. Med monitorn öppen står det `Släckt (trippeltryck)` och `Tänd (trippeltryck)`, och ` | släckt` sist på raden som kommer varje sekund.
+
+1. Ladda upp programmet, via nätet med `pio run -e ota -t upload` eller via USB. Vänta tills ringen efter uppdateringen är borta.
+2. Tryck tre gånger snabbt mitt på skärmen, som ett trippelklick. Skärmen ska bli svart direkt efter det tredje trycket.
+3. Vänta tio sekunder, helst i ett mörkt rum. Är skärmen helt svart? Lyser något annat på kortet? Hörs något ur högtalaren?
+4. Peta en gång, dra fingret över skärmen och knacka i bordet. Lo ska förbli släckt.
+5. Tryck tre gånger snabbt igen. Ansiktet ska synas direkt.
+6. Peta tre gånger med en sekund emellan. Lo ska bli nyfiken och förbli tänd.
+7. Lägg fingret på skärmen, håll det kvar i tre sekunder och dra det sedan runt. Lo ska förbli tänd.
+8. Gör trippeltrycket tio gånger i den takt som känns naturlig, med ett par sekunder emellan. Räkna hur många gånger Lo bytte läge.
+9. Använd Lo som vanligt en stund. Slocknade Lo någon gång utan trippeltryck? Skriv vad du gjorde då.
+10. Senare, med servona på bordet (etapp 3): släck Lo medan huvudet rör sig. Hornen ska stanna och vara tysta. Tänd igen: hornen ska börja röra sig utan ryck.
+11. Skriv i chatten vad du såg.
+
+Byter Lo inte läge varje gång: säg om trycken var snabba eller lugna, så ändras `mellanMax` eller `tryckMax`. Slocknar Lo av ett enda långt tryck tappar pekytan enstaka prov medan fingret ligger kvar, och då höjs `glappMin` till 0,09.
+
+## Livet: bud, dygn och minne
+
+Tre saker som händer utan att någon rör vid Lo (B40, B41). Modulen `liv` kopplar dem till beteendet, och `main.cpp` gör det som rör kortet.
+
+I säkert läge står alla tre av: inget uttag öppnas för bud, klockan hämtas inte och minnet varken läses eller sparas. Det sparade minnet är orört och läses igen vid nästa vanliga start. Skälet är att inget av det nya ska kunna hindra en uppdatering via nätet, som är enda vägen in när kortet sitter i huvudet.
+
+| | Vad | Behöver |
+|---|---|---|
+| Bud | Korta meddelanden utifrån blir händelser i beteendet, eller släcker och tänder Lo | Wi-Fi |
+| Dygn | På natten somnar Lo om fortare. På dagen vaknar en sovande Lo till då och då | Wi-Fi, för klockan |
+| Minne | Tryggheten ändras av hur Lo behandlas, sparas på kortet och ändrar hur Lo svarar | Ingenting |
+
+Utan Wi-Fi är dygnet och buden tysta, och Lo beter sig som före 2026-12-14 så när som på minnet.
+
+### Bud utifrån
+
+Lo lyssnar på UDP-port 4210. Ett bud är ett datagram med en rad text, `lo1 <ord>` eller `lo1 <ord> <nummer>`. Lo vet inte vad som hände hos avsändaren, bara vad det betyder:
+
+| Ord | Betyder | Lo gör |
+|---|---|---|
+| `fraga` | Någon väntar på dig | Vaknar, blir nyfiken och ser på dig. Ser på dig igen var sjätte till tionde sekund och somnar inte, tills `svar` kommer, du klappar eller petar på Lo, eller tio minuter har gått |
+| `svar` | Du har svarat | Slutar vänta |
+| `klart` | Något blev klart | Kisar nöjt. Humöret stiger lite |
+| `bra` | Något gick bra | Kisar nöjt och blir glad. Oron sjunker |
+| `illa` | Något gick fel | Blir ledsen och lite orolig. Två i följd ger tårar |
+| `slack` | Släck Lo | Som trippeltrycket: skärmen svart och servona utan puls |
+| `tand` | Tänd Lo | Tänder Lo, men bara om det var ett bud som släckte |
+
+- **Den som har släckt själv bestämmer.** Har du släckt Lo med trippeltryck eller `t` tänder inget bud Lo. Ett trippeltryck tänder alltid, också när ett bud släckte.
+- **Samma bud två gånger räknas en gång.** Ett bud med samma ord och nummer som det förra inom tre sekunder är en dubblett. UDP kan tappa datagram, så `verktyg/bud.py` skickar varje bud två gånger.
+- **Spärren:** åtta bud får komma i följd, sedan ett nytt var fjärde sekund. Högst fyra datagram tas emot per bild.
+- **Buden är inte skyddade.** Vem som helst på samma nät kan skicka dem. Ett bud kan ändra Los min och släcka skärmen, inget annat. Det går inte att tända en Lo som du har släckt för hand, och inte att nå uppdateringen eller minnet den vägen.
+- **Släckt går beteendet som vanligt,** så buden når fram och syns när Lo tänds.
+
+`verktyg/bud.py` skickar buden från datorn:
+
+```
+python3 verktyg/bud.py fraga
+python3 verktyg/bud.py svar klart
+python3 verktyg/bud.py slack --visa
+```
+
+Adressen tas i den här ordningen: `--till <adress>`, miljövariabeln `LO_ADRESS`, och sist `hemligt.ini` i den här mappen (`kortets_adress`, annars `kortets_namn` med `.local` efter). Skriptet skriver ingenting, tar högst två sekunder och slutar alltid med 0, också när Lo inte går att nå, så att det kan köras av andra program. Med `--visa` berättar det på stderr vad som hände. Adressen visas aldrig. "Skickat" betyder att datagrammet lämnade datorn, inte att Lo fick det.
+
+### Koppla Claude Code till Lo
+
+Claude Code kan köra ett kommando när det väntar på dig och när det är klart (hooks). Formatet nedan är läst i dokumentationen 2026-12-14 (code.claude.com/docs/en/hooks). Inte provat.
+
+1. Öppna `~/.claude/settings.json` i en textredigerare. Finns filen inte: skapa den.
+2. Lägg in blocket nedan. Finns det redan ett `"hooks"` i filen: lägg de tre händelserna i det.
+3. Byt `<repot>` mot hela sökvägen till det här repot, på alla tre ställen.
+4. Spara, och starta om Claude Code.
+5. Be Claude om något som kräver ett godkännande. Lo ska vakna och se på dig. När Claude är klar ska Lo kisa nöjt.
+
+```json
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          { "type": "command", "command": "python3 <repot>/firmware/lo/verktyg/bud.py fraga", "async": true, "timeout": 5 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 <repot>/firmware/lo/verktyg/bud.py svar", "async": true, "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 <repot>/firmware/lo/verktyg/bud.py svar klart", "async": true, "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- `Notification` med `permission_prompt`: Claude väntar på ett godkännande. Lo får `fraga`.
+- `UserPromptSubmit`: du har skrivit något. Lo får `svar`.
+- `Stop`: Claude är klar med sin tur. Lo får `svar` och `klart`.
+- **En lucka:** inget händer i Claude Code just när du godkänner. Lo väntar därför kvar tills Claude är klar med turen, tills du klappar eller petar på Lo, eller i tio minuter.
+- Skriptet hittar Lo genom `hemligt.ini` i `firmware/lo`. Ligger repot på en annan dator än den Claude Code kör på: sätt `LO_ADRESS` där.
+
+Andra program kan skicka samma bud, till exempel `slack` när ett möte börjar och `tand` när det slutar. Det enda som behövs är ett UDP-datagram.
+
+### Dygnet
+
+Klockan hämtas från nätet med SNTP första gången Wi-Fi är uppe, från `pool.ntp.org` och `time.cloudflare.com`. Tidszonen är svensk tid med sommartid. Båda står i `src/dygn-kort.h`. Det är den enda trafik Lo själv startar ut från ditt nät. Kortets egen klockkrets läses inte, så efter en omstart har Lo ingen klocka förrän nätet har svarat.
+
+| Klockan | Natt | Lo |
+|---|---|---|
+| 07.00 till 19.00 | 0 | Somnar efter 168 s utan händelser. En sovande Lo vaknar till i medel var 30:e minut |
+| 19.00 till 22.00 | 0 | Vaknar till i medel en gång i timmen |
+| 22.00 till 23.00 | stiger till 1 | Natten kommer. Från 22.30 vaknar Lo inte till av sig själv |
+| 23.00 till 06.30 | 1 | Piggheten sjunker fyra gånger fortare: Lo somnar efter 42 s, och cirka 16 s efter en petning |
+| 06.30 till 07.00 | sjunker till 0 | Från 06.45 kan Lo vakna till. Första gången inom tio minuter |
+
+- **Lo vaknar till av sig själv** bara när den sover, klockan är ställd och det inte är natt. Tiden till nästa väckning slumpas, minst fem minuter och högst tre gånger medlet. Efter en väckning är Lo vaken i 84 s och somnar sedan om.
+- **På natten rör sig huvudet bara om någon rör vid Lo.** En petning eller ett bud väcker Lo som vanligt.
+- **Provet med trettio dygn** gav 24,5 väckningar per dag och 4,1 per kväll, ingen på natten, och aldrig tätare än 6,4 minuter.
+- **Utan klocka** är det alltid dag, och Lo sover tills något händer.
+
+När dygnet väcker Lo spelas en liten scen. Vilken beror på tryggheten:
+
+| Scen | Lo gör | När |
+|---|---|---|
+| Ser sig om | Blicken åt ena sidan, åt andra och tillbaka, drygt fyra sekunder | Oftast: tre gånger av fyra för en Lo som varken är trygg eller skygg |
+| Ser på dig | Ser på dig och kisar nöjt | En gång av fyra. Sex av tio för en trygg Lo (trygghet över 0,4) |
+| Spanar | Snabba blickar åt sidorna, och till slut nedåt i stället för på dig | Sju gånger av tio för en skygg Lo (trygghet under -0,3). En skygg Lo ser aldrig på dig i en scen |
+| Morgon | Ser på dig och kisar, ser sig om, och ser på dig igen, nio sekunder | Dagens första väckning, utom för en skygg Lo |
+
+Scenen spelas åt vänster eller höger på slump. Huvudet följer blicken som vanligt. En händelse avbryter scenen: då svarar Lo på händelsen i stället.
+
+### Minnet
+
+Lo minns ett värde, tryggheten, från -1 (skygg) till 1 (trygg), och två räknare: klappar genom tiderna och dagar Lo har varit igång.
+
+| Händer | Tryggheten |
+|---|---|
+| En klapp | +0,004. Högst en klapp räknas per fem minuter |
+| En skakning | -0,06, som femton klappar |
+| En hårdhänt knuff (flera knuffar tätt) | -0,03 |
+| Lo välter | -0,02 |
+| En petning när tålamodet redan är slut | -0,002 |
+| Tiden | Glider mot 0: två tredjedelar är borta efter 60 dygn med Lo igång |
+
+- **Bara det Lo känner genom sinnen räknas.** Tangenterna i monitorn och buden ändrar inte minnet.
+- **Takten:** åtta klappar om dagen, fem dagar av sju, ger 0,5 efter en månad och nära 1 efter tre. En klapp i sekunden i en timme ger 0,05.
+- **Sparandet:** en post på 16 byte med kontrollsumma i kortets NVS-minne, namnrymden `minne`. Den skrivs högst en gång per tio minuter, och bara när en händelse har ändrat tryggheten, en ny dag har börjat eller glömskan har ändrat tryggheten med 0,02. I provet med ett års vardag blev det som mest 9 skrivningar på ett dygn. Före en anmäld omstart (`s`, och efter en uppdatering via nätet) sparas minnet direkt. Dras strömmen kan upp till tio minuter gå förlorade.
+- **Går posten inte att läsa** börjar Lo om från noll.
+
+Tryggheten ändrar hur Lo svarar:
+
+| | Skygg (-1) | Varken eller (0) | Trygg (1) |
+|---|---|---|---|
+| En klapp höjer humöret med | 0,13 | 0,22 | 0,31 |
+| Petningar tätt tills tålamodet är slut | 3 | 4 | 5 |
+| Oron lägger sig, två tredjedelar på | 12 s | 8 s | 4 s |
+| I luften stiger oron mot | 0,85: svett | 0,85: svett | 0,45: orolig, ingen svett |
+| Scenen när Lo vaknar till | Spanar | Ser sig om | Ser på dig |
+
+### Prova livet
+
+Stegen 1 till 9 går utan seriell monitor.
+
+1. Ladda upp programmet med `pio run -e ota -t upload` i `firmware/lo`. Blir det fel i bygget: kopiera hela felutskriften till chatten. Det här är första gången koden kompileras med PlatformIO.
+2. Vänta tills ringen efter uppdateringen är borta.
+3. Öppna en terminal i `firmware/lo` och kör `python3 verktyg/bud.py fraga --visa`. Lo ska bli nyfiken och se rakt på dig, och se på dig igen ungefär var åttonde sekund.
+4. Kör `python3 verktyg/bud.py svar`. Lo ska sluta se på dig.
+5. Kör `klart`, `bra` och `illa` på samma sätt, med tio sekunder emellan. Lo ska kisa nöjt, bli glad och bli ledsen.
+6. Kör `python3 verktyg/bud.py slack`. Skärmen ska bli svart. Kör `tand`. Ansiktet ska komma tillbaka.
+7. Släck Lo med tre snabba tryck och kör `tand`. Lo ska förbli släckt. Tänd med tre snabba tryck.
+8. Låt Lo vara tills den sover, cirka tre minuter, och fortsätt med annat. På dagen ska Lo vakna till av sig själv inom en och en halv timme, oftast inom en halvtimme, se sig om och somna om efter en och en halv minut. Efter 19 tar det upp till tre timmar, och efter 22.30 händer det inte. Skriv ungefär hur ofta det händer, och om det stör.
+9. Titta på Lo nästa morgon mellan 06.45 och 06.55, om Lo har stått på över natten. Lo ska vakna, se på dig och kisa.
+10. Med monitorn: tryck `m`. Raderna visar klockan, när Lo vaknar till nästa gång, tryggheten och hur många bud som kommit.
+11. Tryck `+` fyra gånger. Lyft kortet i tre sekunder. Lo ska bli orolig men inte svettas. Tryck `-` åtta gånger och lyft igen. Lo ska svettas.
+12. Tryck `+` tills tryggheten står på 0,25, och sedan `s`. Efter omstarten ska det stå `Minnet är läst: trygghet  0,25`.
+13. Tryck `-` tills tryggheten är 0,00 igen, så att provet inte ligger kvar i minnet.
+14. Tryck `d` och låt Lo vara. Lo ska somna efter knappt en minut. Peta: Lo ska somna om efter en kvart minut. Tryck `d` igen.
+15. Tryck `a` medan Lo sover. Lo ska vakna och spela en scen, som när dygnet väcker den.
+16. Skriv i chatten vad du såg.
+
+Kommer buden inte fram: kör med `--visa`. Står det att Lo inte svarade på namnet går namnet inte att slå upp. Skriv då kortets adress i `kortets_adress` i `hemligt.ini`, eller ge den med `--till`.
 
 ## Tangenter i monitorn
 
@@ -223,19 +450,35 @@ Siffrorna följer knapparnas ordning i skissen.
 | `V` | Häng slingan med flit. Vakthunden ska starta om kortet efter 5 s |
 | `K` | Krascha med flit |
 | `p` | Huvudet: om servona väntar, är igång, stoppade eller spärrade, vinkel, mål och puls för varje servo, och lutningen och förskjutningen på skärmen |
+| `t` | Släck eller tänd Lo, som ett trippeltryck på skärmen |
+| `7` | Bud: någon väntar på dig (`fraga`) |
+| `8` | Bud: du har svarat (`svar`) |
+| `9` | Bud: något blev klart (`klart`) |
+| `0` | Bud: något gick bra (`bra`) |
+| `i` | Bud: något gick fel (`illa`) |
+| `a` | Vakna till, som när dygnet väcker Lo, med en scen |
+| `d` | Låtsas att det är mitt i natten, av och på |
+| `m` | Klockan och nästa väckning, minnet (trygghet, klappar, dagar, sparningar) och buden (godkända, dubbletter, ogiltiga, stoppade) |
+| `+` och `-` | Tryggheten upp eller ner 0,25, för att pröva. Sparas som allt annat |
 
 Tangenterna för skyddet är desamma som i skyddstestet, utom att omstarterna ligger på `s` och `S` (`o` är redan Börja om) och att det som startar om kortet med flit är stora bokstäver.
 
 Tangenterna går direkt till beteendet, förbi `sinnen`. `4` och `6` växlar efter beteendets läge, så efter en tangent kan `sinnen` och beteendet vara oense om Lo är lyft eller ligger. Ett tryck till rättar det.
 
+Tangenterna `7` till `0` och `i` ger samma händelser som buden, utan nät. De går förbi dubbletterna och spärren. Ingen tangent ändrar minnet utom `+` och `-`: klappar och skakningar från tangenterna räknas inte.
+
 ## Så läser du raderna
 
-Varje händelse skrivs när den kommer, och varifrån:
+Varje händelse skrivs när den kommer, och varifrån: sinnen, en tangent, ett bud (utifrån) eller dygnet.
 
 ```
 Knuff (sinnen). Lo hoppar till och ser sig om.
 Välter (tangent). Lo ligger ner och ser förvånad ut.
+Någon väntar (utifrån). Någon väntar på dig. Lo ser på dig.
+Vaknar till (dygnet). Lo vaknar till av sig själv.
 ```
+
+Livet skriver också när något ändras: `Wi-Fi är uppe: klockan hämtas från nätet.`, `Lyssnar efter bud på UDP-port 4210.`, `Klockan är ställd: ...`, `Minnet är sparat på kortet.` och `Släckt (bud)`. Vid start står det `Minnet är läst: trygghet ...` eller `Inget minne sparat än: ...`.
 
 Och en rad per sekund:
 
@@ -244,6 +487,8 @@ Skeptisk   62% | pigg  0,91  humör -0,05  oro  0,00  nyfiken  0,12  tålamod  0
 ```
 
 Siffrorna i exemplet är påhittade.
+
+Sist på raden står ` | lämnas ifred` när tiden går fortare (`f`), ` | någon väntar` efter budet `fraga`, ` | natt` när det är natt, och ` | släckt` eller ` | släckt av bud` när Lo är släckt.
 
 | Fält | Betyder |
 |---|---|
@@ -299,7 +544,7 @@ Sensorn: 99,8 prov/s, längsta glapp 14,2 ms, läsfel 0, omläsningar 0, lagade 
 
 | Fil | Innehåll |
 |---|---|
-| `src/main.cpp` | Startar kortet, håller takten, läser tangenter, pekyta och sensor, skriver raderna. Flaggan för servona (B15, `servonRor()`), servospärren i säkert läge (`servonFarRora()`), huvudet och pulsen varje bild, och valet av statusring (`sattStatus()`) |
+| `src/main.cpp` | Startar kortet, håller takten, läser tangenter, pekyta och sensor, skriver raderna. Flaggan för servona (B15, `servonRor()`), servospärren i säkert och släckt läge (`servonFarRora()`), bakgrundsljuset av och på (`verkstallSlackt()`), huvudet och pulsen varje bild, och valet av statusring (`sattStatus()`). Tar emot datagrammen och läser klockan varje bild, och lämnar dem till `liv` |
 | `src/ansikte.h`, `src/ansikte.cpp` | Ansiktet. En kopia av animeringstestets ritkod med fem tillägg: styrka, korta reaktioner, blick utifrån, byte utan blinkning och huvudets rörelse utifrån (lutning och förskjutning av blicken) |
 | `src/beteende.h`, `src/beteende.cpp` | Beteendemodellen, en port av skissens modellblock. Alla tal står i `Konstanter` i `beteende.h` |
 | `src/koppling.h`, `src/koppling.cpp` | Kopplar ihop modell och ansikte som skissens `tick`, `byt` och `hand`. Låter blicken följa fingret |
@@ -316,14 +561,25 @@ Sensorn: 99,8 prov/s, längsta glapp 14,2 ms, läsfel 0, omläsningar 0, lagade 
 | `src/skydd-kort.h`, `src/skydd-kort.cpp` | Lagringen i NVS, vakthunden och orsaken till start på kortet. Från skyddstestet |
 | `src/nat.h`, `src/nat.cpp` | Wi-Fi, uppdatering via nätet och anropen till startprogrammet. Från skyddstestet |
 | `src/status.h`, `src/status.cpp` | Statusringen och texten ovanpå ansiktet, och ihopslagningen av ändrade rader. Ny |
+| `src/slackt.h`, `src/slackt.cpp` | Trippeltrycket som släcker och tänder Lo, och läget släckt eller tänd (B39). Buden `slack` och `tand` (`slackt::bud`). Ny 2026-12-14 |
+| `src/liv.h`, `src/liv.cpp` | Kopplar buden, dygnet och minnet till beteendet, och spelar scenerna när Lo vaknar till (B40, B41). Ny 2026-12-14 |
+| `src/bud.h`, `src/bud.cpp` | Tolkar ett datagram, sorterar bort dubbletter och håller antalet nere (B40). Ny 2026-12-14 |
+| `src/dygn.h`, `src/dygn.cpp` | Hur mycket natt det är, och när Lo vaknar till av sig själv (B41). Ny 2026-12-14 |
+| `src/minne.h`, `src/minne.cpp` | Tryggheten och räknarna, posten med kontrollsumma, och när den sparas (B41). Ny 2026-12-14 |
+| `src/bud-kort.h`, `src/bud-kort.cpp` | UDP-uttaget på kortet. Ny 2026-12-14 |
+| `src/dygn-kort.h`, `src/dygn-kort.cpp` | Klockan från nätet (SNTP), tidszonen och servrarna. Ny 2026-12-14 |
+| `src/minne-kort.h`, `src/minne-kort.cpp` | Minnets plats i NVS. Ny 2026-12-14 |
 | `src/text.h`, `src/text.cpp`, `src/typsnitt.h`, `src/typsnitt.cpp` | Textritningen och de tre typsnitten. Oförändrade kopior från texttestet |
 | `src/waveshare/` | Waveshares drivrutiner. Se [src/waveshare/README.md](src/waveshare/README.md) |
 | `verktyg/hemligt.py` | Läser `hemligt.ini` före bygget och ger uppgifterna till programmet och till uppladdningen. Från skyddstestet |
+| `verktyg/bud.py` | Skickar bud till Lo från datorn (B40). Bara Pythons standardbibliotek. Ny 2026-12-14 |
 | `hemligt-mall.ini` | Mallen för `hemligt.ini`, utan uppgifter |
 | `typsnitt/` | Licenstexterna (SIL OFL 1.1) för de tre typsnitten i `src/typsnitt.cpp` |
 | `test/` | Prov på datorn, se nedan |
 
-Allt utom `main.cpp`, `rorelsesensor.cpp`, `skydd-kort.cpp`, `nat.cpp` och `lim-ledc.cpp` saknar Arduino-kod och går att provköra på en dator.
+Allt utom `main.cpp`, `rorelsesensor.cpp`, `skydd-kort.cpp`, `nat.cpp`, `lim-ledc.cpp`, `bud-kort.cpp`, `dygn-kort.cpp` och `minne-kort.cpp` saknar Arduino-kod och går att provköra på en dator.
+
+`nat`, `skydd`, `skydd-kort`, `intyg` och `hemligt.py` är orörda av B40 och B41, så kopiorna i skyddstestet har fortfarande samma kod. Det nya som rör kortet ligger i egna filer.
 
 ### Varifrån servo, rorelse och limmet kommer
 
@@ -409,18 +665,40 @@ Kräver `g++` och `node`. Bilderna kräver också Python med Pillow. På en Mac 
   - Tio minuter med händelser: farten och accelerationen överskrids aldrig, ingen puls rycker, `huvud::ror` är sann i varje bild där servona rör sig, ingen puls medan Lo ligger, gränserna håller, och servona har puls cirka 11 % av tiden.
   - Beröring, spärr efter start och 40 000 bilder med vilda värden in: ingen puls utanför mjukvarugränsen, ingen puls när servona inte är tillåtna eller Lo ligger.
 
-Kedjan och takten kör sin kopia av slingan i `test/varld.h`. Kedjan går med huvudet igång (`Sim::huvudPa`), som på kortet. Före knack och lyft väntar förloppen tills huvudet stått still i 0,5 s (`vantaPaStilla`). Utan den väntan föll kedjan med 2 av 30 grunder: knacket kom medan huvudet rörde sig och blev ingen knuff, som B15 säger. Provet av takten går utan huvudet och sätter flaggan i B15 för hand.
+`make` kör också ett prov för släckt läge (2026-12-14), för sig med `make slackt`:
+
+- **Trippeltrycket.** `slackt-prov.cpp` ger fingret i kontinuerlig tid och provar det var 33:e millisekund, som pekytan läses i `main.cpp`:
+  - Kända förlopp, vart och ett med 34 lägen mellan fingret och proven: tre snabba tryck byter läget en gång, ett eller två tryck gör det inte, inte heller tre petningar med mer än 0,4 s mellan landningarna, tre långa tryck eller tre korta drag. Fyra till nio tryck i rad byter en gång. Två trippeltryck med 1,5 s emellan byter två gånger. Klockan slår runt mitt i trycken.
+  - Tre tryck på 60 till 150 ms med 60 till 180 ms emellan, där vart tionde prov kommer 20 ms sent: 20 000 av 20 000 hittas. Tre petningar med 0,42 till 0,9 s emellan: inget byte på 20 000 försök. Riktigt snabba tryck är inget krav: med 50 ms tryck och 50 ms emellan hittas 95 %, med 30 ms 30 %, eftersom ett tryck då kan hamna mellan två prov.
+  - 400 000 slumpade prov i fyra inställningar, med glidande finger, sena prov och tappade prov. Modulen byter läge i exakt samma prov som en egen modell av reglerna, som delar upp hela förloppet i beröringar i efterhand.
+  - En svaghet som provet visar: ett tryck på knappt en sekund där pekytan tappar två enstaka prov med 0,3 s emellan räknas som tre tryck med `glappMin` 0,05, i 34 av 34 lägen. Med 0,09 händer det inte. Om pekytan tappar prov medan fingret ligger kvar är inte känt.
+
+`make` kör också fyra prov för livet (2026-12-14), var för sig med `make bud`, `make dygn`, `make minne` och `make liv`:
+
+- **Buden.** `bud-prov.cpp`: tolkningen av datagram tecken för tecken, dubbletter, spärren och 200 000 slumpade datagram. `bud-prov.py` kör `verktyg/bud.py` mot samma tolkning: orden och porten jämförs med `src/bud.cpp` och `src/bud.h`, datagrammen tolkas av C++-koden, ett bud skickas till en mottagare på samma dator, och skriptet ska vara tyst, sluta med 0 och inte hänga när adressen inte finns. Kräver `python3`.
+- **Dygnet.** `dygn-prov.cpp`: natten över dygnet utan hopp, utan klocka, trettio dygn med en Lo som somnar om 84 s efter varje väckning, och klockan som kommer och går.
+- **Minnet.** `minne-prov.cpp`: posten (varje ändrad bit upptäcks), reglerna mot modellen (hårdhänt knuff och tjat är samma sak i `minne` som i `beteende.cpp`, i 24 000 slumpade händelser), tryggheten över tid, sparandet (hur ofta, efter omstart, trasig lagring, fel vid skrivning, utan lagring, och när `millis` slår runt), dagarna, och ett år med vardag.
+- **Livet.** `liv-prov.cpp` kör den lätta delen av slingan, utan sinnen och ritning, så att hela dygn går fort. Varje bud blir rätt händelse en gång. Ett dygn från klockan 10: väckningar på dagen och kvällen, ingen på natten, 16 s vaken efter en petning klockan tre, och morgonens väckning mellan 06.45 och 06.55 med scenen morgon. Scenerna: vilken som väljs i 1000 väckningar per trygghet, att blicken går dit manuset säger vid rätt tid och åt båda håll, och att en händelse, ett bud eller sömn avbryter. Minnet: tangenter och bud räknas inte, sinnen räknas, och tryggheten finns kvar efter omstart.
+
+Kedjan och takten kör sin kopia av slingan i `test/varld.h`, med trippeltrycket och livet inkopplade som i `main.cpp`. Buden läggs i en kö och når Lo i nästa bild, och klockan går med världens tid. Kedjan går med huvudet igång (`Sim::huvudPa`), som på kortet. Före knack och lyft väntar förloppen tills huvudet stått still i 0,5 s (`vantaPaStilla`). Utan den väntan föll kedjan med 2 av 30 grunder: knacket kom medan huvudet rörde sig och blev ingen knuff, som B15 säger. Provet av takten går utan huvudet och sätter flaggan i B15 för hand.
 
 Resultat 2026-12-05 med clang på en Mac: alla prov i `make` godkända, också `make skydd-manga` och `make manga`.
 
+Resultat 2026-12-14 med clang på en Mac, efter släckt läge: alla prov i `make` godkända, också `make manga`.
+
+Resultat 2026-12-14 med clang på en Mac, efter bud, dygn och minne: alla prov i `make` godkända från ett rent bygge, också `make manga`. De tretton äldre förloppen i kedjan gick igenom oförändrade med livet inkopplat i slingan. `bud-prov`, `minne-prov` och `liv-prov` är också körda med kontroll av minnesfel (`-fsanitize=address,undefined`) utan anmärkning.
+
+Resultat 2026-12-15 med clang på en Mac, efter att ändringarna från 2026-12-14 lagts ovanpå rättningen från 2026-12-05 (vält mitt i ett lyft): alla prov i `make` godkända från ett rent bygge, också `make manga`. Kedjan har nitton förlopp och modellen jämförs i 23 förlopp, 105 601 steg.
+
 Takten och kedjan kör i en konstgjord värld, `test/varld.h`: Lo på bordet, i handen eller på sidan, ett finger, en modell av sensorn (940 nya värden per sekund, lågpass 25 Hz, brus ungefär dubbelt databladets, gyrots nollpunkt, sensorns steg och läsning byte för byte, så att halvlästa värden förekommer) och en kopia av slingan i `main.cpp` med uppskattade tider. Den upprätta riktningen ligger med flit så att en axel står exakt på en gräns mellan två höga byte.
 
-Kedjan, 2026-12-05 (tider i sekunder från start, nollpunkt och upprätt läge lärs in de första tre sekunderna):
+Kedjan, 2026-12-05 och de sex sista raderna 2026-12-14 (tider i sekunder från start, nollpunkt och upprätt läge lärs in de första tre sekunderna):
 
 | Förlopp | Händelser | Ansiktet |
 |---|---|---|
 | Skakning | lyft, skaka, ställ ner | hoppar till, orolig, svettas |
 | Vält och upp | välter, res upp | hoppar till, förvånad, gråter efter upp |
+| Lyft, läggs på sidan i luften, reses upp (ny 2026-12-05) | lyft, välter, res upp | ledsen eller gråter inom 2 s efter upp, ingen svett efteråt, oron under 0,3 efter 15 s |
 | Lyft, bärs i 4 s, ner | lyft, ställ ner | orolig, svettas, orolig, vaken 7 s efter ner |
 | Knack i bordet | knuff | hoppar till, nyfiken |
 | Tre petningar med 0,4 s emellan | peta, peta, peta | nyfiken |
@@ -431,6 +709,14 @@ Kedjan, 2026-12-05 (tider i sekunder från start, nollpunkt och upprätt läge l
 | Sensorn slutar svara | peta | sagt en gång i loggen |
 | micros() slår runt efter 71 minuter | knuff, lyft, ställ ner | som vanligt |
 | Knack medan huvudet rör sig (B15) | inga | vaken |
+| Trippeltryck, släckt, trippeltryck (B39) | peta, knuff, peta | släckt efter tre tryck: ingen puls till servona, och ett drag, en petning och ett knack tänder inte. Tänd efter tre tryck till, och servona går igen |
+| Budet `fraga` två gånger, `svar` efter tre och en halv minut (B40) | inga från sinnen. Utifrån: någon väntar, svarat | nyfiken inom 2 s, ser på dig minst tre gånger första halvminuten, somnar inte medan någon väntar, sover tre minuter efter svaret |
+| Klockan 06.40, stilla i en kvart (B41) | inga från sinnen. Dygnet: vaknar till | sover inom två minuter på natten, väcks mellan 06.45 och 06.55, ser på dig två gånger och åt båda sidor, somnar om |
+| Buden `slack` och `tand`, och trippeltryck emellan (B40) | peta | släckt av budet: ingen puls till servona. Tänd av budet. Släckt för hand: budet tänder inte |
+| Lyft med trygghet 1, och med trygghet -1 (B41) | lyft, ställ ner, lyft, ställ ner | trygg: orolig, ingen svett. Skygg: svettas |
+| Skakning och klapp från tangent, sedan en riktig skakning (B41) | lyft, skaka, ställ ner | tangenterna ändrar inte tryggheten. Skakningen från sinnen sänker den med 0,06 |
+
+De två långa förloppen, `fraga` och klockan 06.40, går utan rörelsesensor. Skälet står under [Halvlästa värden](#halvlästa-värden).
 
 | Bild | Visar |
 |---|---|
@@ -492,20 +778,35 @@ Som `main.cpp`: 99,6 läsningar per sekund, 8,5 till 30 ms mellan läsningarna, 
 
 Sensorn skriver nya värden 940 gånger per sekund och låser inte registren medan de läses (syncSmpl = 0). Databladet (QMI8658A Rev A, avsnitt 6.3) säger att värden då ska läsa medan INT2 är hög, annars kan en uppdatering hamna mitt i läsningen. INT2 sitter på expandern och läses inte. Hamnar uppdateringen mellan en axels låga och höga byte blir värdet fel med nästan exakt 256 steg, 0,0625 g. Det är mer än tröskeln för knuff.
 
-`sensorlasning` känner igen ett sådant värde och läser då sensorn en gång till. Provet av takten, fem minuter stilla med en axel exakt på en gräns: utan lagning 123 knuffar, med lagning inga. 1 131 av 29 920 läsningar lagades. Det är det värsta läget. Står räknaren `lagade` i loggen på noll när Lo står still behövs lagningen inte på kortet.
+`sensorlasning` känner igen ett sådant värde och läser då sensorn en gång till. Provet av takten, fem minuter stilla med en axel exakt på en gräns: utan lagning 123 knuffar, med lagning inga. 1 131 av 29 920 läsningar lagades. Det är det värsta läget, 3,8 lagade per sekund. Provat på kortet 2026-12-05: 1 till 5 lagade per sekund när Lo står still, så lagningen behövs.
 
 Låsningen i sensorn (syncSmpl = 1) skulle ta bort felet helt, men kräver enligt databladet för A-versionen ett kommando i CTRL9, och det är inte känt om kortet har C eller A.
+
+**Lagningen tar inte allt (mätt 2026-12-14).** I den konstgjorda världen, med en axel exakt på en gräns, får en stillastående Lo ibland en knuff av sig själv: en stöt på 0,059 g som varar 0,01 s. Mätningen var 100 frön med tio minuter stilla var, alltså 1 000 minuter. Med huvudet igång gav det en knuff. Med servona stilla (Lo släckt, eller huvudet av) gav samma frön två. Det är en till två knuffar per 1 000 minuter, ungefär en per tio timmar, i det värsta läget. Orsaken är inte spårad prov för prov. Räknarna visade två omläsningar och ett lagat värde strax före knuffen, så det är troligen fallet som `sensorlasning.h` beskriver: två halvlästa värden i rad på samma axel, där det andra inte flyttas tillbaka. Felet fanns före 2026-12-14 och hittades när kedjan fick längre förlopp. Det är inte rättat. Eftersom kortet lagar ungefär lika många värden per sekund som modellens värsta läge kan samma sak hända där. Det är inte sett på kortet. Därför går de två långa förloppen om livet utan rörelsesensor. En enstaka knuff ändrar inte minnet.
 
 ## Gissat och okänt
 
 - Alla trösklar i `sinnen`. De sätts efter inspelningen med sensortestet, och görs om när Lo är hopsatt.
+- Gränserna för trippeltrycket i `slackt`. De sätts efter provet på kortet.
+- Om pekytan ger ett prov varje gång den läses medan fingret ligger kvar. Tappar den enstaka prov kan ett långt tryck räknas som flera, se [Släckt läge](#släckt-läge).
+- Att skärmen är helt svart med bakgrundsljuset på 0. `Set_Backlight(0)` ger pulsbredden 0 på GPIO5. Inte sett på kortet.
 - Tiderna i provet av takten: läsningen 1,45 ms, pekytan 1,5 ms, ett band 1 ms. Ur skärmens klocka och I2C-takten, inte mätta.
-- Att sensorn ger halvlästa värden som i modellen. Databladet säger bara att det kan hända.
+- Att sensorn ger halvlästa värden på samma sätt som i modellen. Att de finns är sett på kortet 2026-12-05 (1 till 5 lagade per sekund). Om två kommer i rad på samma axel, som i modellen, är inte känt.
 - Att `sinnen` ger samma händelser med det riktiga filtret i sensorn. Modellen i provet är ett filter av första ordningen. Databladet säger inte vilken ordning.
 - Upprätt läge lärs in när kortet stått still i en sekund efter start. Står det snett då blir allt fel tills `u` trycks.
 - Var texten under ögonen hamnar när ansiktet lutas eller blicken förskjuts utifrån. Baslinjerna (rad 306 och 344) är texttestets, där ögonen slutade på rad 242. Provet `status` kontrollerar att texten börjar under rad 250, inte att den går fri från ögonen i alla lägen.
 - Hur lång tid ringen tar att rita på kortet. När ringen byts ritas hela skärmen om en gång, och när den fylls bara en kort båge. Inte mätt.
 - Att Wi-Fi och uppdatering via nätet inte sänker bildtakten. `nat::tick` körs en gång per bild. Inte mätt.
+- Att buden kommer fram på kortet. Anropen (`WiFiUDP::begin`, `parsePacket`, `read`, `clear`) är lästa i källkoden för Arduino-ESP32 3.1.1, inte körda. Att uttaget överlever att Wi-Fi faller och kommer tillbaka är inte känt: `bud-kort` stänger och öppnar det för säkerhets skull.
+- Att namnet med `.local` går att slå upp från datorn. Uppdateringen via nätet använder samma namn, så det bör gå där den går.
+- Vad det kostar i tid att ta emot ett datagram. Ramverket reserverar 1460 byte för varje datagram som kommer. Utan datagram är det en fråga till uttaget per bild.
+- Att klockan blir rätt: att SNTP når servrarna från ditt nät, och att tidszonen i `dygn-kort.h` ger svensk tid med sommartid. Inte kört.
+- Hur lång tid en skrivning av minnet till NVS tar. Den görs i slingan, högst en gång per tio minuter. Skyddet skriver redan på samma sätt.
+- Alla tal för dygnet: när natten börjar och slutar, hur ofta Lo vaknar till, och hur länge. Om väckningarna är lagom ofta eller stör går bara att säga med Lo på bordet.
+- Alla tal för minnet: hur fort tryggheten växer och sjunker, och hur mycket den ändrar svaren.
+- Hur scenerna ser ut på skärmen och med huvudet. Måtten i `src/liv.cpp` är gissade.
+- Om hookarna i Claude Code fungerar som dokumentationen säger, och om de körs i alla sätt att köra Claude Code.
+- Om en enstaka knuff per tio timmar av ett halvläst värde också händer på kortet, se [Halvlästa värden](#halvlästa-värden).
 
 ## Skillnader mot skissen
 
@@ -514,6 +815,8 @@ Låsningen i sensorn (syncSmpl = 1) skulle ta bort felet helt, men kräver enlig
 - **Ansiktets klocka** går ett varv var 1024:e sekund. Skissen har ingen sådan gräns, eftersom JavaScript räknar i double.
 - **Ansiktet ler inte längre när fingret släpps,** som i animeringstestet. I skissen kommer leendet bara efter en klapp, och så gör Lo här.
 - **Pratar och Lyssnar** finns kvar i ansiktet men väljs inte av modellen.
+- **Buden, natten och tryggheten** finns i skissen sedan 2026-12-14, som knappar och två reglage. Där sätts natten och tryggheten för hand. I Lo kommer de ur klockan och minnet.
+- **Scenerna när Lo vaknar till** finns inte i skissen. Väckningen finns, som knappen Vakna till.
 
 ## Klockan
 

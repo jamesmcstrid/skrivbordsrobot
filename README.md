@@ -38,7 +38,7 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 | `firmware/servo-test/` | Testprogram för servona |
 | `firmware/display-test/` | Testprogram för skärm och pekyta |
 | `firmware/ansikte-test/` | Testprogram för ansiktet i rörelse, mäter bilder per sekund |
-| `firmware/lo/` | Robotens firmware: ansiktet och huvudets två servon styrda av beteendemodellen, med händelser från pekytan och rörelsesensorn, säkert läge, statusring och uppdatering via Wi-Fi |
+| `firmware/lo/` | Robotens firmware: ansiktet och huvudets två servon styrda av beteendemodellen, med händelser från pekytan och rörelsesensorn, säkert läge, statusring, uppdatering via Wi-Fi och släckt läge med tre tryck på skärmen. Tar emot korta bud över Wi-Fi (någon väntar på dig, klart, gick bra, gick fel), har dygnsrytm och minns hur den har blivit behandlad |
 | `firmware/sensor-test/` | Loggprogram för rörelsesensor och pekyta, och modulen `sinnen` |
 | `firmware/text-test/` | Testprogram för text på skärmen, tre typsnitt att välja mellan |
 | `firmware/ljud-test/` | Testprogram som spelar lätena |
@@ -61,6 +61,7 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 - [Texttest med tre typsnitt](firmware/text-test/README.md)
 - [Ljudtest för lätena](firmware/ljud-test/README.md)
 - [Lätena, skiss](docs/laten-skiss.html)
+- [Lo på telefonens rygg, skiss](docs/ryggskarm-skiss.html). Förslag F5
 - [Rörelsetest på servobänken](firmware/rorelse-test/README.md)
 - [Skyddstest: säkert läge och uppdatering via nätet](firmware/skydd-test/README.md)
 - [Mikrofontest för mikrofonhålet](firmware/mikrofon-test/README.md)

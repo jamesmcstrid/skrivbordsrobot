@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo på telefonens rygg: skiss</title>
+<style>
+.w {
+  --fg: var(--foreground, CanvasText);
+  --mu: var(--muted-foreground, GrayText);
+  --bd: var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  --cd: var(--card, color-mix(in srgb, CanvasText 4%, transparent));
+  --rad: var(--radius, 8px);
+  --skal: #D3D8D2;
+  --brun: #5B4A3B;
+  --glas: #101010;
+  --bank: #7D8589;
+  --cell: #A3AFB5;
+  color: var(--fg);
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.w h2 { font-size: 16px; font-weight: 600; margin: 30px 0 8px; }
+.w h2:first-child { margin-top: 0; }
+.w p { margin: 0 0 10px; }
+.w code { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 12.5px; }
+.mu { color: var(--mu); font-size: 13px; }
+.mu b { color: var(--fg); font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+figure { margin: 0; }
+.stage { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--rad); padding: 16px; }
+.stage svg { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
+.stage svg text { font-family: inherit; font-size: 12px; fill: var(--fg); }
+.stage svg text.s { font-size: 11.5px; fill: var(--mu); }
+.stage svg text.b { font-weight: 600; }
+.stage svg .ld { stroke: var(--mu); stroke-width: 1; fill: none; }
+.stage svg .tel { fill: color-mix(in srgb, var(--fg) 8%, transparent); stroke: color-mix(in srgb, var(--fg) 45%, transparent); stroke-width: 1.2; }
+figcaption { font-size: 12.5px; color: var(--mu); margin: 8px 2px 0; }
+figcaption b { color: var(--fg); font-weight: 600; }
+.leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
+.leg li { display: flex; align-items: center; gap: 6px; }
+.leg i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); flex: none; }
+
+.sys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.node { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--rad); padding: 12px 14px; }
+.node b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.node span { font-size: 13px; color: var(--mu); }
+.span2 { grid-column: 1 / -1; }
+.link { display: flex; gap: 8px; align-items: center; padding: 6px 4px 6px 14px; font-size: 12.5px; color: var(--mu); }
+.link b { color: var(--fg); font-weight: 600; }
+.link svg { flex: none; color: var(--fg); }
+.link.h { justify-content: center; padding: 10px 4px 0; text-align: left; }
+
+.steps { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--bd); }
+.steps li { display: grid; grid-template-columns: 26px 1fr; gap: 2px 8px; padding: 10px 0; border-top: 1px solid var(--bd); }
+.steps .n { font-variant-numeric: tabular-nums; color: var(--mu); font-weight: 600; }
+.steps b { font-weight: 600; }
+.steps .d { color: var(--mu); font-size: 13px; }
+.steps .m { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.steps .m span { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--bd); white-space: nowrap; }
+.steps .m .os { border-color: var(--warning, #b7791f); color: var(--warning-foreground, var(--fg)); background: var(--warning-surface, transparent); white-space: normal; }
+.steps li.cut { display: block; padding: 8px 12px; margin: 0; font-size: 13px; background: var(--cd); border: 1px solid var(--bd); border-radius: var(--rad); }
+.steps li.cut + li { border-top: 0; }
+</style>
+</head>
+<body>
+<div class="w">
+
+<h2>Formen</h2>
+<div class="grid">
+  <figure>
+    <div class="stage">
+      <svg viewBox="0 0 340 384" role="img" aria-label="Telefonens baksida med ett ljust skal och en rund svart skärm med två ögon">
+        <rect class="tel" x="20" y="22" width="166" height="340" rx="26"/>
+        <rect class="tel" x="30" y="32" width="74" height="74" rx="20"/>
+        <circle class="tel" cx="53" cy="55" r="14"/>
+        <circle class="tel" cx="81" cy="83" r="14"/>
+
+        <rect x="26" y="118" width="154" height="237" rx="18" fill="#D3D8D2" stroke="#5B4A3B" stroke-width="1.2"/>
+        <circle cx="103" cy="196" r="51.5" fill="#101010"/>
+        <circle cx="103" cy="196" r="42.5" fill="#000" stroke="#2C2C2C" stroke-width="1"/>
+        <rect x="80.5" y="183" width="15" height="25" rx="7.5" fill="#D3D8D2"/>
+        <rect x="110.5" y="183" width="15" height="25" rx="7.5" fill="#D3D8D2"/>
+        <circle cx="103" cy="268" r="2.3" fill="#5B4A3B"/>
+        <rect x="91" y="349.5" width="24" height="5.5" rx="2.75" fill="#5B4A3B"/>
+
+        <path class="ld" d="M186 58 H200"/>
+        <text x="206" y="62">Telefonens baksida</text>
+        <path class="ld" d="M180 138 H200"/>
+        <text x="206" y="136">Nytt tryckt skal,</text>
+        <text x="206" y="152" class="s">cirka 67 × 103 mm</text>
+        <path class="ld" d="M154.5 196 H200"/>
+        <text x="206" y="194">Skärmkortet du har,</text>
+        <text x="206" y="210" class="s">runt glas Ø 44,8 mm</text>
+        <path class="ld" d="M106 268 H200"/>
+        <text x="206" y="272">Mikrofonhål</text>
+        <path class="ld" d="M115 352 H200"/>
+        <text x="206" y="350">USB-C, laddning</text>
+        <text x="206" y="366" class="s">som på powerbanken</text>
+      </svg>
+    </div>
+    <figcaption><b>Bakifrån.</b> Lo tittar ut från telefonens rygg. Ligger telefonen med skärmen ner tittar Lo upp på dig.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="stage">
+      <svg viewBox="0 0 340 300" role="img" aria-label="Tre tvärsnitt som jämför tjockleken: Tony 6 mm, hållare utanpå powerbanken cirka 27 mm, allt i ett nytt skal cirka 23 mm">
+        <path class="ld" d="M6 232 H334"/>
+
+        <!-- Tony -->
+        <rect class="tel" x="12.5" y="192" width="95" height="40" rx="7"/>
+        <text x="60" y="216" text-anchor="middle" class="s">telefon</text>
+        <rect x="23" y="162" width="74" height="30" rx="5" fill="#D3D8D2" stroke="#5B4A3B" stroke-width="1"/>
+        <rect x="29" y="162" width="62" height="4" fill="#101010"/>
+        <text x="60" y="152" text-anchor="middle" class="b">6 mm</text>
+
+        <!-- Hållare utanpå -->
+        <rect class="tel" x="122.5" y="192" width="95" height="40" rx="7"/>
+        <text x="170" y="216" text-anchor="middle" class="s">telefon</text>
+        <rect x="126" y="127" width="88" height="65" rx="6" fill="#7D8589" stroke="#5B4A3B" stroke-width="1"/>
+        <rect x="126" y="57" width="88" height="70" rx="6" fill="#D3D8D2" stroke="#5B4A3B" stroke-width="1"/>
+        <rect x="140.5" y="57" width="59" height="61.5" rx="2" fill="#101010"/>
+        <text x="170" y="47" text-anchor="middle" class="b">cirka 27 mm</text>
+
+        <!-- Allt i ett skal -->
+        <rect class="tel" x="232.5" y="192" width="95" height="40" rx="7"/>
+        <text x="280" y="216" text-anchor="middle" class="s">telefon</text>
+        <rect x="236" y="76" width="88" height="116" rx="6" fill="#D3D8D2" stroke="#5B4A3B" stroke-width="1"/>
+        <rect x="240" y="175" width="80" height="12" fill="#5B4A3B"/>
+        <rect x="240" y="142" width="80" height="33" fill="#A3AFB5"/>
+        <rect x="250.5" y="76" width="59" height="61.5" rx="2" fill="#101010"/>
+        <text x="280" y="66" text-anchor="middle" class="b">cirka 23 mm</text>
+
+        <text x="60" y="252" text-anchor="middle" class="b">Tony</text>
+        <text x="60" y="268" text-anchor="middle" class="s">enligt sidan,</text>
+        <text x="60" y="283" text-anchor="middle" class="s">planerat</text>
+        <text x="170" y="252" text-anchor="middle" class="b">Etapp 4</text>
+        <text x="170" y="268" text-anchor="middle" class="s">hållare utanpå,</text>
+        <text x="170" y="283" text-anchor="middle" class="s">powerbanken hel</text>
+        <text x="280" y="252" text-anchor="middle" class="b">Etapp 6</text>
+        <text x="280" y="268" text-anchor="middle" class="s">allt i ett</text>
+        <text x="280" y="283" text-anchor="middle" class="s">nytt skal</text>
+      </svg>
+      <ul class="leg">
+        <li><i style="background:#D3D8D2"></i>Tryckt skal</li>
+        <li><i style="background:#101010"></i>Skärmkort med glas, 12,3 mm</li>
+        <li><i style="background:#7D8589"></i>Powerbanken, 13 mm</li>
+        <li><i style="background:#A3AFB5"></i>Battericell</li>
+        <li><i style="background:#5B4A3B"></i>Spole och magneter</li>
+      </ul>
+    </div>
+    <figcaption><b>Från sidan, telefonen med skärmen ner.</b> Skärmkortets djup är det som gör bygget tjockt. Ett tunnare kort är vägen till något som går i fickan.</figcaption>
+  </figure>
+</div>
+
+<h2>Så hänger det ihop</h2>
+<div class="sys">
+  <div class="node span2">
+    <b>Ryggskärmen</b>
+    <span>ESP32-S3 med skärm, pekyta, rörelsesensor och mikrofon. Ansiktet, beteendet och sinnena kommer ur <code>firmware/lo</code>. Servona utgår.</span>
+  </div>
+  <div class="link">
+    <svg width="12" height="40" viewBox="0 0 12 40" aria-hidden="true"><path d="M6 3V37M2 8l4-5 4 5M2 32l4 5 4-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><b>Bluetooth.</b> Notiser, samtal och klocka. Finns inbyggt i iPhone, ingen app behövs.</span>
+  </div>
+  <div class="link">
+    <svg width="12" height="40" viewBox="0 0 12 40" aria-hidden="true"><path d="M6 3V37M2 8l4-5 4 5M2 32l4 5 4-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><b>Wi-Fi.</b> Frågan som ljud, svaret som text. Fungerar på nät som kortet kan.</span>
+  </div>
+  <div class="node">
+    <b>iPhone</b>
+    <span>Lämnar vilken app, avsändare och text för varje notis. En egen app kommer sist och är valfri.</span>
+  </div>
+  <div class="node">
+    <b>AI</b>
+    <span>Tal blir text, en modell svarar kort. Hemma på din server (förslag F1), i molnet eller i telefonen.</span>
+  </div>
+  <div class="link h span2">
+    <svg width="40" height="12" viewBox="0 0 40 12" aria-hidden="true"><path d="M3 6H37M8 2L3 6l5 4M32 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/></svg>
+    <span><b>Med egen app</b> går frågan över Bluetooth och vidare från telefonen, också utan Wi-Fi.</span>
+  </div>
+</div>
+
+<h2>Stegen</h2>
+<ol class="steps">
+  <li><span class="n">0</span><div><b>Kolla powerbanken utan att öppna den</b><div class="d">Mät, väg och läs etiketten. Koppla skärmkortet till USB-C-porten och se om powerbanken slår av när kortet drar lite ström.</div></div>
+    <div class="m"><span>Köps: inget</span><span>En halv kväll</span></div></li>
+  <li><span class="n">1</span><div><b>Lo på kortet</b><div class="d"><code>firmware/lo</code> flashas och provas på skärmkortet. Steget står redan i Los plan och behövs för båda byggena.</div></div>
+    <div class="m"><span>Köps: inget</span><span>1 kväll</span></div></li>
+  <li><span class="n">2</span><div><b>Notiser till ansiktet</b><div class="d">Kortet parkopplas med telefonen och får notiserna över Bluetooth. Nya händelser i beteendet: notis, samtal, viktig avsändare.</div></div>
+    <div class="m"><span>Köps: inget</span><span>1 till 2 kvällar</span><span class="os">Osäkert: Bluetooth i Arduino-ramverket är inte provat</span></div></li>
+  <li><span class="n">3</span><div><b>Telefonens rörelse</b><div class="d"><code>sinnen</code> känner redan lyft, skakning och vält. Nya lägen: ligger med skärmen ner, upplockad, fokuspass med nedräkning, klocka på natten.</div></div>
+    <div class="m"><span>Köps: inget</span><span>1 till 2 kvällar</span><span class="os">Osäkert: trösklarna är gissade</span></div></li>
+  <li><span class="n">4</span><div><b>Hållare utanpå powerbanken</b><div class="d">En tryckt hållare som sitter på powerbankens baksida och bär kortet. Kort USB-C-kabel mellan dem.</div></div>
+    <div class="m"><span>Köps: inget</span><span>1 till 2 kvällar</span></div></li>
+  <li><span class="n">5</span><div><b>Fråga och svar</b><div class="d">Håll fingret på skärmen, mikrofonen spelar in, ljudet går över Wi-Fi till en tjänst hemma och svaret visas som text.</div></div>
+    <div class="m"><span>Köps: inget</span><span>2 till 4 kvällar</span><span class="os">Osäkert: mikrofonen är inte provad, tjänsten finns inte</span></div></li>
+  <li class="cut">Hit går det utan att öppna powerbanken och utan egen app. Stegen nedan är de dyra.</li>
+  <li><span class="n">6</span><div><b>Allt i ett skal</b><div class="d">Powerbanken öppnas. Kortet matas från cellen, och cell, spole, magneter och kort får ett nytt skal.</div></div>
+    <div class="m"><span>Köps: kanske ett tunnare skärmkort</span><span>3 till 5 kvällar</span><span class="os">Osäkert: litiumcell, värme vid laddning</span></div></li>
+  <li><span class="n">7</span><div><b>Egen app</b><div class="d">Frågan går via telefonen när Wi-Fi saknas. Inställningar för vilka appar och personer som släpps fram.</div></div>
+    <div class="m"><span>Köps: Apples utvecklarkonto</span><span>Flera veckors kvällar</span><span class="os">Osäkert: Bluetooth i bakgrunden på iOS</span></div></li>
+</ol>
+
+<p class="mu" style="margin-top:12px"><b>Mätt:</b> skärmkortets glas och djup (<code>docs/matt.md</code>). <b>Antaget:</b> powerbankens mått ur Kjells annons (103 × 67 × 13 mm, 128 g), spolens och cellens tjocklek (2,5 och 6,5 mm) och telefonens mått. Tiderna är uppskattningar av din tid vid bänken.</p>
+
+</div>
+</body>
+</html>

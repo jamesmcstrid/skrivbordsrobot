@@ -5,6 +5,12 @@
 // och två är kortlivade (nyfikenhet, tålamod). Händelser knuffar värdena,
 // tiden drar dem tillbaka, och uttrycket väljs ur värdena med en styrka.
 //
+// Sedan 2026-12-14 (B40, B41) kommer också händelser utifrån, över Wi-Fi
+// (FRAGA till ILLA), och två värden sätts utifrån varje bild: natt, ur
+// klockan (modulen dygn), och trygg, det Lo minns av hur den har blivit
+// behandlad (modulen minne). Med natt 0 och trygg 0 räknar modellen exakt
+// som förut.
+//
 // Ingen Arduino-kod och ingen dynamisk minnesallokering, så modellen går att
 // provköra på en dator mot skissen. Den ritar ingenting.
 #pragma once
@@ -33,6 +39,9 @@ struct Konstanter {
   Tal skeptiskFran = 0.5, skeptiskFull = 0.1;   // tålamod, lägre är mer skeptisk
   Tal minst = 0.15, kvar = 0.08, forsprang = 1.1;   // så att uttrycket inte fladdrar
   Tal hoppTid = 0.7, fort = 30;
+  Tal nattFort = 3;                  // mitt i natten sjunker piggheten så många gånger fortare till
+  Tal tryggKlapp = 0.4, tryggPeta = 0.3, tryggOro = 0.5, tryggLyft = 0.4;   // hur mycket tryggheten ändrar svaren
+  Tal vantarNyfiken = 0.45, vantaMax = 600;   // medan någon väntar på dig, och hur länge Lo väntar
 
   // Tal som står direkt i skissens kod.
   Tal oroTauLuft = 1.2;              // så fort oron når oroLyft eller oroValt
@@ -49,6 +58,11 @@ struct Konstanter {
   Tal uppHumor = -0.8;               // humöret när Lo rests upp, högst så här
   Tal viktSvettas = 1.5, viktGrater = 1.5, viktSkeptisk = 1.1, viktNyfiken = 1.1;
   Tal viktTrott = 1, viktGlad = 1;
+  Tal fragaVack = 0.5, fragaNyfiken = 0.7;
+  Tal klartVack = 0.3, klartHumor = 0.12;
+  Tal braVack = 0.4, braPigg = 0.1, braHumor = 0.35, braOro = 0.2;
+  Tal illaVack = 0.4, illaHumor = 0.4, illaOro = 0.2;
+  Tal vaknaPigg = 0.45;
 };
 
 extern Konstanter K;
@@ -56,7 +70,16 @@ extern Konstanter K;
 // Uttrycken modellen kan välja. Pratar och Lyssnar är inte med.
 enum Uttryck { VAKEN, NYFIKEN, GLAD, FORVANAD, SKEPTISK, TROTT, GRATER, SVETTAS, SOVER, ANTAL_UTTRYCK };
 
-enum Handelse { KLAPP, PETA, KNUFF, LYFT, NER, SKAKA, VALT, UPP, ANTAL_HANDELSER };
+// KLAPP till UPP kommer från sinnen eller tangenterna. FRAGA till ILLA kommer
+// utifrån, över Wi-Fi (modulen bud): någon väntar på dig, du har svarat,
+// något blev klart, något gick bra, något gick fel. VAKNA kommer inifrån:
+// dygnet väcker Lo en stund (modulen dygn).
+enum Handelse {
+  KLAPP, PETA, KNUFF, LYFT, NER, SKAKA, VALT, UPP,
+  FRAGA, SVAR, KLART, BRA, ILLA,
+  VAKNA,
+  ANTAL_HANDELSER
+};
 
 // Den korta reaktion ansiktet visar efter en händelse.
 enum Reaktion { INGEN, KISAR, TITTAR, HOPPAR };
@@ -65,6 +88,10 @@ struct Tillstand {
   Tal pigg, humor, oro, nyfiken, talamod;
   bool sover, lyft, valt;
   double tid;                        // sekunder utan händelse. Alltid double, så att den håller i dagar
+  bool vantar;                       // någon väntar på dig (FRAGA), tills SVAR, klapp, petning eller K.vantaMax
+  Tal vantat;                        // sekunder Lo har väntat
+  Tal natt;                          // 0 dag till 1 mitt i natten. Sätts utifrån med sattNatt
+  Tal trygg;                         // -1 skygg till 1 trygg. Sätts utifrån med sattTrygg
 };
 
 struct Val {
@@ -77,7 +104,12 @@ struct Svar {
   const char *text;                  // en rad som beskriver vad som hände
 };
 
-void nollstall();                    // skissens nytt()
+void nollstall();                    // skissens nytt(). natt och trygg blir 0 tills de sätts igen
+
+// Dygnet och minnet, utifrån. Sätts varje bild. natt hålls inom 0 till 1
+// och trygg inom -1 till 1.
+void sattNatt(Tal natt);
+void sattTrygg(Tal trygg);
 const Tillstand &tillstand();
 
 // Tiden drar värdena tillbaka. dt är sekunder.

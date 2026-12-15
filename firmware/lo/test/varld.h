@@ -28,6 +28,16 @@
 // tillåtna. Världen märker inte huvudets rörelse: sensorn ser bara det som
 // Rorelse säger. Det som provas är att B15 spärrar knuff och lyft medan
 // servona rör sig, och vad det gör med händelserna.
+//
+// Släckt läge (slackt, B39) går också som i main.cpp: tre snabba tryck räknas
+// på fingrets råa prov före uppfattning::pek, sinnen får inget finger medan Lo
+// är släckt, och servona är inte tillåtna då.
+//
+// Livet (liv, B40, B41) går som i main.cpp, efter uppfattning::bild och före
+// huvudet: buden som kommit sedan förra bilden, klockan och minnet. Utan
+// klocka (klockaStart under 0) och utan bud är dygnet och buden tysta.
+// Minnet finns alltid, men sparas ingenstans om inte provet ger en lagring
+// med liv::start.
 #pragma once
 
 #include <cmath>
@@ -41,8 +51,10 @@
 #include "beteende.h"
 #include "huvud.h"
 #include "koppling.h"
+#include "liv.h"
 #include "sensorlasning.h"
 #include "sinnen.h"
+#include "slackt.h"
 #include "uppfattning.h"
 
 namespace varld {
@@ -132,6 +144,15 @@ class Sim {
   std::vector<Handelse> fick;   // händelser från sinnen som nådde beteendet
   std::vector<std::string> fel;
   int tappadeRader = 0;         // gånger uppfattning sa att sensorn är borta
+  int slacktByten = 0;          // gånger ett trippeltryck bytte mellan släckt och tänd
+  // Livet (liv). Klockan: klockslaget när världen börjar, i sekunder sedan
+  // midnatt. Under 0: ingen klocka, som utan Wi-Fi.
+  double klockaStart = -1.0;
+  uint32_t dagStart = 2026348u;   // dagens nummer när världen börjar
+  std::vector<Handelse> annat;    // händelser som inte kom från sinnen: "Klart (utifrån)", "Vaknar till (dygnet)", "Peta (tangent)"
+  int slacktBud = 0;              // gånger ett bud släckte eller tände Lo
+  int vackningar = 0;             // gånger dygnet väckte Lo
+  int sparningar = 0;             // gånger minnet skrevs
   // Läsningarna: antal och tider mellan dem
   long lasningar = 0;
   uint32_t glappMinUs = 0xFFFFFFFFu, glappMaxUs = 0;
@@ -165,6 +186,8 @@ class Sim {
     koppling::start(fro ^ 0x5A5A5A5Au);
     koppling::vidHandelse(&Sim::lyssna);
     uppfattning::start(mikros(), true);
+    slackt::start();
+    liv::start(nullptr, fro ^ 0xC3A5C85Cu, 0);
     startad_ = false;
   }
 
@@ -297,6 +320,11 @@ class Sim {
     vila(sek);
     finger(false, 0, 0);
   }
+
+  // Ett datagram kommer över nätet. Det når Lo i nästa bild, som på kortet.
+  void bud(const std::string &datagram) { budKo_.push_back(datagram); }
+  // Millisekunder sedan start, som millis() på kortet.
+  uint32_t ms() const { return static_cast<uint32_t>(nuUs_ / 1000.0); }
 
   // Händelsernas namn, för jämförelser.
   std::vector<std::string> namnen() const {
@@ -454,12 +482,33 @@ class Sim {
       bool nere = fNere_;
       float x = fx_, y = fy_;
       if (fingerFn_) fingerFn_(static_cast<float>((nuUs_ - fingerStart_) * 1e-6), nere, x, y);
-      uppfattning::pek(nere, x, y, mikros());
+      // Som i main.cpp: trippeltrycket räknas före sinnen, och släckt får sinnen inget finger.
+      if (slackt::pek(nere, x, y, static_cast<uint32_t>(nuUs_ / 1000.0))) ++slacktByten;
+      uppfattning::pek(nere && !slackt::ar(), x, y, mikros());
       lasOmDags();
     }
 
     uppfattning::bild(tid_);
-    if (huvudPa) huvud::bild(tid_, dt, true);   // som i main.cpp. Pulsen går ingenstans
+    // Livet, som i main.cpp: högst fyra datagram per bild, kapade till bufferten där, sedan klockan.
+    const uint32_t nuMs = ms();
+    for (int i = 0; i < 4 && !budKo_.empty(); ++i) {
+      std::string d = budKo_.front();
+      budKo_.erase(budKo_.begin());
+      if (d.size() > static_cast<size_t>(bud::LANGST + 8)) d.resize(static_cast<size_t>(bud::LANGST + 8));
+      if (d.empty()) break;   // ett tomt datagram ger längden 0, och slingan i main.cpp bryter
+      liv::Kom k = liv::datagram(reinterpret_cast<const uint8_t *>(d.data()), static_cast<int>(d.size()), nuMs, tid_);
+      if (k.slacktBytt) ++slacktBud;
+    }
+    liv::Klocka klocka;
+    if (klockaStart >= 0.0) {
+      double sek = klockaStart + nuUs_ * 1e-6;
+      klocka.sekunder = static_cast<float>(std::fmod(sek, 86400.0));
+      klocka.dag = dagStart + static_cast<uint32_t>(sek / 86400.0);
+    }
+    liv::Ut livet = liv::bild(tid_, dt, klocka, nuMs);
+    if (livet.vaknade) ++vackningar;
+    if (livet.sparade) ++sparningar;
+    if (huvudPa) huvud::bild(tid_, dt, !slackt::ar());   // som i main.cpp. Pulsen går ingenstans
     koppling::bild(tid_, dt);
     ga(kostnad.modellUs);
     int y0 = 0, rader = 0, summa = 0;
@@ -482,8 +531,16 @@ class Sim {
 
   static void lyssna(beteende::Handelse h, const beteende::Svar &svar) {
     huvud::reaktion(svar.reaktion);   // som vidHandelse i main.cpp
+    bool sinnen = uppfattning::franSinnen();
+    liv::vidHandelse(h, sinnen);
     Sim *s = aktiv();
-    if (s && uppfattning::franSinnen()) s->fick.push_back({beteende::namn(h), s->sek()});
+    if (s == nullptr) return;
+    if (sinnen) {
+      s->fick.push_back({beteende::namn(h), s->sek()});
+    } else {
+      const char *varifran = liv::kalla() != nullptr ? liv::kalla() : "tangent";
+      s->annat.push_back({std::string(beteende::namn(h)) + " (" + varifran + ")", s->sek()});
+    }
   }
 
   uint32_t slump_ = 1, fas_ = 0;
@@ -499,6 +556,7 @@ class Sim {
   bool fNere_ = false;
   float fx_ = 0, fy_ = 0;
   std::function<void(float, bool &, float &, float &)> fingerFn_;
+  std::vector<std::string> budKo_;   // datagram som väntar på nästa bild
   uint32_t forraBild_ = 0, nastaBild_ = 0, forraPek_ = 0;
   float tid_ = 0.0f;
   uint16_t buf_[ansikte::BREDD * 20];

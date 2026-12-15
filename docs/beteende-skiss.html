@@ -24,6 +24,9 @@
   .lbl { font-size: 12px; color: var(--muted-foreground, GrayText); width: 100%; }
   button { font: inherit; font-size: 13px; padding: 6px 11px; border: 1px solid var(--border, color-mix(in srgb, CanvasText 20%, transparent)); background: var(--card, transparent); color: var(--foreground, CanvasText); border-radius: 999px; cursor: pointer; }
   button[aria-pressed="true"] { background: var(--primary, #5B4A3B); color: var(--primary-foreground, #fff); border-color: var(--primary, #5B4A3B); }
+  .reg { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .reg input { width: 110px; }
+  .reg span { min-width: 3.2em; color: var(--muted-foreground, GrayText); }
   .m { margin-top: 10px; }
   .mh { display: flex; justify-content: space-between; font-size: 13px; }
   .mv { font-variant-numeric: tabular-nums; color: var(--muted-foreground, GrayText); }
@@ -45,6 +48,7 @@
   <p>Lo väljer uttryck själv. Händelser knuffar på några värden, tiden drar dem tillbaka, och det starkaste uttrycket visas. Tryck på knapparna eller rör vid ansiktet: ett kort tryck är en petning och ett drag över skärmen är en klapp.</p>
   <p class="note">Utkast från 2026-12-04, inte firmware. Värdena, trösklarna och alla siffror är förslag att pröva och ändra (F3). Beslutat är bara när tårar och svett används (B32). Pratar och Lyssnar är inte med, de väntar på rösten.</p>
   <p class="note">Nytt 2026-12-05: huvudet rör sig. Under ansiktet syns Lo uppifrån och från sidan, och när servona har puls. Blicken leder och huvudet följer, varje uttryck har en hållning, och servona släpps när Lo står still (B10, B14). Alla tal för huvudet är startvärden, inte beslut.</p>
+  <p class="note">Nytt 2026-12-14: händelser utifrån, dygn och minne (B40, B41). Fem händelser kommer över Wi-Fi: någon väntar på dig, svarat, klart, gick bra och gick fel. Reglaget Natt är dygnet, och Trygghet är det Lo minns av hur den har blivit behandlad. Alla tal är startvärden.</p>
   <div class="stage"><canvas id="c" width="560" height="560" role="img" aria-label="Los ansikte i frontringen. Det väljer uttryck efter händelserna"></canvas></div>
   <div class="stage kropp"><canvas id="k" width="560" height="300" role="img" aria-label="Lo uppifrån och från sidan: huvudets vridning och lutning, och när servona har puls"></canvas></div>
   <div class="now">
@@ -60,6 +64,18 @@
     <button type="button" id="b-lyft" aria-pressed="false">Lyft</button>
     <button type="button" data-h="skaka">Skaka</button>
     <button type="button" id="b-valt" aria-pressed="false">Välter</button>
+  </div>
+  <div class="row"><span class="lbl">Utifrån, över Wi-Fi</span>
+    <button type="button" data-h="fraga">Någon väntar</button>
+    <button type="button" data-h="svar">Svarat</button>
+    <button type="button" data-h="klart">Klart</button>
+    <button type="button" data-h="bra">Gick bra</button>
+    <button type="button" data-h="illa">Gick fel</button>
+  </div>
+  <div class="row"><span class="lbl">Dygn och minne</span>
+    <button type="button" data-h="vakna">Vaknar till</button>
+    <label class="reg">Natt <input type="range" id="r-natt" min="0" max="1" step="0.05" value="0"> <span id="v-natt">0</span></label>
+    <label class="reg">Trygghet <input type="range" id="r-trygg" min="-1" max="1" step="0.05" value="0"> <span id="v-trygg">0</span></label>
   </div>
   <div class="row"><span class="lbl">Tid</span>
     <button type="button" id="b-fort" aria-pressed="false">Lämna ifred</button>
@@ -83,6 +99,10 @@
     <tr><th>Lyft<small>Rörelsesensorn</small></th><td>Lo hoppar till. Oron stiger så länge Lo är i luften, och svetten kommer. Den lägger sig när Lo står igen.</td></tr>
     <tr><th>Skaka<small>Rörelsesensorn</small></th><td>Oron i topp och humöret i botten. Svett först, tårar när oron har lagt sig.</td></tr>
     <tr><th>Välter<small>Rörelsesensorn</small></th><td>Förvånad så länge Lo ligger (B18). Tårar när den står igen.</td></tr>
+    <tr><th>Någon väntar<small>Utifrån, över Wi-Fi</small></th><td>Lo vaknar, ser på dig och förblir nyfiken och vaken tills du svarat, klappat eller petat, högst tio minuter. Då och då ser Lo på dig igen.</td></tr>
+    <tr><th>Klart, gick bra, gick fel<small>Utifrån, över Wi-Fi</small></th><td>Klart: Lo kisar nöjt och humöret går upp lite. Gick bra: Lo blir glad. Gick fel: Lo blir ledsen, och går det fel en gång till kommer tårarna.</td></tr>
+    <tr><th>Natt<small>Klockan, när Lo har Wi-Fi</small></th><td>Mitt i natten sjunker piggheten fyra gånger så fort. Lo går att väcka men somnar snart om, och vaknar inte till av sig själv. På dagen vaknar Lo till en stund då och då.</td></tr>
+    <tr><th>Trygghet<small>Sparas på kortet</small></th><td>Växer långsamt av klappar och sjunker av skakningar, vält och hårda knuffar. Trygg: klappen ger mer, tålamodet räcker längre, oron lägger sig fortare och Lo svettas inte i luften. Skygg: tvärtom, utom i luften där inget ändras.</td></tr>
     <tr><th>Lämna ifred<small>Ingen beröring eller knuff</small></th><td>Piggheten sjunker. Lo blir trött och somnar efter knappt tre minuter. I skissen går tiden 30 gånger fortare tills Lo sover.</td></tr>
   </table>
 
@@ -123,10 +143,15 @@
     nyfikenFran: 0.15, nyfikenFull: 0.6,
     skeptiskFran: 0.5, skeptiskFull: 0.1,            // tålamod, lägre är mer skeptisk
     minst: 0.15, kvar: 0.08, forsprang: 1.1,         // så att uttrycket inte fladdrar
-    hoppTid: 0.7, fort: 30
+    hoppTid: 0.7, fort: 30,
+    nattFort: 3,                                     // mitt i natten sjunker piggheten så många gånger fortare till
+    tryggKlapp: 0.4, tryggPeta: 0.3, tryggOro: 0.5, tryggLyft: 0.4,   // hur mycket tryggheten ändrar svaren
+    vantarNyfiken: 0.45, vantaMax: 600               // medan någon väntar på dig, och hur länge Lo väntar
   };
   var S;
-  function nytt() { return { pigg: K.piggStart, humor: 0, oro: 0, nyfiken: 0, talamod: 1, sover: false, lyft: false, valt: false, tid: 0 }; }
+  // natt (0 till 1) och trygg (-1 till 1) sätts utifrån: dygnet och minnet. vantar: någon väntar på dig.
+  function nytt() { return { pigg: K.piggStart, humor: 0, oro: 0, nyfiken: 0, talamod: 1, sover: false, lyft: false, valt: false, tid: 0,
+    vantar: false, vantat: 0, natt: 0, trygg: 0 }; }
   function ramp(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
   function mot(v, mal, dt, tau) { return mal + (v - mal) * Math.exp(-dt / tau); }
   function vack(pigg) { S.sover = false; S.pigg = Math.max(S.pigg, pigg); }
@@ -135,11 +160,14 @@
   function tiden(dt) {
     S.tid += dt;
     S.humor = mot(S.humor, 0, dt, K.humorTau);
-    S.oro = S.lyft ? mot(S.oro, K.oroLyft, dt, 1.2) : S.valt ? mot(S.oro, K.oroValt, dt, 1.2) : mot(S.oro, 0, dt, K.oroTau);
-    S.nyfiken = mot(S.nyfiken, 0, dt, K.nyfikenTau);
+    // Trygg: mindre oro i luften, och oron lägger sig fortare. Skygg: oron sitter i längre.
+    S.oro = S.lyft ? mot(S.oro, K.oroLyft - K.tryggLyft * Math.max(0, S.trygg), dt, 1.2) : S.valt ? mot(S.oro, K.oroValt, dt, 1.2)
+      : mot(S.oro, 0, dt, K.oroTau * (1 - K.tryggOro * S.trygg));
+    S.nyfiken = mot(S.nyfiken, S.vantar ? K.vantarNyfiken : 0, dt, K.nyfikenTau);   // nyfiken så länge någon väntar
     S.talamod = mot(S.talamod, 1, dt, K.talamodTau);
-    if (!S.sover && !S.lyft && !S.valt && S.oro < K.oroFran) {
-      S.pigg = Math.max(0, S.pigg - dt / K.somnTid);
+    if (S.vantar) { S.vantat += dt; if (S.vantat >= K.vantaMax) S.vantar = false; }
+    if (!S.sover && !S.lyft && !S.valt && !S.vantar && S.oro < K.oroFran) {
+      S.pigg = Math.max(0, S.pigg - dt / K.somnTid * (1 + K.nattFort * S.natt));
       if (S.pigg <= K.somnar) S.sover = true;
     }
   }
@@ -148,18 +176,18 @@
   var HANDELSER = {
     klapp: function () {
       var sov = S.sover, ledsen = S.humor < K.ledsenFran;
-      vack(0.3);
+      vack(0.3); S.vantar = false;
       S.pigg = Math.min(1, S.pigg + 0.05);
-      S.humor = Math.min(1, S.humor + 0.22);
+      S.humor = Math.min(1, S.humor + 0.22 * (1 + K.tryggKlapp * S.trygg));
       S.oro = Math.max(0, S.oro - 0.1);
       S.talamod = Math.min(1, S.talamod + 0.1);
       return { reaktion: 'kisar', text: sov ? 'Lo vaknar långsamt.' : ledsen ? 'Lo blir tröstad.' : 'Lo kisar nöjt.' };
     },
     peta: function () {
       var sov = S.sover, fore = S.talamod;
-      vack(0.3);
+      vack(0.3); S.vantar = false;
       S.pigg = Math.min(1, S.pigg + 0.06);
-      S.talamod = Math.max(0, fore - 0.22);
+      S.talamod = Math.max(0, fore - 0.22 * (1 - K.tryggPeta * S.trygg));
       S.nyfiken = fore;                              // ju mer tålamod, desto mer nyfiken
       if (S.talamod < 0.25 && S.humor > K.ledsenFran) S.humor = Math.max(K.ledsenFran, S.humor - 0.08);
       return { reaktion: 'tittar', text: sov ? 'Lo vaknar och undrar vad det var.' : S.talamod < 0.25 ? 'Tålamodet är slut. Lo blir skeptisk.' : S.talamod < 0.5 ? 'Lo börjar tröttna på petandet.' : 'Lo blir nyfiken.' };
@@ -194,6 +222,41 @@
     upp: function () {
       S.valt = false; S.humor = Math.min(S.humor, -0.8);
       return { reaktion: '', text: 'Lo står igen och gråter en stund.' };
+    },
+    // Utifrån, över Wi-Fi (B40). Lo vet inte vad som hände, bara vad det betyder.
+    fraga: function () {
+      var sov = S.sover;
+      vack(0.5); S.vantar = true; S.vantat = 0;
+      S.nyfiken = Math.max(S.nyfiken, 0.7);
+      return { reaktion: 'tittar', text: sov ? 'Lo vaknar: någon väntar på dig.' : 'Någon väntar på dig. Lo ser på dig.' };
+    },
+    svar: function () {
+      S.vantar = false;
+      return { reaktion: '', text: 'Ingen väntar längre.' };
+    },
+    klart: function () {
+      vack(0.3);
+      S.humor = Math.min(1, S.humor + 0.12);
+      return { reaktion: 'kisar', text: 'Något blev klart. Lo kisar nöjt.' };
+    },
+    bra: function () {
+      vack(0.4);
+      S.pigg = Math.min(1, S.pigg + 0.1);
+      S.humor = Math.min(1, S.humor + 0.35);
+      S.oro = Math.max(0, S.oro - 0.2);
+      return { reaktion: 'kisar', text: 'Något gick bra. Lo blir glad.' };
+    },
+    illa: function () {
+      vack(0.4);
+      S.humor = Math.max(-1, S.humor - 0.4);
+      S.oro = Math.min(1, S.oro + 0.2);
+      S.nyfiken = 0;
+      return { reaktion: 'tittar', text: S.humor < K.tarar ? 'Det gick fel igen. Lo gråter.' : 'Något gick fel. Lo blir ledsen.' };
+    },
+    // Inifrån: dygnet väcker Lo en stund (B41).
+    vakna: function () {
+      vack(0.45);
+      return { reaktion: '', text: 'Lo vaknar till av sig själv.' };
     }
   };
 
@@ -823,8 +886,13 @@
     if (idx === lastIdx) return;
     var t = idx / FPS, dt = Math.min(0.2, lastIdx < 0 ? 1 / FPS : (idx - lastIdx) / FPS);
     lastIdx = idx; simT = t;
+    S.natt = Number(rNatt.value); S.trygg = Number(rTrygg.value);   // utifrån: dygnet och minnet
     tiden(dt * (fort ? K.fort : 1));
     if (fort && S.sover) { fort = false; sync(); }
+    if (S.vantar && !touch.down) {   // medan någon väntar ser Lo på dig då och då
+      vantaBlick -= dt;
+      if (vantaBlick <= 0) { look(t, 0, -3, 0.12); nextSac = t + 2.0; vantaBlick = rnd(6, 10); }
+    }
     var v = valj(mood);
     if (v.id !== mood) byt(v.id, t);
     styrka = v.styrka;
@@ -832,7 +900,9 @@
   }
 
   // En händelse: modellen räknar, ansiktet får reaktionen.
-  var ETIKETT = { klapp: 'Klapp', peta: 'Peta', knuff: 'Knuff', lyft: 'Lyft', ner: 'Ställ ner', skaka: 'Skaka', valt: 'Välter', upp: 'Res upp' };
+  var ETIKETT = { klapp: 'Klapp', peta: 'Peta', knuff: 'Knuff', lyft: 'Lyft', ner: 'Ställ ner', skaka: 'Skaka', valt: 'Välter', upp: 'Res upp',
+    fraga: 'Någon väntar', svar: 'Svarat', klart: 'Klart', bra: 'Gick bra', illa: 'Gick fel', vakna: 'Vaknar till' };
+  var vantaBlick = 0;   // sekunder tills Lo ser på dig igen medan någon väntar
   function hand(namn, franAnsiktet) {
     var r = HANDELSER[namn](), t = simT;
     S.tid = 0; fort = false; senast = ETIKETT[namn] + '. ' + r.text; reaktionNu = r.reaktion;
@@ -840,7 +910,10 @@
       hopp0 = t; blink.t0 = -9; nextSac = t + 0.9;
       if (!franAnsiktet) look(t, (Math.random() < 0.5 ? -1 : 1) * rnd(12, 20), rnd(-4, 4), 0.07);
     } else if (r.reaktion === 'kisar') kis0 = t;
-    else if (r.reaktion === 'tittar' && !franAnsiktet) { look(t, rnd(-18, 18), rnd(-8, 10), 0.08); nextSac = t + 1.2; }
+    else if (r.reaktion === 'tittar' && !franAnsiktet) {
+      if (namn === 'fraga') { look(t, 0, -3, 0.10); nextSac = t + 2.5; vantaBlick = rnd(6, 10); }   // ser på dig, inte åt sidan
+      else { look(t, rnd(-18, 18), rnd(-8, 10), 0.08); nextSac = t + 1.2; }
+    }
     sync();
   }
 
@@ -867,6 +940,8 @@
   });
 
   var elUt = document.getElementById('ut'), elSt = document.getElementById('st'), elSen = document.getElementById('sen'), elTid = document.getElementById('tid');
+  var rNatt = document.getElementById('r-natt'), rTrygg = document.getElementById('r-trygg');
+  var vNatt = document.getElementById('v-natt'), vTrygg = document.getElementById('v-trygg');
   var bLyft = document.getElementById('b-lyft'), bValt = document.getElementById('b-valt'), bFort = document.getElementById('b-fort');
   function satt(el, s) { if (el.textContent !== s) el.textContent = s; }
   function tidText(s) { s = Math.floor(s); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
@@ -882,7 +957,9 @@
     satt(elUt, hp ? MOODS.forvanad.namn : visatNamn(mood));
     satt(elSt, hp ? 'hoppar till' : (mood === 'vaken' || mood === 'sover' || S.valt) ? '' : Math.round(styrka * 100) + ' %');
     satt(elSen, 'Senast: ' + senast);
-    satt(elTid, 'Ostörd i ' + tidText(S.tid) + (fort ? '. Tiden går ' + K.fort + ' gånger fortare.' : '.'));
+    satt(elTid, 'Ostörd i ' + tidText(S.tid) + (fort ? '. Tiden går ' + K.fort + ' gånger fortare.' : '.') + (S.vantar ? ' Någon väntar på dig.' : ''));
+    satt(vNatt, Number(rNatt.value).toFixed(2).replace('.', ','));
+    satt(vTrygg, Number(rTrygg.value).toFixed(2).replace('.', ',').replace('-', '−'));
     MATARE.forEach(function (d) {
       var v = S[d.id], s = v.toFixed(2);
       if (s === d.visat) return;

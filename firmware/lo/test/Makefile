@@ -8,6 +8,11 @@
 #                 ned (ingår i make)
 #   make skydd, make intyg, make hemligt och make status: skyddet, nätet
 #                 och statusringen, se längst ned (ingår i make)
+#   make slackt   trippeltrycket som släcker och tänder Lo, se längst ned
+#                 (ingår i make)
+#   make bud, make dygn, make minne och make liv: bud utifrån, dygnet,
+#                 minnet och kopplingen till beteendet, se längst ned
+#                 (ingår i make, make bud kräver python3)
 #   make manga    sinnen med 50 olika brus och kedjan med 10
 #   make bilder   bilder av ansiktet till test/bilder/ (kräver också Pillow)
 #   make rent     tar bort build/
@@ -26,9 +31,11 @@ prov: modell ritning ansikte klocka sinnen takt kedja
 
 # Allt som behövs från src för kedjan: sensorn, sinnen, beteendet, ansiktet och huvudet.
 KEDJA_SRC = $(SRC)/ansikte.cpp $(SRC)/beteende.cpp $(SRC)/koppling.cpp $(SRC)/sinnen.cpp \
-            $(SRC)/sensorlasning.cpp $(SRC)/uppfattning.cpp $(SRC)/huvud.cpp $(SRC)/servo.cpp $(SRC)/rorelse.cpp
+            $(SRC)/sensorlasning.cpp $(SRC)/uppfattning.cpp $(SRC)/huvud.cpp $(SRC)/servo.cpp $(SRC)/rorelse.cpp \
+            $(SRC)/slackt.cpp $(SRC)/liv.cpp $(SRC)/bud.cpp $(SRC)/dygn.cpp $(SRC)/minne.cpp
 KEDJA_H = $(SRC)/ansikte.h $(SRC)/beteende.h $(SRC)/koppling.h $(SRC)/sinnen.h \
-          $(SRC)/sensorlasning.h $(SRC)/uppfattning.h $(SRC)/huvud.h $(SRC)/servo.h $(SRC)/rorelse.h varld.h
+          $(SRC)/sensorlasning.h $(SRC)/uppfattning.h $(SRC)/huvud.h $(SRC)/servo.h $(SRC)/rorelse.h \
+          $(SRC)/slackt.h $(SRC)/liv.h $(SRC)/bud.h $(SRC)/dygn.h $(SRC)/minne.h varld.h
 
 $(BYGG):
 	mkdir -p $(BYGG)
@@ -169,3 +176,56 @@ rorelse: $(BYGG)/rorelse-prov-double $(BYGG)/rorelse-prov-float
 
 huvud: $(BYGG)/huvud-prov
 	./$(BYGG)/huvud-prov
+
+# Släckt läge (B39): trippeltrycket som släcker och tänder Lo. Läggs till i
+# make ovan. Kedjan (make kedja) provar samma sak genom hela slingan.
+#   make slackt   kända förlopp, tryck i slumpad takt och 400 000 slumpade
+#                 prov mot en egen modell av reglerna
+.PHONY: slackt
+prov: slackt
+
+$(BYGG)/slackt-prov: slackt-prov.cpp $(SRC)/slackt.cpp $(SRC)/slackt.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/slackt.cpp slackt-prov.cpp -o $@
+
+slackt: $(BYGG)/slackt-prov
+	./$(BYGG)/slackt-prov
+
+# Livet (B40, B41): bud utifrån över Wi-Fi, dygnet, minnet och modulen liv
+# som kopplar dem till beteendet. Läggs till i make ovan. Kedjan (make kedja)
+# provar samma sak genom hela slingan.
+#   make bud      tolkningen av datagram, dubbletter och spärren, och
+#                 verktyg/bud.py mot samma tolkning (kräver python3)
+#   make dygn     natten över dygnet, och när Lo vaknar till av sig själv
+#   make minne    posten, reglerna mot modellen, tryggheten över tid och sparandet
+#   make liv      buden, dygnet, scenerna och minnet genom liv, i hela dygn
+.PHONY: bud dygn minne liv
+prov: bud dygn minne liv
+
+$(BYGG)/bud-prov: bud-prov.cpp $(SRC)/bud.cpp $(SRC)/bud.h $(SRC)/beteende.cpp $(SRC)/beteende.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/bud.cpp $(SRC)/beteende.cpp bud-prov.cpp -o $@
+
+$(BYGG)/dygn-prov: dygn-prov.cpp $(SRC)/dygn.cpp $(SRC)/dygn.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/dygn.cpp dygn-prov.cpp -o $@
+
+$(BYGG)/minne-prov: minne-prov.cpp $(SRC)/minne.cpp $(SRC)/minne.h $(SRC)/beteende.cpp $(SRC)/beteende.h | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(SRC)/minne.cpp $(SRC)/beteende.cpp minne-prov.cpp -o $@
+
+LIV_SRC = $(SRC)/liv.cpp $(SRC)/bud.cpp $(SRC)/dygn.cpp $(SRC)/minne.cpp $(SRC)/beteende.cpp $(SRC)/koppling.cpp \
+          $(SRC)/ansikte.cpp $(SRC)/slackt.cpp
+LIV_H = $(SRC)/liv.h $(SRC)/bud.h $(SRC)/dygn.h $(SRC)/minne.h $(SRC)/beteende.h $(SRC)/koppling.h $(SRC)/ansikte.h \
+        $(SRC)/slackt.h
+$(BYGG)/liv-prov: liv-prov.cpp $(LIV_SRC) $(LIV_H) | $(BYGG)
+	$(CXX) $(CXXFLAGS) $(LIV_SRC) liv-prov.cpp -o $@
+
+bud: $(BYGG)/bud-prov
+	./$(BYGG)/bud-prov
+	$(PYTHON) bud-prov.py $(BYGG)/bud-prov
+
+dygn: $(BYGG)/dygn-prov
+	./$(BYGG)/dygn-prov
+
+minne: $(BYGG)/minne-prov
+	./$(BYGG)/minne-prov
+
+liv: $(BYGG)/liv-prov
+	./$(BYGG)/liv-prov

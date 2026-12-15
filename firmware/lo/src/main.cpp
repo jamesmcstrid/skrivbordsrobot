@@ -21,6 +21,23 @@
 // ligger tas pulsen bort direkt. Ordningen per bild står vid huvud::bild i
 // loop(). Inte provat på kortet.
 //
+// Släckt läge (B39, modulen slackt): tre snabba tryck på skärmen släcker Lo.
+// Skärmen blir svart och servona får ingen puls. Tre snabba tryck till tänder
+// Lo igen. Wi-Fi, uppdatering via nätet, skyddet, rörelsesensorn och beteendet
+// går som vanligt medan Lo är släckt. Efter en omstart är Lo alltid tänd.
+// Inte provat på kortet.
+//
+// Det som händer utan att någon rör vid Lo (B40, B41, modulen liv):
+// - Bud utifrån, över Wi-Fi: korta UDP-datagram på port 4210 blir händelser
+//   i beteendet (någon väntar på dig, klart, gick bra, gick fel) eller
+//   släcker och tänder Lo. verktyg/bud.py skickar dem. Uttaget i bud-kort.
+// - Dygnet: klockan hämtas från nätet (dygn-kort). På natten somnar Lo om
+//   fortare, och på dagen vaknar en sovande Lo till en stund då och då och
+//   ser sig om.
+// - Minnet: tryggheten växer av klappar och sjunker av skakningar, och sparas
+//   på kortet (minne-kort). Den ändrar hur Lo svarar.
+// Inte provat på kortet.
+//
 // Tangenter i monitorn:
 //   1   klapp           4   lyft, eller ställ ner      f   lämna ifred: tiden går 30 gånger fortare
 //   2   petning         5   skakning                   o   börja om
@@ -30,12 +47,18 @@
 //   n   nollställ räknarna                             s   starta om (anmäld, en vanlig omstart)
 //   S   starta om utan anmälan (räknas som onormal)
 //   p   huvudet: servonas läge, vinkel och puls
+//   t   släck eller tänd, som ett trippeltryck på skärmen
+//   7   bud: någon väntar på dig    8   bud: du har svarat     9   bud: klart
+//   0   bud: gick bra               i   bud: gick fel
+//   a   vakna till, som dygnet väcker Lo       d   låtsas att det är natt, av och på
+//   m   klockan, minnet och buden              +   tryggheten upp 0,25    -   ner 0,25
 //   V   häng slingan (vakthunden ska starta om kortet efter 5 s)
 //   K   krascha med flit
 //
 // Rör vid skärmen: ett kort tryck är en petning, ett drag över skärmen är en
-// klapp. Blicken följer fingret. Lyft, skaka, knacka i bordet eller lägg
-// kortet på sidan, så kommer lyft, skaka, knuff och vält från sensorn.
+// klapp, och tre snabba tryck släcker eller tänder Lo. Blicken följer fingret.
+// Lyft, skaka, knacka i bordet eller lägg kortet på sidan, så kommer lyft,
+// skaka, knuff och vält från sensorn.
 //
 // En rad per sekund i monitorn: uttrycket och dess styrka, de fem värdena,
 // tiden utan händelse och hur många bilder som hanns med.
@@ -59,15 +82,21 @@
 #include "waveshare/Touch_SPD2010.h"
 #include "ansikte.h"
 #include "beteende.h"
+#include "bud.h"
+#include "bud-kort.h"
+#include "dygn-kort.h"
 #include "huvud.h"
 #include "koppling.h"
 #include "lim-ledc.h"
+#include "liv.h"
+#include "minne-kort.h"
 #include "nat.h"
 #include "rorelse.h"
 #include "rorelsesensor.h"
 #include "servo.h"
 #include "skydd.h"
 #include "skydd-kort.h"
+#include "slackt.h"
 #include "status.h"
 #include "uppfattning.h"
 
@@ -83,6 +112,7 @@ constexpr int BAND_HOJD = 20;
 constexpr uint32_t PERIOD_US = 1000000u / 30u;   // 30 bilder per sekund
 constexpr uint32_t PEK_MELLANRUM_US = 30000;   // pekytan läses en gång per bild
 constexpr uint32_t LOGG_US = 100000;           // loggen över sensorn: tio rader per sekund
+constexpr uint8_t LJUS = 70;                   // bakgrundsljuset i procent när Lo är tänd
 
 uint16_t *band[2] = {nullptr, nullptr};   // DMA-buffertar som turas om
 int nastaBuffert = 0;
@@ -99,15 +129,40 @@ VakthundTwdt vakthund;
 skydd::Skydd skyddet(lagring, vakthund);
 uint32_t senastKlart = 0, senastTotalt = 0, forraFramsteg = 0;   // uppdateringen via nätet, millisekunder
 
-// Säkert läge: servona får bara få puls när den här svarar ja. I säkert läge
-// svarar den nej under hela starten (granskningen del 5: servon aldrig på).
-// Den går till huvud::bild varje bild. Svarar den nej startas servona aldrig
-// (lim::start anropas inte och servostiften rörs inte), och svarar den nej
-// efter start tas pulsen bort direkt.
-bool servonFarRora() { return skyddet.servonTillatna(); }
+// Minnets plats på kortet (B41). Går NVS inte att öppna minns Lo bara tills strömmen bryts.
+MinneNvs minneslagring;
+constexpr int BUD_PER_BILD = 4;   // så många datagram tas emot per bild som mest
+// Falskt i säkert läge: då öppnas inget uttag för bud, klockan hämtas inte och
+// minnet varken läses eller sparas. Inget av det som är nytt i B40 och B41, och
+// ingen sparad post, ska kunna hindra en uppdatering via nätet.
+bool livUtifran = true;
 
-// Anmälan av avsiktliga omstarter (B33). nat anropar dem själv.
-bool anmal() { return skyddet.anmalOmstart(); }
+// Säkert läge och släckt läge: servona får bara få puls när den här svarar ja.
+// I säkert läge svarar den nej under hela starten (granskningen del 5: servon
+// aldrig på). Den går till huvud::bild varje bild. Svarar den nej startas
+// servona aldrig (lim::start anropas inte och servostiften rörs inte), och
+// svarar den nej efter start tas pulsen bort direkt. När Lo tänds igen tar
+// huvud tillbaka pulsen där huvudet stod.
+bool servonFarRora() { return skyddet.servonTillatna() && !slackt::ar(); }
+
+// Släckt läge (B39): bakgrundsljuset av eller på. Servona följer med genom
+// servonFarRora(). Bilden ritas och skickas som vanligt medan Lo är släckt,
+// så att skärmen visar rätt ansikte direkt när ljuset kommer tillbaka.
+// Lo har inga läten än. När de kommer ska de vara tysta medan slackt::ar().
+void verkstallSlackt(const char *varifran) {
+  bool s = slackt::ar();
+  Set_Backlight(s ? 0 : LJUS);
+  Serial.printf("%s (%s). %s\n", s ? "Släckt" : "Tänd", varifran,
+                s ? "Skärmen är svart och servona utan puls. Wi-Fi och uppdatering går. Tre snabba tryck eller t tänder."
+                  : "Skärmen lyser och servona får röra sig igen.");
+}
+
+// Anmälan av avsiktliga omstarter (B33). nat anropar dem själv. Minnet
+// sparas först, så att det sista inte går förlorat i omstarten.
+bool anmal() {
+  liv::spara(millis());
+  return skyddet.anmalOmstart();
+}
 void angra() { skyddet.angraOmstart(); }
 
 // B15: knuff och lyft läses bara när servona står still. Sant medan någon axel
@@ -142,7 +197,13 @@ void hjalp() {
   Serial.println("           s = starta om (anmäld), S = starta om utan anmälan (onormal),");
   Serial.println("           V = häng slingan (vakthunden), K = krascha.");
   Serial.println("Huvudet:   p = servonas läge, vinkel och puls.");
-  Serial.println("Skärmen: ett kort tryck är en petning, ett drag är en klapp.");
+  Serial.println("Släckt:    t = släck eller tänd.");
+  Serial.println("Bud:       7 = någon väntar på dig, 8 = du har svarat, 9 = klart,");
+  Serial.println("           0 = gick bra, i = gick fel. Samma som verktyg/bud.py över Wi-Fi.");
+  Serial.println("Livet:     a = vakna till som dygnet väcker Lo, d = låtsas natt av och på,");
+  Serial.println("           m = klockan, minnet och buden, + och - = tryggheten upp och ner.");
+  Serial.println("Skärmen: ett kort tryck är en petning, ett drag är en klapp,");
+  Serial.println("         tre snabba tryck släcker eller tänder Lo.");
   Serial.println(uppfattning::sensorFinns() ? "Sensorn: lyft, skaka, knacka i bordet eller lägg kortet på sidan."
                                             : "Ingen rörelsesensor: knuff, lyft, skakning och vält bara med tangenter.");
   Serial.println();
@@ -201,7 +262,11 @@ void skrivRad(uint32_t nu) {
   uint32_t arbete10 = (maxArbete + 50) / 100;
   Serial.printf(" | %u,%u bilder/s, arbete max %u,%u ms", (unsigned)(takt10 / 10), (unsigned)(takt10 % 10),
                 (unsigned)(arbete10 / 10), (unsigned)(arbete10 % 10));
-  Serial.println(koppling::fort() ? " | lämnas ifred" : "");
+  if (koppling::fort()) Serial.print(" | lämnas ifred");
+  if (s.vantar) Serial.print(" | någon väntar");
+  if (s.natt >= 0.5f) Serial.print(" | natt");
+  if (slackt::ar()) Serial.print(slackt::avBud() ? " | släckt av bud" : " | släckt");
+  Serial.println();
 }
 
 // Räknarna för omstarter och läget, som i firmware/skydd-test.
@@ -222,8 +287,9 @@ void skrivRakning() {
   Serial.printf("Minuten: %s. Lagringen: %d giltiga poster vid start, %u sparningar%s.\n",
                 skyddet.minutenKlar() ? "klar" : "inte än", skyddet.lastaPoster(),
                 static_cast<unsigned>(skyddet.lopnummer()), skyddet.lagringsfel() ? ", FEL vid sparning" : "");
-  Serial.printf("Servon: %s av skyddet, %s. Statusringen: %s.\n", servonFarRora() ? "tillåtna" : "spärrade",
-                huvud::namn(huvud::lage()), status::namn(status::ring()));
+  Serial.printf("Servon: %s av skyddet, %s. Statusringen: %s. Lo är %s.\n",
+                skyddet.servonTillatna() ? "tillåtna" : "spärrade", huvud::namn(huvud::lage()),
+                status::namn(status::ring()), slackt::ar() ? "släckt" : "tänd");
 }
 
 // Huvudet just nu: servonas läge, vinkel, mål och puls, och det som görs på skärmen.
@@ -255,7 +321,10 @@ void skrivHuvudetsLage() {
   if (l == forra) return;
   switch (l) {
     case huvud::Lage::vantar: break;
-    case huvud::Lage::sparrat: Serial.println("Servona är spärrade av skyddet. Servostiften rörs inte."); break;
+    case huvud::Lage::sparrat:
+      Serial.println(skyddet.servonTillatna() ? "Lo är släckt: servona får ingen puls."
+                                              : "Servona är spärrade av skyddet. Servostiften rörs inte.");
+      break;
     case huvud::Lage::gar:   // från vantar har starten redan skrivits i loop()
       if (forra == huvud::Lage::stoppat) Serial.println("Lo står: servona får röra sig igen.");
       if (forra == huvud::Lage::sparrat) Serial.println("Servona är tillåtna igen.");
@@ -284,10 +353,49 @@ void sattStatus(uint32_t nuMs) {
   status::satt(r, fylld);
 }
 
-// Skriver varje händelse och varifrån den kom.
+// Skriver varje händelse och varifrån den kom: sinnen, utifrån (ett bud),
+// dygnet eller en tangent. Minnet får bara det som kom från sinnen (liv.h).
 void vidHandelse(beteende::Handelse h, const beteende::Svar &svar) {
   huvud::reaktion(svar.reaktion);   // huvudet får reaktionen i nästa bild
-  Serial.printf("%s (%s). %s\n", beteende::namn(h), uppfattning::franSinnen() ? "sinnen" : "tangent", svar.text);
+  bool sinnen = uppfattning::franSinnen();
+  liv::vidHandelse(h, sinnen);
+  const char *varifran = sinnen ? "sinnen" : liv::kalla() != nullptr ? liv::kalla() : "tangent";
+  Serial.printf("%s (%s). %s\n", beteende::namn(h), varifran, svar.text);
+}
+
+// Klockan, minnet och buden, för tangenten m.
+void skrivLiv() {
+  char text[32];
+  dygnkort::text(text, sizeof(text));
+  const dygn::Rytm &r = liv::rytmen();
+  Serial.printf("Klockan: %s%s. Natt ", text, liv::latsasNatt() ? " (låtsas att det är natt)" : "");
+  skrivTal(r.natt());
+  if (!r.klockanGar()) Serial.println(". Utan klocka vaknar Lo inte till av sig själv.");
+  else if (r.kvar() >= 0.0f) Serial.printf(". Lo vaknar till om %u min %u s.\n", static_cast<unsigned>(r.kvar()) / 60u, static_cast<unsigned>(r.kvar()) % 60u);
+  else Serial.println(beteende::tillstand().sover ? ". Det är natt: Lo sover tills något händer." : ". Lo är vaken.");
+  if (!livUtifran) Serial.println("Säkert läge: buden, klockan och minnet står av. Talen nedan gäller bara den här starten.");
+  const minne::Minne &m = liv::minnet();
+  Serial.print("Minnet: trygghet ");
+  skrivTal(m.trygghet());
+  Serial.printf(" (-1 skygg, 1 trygg), %u klappar, %u dagar. %s. %u sparningar sedan start%s.\n",
+                static_cast<unsigned>(m.klappar()), static_cast<unsigned>(m.dagar()),
+                m.fannsPost() ? "Fanns sparat vid start" : "Inget sparat vid start", static_cast<unsigned>(m.skrivningar()),
+                m.lagringsfel() ? ", FEL vid senaste sparningen" : "");
+  const bud::Mottagare &b = liv::mottagaren();
+  Serial.printf("Buden: %s UDP-port %u. %u godkända, %u dubbletter, %u ogiltiga, %u stoppade av spärren.%s\n",
+                budkort::lyssnar() ? "lyssnar på" : "lyssnar inte, Wi-Fi är inte uppe:", static_cast<unsigned>(bud::PORT),
+                static_cast<unsigned>(b.godkanda()), static_cast<unsigned>(b.dubbletter()),
+                static_cast<unsigned>(b.ogiltiga()), static_cast<unsigned>(b.sparrade()),
+                beteende::tillstand().vantar ? " Någon väntar på dig." : "");
+  if (liv::scen() != liv::Scen::ingen) Serial.printf("Scenen just nu: %s.\n", liv::namn(liv::scen()));
+}
+
+// Tryggheten ändras från monitorn, för att pröva.
+void andraTrygghet(float d) {
+  liv::andraTrygghet(d);
+  Serial.print("Tryggheten är nu ");
+  skrivTal(liv::minnet().trygghet());
+  Serial.println(". Den sparas på kortet som vanligt.");
 }
 
 // Med loggen på: sensorns värden tio gånger per sekund, och varför en stöt
@@ -355,13 +463,32 @@ void lasTangenter() {
       case 'h': hjalp(); break;
       case 'r': skrivRakning(); break;
       case 'p': skrivHuvud(); break;
+      case 't':
+        slackt::satt(!slackt::ar());
+        verkstallSlackt("tangent");
+        break;
+      // Buden utan nät: samma händelser som verktyg/bud.py ger.
+      case '7': koppling::handelse(beteende::FRAGA, tid); break;
+      case '8': koppling::handelse(beteende::SVAR, tid); break;
+      case '9': koppling::handelse(beteende::KLART, tid); break;
+      case '0': koppling::handelse(beteende::BRA, tid); break;
+      case 'i': koppling::handelse(beteende::ILLA, tid); break;
+      case 'a': liv::vackNu(tid); break;
+      case 'd':
+        liv::lataNatt(!liv::latsasNatt());
+        Serial.println(liv::latsasNatt() ? "Låtsas att det är mitt i natten: Lo somnar om fortare och vaknar inte till av sig själv."
+                                         : "Klockan gäller igen.");
+        break;
+      case 'm': skrivLiv(); break;
+      case '+': andraTrygghet(0.25f); break;
+      case '-': andraTrygghet(-0.25f); break;
       case 'w': nat::skrivLage(millis()); break;
       case 'n':
         skyddet.nollstall();
         Serial.println("Räknarna och raden är nollställda. Läget ändras vid nästa start: s startar om.");
         break;
       case 's': {
-        bool ok = skyddet.anmalOmstart();
+        bool ok = anmal();   // sparar också minnet
         Serial.println(ok ? "Startar om, anmält. Det är en vanlig omstart och bryter raden."
                           : "Startar om. FEL: anmälan sparades inte, omstarten räknas som onormal.");
         Serial.flush();
@@ -440,7 +567,7 @@ void setup() {
   // Se firmware/sensor-test/README.md, Avbrottsstiften.
   TCA9554PWR_Init(0x18);
   Backlight_Init();
-  Set_Backlight(70);
+  Set_Backlight(LJUS);
   skyddet.mata();
   LCD_Init();
   skyddet.mata();
@@ -465,6 +592,22 @@ void setup() {
   koppling::start(fro ^ 0x5A5A5A5Au);
   koppling::vidHandelse(vidHandelse);
   uppfattning::start(micros(), sensorOk);
+  slackt::start();   // Lo är alltid tänd efter en start (B39)
+
+  // Livet (B40, B41): buden, dygnet och minnet. Klockan och uttaget för bud
+  // startas i loop(), när Wi-Fi är uppe.
+  livUtifran = skyddet.lage() != skydd::Lage::sakert;
+  bool minneOk = livUtifran && minneslagring.borja();
+  if (livUtifran && !minneOk) Serial.println("FEL: NVS går inte att öppna för minnet. Lo minns bara tills strömmen bryts.");
+  bool fanns = liv::start(minneOk ? &minneslagring : nullptr, fro ^ 0xC3A5C85Cu, millis());
+  if (livUtifran) {
+    Serial.print(fanns ? "Minnet är läst: trygghet " : "Inget minne sparat än: trygghet ");
+    skrivTal(liv::minnet().trygghet());
+    Serial.printf(", %u klappar, %u dagar.\n", static_cast<unsigned>(liv::minnet().klappar()),
+                  static_cast<unsigned>(liv::minnet().dagar()));
+  } else {
+    Serial.println("Säkert läge: buden, klockan och minnet står av. Det sparade minnet är orört.");
+  }
 
   hjalp();
   if (sensorOk) Serial.println("Låt kortet stå upprätt och still i två sekunder, så lär sig sensorn nollpunkt och upprätt läge.");
@@ -522,11 +665,49 @@ void loop() {
     uint16_t x = 0, y = 0;
     uint8_t antal = 0;
     bool tryck = Touch_Get_xy(&x, &y, nullptr, &antal, 1) && antal > 0;
-    uppfattning::pek(tryck, static_cast<float>(x), static_cast<float>(y), micros());
+    // Tre snabba tryck släcker eller tänder Lo (B39). De räknas på pekytans
+    // råa prov, före sinnen. Släckt känner Lo inte fingret: sinnen får
+    // "inget finger", så att trycken som tänder Lo inte blir petningar.
+    if (slackt::pek(tryck, static_cast<float>(x), static_cast<float>(y), millis())) verkstallSlackt("trippeltryck");
+    uppfattning::pek(tryck && !slackt::ar(), static_cast<float>(x), static_cast<float>(y), micros());
     lasSensorOmDags();
   }
 
   uppfattning::bild(tid);   // händelserna till beteendet och fingret till blicken, före ritningen
+
+  // Livet (B40, B41), efter sinnena och före huvudet och ansiktet. Buden tas
+  // emot här, högst BUD_PER_BILD datagram per bild, så att många datagram
+  // inte kan hålla slingan. Klockan hämtas från nätet första gången Wi-Fi är uppe.
+  bool uppe = livUtifran && nat::wifi() == nat::Wifi::uppe;   // i säkert läge öppnas inget
+  if (dygnkort::tick(uppe)) Serial.println("Wi-Fi är uppe: klockan hämtas från nätet.");
+  for (int i = 0; i < BUD_PER_BILD; ++i) {
+    uint8_t datagram[bud::LANGST + 8];   // större än ett bud: ett för långt datagram ser aldrig ut som ett bud
+    int langd = budkort::las(uppe, datagram, sizeof(datagram));
+    if (langd <= 0) break;
+    liv::Kom kom = liv::datagram(datagram, langd, nuMs, tid);   // händelserna skrivs av vidHandelse
+    if (kom.slacktBytt) verkstallSlackt("bud");
+    else if (kom.sort == bud::Sort::slack) Serial.println("Bud: släck. Lo var redan släckt.");
+    else if (kom.sort == bud::Sort::tand)
+      Serial.println(slackt::ar() ? "Bud: tänd. Lo är släckt av dig och tänds bara av dig: tre snabba tryck eller t."
+                                  : "Bud: tänd. Lo var redan tänd.");
+  }
+  if (budkort::oppnadesNu()) Serial.printf("Lyssnar efter bud på UDP-port %u.\n", static_cast<unsigned>(bud::PORT));
+  if (budkort::misslyckades()) Serial.println("FEL: uttaget för bud gick inte att öppna. Nytt försök om en halv minut.");
+  liv::Klocka klocka;
+  static bool klockanStalld = false;
+  if (dygnkort::nu(&klocka.sekunder, &klocka.dag) && !klockanStalld) {
+    klockanStalld = true;
+    char text[32];
+    dygnkort::text(text, sizeof(text));
+    Serial.printf("Klockan är ställd: %s.\n", text);
+  }
+  liv::Ut livet = liv::bild(tid, dt, klocka, nuMs);
+  if (livet.sparade) Serial.println("Minnet är sparat på kortet.");
+  static bool minnesfel = false;
+  if (liv::minnet().lagringsfel() != minnesfel) {
+    minnesfel = !minnesfel;
+    if (minnesfel) Serial.println("FEL: minnet gick inte att spara. Nytt försök om tio minuter.");
+  }
 
   // Huvudet, före koppling::bild: rorelse och servo räknar med blicken,
   // uttrycket och reaktionen, och ansiktet får lutningen och förskjutningen
