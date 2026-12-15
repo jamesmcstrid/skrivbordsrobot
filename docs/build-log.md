@@ -232,6 +232,10 @@ Att göra härnäst: ladda upp `firmware/lo` via nätet. Prova släckt läge, oc
 - Alla prov i `make` godkända från ett rent bygge efter sammanslagningen, också `make manga`. Kedjan har nitton förlopp, och modellen jämförs mot skissen i 23 förlopp, 105 601 steg. Talen i gårdagens rader (arton förlopp, 22 förlopp och 104 458 steg) gällde den gamla kopian.
 - Nytt i `main.cpp`: i säkert läge står buden, klockan och minnet av. Kortets USB-port sitter dold bakom ringen sedan huvudet sattes ihop (2026-12-13), så inget av det nya ska kunna hindra en uppdatering via nätet. Syntaxprovat mot stubbar, inte kompilerat med PlatformIO.
 - Halvlästa sensorvärden: på kortet lagades 1 till 5 värden per sekund när Lo stod still (2026-12-05). Modellens värsta läge ger 3,8. Den knuff av sig själv som hittades i går i den konstgjorda världen kan alltså finnas på kortet också. Inte sett där, inte rättat.
-- Fortfarande inte kompilerat med PlatformIO och inte provat på kortet.
+- Committat och pushat på förmiddagen. Dennis hämtade på Windows-datorn och byggde miljön `ota` med PlatformIO: inga fel, första gången släckt läge och livet kompileras. Flash 19,4 % (1 272 720 byte), RAM 20,2 % (66 220 byte), mot 19,0 % och 20,0 % den 2026-12-05. Varningarna är inte granskade.
+- Uppladdningen via nätet stannade direkt: namnet med `.local` gick inte att slå upp från Windows-datorn. Kortet var uppe och svarade på samma namn från Macen, och visade sig som mål för uppdatering. Felet ligger alltså i namnuppslaget på Windows-datorn. Uppladdningen gick dessutom ut på en slumpad port, inte 31501 som brandväggsregeln från 2026-12-05 gäller.
+- Andra försöket gick igenom på 103 s, efter de tre steg AI:n föreslog: kortets adress i `kortets_adress` i `hemligt.ini`, Tailscale nedkopplat och `--host_port=31501` i `PLATFORMIO_UPLOAD_FLAGS`. Vilket av dem som behövdes är inte känt.
+- `verktyg/bud.py fraga --visa` kört från Windows-datorn: budet skickades, med adressen ur `hemligt.ini`. Vad Lo gjorde är inte rapporterat än, och inte heller om versionen blev intygad. Kortet svarar på ping från Macen efter uppladdningen.
+- Raden `Options` från uppladdningen kom med i chatten igen, så lösenordet för uppdatering ska bytas, som redan 2026-12-05.
 
-Att göra härnäst: committa och pusha, hämta på Windows-datorn och ladda upp `firmware/lo` via nätet. Sedan släckt läge och stegen under Prova livet i mappens README.
+Att göra härnäst: se vad Lo gjorde av budet. Sedan släckt läge och stegen under Prova livet i mappens README. Byt lösenordet för uppdatering.
