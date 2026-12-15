@@ -262,7 +262,7 @@ const { modell, rader } = laddaModell();
 const js = korJs(modell, forlopp);
 
 function korCpp(bin) {
-  return execFileSync(bin, [], { input: fs.readFileSync(filIn), maxBuffer: 1 << 30 }).toString('utf8').trimEnd().split('\n');
+  return execFileSync(bin, [], { input: fs.readFileSync(filIn), maxBuffer: 1 << 30 }).toString('utf8').trimEnd().split(/\r?\n/);
 }
 
 const TAL = [1, 2, 3, 4, 5, 9, 11];        // pigg humor oro nyfiken talamod tid styrka

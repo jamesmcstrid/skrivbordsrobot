@@ -60,7 +60,7 @@ def kor(argument, miljo=None, tid=10):
 
 
 def main():
-    tolk = sys.argv[1]
+    tolk = os.path.abspath(sys.argv[1])  # hel sökväg, annars hittar Windows inte build/bud-prov
     bud = ladda()
 
     print("Del 1: datagrammen mot tolkningen på kortet")

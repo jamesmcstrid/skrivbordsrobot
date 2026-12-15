@@ -224,7 +224,7 @@ const filIn = path.join(arbete, 'rorelse-forlopp.txt');
 fs.writeFileSync(filIn, forlopp.join('\n') + '\n');
 const js = korJs();
 function korCpp(bin) {
-  return execFileSync(bin, [], { input: fs.readFileSync(filIn), maxBuffer: 1 << 30 }).toString('utf8').trimEnd().split('\n');
+  return execFileSync(bin, [], { input: fs.readFileSync(filIn), maxBuffer: 1 << 30 }).toString('utf8').trimEnd().split(/\r?\n/);
 }
 
 // ---------------------------------------------------------------- jämför
