@@ -239,3 +239,9 @@ Att göra härnäst: ladda upp `firmware/lo` via nätet. Prova släckt läge, oc
 - Raden `Options` från uppladdningen kom med i chatten igen, så lösenordet för uppdatering ska bytas, som redan 2026-12-05.
 
 Att göra härnäst: se vad Lo gjorde av budet. Sedan släckt läge och stegen under Prova livet i mappens README. Byt lösenordet för uppdatering.
+
+## 2026-12-18
+
+- Repot fick licensen Apache 2.0 (`LICENSE`) och en `NOTICE`. Repot var redan publikt men saknade licens, så ingen fick använda koden. Valet gjordes efter en genomgång av `summer-exe/deskbot`, som har samma licens.
+- `NOTICE` listar det som kommer från andra: Waveshares drivrutiner och modell av skärmkortet (Waveshares repo saknar licens, så de följer Waveshares villkor), Espressifs två filer (Apache 2.0) och de tre typsnitten (SIL OFL 1.1).
+- Öppet: om Waveshares STEP-modell på 14 MB ska bytas mot en länk, som deskbot gör med tillverkarnas modeller.

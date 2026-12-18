@@ -66,3 +66,9 @@ PlatformIO med Arduino-ramverket. Ansiktet ritas med egen kod, rad för rad, uta
 - [Skyddstest: säkert läge och uppdatering via nätet](firmware/skydd-test/README.md)
 - [Mikrofontest för mikrofonhålet](firmware/mikrofon-test/README.md)
 - [Testbit v3, provanvisning](hardware/skal/README.md)
+
+## Licens
+
+[Apache 2.0](LICENSE). Du får använda, ändra och dela allt, också i sådant som säljs, om licensen och [NOTICE](NOTICE) följer med.
+
+Några filer kommer från andra och har egna villkor: Waveshares drivrutiner och modell av skärmkortet, och typsnitten (SIL OFL 1.1). Vilka filer det gäller står i [NOTICE](NOTICE).

@@ -1,0 +1,33 @@
+Skrivbordsrobot (Lo)
+Copyright 2026 jamesmcstrid
+
+Licensen är Apache License 2.0, se LICENSE. Den gäller koden, skalet
+(build123d-skript och STL), skisserna och dokumentationen i det här repot,
+utom filerna nedan.
+
+Filer från andra, med egna villkor:
+
+1. Waveshares drivrutiner för ESP32-S3-Touch-LCD-1.46
+   Mappen src/waveshare/ i varje firmwareprojekt under firmware/.
+   Hämtade från github.com/waveshareteam/ESP32-S3-Touch-LCD-1.46.
+   Waveshares repo har ingen licens. Filerna följer därför Waveshares
+   villkor och omfattas inte av Apache 2.0 här.
+   Undantag: esp_lcd_spd2010.c och esp_lcd_spd2010.h har
+   Copyright 2023 Espressif Systems (Shanghai) CO LTD och licensen
+   Apache 2.0, enligt filernas egna huvuden.
+
+2. Waveshares modell och måttritning av skärmkortet
+   hardware/skarmkort/waveshare-1-46-med-glas.stp och
+   hardware/skarmkort/waveshare-1-46-med-glas.pdf.
+   Hämtade från docs.waveshare.com. De följer Waveshares villkor.
+
+3. Typsnitt med licensen SIL Open Font License 1.1
+   Filerna i firmware/text-test/typsnitt/ och tabellerna i
+   firmware/text-test/src/typsnitt.cpp och firmware/lo/src/typsnitt.cpp,
+   som är gjorda ur dem. Skriptet skapa-typsnitt.py är Apache 2.0.
+   - Inter, Copyright 2020 The Inter Project Authors
+   - Nunito, Copyright 2014 The Nunito Project Authors
+   - Atkinson Hyperlegible Next, Copyright 2020-2024 The Atkinson
+     Hyperlegible Next Project Authors
+   Licenstexterna ligger i firmware/text-test/typsnitt/ och
+   firmware/lo/typsnitt/. Källorna står i firmware/text-test/typsnitt/kallor.md.

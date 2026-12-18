@@ -16,6 +16,7 @@ Liten skrivbordsrobot med ESP32-S3, rund skärm och två servon. Läs [README.md
 
 | Sökväg | Innehåll |
 |---|---|
+| `LICENSE`, `NOTICE` | Apache 2.0 för repot. `NOTICE` listar filer från andra och deras villkor. En ny fil från någon annan läggs till där |
 | `docs/bom.md` | Inköpslista med status |
 | `docs/decisions.md` | Beslut med motivering, och öppna beslut |
 | `docs/build-log.md` | Datum och vad som gjordes |
