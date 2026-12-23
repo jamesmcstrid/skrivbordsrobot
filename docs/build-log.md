@@ -253,3 +253,4 @@ Att göra härnäst: se vad Lo gjorde av budet. Sedan släckt läge och stegen u
 - Mikrofonen används inte av `firmware/lo`. Rösten (F1) är inte byggd, så Lo kan inte svara på tal.
 - Tomtedelar till julskalet (`hardware/skal/julskal_tomte.py`): röd luva, vit kant, vit tofs och röd rock, som löstagbara delar. Kroppen är oförändrad. Det vita ovanför rocken blir skägget. Hopsatta utan krockar, utskriftskontrollen är OK. Lo blir 128 mm hög och välter räknat vid cirka 86 g mitt på glaset. Första luvan hade en kontur som korsade sig själv och kontrollen missade det, så den kräver nu också ett minsta avstånd till kroppen. Inte printat.
 - Dennis väntar med mikrofonen.
+- Utskriften av julskalets kropp, hållare och lucka startad kl. 12:38 i vit PLA, alla tre på samma platta: 0,2 mm lager, inget stöd, 25 procent fyllning, 5 mm brim som tas bort före monteringen. Beräknat 4 h 12 min och 60 g. Första lagret på luckan ligger fast. Tomtedelarna är inte utskrivna.
