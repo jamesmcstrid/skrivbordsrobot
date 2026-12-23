@@ -12,6 +12,13 @@ build123d-skript, STL och bilder för Los skal. Skalets riktiga delar ritas när
 | `huvud-frontring.stl`, `huvud-bakskal.stl`, `huvud-axel.stl`, `huvud-nackgaller.stl` | Delarna i utskriftsriktning: frontringen med framsidan ned, bakskalet med öppningen ned, axeln liggande, gallret med utsidan ned |
 | `huvud.png`, `huvud-snitt.png` | Huvudet sammansatt med kortet och servot, och i genomskärning genom lutaxeln |
 | `kontroll_huvud.py` | Kontroller för `huvud.py`: snittvolymer mot kortet och servot, luft, innanför klotet, vikter och tyngdpunkt. `cad run hardware/skal/kontroll_huvud.py` |
+| `julskal.py`, `kontroll_julskal.py` | Julskalet: tillfälligt skal för skärmkortet och en USB-C-kabel, utan servon. Kontrollerna provar krockar, montering och vältning |
+| `julskal-kropp.stl`, `julskal-hallare.stl`, `julskal-lucka.stl` | Julskalets delar i utskriftsriktning |
+| `julskal_tomte.py` | Tomtedelarna till julskalet, med egna kontroller. Kroppen är oförändrad |
+| `julskal-luva.stl`, `julskal-rock.stl` | Tomtedelarna i rött |
+| `julskal-kant.stl`, `julskal-tofs.stl` | Tomtedelarna i vitt |
+| `julskal-tomte.png` | Julskalet som tomte |
+| `julskal.png`, `julskal-bak.png` | Julskalet framifrån och bakifrån |
 
 Bygg och kontrollera:
 
@@ -22,6 +29,34 @@ cad model dfm <id> --process printing --technology fdm --build-volume 220x220x25
 cad model export <id> hardware/skal/testbit_v3.stl
 cad model snapshot <id> hardware/skal/testbit_v3.png --preview
 ```
+
+## Julskalet
+
+Ett tillfälligt skal så att Lo kan stå framme på julafton 2026, innan huvud, bygel och kropp är klara. Inga servon. Ström kommer från en vanlig USB-C-kabel rakt i kortet. Ritat 2026-12-23, inte printat.
+
+**Skriv ut** de tre STL-filerna som de ligger, i PLA med 0,2 mm lager, utan stöd. Alla ryms på bädden. Cirka 73 g om det skrivs ut massivt.
+
+**Det behövs:** kortet, tio M2x6 ur satsen, insexnyckel 1,5 mm och en USB-C-kabel med rak kontakt. Kontakten med knickskydd får vara högst 12,5 × 8 mm och 35 mm lång (antaget, inte mätt).
+
+1. Dra ur strömmen. Skruva ur de tre skruvarna i sidan på det gamla huvudet, ta av ringen och lyft ur kortet.
+2. Lägg hållaren på kortets baksida med öppningen mot USB-C. Skruva fast den i kortets tre distanser. Dra lätt.
+3. Lägg kroppen med ansiktet ned på något mjukt. Sänk ned kortet bakifrån med USB-C mot magen och skruva hållaren i kroppens tre fästen.
+4. Tejpa fast högtalaren på insidan så att den inte skramlar mot kortet.
+5. Sätt i USB-C-kabeln och lägg den mitt på foten.
+6. Lägg gärna en tyngd på cirka 150 g i botten, helt inlindad i tejp så att ingen metall kan nå kortet.
+7. Sätt på luckan med kabeln i öppningen. Fyra skruvar.
+8. Ställ Lo på bordet, fäst foten med häftmassa eller dubbelhäftande tejp och sätt i laddaren. Lo lär in sitt upprätta läge vid start, så låt den stå still några sekunder.
+
+### Tomtedelarna
+
+Luvan och rocken i röd PLA, kanten och tofsen i vit. Som filerna ligger, 0,2 mm lager, utan stöd och med gles fyllning (cirka 10 procent). Luvan är 25 mm tjock och väger 44 g om den skrivs ut massivt.
+
+1. Skjut tofsen på luvans spets framifrån, med det öppna spåret bakåt.
+2. Skjut in luvan i kanten bakifrån tills det tar stopp. Glappar något: en droppe lim.
+3. Fäst kanten på hjässan med dubbelhäftande tejp. Den ska sticka fram ungefär lika långt som framsidan.
+4. Fäst rocken på magen med tunn dubbelhäftande tejp, så att hålen hamnar över de två knapparna.
+
+Tofsen är 18 mm och kan sväljas. Limma den om små barn ska röra Lo.
 
 ## Huvudet: provutskrift
 

@@ -245,3 +245,11 @@ Att göra härnäst: se vad Lo gjorde av budet. Sedan släckt läge och stegen u
 - Repot fick licensen Apache 2.0 (`LICENSE`) och en `NOTICE`. Repot var redan publikt men saknade licens, så ingen fick använda koden. Valet gjordes efter en genomgång av `summer-exe/deskbot`, som har samma licens.
 - `NOTICE` listar det som kommer från andra: Waveshares drivrutiner och modell av skärmkortet (Waveshares repo saknar licens, så de följer Waveshares villkor), Espressifs två filer (Apache 2.0) och de tre typsnitten (SIL OFL 1.1).
 - Öppet: om Waveshares STEP-modell på 14 MB ska bytas mot en länk, som deskbot gör med tillverkarnas modeller.
+
+## 2026-12-23
+
+- Lo hinner inte bli klar till jul. Ett tillfälligt julskal ritat i `hardware/skal/julskal.py`, så att Lo kan stå framme på julafton: kropp med fot, hållare och baklucka. Inga servon, och ström genom kortets egen USB-C. Det gamla huvudet går inte att använda till det, eftersom ringen döljer USB-C. Kortet skruvas i en platt hållare i de tre distanserna, med raka skruvar bakifrån.
+- Kontrollerna i `kontroll_julskal.py` är godkända: ingen krock med Waveshares modell av kortet, kortet och hållaren går in rakt bakifrån, och inga svävande bitar i utskriften. Utskriftskontrollen är OK för modellerna och STL-filerna. Räknat välter Lo vid ett tryck på cirka 65 g mitt på glaset, och vid cirka 160 g med 150 g i botten. Därför häftmassa under foten. USB-kontaktens mått är antagna. Inte printat.
+- Mikrofonen används inte av `firmware/lo`. Rösten (F1) är inte byggd, så Lo kan inte svara på tal.
+- Tomtedelar till julskalet (`hardware/skal/julskal_tomte.py`): röd luva, vit kant, vit tofs och röd rock, som löstagbara delar. Kroppen är oförändrad. Det vita ovanför rocken blir skägget. Hopsatta utan krockar, utskriftskontrollen är OK. Lo blir 128 mm hög och välter räknat vid cirka 86 g mitt på glaset. Första luvan hade en kontur som korsade sig själv och kontrollen missade det, så den kräver nu också ett minsta avstånd till kroppen. Inte printat.
+- Dennis väntar med mikrofonen.
